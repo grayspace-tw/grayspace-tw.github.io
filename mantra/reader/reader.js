@@ -23,7 +23,9 @@ var CORNER='<svg class="cn %C" viewBox="0 0 64 64" aria-hidden="true" fill="none
   '<path d="M0 0L54 0L54 12L22 12L12 22L12 54L0 54Z" style="fill:var(--paper)" stroke="none"/>'+   // the frame lines stop at the ornament
   '<path d="'+CN_PATH+'" stroke="currentColor" stroke-width="3"/><path d="'+CN_PATH+'" style="stroke:var(--paper)" stroke-width="1"/></svg>';
 function cnum(n){var d='〇一二三四五六七八九';if(n<=10)return n===10?'十':d[n];if(n<20)return '十'+(n%10?d[n%10]:'');
-  if(n<100)return d[Math.floor(n/10)]+'十'+(n%10?d[n%10]:'');var h=Math.floor(n/100),r=n%100;return d[h]+'百'+(r?(r<10?'〇'+d[r]:(r<20?'一':'')+cnum(r)):'');}
+  if(n<100)return d[Math.floor(n/10)]+'十'+(n%10?d[n%10]:'');
+  if(n>=1000){var q=Math.floor(n/1000),r=n%1000;return d[q]+'千'+(r?(r<100?'〇':'')+(r>=10&&r<20?'一':'')+(r<10?d[r]:cnum(r)):'');}
+  var h=Math.floor(n/100),r=n%100;return d[h]+'百'+(r?(r<10?'〇'+d[r]:(r<20?'一':'')+cnum(r)):'');}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 function cellHTML(ch,zy){
   if(ch==='\u3000'||ch===' ') return '<span class="c p sp"><span class="h">\u3000</span></span>';
@@ -144,14 +146,14 @@ function paginate(anchor){
   sc.innerHTML=''; st.sheets=[];
   var per=st.spread?2:1, nS=Math.ceil(pages.length/per);
   for(var si=0;si<nS;si++){
-    if(si){ var g=D.createElement('div'); g.className='gap'; g.setAttribute('aria-hidden','true'); var p1=si*per+1; g.textContent=per===2&&pages[p1]?cnum(p1)+'・'+cnum(p1+1):cnum(p1); sc.appendChild(g); }
+    if(si){ var g=D.createElement('div'); g.className='gap'; g.setAttribute('aria-hidden','true'); var p1=si*per+1; g.textContent=per===2&&pages[p1]?p1+'・'+(p1+1):String(p1); sc.appendChild(g); }
     var sheet=D.createElement('div'); sheet.className='sheet'; sheet.style.height=H+'px'; sheet.dataset.i=si;
     for(var j=0;j<per;j++){
       var pi=si*per+j, P=pages[pi], leaf=leafSkeleton(per===2?(j===0?'r':''):'');
       leaf.style.width=LW+'px';
       if(!P){ leaf.classList.add('blank'); sheet.appendChild(leaf); continue; }
       leaf.dataset.p=pi;
-      leaf.querySelector('.sn').textContent=b.short||b.title; leaf.querySelector('.pg').textContent=cnum(pi+1);
+      leaf.querySelector('.sn').textContent=b.short||b.title; leaf.querySelector('.pg').textContent=String(pi+1);
       var bd=leaf.querySelector('.bd'); bd.style.cssText='top:'+padV+'px;bottom:'+padV+'px;right:'+padH+'px;left:'+padH+'px';
       var h='';
       if(P.title){ var tfs=Math.min(s*1.3,rows*cellH*.94/(Array.from(b.title).length*1.18),cw*1.25*.8);
@@ -177,7 +179,7 @@ function relayout(){ paginate(anchorNow()); }
 function later(){ clearTimeout(st.rt); st.rt=setTimeout(relayout,150); }
 /* ---- paging ---- */
 function label(){ var n=st.sheets.length, per=st.spread?2:1, a=st.cur*per+1, b=Math.min(st.pages.length,a+per-1);
-  $('pn').textContent=n?(a===b?'第'+cnum(a)+'頁':'第'+cnum(a)+'・'+cnum(b)+'頁')+' ／ '+cnum(st.pages.length):'';
+  $('pn').textContent=n?(a===b?'第'+a+'頁':'第'+a+'・'+b+'頁')+' ／ '+st.pages.length:'';
   $('pv').disabled=st.cur<=0; $('nx').disabled=st.cur>=n-1; }
 window.__readerAPI={st:st,go:function(k,smooth){go(k,smooth);},relayout:function(){relayout();}};
 function go(k,smooth){ var n=st.sheets.length; if(!n) return; k=Math.max(0,Math.min(n-1,k)); st.cur=k; sc.scrollTo({top:st.sheets[k].offsetTop,behavior:smooth?'smooth':'auto'}); label(); }
