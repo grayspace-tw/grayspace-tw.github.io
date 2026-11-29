@@ -34,6 +34,8 @@ body{font-family:var(--kai)}
 #nav button{border-radius:999px;padding:7px 18px;min-width:7em}
 #nav button:disabled{opacity:.4;cursor:default}
 #pn{min-width:6em;text-align:center;font-family:var(--kai);font-size:17px;color:var(--ink)}
+#pn .ptot{display:inline-block;min-width:5em;text-align:left;white-space:pre}
+#pn .ptot.is-pending{visibility:hidden}
 #fx{position:fixed;z-index:9;bottom:max(10px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);border-radius:999px;background:rgba(29,26,23,.78);color:#fff;border-color:transparent;opacity:.55}
 #fx:hover,#fx:focus{opacity:1}
 /* immersive (fullscreen or the iPhone fallback): bars hidden, only the pages + a small ✕.

@@ -47,15 +47,15 @@ function toUnits(text,zy){
   return us.map(function(u){return {k:u.length,cs:u,end:END.indexOf(u[u.length-1][0])>=0||u[u.length-1][0]==='\u3000',html:u.map(function(x){return cellHTML(x[0],x[1]);}).join('')};});
 }
 function sentences(us){var out=[],cur=[];us.forEach(function(u){cur.push(u);if(u.end){out.push(cur);cur=[];}});if(cur.length)out.push(cur);return out;}
-function buildItems(b){
-  var it=[], first=true;
-  b.blocks.forEach(function(bl){
-    if(bl.type==='heading'){ it.push({t:'brk',w:first?0:.5}); it.push({t:'head',units:toUnits(bl.lines[0][0],bl.lines[0][1])}); first=false; return; }
+function buildItems(b, startIdx, fromStart){
+  var it=[], first=!!fromStart, idx=startIdx||0;
+  (b.blocks||[]).forEach(function(bl){
+    if(bl.type==='heading'){ it.push({t:'brk',w:first?0:.5}); var us=toUnits(bl.lines[0][0],bl.lines[0][1]); us.forEach(function(u){u.i=idx++;}); it.push({t:'head',units:us}); first=false; return; }
     if(bl.type==='section'){ it.push({t:'page'}); return; }
     it.push({t:'brk',w:first?0:.4});
     bl.lines.forEach(function(ln,j){
       if(j&&bl.type==='verse') it.push({t:'brk',w:0});
-      var us=toUnits(ln[0],ln[1]);
+      var us=toUnits(ln[0],ln[1]); us.forEach(function(u){u.i=idx++;});
       if(bl.type==='verse') it.push({t:'sent',units:us});            // a verse line is kept on one page
       else sentences(us).forEach(function(s){it.push({t:'sent',units:s});});
     });
@@ -99,9 +99,10 @@ function paginate(anchor){
   function newPage(){pg={cols:[],first:pages.length===0};pages.push(pg);c=0;n=0;colArr=null;}
   function newCol(extra){ if(colArr&&colArr.extra==null) {} colArr={u:[],ui:[],gap:extra||0,uid:[]}; pg.cols.push(colArr); c+=1+(extra||0); n=0; }
   newPage();
-  // title page: 經名 + 譯者 columns
+  // title page: 經名 + 譯者 columns (only when the first 卷／品 is present)
+  var showTitle=!st.prog||st.prog.loaded[0];
   var titleW=Math.min(cols-1, b.translator?2:1.3);
-  pg.title=true; c=titleW; colArr=null;
+  if(showTitle){ pg.title=true; c=titleW; colArr=null; }
   function sim(units,forceCol){ // columns this sentence needs from the current state; returns end c
     var cc=c, nn=n, has=!!colArr;
     if(forceCol||!has){cc+=1+(forceCol&&forceCol.w||0);nn=0;has=true;}
@@ -116,7 +117,7 @@ function paginate(anchor){
   st.items.forEach(function(it){
     if(it.t==='page'){ if(pg.cols.length||pg.title&&pg.cols.length) newPage(); pendBrk=null; return; }
     if(it.t==='brk'){ pendBrk={w:it.w}; return; }
-    var units=it.units; units.forEach(function(u){u.i=idx++;});
+    var units=it.units; if(units.length&&units[0].i!=null) idx=units[units.length-1].i+1; else units.forEach(function(u){u.i=idx++;});
     var fc=pendBrk; pendBrk=null;
     if(it.t==='head'){ fc=fc||{w:0}; }
     var endc=sim(units,fc);
@@ -137,23 +138,23 @@ function paginate(anchor){
     var last=''; st.items.forEach(function(it){ if(it.t==='sent'||it.t==='head') last=it.units.map(function(u){return (u.cs||[]).map(function(x){return x[0];}).join('');}).join(''); });
     return last.replace(/[。．.\s　]/g,'')===title; }
   var endW=Math.min(cols-1, 1.3);
-  if(pages.length && b.title && !lastSentIsTitle()){
+  if(pages.length && b.title && !lastSentIsTitle() && !(st.prog&&!st.prog.complete)){
     if((c+endW>cols) && (pg.cols.length||pg.title)) newPage();
     pages[pages.length-1].endTitle=true;
   }
   st.pages=pages;
   // render
   sc.innerHTML=''; st.sheets=[];
-  var per=st.spread?2:1, nS=Math.ceil(pages.length/per);
+  var per=st.spread?2:1, nS=Math.ceil(pages.length/per), known=numsKnown();
   for(var si=0;si<nS;si++){
-    if(si){ var g=D.createElement('div'); g.className='gap'; g.setAttribute('aria-hidden','true'); var p1=si*per+1; g.textContent=per===2&&pages[p1]?p1+'・'+(p1+1):String(p1); sc.appendChild(g); }
+    if(si){ var g=D.createElement('div'); g.className='gap'; g.setAttribute('aria-hidden','true'); if(known){ var p1=si*per+1; g.textContent=per===2&&pages[si*per]?p1+'・'+(p1+1):String(p1); } sc.appendChild(g); }
     var sheet=D.createElement('div'); sheet.className='sheet'; sheet.style.height=H+'px'; sheet.dataset.i=si;
     for(var j=0;j<per;j++){
       var pi=si*per+j, P=pages[pi], leaf=leafSkeleton(per===2?(j===0?'r':''):'');
       leaf.style.width=LW+'px';
       if(!P){ leaf.classList.add('blank'); sheet.appendChild(leaf); continue; }
       leaf.dataset.p=pi;
-      leaf.querySelector('.sn').textContent=b.short||b.title; leaf.querySelector('.pg').textContent=String(pi+1);
+      leaf.querySelector('.sn').textContent=b.short||b.title; leaf.querySelector('.pg').textContent=known?String(pi+1):'';
       var bd=leaf.querySelector('.bd'); bd.style.cssText='top:'+padV+'px;bottom:'+padV+'px;right:'+padH+'px;left:'+padH+'px';
       var h='';
       if(P.title){ var tfs=Math.min(s*1.3,rows*cellH*.94/(Array.from(b.title).length*1.18),cw*1.25*.8);
@@ -178,11 +179,18 @@ function anchorNow(){ var sh=st.sheets[st.cur]; if(!sh) return null; var cl=sh.q
 function relayout(){ paginate(anchorNow()); }
 function later(){ clearTimeout(st.rt); st.rt=setTimeout(relayout,150); }
 /* ---- paging ---- */
-function label(){ var n=st.sheets.length, per=st.spread?2:1, a=st.cur*per+1, b=Math.min(st.pages.length,a+per-1);
-  $('pn').textContent=n?(a===b?'第'+a+'頁':'第'+a+'・'+b+'頁')+' ／ '+st.pages.length:'';
-  $('pv').disabled=st.cur<=0; $('nx').disabled=st.cur>=n-1; }
-window.__readerAPI={st:st,go:function(k,smooth){go(k,smooth);},relayout:function(){relayout();}};
-function go(k,smooth){ var n=st.sheets.length; if(!n) return; k=Math.max(0,Math.min(n-1,k)); st.cur=k; sc.scrollTo({top:st.sheets[k].offsetTop,behavior:smooth?'smooth':'auto'}); label(); }
+function label(){ var n=st.sheets.length, per=st.spread?2:1, el=$('pn');
+  $('pv').disabled=!n||st.cur<=0; $('nx').disabled=!n||st.cur>=n-1;
+  if(!n){ el.textContent=''; return; }
+  var a=st.cur*per+1, b=Math.min(st.pages.length,st.cur*per+per);
+  var cur=(a===b?'第'+a+'頁':'第'+a+'・'+b+'頁');
+  /* never show an estimate. total only when complete; mid-book island hides current numbers until the prefix from 1 is known */
+  if(!st.prog||st.prog.complete){ el.textContent=cur+' ／ '+st.pages.length; return; }
+  el.innerHTML='<span class="pcur"></span><span class="ptot is-pending" aria-hidden="true"></span>';
+  el.querySelector('.pcur').textContent=numsKnown()?cur:''; }
+window.__readerAPI={st:st,go:function(k,smooth){go(k,smooth);},relayout:function(){relayout();},gotoSection:function(s){return gotoSection(s);}};
+function go(k,smooth){ var n=st.sheets.length; if(!n) return; var want=k; k=Math.max(0,Math.min(n-1,k)); st.cur=k; sc.scrollTo({top:st.sheets[k].offsetTop,behavior:smooth?'smooth':'auto'}); label(); laterPos();
+  if(st.prog&&!st.prog.complete&&want>=n-1){ var pre=0; while(pre<st.prog.chunks.length&&st.prog.loaded[pre]) pre++; if(pre>st.prog.applied){ mergeItems(); st.prog.complete=st.prog.loaded.every(Boolean); paginate(anchorNow()); hook('progress'); } } }
 function step(d){ go(st.cur+d,true); }
 sc.addEventListener('scroll',function(){ if(st.sf) return; st.sf=requestAnimationFrame(function(){ st.sf=0; var y=sc.scrollTop+sc.clientHeight*.4,k=0; for(var i=0;i<st.sheets.length;i++){ if(st.sheets[i].offsetTop<=y) k=i; else break; } st.cur=k; label(); }); },{passive:true});
 $('pv').onclick=function(){step(-1);}; $('nx').onclick=function(){step(1);};
@@ -233,17 +241,99 @@ function keepFs(href){ var q=new URLSearchParams(location.search); if(q.get('q')
 (function(){ var a=$('lib'); if(a) a.href=keepFs('?'); })();
 function library(idx){ app.hidden=true; $('libv').hidden=false; D.title='注音經文';
   $('libl').innerHTML=idx.books.map(function(b){ return '<li><a href="'+keepFs('?book='+encodeURIComponent(b.id))+'">'+esc(b.title)+(b.note?'<small>'+esc(b.note)+'</small>':'')+'</a></li>'; }).join(''); }
+/* progressive load (River 2026-11-29): 地藏經／楞嚴經 arrive by 品／卷; other books stay one file */
+function posKey(id){ return 'reader.pos.'+id; }
+function readPos(id){ try{ var j=JSON.parse(localStorage.getItem(posKey(id))||'null'); if(j&&(j.u!=null||j.s)) return j; }catch(e){} return null; }
+function savePos(){ var b=st.book; if(!b||!b.id) return; var u=anchorNow(); if(u==null) return; try{ localStorage.setItem(posKey(b.id), JSON.stringify({u:u,t:Date.now()})); }catch(e){} }
+var savePosT=0; function laterPos(){ clearTimeout(savePosT); savePosT=setTimeout(savePos,400); }
+function findChunk(b,s){
+  var k=String(s==null?'':s).trim(); if(!k) return -1;
+  if(/^\d+$/.test(k)){ var n=+k-1; return (n>=0&&n<b.chunks.length)?n:-1; }
+  for(var i=0;i<b.chunks.length;i++){ var t=b.chunks[i].title||''; if(t===k||t.indexOf(k)>=0||k.indexOf(t)>=0) return i;
+    if(('卷'+k)===t||('卷第'+k)===t||t.replace(/第/g,'')===k.replace(/第/g,'')) return i; }
+  return -1;
+}
+function pickStart(b){
+  var q=new URLSearchParams(location.search), s=q.get('juan')||q.get('pin')||q.get('s'), u=q.get('u'), pos=readPos(b.id);
+  /* URL parameters beat a leftover saved place, so ?juan=5 / ?pin=13 / ?u= always open that section. */
+  if(u!=null&&u!==''){ var n=+u; if(!isNaN(n)) for(var i=0;i<b.chunks.length;i++){ var c=b.chunks[i]; if(n>=c.unitStart&&n<c.unitStart+c.unitCount) return {i:i,u:n}; } }
+  if(s){ var i=findChunk(b,s); if(i>=0) return {i:i,s:s}; }
+  if(pos&&pos.u!=null){ var n=+pos.u; if(!isNaN(n)) for(var i=0;i<b.chunks.length;i++){ var c=b.chunks[i]; if(n>=c.unitStart&&n<c.unitStart+c.unitCount) return {i:i,u:n}; } }
+  if(pos&&pos.s){ var i=findChunk(b,pos.s); if(i>=0) return {i:i,s:pos.s}; }
+  return {i:0};
+}
+function mergeItems(){ var p=st.prog, items=[],i=0; if(!p) return; while(i<p.chunks.length&&p.itemsBy[i]){ items=items.concat(p.itemsBy[i]); i++; } st.items=items; }
+function numsKnown(){ var p=st.prog; return !p||p.complete||!p.start||!!p.merged; }  /* current 1..n are real only with a prefix from the start */
+function markTiming(which){ var t=st.timing; if(!t) return; if(which==='first'&&t.first==null) t.first=performance.now(); if(which==='full'&&t.full==null) t.full=performance.now(); }
+function refreshLayout(anchor){ var p=st.prog; if(p){ mergeItems(); p.complete=p.loaded.every(Boolean); } paginate(anchor); if(p&&p.complete) markTiming('full'); hook('progress'); }
+function loadChunk(i){ var p=st.prog, c=p.chunks[i]; if(!c) return Promise.resolve(); if(p.loaded[i]) return Promise.resolve(i); if(p.promises[i]) return p.promises[i];
+  p.promises[i]=getJSON('books/'+c.file).then(function(ch){ p.itemsBy[i]=buildItems({blocks:ch.blocks||[]}, c.unitStart, i===0); p.loaded[i]=true; return i; });
+  return p.promises[i]; }
+function headingAnchor(title){ for(var i=0;i<st.items.length;i++){ var it=st.items[i]; if(it.t!=='head'||!it.units||!it.units.length) continue; var t=it.units.map(function(u){return (u.cs||[]).map(function(x){return x[0];}).join('');}).join(''); if(t===title||t.indexOf(title)>=0||title.indexOf(t)>=0) return it.units[0].i; } return null; }
+function gotoSection(s){ var b=st.book, p=st.prog; if(!isProgBook(b)){ var a=headingAnchor(s); if(a!=null){ paginate(a); return Promise.resolve(a); } return Promise.resolve(null); }
+  var i=findChunk(b,s); if(i<0) return Promise.resolve(null);
+  return loadChunk(i).then(function(){
+    var pre=0; while(pre<p.chunks.length&&p.loaded[pre]) pre++;
+    var want=p.chunks[i].title, a=null;
+    if(i<pre){ refreshLayout(p.chunks[i].unitStart); a=headingAnchor(want)||headingAnchor(s); if(a!=null) paginate(a); return a; }
+    p.start=i; p.merged=false; p.applied=0; st.items=p.itemsBy[i]||[];
+    paginate(p.chunks[i].unitStart); label();
+    a=headingAnchor(want)||headingAnchor(s); if(a!=null) paginate(a); hook('progress'); return a;
+  }); }
+function isProgBook(b){ return !!(b&&b.progressive&&b.chunks&&b.chunks.length); }
+function openProgressive(b, want){
+  var start=(want&&want.i)||0, firstAnchor=(want&&want.u!=null)?+want.u:null;
+  st.prog={id:b.id, chunks:b.chunks, chars:b.chars, loaded:b.chunks.map(function(){return false;}), itemsBy:[], promises:[], complete:false, start:start, firstAnchor:firstAnchor, merged:start===0, applied:0};
+  st.book=b; st.timing={nav:performance.now(), first:null, full:null};
+  D.title=b.title; $('bt').textContent=b.title;
+  try{ var v=parseFloat(localStorage.getItem(sizeKey())); if(v>=-30&&v<=30) st.d=v; }catch(x){}
+  window.__reader=st;
+  function prefixLen(){ var p=st.prog,i=0; while(i<p.chunks.length&&p.loaded[i]) i++; return i; }
+  function applyNow(all){ if(!(st.book&&st.book.id===b.id)) return; var p=st.prog, pre=prefixLen(), a=anchorNow(); if(a==null) a=p.firstAnchor;
+    if(start>0&&pre<=start&&!all) return;                 // keep the opened 卷／品 on screen until 0..start can join it
+    if(start>0&&pre>start) p.merged=true;
+    if(all) p.complete=p.loaded.every(Boolean);
+    mergeItems(); p.complete=p.loaded.every(Boolean);
+    paginate(a); p.applied=pre; if(p.complete) markTiming('full'); hook('progress'); }
+  return loadChunk(start).then(function(){
+    mergeItems();
+    if(start===0){ /* items already 0 */ }
+    else { st.items=st.prog.itemsBy[start]||[]; }         // island: only the requested section, provisional page numbers
+    paginate(firstAnchor); label(); markTiming('first'); hook('book'); hook('layout');
+    if(want&&want.s&&firstAnchor==null){ var a=headingAnchor(want.s)||headingAnchor(st.prog.chunks[start].title); if(a!=null) paginate(a); }
+    if(D.fonts&&D.fonts.ready) D.fonts.ready.then(function(){ if(st.book&&st.book.id===b.id) relayout(); });
+    var order=[], i; for(i=0;i<start;i++) order.push(i); for(i=start+1;i<b.chunks.length;i++) order.push(i);
+    var inflight=0, next=0, applyT=0;
+    return new Promise(function(resolve,reject){
+      function scheduleApply(force){ clearTimeout(applyT); applyT=setTimeout(function(){ applyNow(force||st.prog.loaded.every(Boolean)); if(st.prog.complete) resolve(); }, force?0:80); }
+      function kick(){ if(!(st.book&&st.book.id===b.id)){ resolve(); return; }
+        while(inflight<4&&next<order.length){ (function(ci){ inflight++; loadChunk(ci).then(function(){ inflight--;
+          var pre=prefixLen(), p=st.prog;
+          if(p.loaded.every(Boolean)) scheduleApply(true);
+          else if(start>0&&pre>start&&!p.merged) scheduleApply(false);
+          kick(); }, reject); })(order[next++]); }
+        if(!inflight&&next>=order.length) scheduleApply(true);
+      }
+      kick();
+    });
+  });
+}
+function openSingle(b){
+  st.prog=null; st.book=b; st.timing={nav:performance.now(), first:null, full:null};
+  st.items=buildItems(b,0,true); D.title=b.title; $('bt').textContent=b.title;
+  try{ var v=parseFloat(localStorage.getItem(sizeKey())); if(v>=-30&&v<=30) st.d=v; }catch(x){}
+  paginate(null); markTiming('first'); markTiming('full');
+  if(D.fonts&&D.fonts.ready) D.fonts.ready.then(function(){ relayout(); });
+  window.__reader=st; hook('book');
+}
 var id=new URLSearchParams(location.search).get('book');
 getJSON('books/index.json').then(function(idx){
   if(!id){ library(idx); return; }
   var e=idx.books.filter(function(b){return b.id===id;})[0];
   if(!e){ library(idx); return; }
   return getJSON('books/'+(e.file||(e.id+'.json'))).then(function(b){
-    st.book=b; st.items=buildItems(b); D.title=b.title; $('bt').textContent=b.title;
-    try{ var v=parseFloat(localStorage.getItem(sizeKey())); if(v>=-30&&v<=30) st.d=v; }catch(x){}
-    paginate(null);
-    if(D.fonts&&D.fonts.ready) D.fonts.ready.then(function(){ relayout(); });
-    window.__reader=st; hook('book');
+    if(isProgBook(b)) return openProgressive(b, pickStart(b));
+    openSingle(b);
   });
 }).catch(function(err){ D.body.insertAdjacentHTML('beforeend','<p style="position:fixed;top:40%;width:100%;text-align:center;font:16px system-ui">無法載入經文資料：'+esc(err.message)+'</p>'); });
 })();
