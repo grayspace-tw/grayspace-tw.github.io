@@ -79,7 +79,7 @@
 - 閱讀頁抓清單後，改一次載入全書資料（優先 `books/<id>.full.json`；若沒有此檔則平行抓齊各段）。分頁在記憶體裡算完，第一屏就有正確總頁（「第1・2頁 ／ 984」）。各段檔仍留在伺服器，不再分段顯示、也不再做「島嶼合併」重排。
 - 畫面只繪出目前這一屏前後各數頁，其餘是等高的空白佔位，捲動對齊與頁碼不變。縮放、旋轉、朗讀翻頁、目錄跳卷都只會補繪附近的頁。
 - 較小的七部經仍用單一 `books/<id>.json`（含 `blocks`），閱讀路徑不變。大經的完整單檔在 `books/<id>.full.json`，閱讀頁會抓它。
-- 指定起點：`?book=lengyan&juan=5`、`?book=dizang&pin=13`、`?book=shoulengyan-sanmei&juan=2`、`?book=liuboluomi&juan=8`、`?book=achufoguo&juan=2`、`?book=weimojie&juan=2`、`?book=qianguangyan&juan=1`（或 `&s=`）、`&u=<經文單位編號>`。讀過的位置存在 localStorage `reader.pos.<id>`（`{u,t}`），下次打開同一部經會先載入那一段。尚未載入的卷／品可用 `__readerAPI.gotoSection('卷第七')` 即時載入。
+- 指定起點：`?book=lengyan&juan=5`、`?book=dizang&pin=13`、`?book=shoulengyan-sanmei&juan=2`、`?book=liuboluomi&juan=8`、`?book=achufoguo&juan=2`、`?book=weimojie&juan=2`、`?book=qianguangyan&juan=1`、`?book=fahua&juan=4`（或 `&s=`）、`&u=<經文單位編號>`。讀過的位置存在 localStorage `reader.pos.<id>`（`{u,t}`），下次打開同一部經會先載入那一段。尚未載入的卷／品可用 `__readerAPI.gotoSection('卷第七')` 即時載入。
 
 ## 新增一部經
 1. 準備 `books/<id>.json`（格式如上）。可用工具：
@@ -120,3 +120,4 @@
 - 目錄新增第十二部：阿閦佛國經（後漢 支婁迦讖譯，CBETA T11n0313，卷上、卷下，五品）。未收卷題、譯者行與夾注，正文與 CBETA 字數核對、破音字課，見 TTS-NOTES.md。資料依卷上／卷下切段，閱讀頁一次載入完整檔並只繪附近幾頁。
 - 目錄新增第十三部：維摩詰所說經（姚秦 鳩摩羅什譯，CBETA T14n0475，卷上、卷中、卷下，十四品）。未收卷題、譯者行與夾注，正文與 CBETA 字數核對、破音字課，見 TTS-NOTES.md。資料依三卷切段，閱讀頁一次載入完整檔並只繪附近幾頁。
 - 目錄新增第十四部：千光眼觀自在菩薩祕密法經（唐 三昧蘇嚩羅譯，CBETA T20n1065，一卷）。真言依所誦音節收入，夾注（引、二合、反切、義釋）不入正文；未收卷題、譯者行與卷末題跋。正文與 CBETA 字數核對、破音字課，見 TTS-NOTES.md。資料以分段清單加完整檔，閱讀頁一次載入完整檔並只繪附近幾頁。
+- 目錄新增第十五部：妙法蓮華經（姚秦 鳩摩羅什譯，CBETA T09n0262，七卷二十八品）。未收御製序、道宣《弘傳序》、僧叡《後序》與刊行題記；未收卷題、譯者行與夾注。陀羅尼品與普賢品真言依所誦音節收入，反切與句讀標記不入正文。獨立〈普門品〉（pumenpin）已與全經普門品對齊：優婆塞之「塞」讀 ㄙㄞ、緊那羅之「那」讀 ㄋㄨㄛˊ（朗讀一併更換）；含偈頌。尚存用字之差：全經作車𤦲、獨立本作車渠，同讀 ㄑㄩˊ。正文與 CBETA 字數核對、破音字課，見 TTS-NOTES.md。資料依七卷切段，閱讀頁一次載入完整檔並只繪附近幾頁。
