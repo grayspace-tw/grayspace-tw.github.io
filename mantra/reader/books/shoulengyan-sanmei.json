@@ -1,0 +1,50 @@
+{
+ "id": "shoulengyan-sanmei",
+ "title": "佛說首楞嚴三昧經",
+ "title_zy": "ㄈㄛˊ ㄕㄨㄛ ㄕㄡˇ ㄌㄥˊ ㄧㄢˊ ㄙㄢ ㄇㄟˋ ㄐㄧㄥ",
+ "short": "首楞嚴三昧經",
+ "translator": "後秦 鳩摩羅什譯",
+ "from": "CBETA 大正藏 T15n0642 佛說首楞嚴三昧經（2 卷：卷上、卷下）",
+ "source": {
+  "cite": "CBETA, T15, no. 642, p. 629b11–645b26",
+  "url": "https://cbetaonline.dila.edu.tw/zh/T15n0642_p0629b11",
+  "api": "https://cbdata.dila.edu.tw/stable/juans?work=T0642&juan=1（juan=2 為卷下）",
+  "lines": "T15n0642_p0629b14 – T15n0642_p0645b22（正文；卷題譯者行見 p. 629b11–13、637b01–04）",
+  "fetched": "2026-11-29 (Asia/Taipei)"
+ },
+ "notes": [
+  "經文依 CBETA 大正藏 T15n0642《佛說首楞嚴三昧經》（後秦 鳩摩羅什譯，卷上、卷下；p. 629b14–645b22，「如是我聞」至「歡喜信受」）。標點、分段照 CBETA。本經無品題、無偈頌段落。",
+  "未收各卷卷首經名、譯者行與卷末經名（體例同本站既有諸經）。夾注、校勘與大正藏 ◎ 記號未寫入經文。罕用字 𧂐（CB00036，[卄/積]）保留原形，讀 ㄐㄧ（積薪）。",
+  "CBETA 工作檔全經 CJK 23,324 字，與本經閱讀頁用字核對：正文 22,998（卷上 11,116、卷下 11,882）＋夾注 262（僅卷上）＋卷題譯者行 64＝23,324，完全相符。",
+  "注音依教育部《重編國語辭典修訂本》詞條優先，破音字依語境選讀；「一」「不」一律標本調。問句句尾的「不」及答語「不也」之「不」作「否」，讀 ㄈㄡˇ，朗讀唸「否」。",
+  "首楞嚴 ㄕㄡˇ ㄌㄥˊ ㄧㄢˊ；三昧 ㄙㄢ ㄇㄟˋ；般若 ㄅㄛ ㄖㄜˇ；那由他 ㄋㄨㄛˊ ㄧㄡˊ ㄊㄨㄛ；耆闍崛 ㄑㄧˊ ㄉㄨ ㄐㄩㄝˊ；王舍城、舍利、精舍之「舍」讀 ㄕㄜˋ；辟支佛 ㄆㄧˋ ㄓ ㄈㄛˊ（與普門品、地藏、楞嚴一致）；射的 ㄕㄜˋ ㄉㄧˋ；陂泉 ㄅㄟ ㄑㄩㄢˊ。",
+  "閱讀頁依卷上／卷下分批載入。破音字逐處依句意判讀（判讀紀錄 tools/readings/decisions/shoulengyan-sanmei.tsv）。"
+ ],
+ "progressive": true,
+ "chars": 23002,
+ "units": 23002,
+ "chunks": [
+  {
+   "id": "j01",
+   "file": "shoulengyan-sanmei/01.json",
+   "title": "卷上",
+   "title_zy": "ㄐㄩㄢˇ ㄕㄤˋ",
+   "chars": 11118,
+   "blocks": 149,
+   "blockStart": 0,
+   "unitStart": 0,
+   "unitCount": 11118
+  },
+  {
+   "id": "j02",
+   "file": "shoulengyan-sanmei/02.json",
+   "title": "卷下",
+   "title_zy": "ㄐㄩㄢˇ ㄒㄧㄚˋ",
+   "chars": 11884,
+   "blocks": 159,
+   "blockStart": 149,
+   "unitStart": 11118,
+   "unitCount": 11884
+  }
+ ]
+}
