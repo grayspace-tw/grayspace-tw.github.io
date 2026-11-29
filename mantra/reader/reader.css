@@ -44,8 +44,9 @@ body{font-family:var(--kai)}
 .imm.tts-act #bar{display:flex}
 .imm.tts-act #bar>:not(#tp):not(#tctl){display:none}
 /* scroller: one sheet per screen, gap between sheets, snap page by page */
+#cn-sprite{position:absolute;width:0;height:0;overflow:hidden;pointer-events:none}
 #sc{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;scroll-snap-type:y mandatory;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;outline:none}
-.sheet{display:flex;flex-direction:row-reverse;justify-content:center;align-items:stretch;gap:var(--gut,28px);padding:var(--sp,12px);scroll-snap-align:start;scroll-snap-stop:always}
+.sheet{display:flex;flex-direction:row-reverse;justify-content:center;align-items:stretch;gap:var(--gut,28px);padding:var(--sp,12px);scroll-snap-align:start;scroll-snap-stop:always;flex-shrink:0}
 .gap{height:46px;display:flex;align-items:center;gap:14px;padding:0 8%;color:#9b8a6f;font-size:15px;letter-spacing:.3em;white-space:nowrap}
 .gap::before,.gap::after{content:"";flex:1;border-top:2px dashed #c9b897}
 /* a leaf = outer side strip (經名・頁碼, on the outside edge) + framed text area */

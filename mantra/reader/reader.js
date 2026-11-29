@@ -70,10 +70,24 @@ function defSize(){var w=window.innerWidth,h=window.innerHeight;return w>=900?Ma
 function sizeKey(){return 'reader.d.'+(window.innerWidth>=900?'w':'n');}   // A−/A＋ offset in px, on top of the book's scale
 function bookScale(){var b=st.book,v=b&&+(b.scale||b.fontScale);return v>0.4&&v<2?v:1;}
 function curSize(){return Math.max(16,Math.min(60,Math.round(defSize()*bookScale())+(st.d||0)));}
+function ensureSprite(){
+  if($('cn-sprite')) return;
+  var s=D.createElementNS('http://www.w3.org/2000/svg','svg');
+  s.id='cn-sprite'; s.setAttribute('aria-hidden','true');
+  s.setAttribute('focusable','false');
+  /* off-document sprite: one path definition, reused by every corner via <use> */
+  s.innerHTML='<symbol id="cn-orn" viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round">'+
+    '<path d="M0 0L54 0L54 12L22 12L12 22L12 54L0 54Z" style="fill:var(--paper)" stroke="none"/>'+
+    '<path d="'+CN_PATH+'" stroke="currentColor" stroke-width="3"/>'+
+    '<path d="'+CN_PATH+'" style="stroke:var(--paper)" stroke-width="1"/></symbol>';
+  D.body.appendChild(s);
+}
+var CN_USE='<svg class="cn %C" viewBox="0 0 64 64" aria-hidden="true" focusable="false">'+
+  '<use href="#cn-orn" xlink:href="#cn-orn"/></svg>';
 function leafSkeleton(cls){
   var l=D.createElement('div'); l.className='leaf'+(cls?' '+cls:'');
   l.innerHTML='<div class="side"><span class="sn"></span><span class="pg"></span></div><div class="fr">'+
-    ['tr','tl','br','bl'].map(function(c){return CORNER.replace('%C',c);}).join('')+'<div class="bd"></div></div>';
+    ['tr','tl','br','bl'].map(function(c){return CN_USE.replace('%C',c);}).join('')+'<div class="bd"></div></div>';
   return l;
 }
 function paginate(anchor){
@@ -143,36 +157,82 @@ function paginate(anchor){
     pages[pages.length-1].endTitle=true;
   }
   st.pages=pages;
-  // render
-  sc.innerHTML=''; st.sheets=[];
-  var per=st.spread?2:1, nS=Math.ceil(pages.length/per), known=numsKnown();
-  for(var si=0;si<nS;si++){
-    if(si){ var g=D.createElement('div'); g.className='gap'; g.setAttribute('aria-hidden','true'); if(known){ var p1=si*per+1; g.textContent=per===2&&pages[si*per]?p1+'・'+(p1+1):String(p1); } sc.appendChild(g); }
-    var sheet=D.createElement('div'); sheet.className='sheet'; sheet.style.height=H+'px'; sheet.dataset.i=si;
-    for(var j=0;j<per;j++){
-      var pi=si*per+j, P=pages[pi], leaf=leafSkeleton(per===2?(j===0?'r':''):'');
-      leaf.style.width=LW+'px';
-      if(!P){ leaf.classList.add('blank'); sheet.appendChild(leaf); continue; }
-      leaf.dataset.p=pi;
-      leaf.querySelector('.sn').textContent=b.short||b.title; leaf.querySelector('.pg').textContent=known?String(pi+1):'';
-      var bd=leaf.querySelector('.bd'); bd.style.cssText='top:'+padV+'px;bottom:'+padV+'px;right:'+padH+'px;left:'+padH+'px';
-      var h='';
-      if(P.title){ var tfs=Math.min(s*1.3,rows*cellH*.94/(Array.from(b.title).length*1.18),cw*1.25*.8);
-        h+='<div class="col tcol" style="width:'+(cw*(b.translator?1.25:1.3))+'px;height:'+(rows*cellH)+'px"><div class="tc" style="font-size:'+tfs.toFixed(1)+'px">'+esc(b.title)+'</div></div>';
-        if(b.translator) h+='<div class="col tcol" style="width:'+(cw*.75)+'px;height:'+(rows*cellH)+'px;justify-content:flex-end"><div class="tt">'+esc(b.translator)+'</div></div>'; }
-      P.cols.forEach(function(cl,k){ var w=cw;   // a block's first column: the extra gap goes on its right, between it and the previous block (as on the site's 經文 pages, .col.nb margin-right)
-        h+='<div class="col'+(cl.head?' hd':'')+'" data-u="'+(cl.uid[0]!=null?cl.uid[0]:'')+'" style="width:'+w+'px;height:'+(rows*cellH+topPad)+'px;padding-top:'+topPad+'px;'+(cl.gap?'margin-right:'+(cw*cl.gap)+'px;':'')+'">'+cl.u.map(function(x,q){ return '<span class="u" data-i="'+cl.ui[q]+'">'+x+'</span>'; }).join('')+'</div>'; });
-      if(P.endTitle){
-        h+='<div class="col tcol end" style="width:'+(cw*1.3)+'px;height:'+(rows*cellH)+'px"><div class="tc" data-end="1">'+esc(b.title)+'</div></div>'; }
-      bd.innerHTML=h;
-      st.sheets.length; sheet.appendChild(leaf);
-    }
-    sc.appendChild(sheet); st.sheets.push(sheet);
-  }
+  /* layout metrics used when (un)mounting a sheet; pagination itself is in-memory (pages[]), no per-page DOM yet */
+  var per=st.spread?2:1, nS=Math.ceil(pages.length/per), known=true;
+  st.layout={H:H,LW:LW,per:per,padV:padV,padH:padH,cw:cw,cellH:cellH,rows:rows,topPad:topPad,s:s,known:known};
+  st.virt=true;
+  ensureSprite();
+  renderScaffold(nS, H, per, known);
   // keep the reader's place
   var k=0; if(anchor!=null){ for(var q=0;q<pages.length;q++){ if(pages[q].cols.some(function(cl){return cl.uid.indexOf(anchor)>=0;})){k=Math.floor(q/per);break;} } }
   go(k,false);
   hook('layout');
+}
+/* ---- virtualized sheets: only current ± a few are filled; others are empty placeholders of the same height ---- */
+var VPAD_SPREAD=3, VPAD_SINGLE=4;
+function renderScaffold(nS, H, per, known){
+  sc.innerHTML=''; st.sheets=[];
+  for(var si=0;si<nS;si++){
+    if(si){ var g=D.createElement('div'); g.className='gap'; g.setAttribute('aria-hidden','true'); if(known){ var p1=si*per+1; g.textContent=per===2&&st.pages[si*per]?p1+'・'+(p1+1):String(p1); } sc.appendChild(g); }
+    var sheet=D.createElement('div'); sheet.className='sheet'; sheet.style.height=H+'px'; sheet.dataset.i=si; sheet.dataset.full='0';
+    sc.appendChild(sheet); st.sheets.push(sheet);
+  }
+}
+function fillLeaf(pi, sideCls){
+  var L=st.layout, b=st.book, P=st.pages[pi], leaf=leafSkeleton(sideCls);
+  leaf.style.width=L.LW+'px';
+  if(!P){ leaf.classList.add('blank'); return leaf; }
+  leaf.dataset.p=pi;
+  leaf.querySelector('.sn').textContent=b.short||b.title; leaf.querySelector('.pg').textContent=L.known?String(pi+1):'';
+  var bd=leaf.querySelector('.bd'); bd.style.cssText='top:'+L.padV+'px;bottom:'+L.padV+'px;right:'+L.padH+'px;left:'+L.padH+'px';
+  var h='', cw=L.cw, cellH=L.cellH, rows=L.rows, topPad=L.topPad, s=L.s;
+  if(P.title){ var tfs=Math.min(s*1.3,rows*cellH*.94/(Array.from(b.title).length*1.18),cw*1.25*.8);
+    h+='<div class="col tcol" style="width:'+(cw*(b.translator?1.25:1.3))+'px;height:'+(rows*cellH)+'px"><div class="tc" style="font-size:'+tfs.toFixed(1)+'px">'+esc(b.title)+'</div></div>';
+    if(b.translator) h+='<div class="col tcol" style="width:'+(cw*.75)+'px;height:'+(rows*cellH)+'px;justify-content:flex-end"><div class="tt">'+esc(b.translator)+'</div></div>'; }
+  P.cols.forEach(function(cl){ var w=cw;
+    h+='<div class="col'+(cl.head?' hd':'')+'" data-u="'+(cl.uid[0]!=null?cl.uid[0]:'')+'" style="width:'+w+'px;height:'+(rows*cellH+topPad)+'px;padding-top:'+topPad+'px;'+(cl.gap?'margin-right:'+(cw*cl.gap)+'px;':'')+'">'+cl.u.map(function(x,q){ return '<span class="u" data-i="'+cl.ui[q]+'">'+x+'</span>'; }).join('')+'</div>'; });
+  if(P.endTitle){
+    h+='<div class="col tcol end" style="width:'+(cw*1.3)+'px;height:'+(rows*cellH)+'px"><div class="tc" data-end="1">'+esc(b.title)+'</div></div>'; }
+  bd.innerHTML=h;
+  return leaf;
+}
+function mountSheet(si){
+  var sheet=st.sheets[si], L=st.layout; if(!sheet||!L||sheet.dataset.full==='1') return;
+  var per=L.per, frag=D.createDocumentFragment();
+  for(var j=0;j<per;j++){
+    frag.appendChild(fillLeaf(si*per+j, per===2?(j===0?'r':''):''));
+  }
+  sheet.innerHTML=''; sheet.appendChild(frag); sheet.dataset.full='1';
+}
+function unmountSheet(si){
+  var sheet=st.sheets[si]; if(!sheet||sheet.dataset.full!=='1') return;
+  sheet.innerHTML=''; sheet.dataset.full='0';
+}
+function ensureWindow(center){
+  var n=st.sheets.length; if(!n||!st.layout) return;
+  var pad=st.layout.per===2?VPAD_SPREAD:VPAD_SINGLE;
+  var lo=Math.max(0,(center|0)-pad), hi=Math.min(n-1,(center|0)+pad);
+  var i;
+  for(i=0;i<n;i++){ if(i<lo||i>hi) unmountSheet(i); }
+  for(i=lo;i<=hi;i++) mountSheet(i);
+}
+function sheetOfUnit(uid){
+  if(uid==null||!st.pages||!st.layout) return -1;
+  var per=st.layout.per||1;
+  if(uid===-1) return 0;
+  if(uid===-2){ for(var q=st.pages.length-1;q>=0;q--) if(st.pages[q].endTitle) return Math.floor(q/per); return Math.floor((st.pages.length-1)/per); }
+  for(var p=0;p<st.pages.length;p++){
+    var P=st.pages[p];
+    if(P.cols.some(function(cl){ return (cl.uid&&cl.uid.indexOf(uid)>=0)||(cl.ui&&cl.ui.indexOf(uid)>=0); })) return Math.floor(p/per);
+  }
+  return -1;
+}
+function ensureSheet(si){ if(si>=0) ensureWindow(si); }
+function ensurePhrase(ph){
+  if(!ph) return;
+  if(ph.title){ ensureWindow(ph.end?(st.sheets.length-1):0); return; }
+  var u=ph.units&&ph.units[0]&&ph.units[0].i;
+  var k=sheetOfUnit(u); if(k>=0) ensureWindow(k);
 }
 function hook(n){ (window.__readerHooks||[]).forEach(function(f){ try{ f(n,st); }catch(e){ console.error(e); } }); }
 function anchorNow(){ var sh=st.sheets[st.cur]; if(!sh) return null; var cl=sh.querySelectorAll('.col[data-u]'); for(var i=0;i<cl.length;i++){ if(cl[i].dataset.u!=='') return +cl[i].dataset.u; } return null; }
@@ -188,11 +248,11 @@ function label(){ var n=st.sheets.length, per=st.spread?2:1, el=$('pn');
   if(!st.prog||st.prog.complete){ el.textContent=cur+' ／ '+st.pages.length; return; }
   el.innerHTML='<span class="pcur"></span><span class="ptot is-pending" aria-hidden="true"></span>';
   el.querySelector('.pcur').textContent=numsKnown()?cur:''; }
-window.__readerAPI={st:st,go:function(k,smooth){go(k,smooth);},relayout:function(){relayout();},gotoSection:function(s){return gotoSection(s);}};
-function go(k,smooth){ var n=st.sheets.length; if(!n) return; var want=k; k=Math.max(0,Math.min(n-1,k)); st.cur=k; sc.scrollTo({top:st.sheets[k].offsetTop,behavior:smooth?'smooth':'auto'}); label(); laterPos();
-  if(st.prog&&!st.prog.complete&&want>=n-1){ var pre=0; while(pre<st.prog.chunks.length&&st.prog.loaded[pre]) pre++; if(pre>st.prog.applied){ mergeItems(); st.prog.complete=st.prog.loaded.every(Boolean); paginate(anchorNow()); hook('progress'); } } }
+window.__readerAPI={st:st,go:function(k,smooth){go(k,smooth);},relayout:function(){relayout();},gotoSection:function(s){return gotoSection(s);},
+  ensureSheet:function(si){ensureSheet(si);},ensurePhrase:function(ph){ensurePhrase(ph);},sheetOfUnit:sheetOfUnit};
+function go(k,smooth){ var n=st.sheets.length; if(!n) return; k=Math.max(0,Math.min(n-1,k)); st.cur=k; ensureWindow(k); sc.scrollTo({top:st.sheets[k].offsetTop,behavior:smooth?'smooth':'auto'}); label(); laterPos(); }
 function step(d){ go(st.cur+d,true); }
-sc.addEventListener('scroll',function(){ if(st.sf) return; st.sf=requestAnimationFrame(function(){ st.sf=0; var y=sc.scrollTop+sc.clientHeight*.4,k=0; for(var i=0;i<st.sheets.length;i++){ if(st.sheets[i].offsetTop<=y) k=i; else break; } st.cur=k; label(); }); },{passive:true});
+sc.addEventListener('scroll',function(){ if(st.sf) return; st.sf=requestAnimationFrame(function(){ st.sf=0; var y=sc.scrollTop+sc.clientHeight*.4,k=0; for(var i=0;i<st.sheets.length;i++){ if(st.sheets[i].offsetTop<=y) k=i; else break; } if(k!==st.cur){ st.cur=k; label(); laterPos(); } ensureWindow(k); }); },{passive:true});
 $('pv').onclick=function(){step(-1);}; $('nx').onclick=function(){step(1);};
 $('fm').onclick=function(){ zoom(-2); }; $('fp').onclick=function(){ zoom(2); };
 function zoom(d){ var a=anchorNow(), b=Math.round(defSize()*bookScale()); st.d=Math.max(16-b,Math.min(60-b,(st.d||0)+d)); try{localStorage.setItem(sizeKey(),st.d);}catch(e){} paginate(a); }
@@ -241,99 +301,79 @@ function keepFs(href){ var q=new URLSearchParams(location.search); if(q.get('q')
 (function(){ var a=$('lib'); if(a) a.href=keepFs('?'); })();
 function library(idx){ app.hidden=true; $('libv').hidden=false; D.title='注音經文';
   $('libl').innerHTML=idx.books.map(function(b){ return '<li><a href="'+keepFs('?book='+encodeURIComponent(b.id))+'">'+esc(b.title)+(b.note?'<small>'+esc(b.note)+'</small>':'')+'</a></li>'; }).join(''); }
-/* progressive load (River 2026-11-29): 地藏經／楞嚴經 arrive by 品／卷; other books stay one file */
+/* Book data: small books ship as one JSON; large books keep a tiny manifest + optional chunks, but the reader
+   now fetches the complete book (books/<id>.full.json, falling back to all chunks in parallel) so pagination
+   can run in memory and the total page count is known on first paint. Chunk files stay on the server unused. */
 function posKey(id){ return 'reader.pos.'+id; }
 function readPos(id){ try{ var j=JSON.parse(localStorage.getItem(posKey(id))||'null'); if(j&&(j.u!=null||j.s)) return j; }catch(e){} return null; }
 function savePos(){ var b=st.book; if(!b||!b.id) return; var u=anchorNow(); if(u==null) return; try{ localStorage.setItem(posKey(b.id), JSON.stringify({u:u,t:Date.now()})); }catch(e){} }
 var savePosT=0; function laterPos(){ clearTimeout(savePosT); savePosT=setTimeout(savePos,400); }
 function findChunk(b,s){
+  var ch=b&&b.chunks; if(!ch||!ch.length) return -1;
   var k=String(s==null?'':s).trim(); if(!k) return -1;
-  if(/^\d+$/.test(k)){ var n=+k-1; return (n>=0&&n<b.chunks.length)?n:-1; }
-  for(var i=0;i<b.chunks.length;i++){ var t=b.chunks[i].title||''; if(t===k||t.indexOf(k)>=0||k.indexOf(t)>=0) return i;
+  if(/^[\d]+$/.test(k)){ var n=+k-1; return (n>=0&&n<ch.length)?n:-1; }
+  for(var i=0;i<ch.length;i++){ var t=ch[i].title||''; if(t===k||t.indexOf(k)>=0||k.indexOf(t)>=0) return i;
     if(('卷'+k)===t||('卷第'+k)===t||t.replace(/第/g,'')===k.replace(/第/g,'')) return i; }
   return -1;
 }
 function pickStart(b){
-  var q=new URLSearchParams(location.search), s=q.get('juan')||q.get('pin')||q.get('s'), u=q.get('u'), pos=readPos(b.id);
+  var q=new URLSearchParams(location.search), s=q.get('juan')||q.get('pin')||q.get('s'), u=q.get('u'), pos=readPos(b.id), ch=b.chunks||[];
   /* URL parameters beat a leftover saved place, so ?juan=5 / ?pin=13 / ?u= always open that section. */
-  if(u!=null&&u!==''){ var n=+u; if(!isNaN(n)) for(var i=0;i<b.chunks.length;i++){ var c=b.chunks[i]; if(n>=c.unitStart&&n<c.unitStart+c.unitCount) return {i:i,u:n}; } }
-  if(s){ var i=findChunk(b,s); if(i>=0) return {i:i,s:s}; }
-  if(pos&&pos.u!=null){ var n=+pos.u; if(!isNaN(n)) for(var i=0;i<b.chunks.length;i++){ var c=b.chunks[i]; if(n>=c.unitStart&&n<c.unitStart+c.unitCount) return {i:i,u:n}; } }
-  if(pos&&pos.s){ var i=findChunk(b,pos.s); if(i>=0) return {i:i,s:pos.s}; }
+  function unitChunk(n){ for(var i=0;i<ch.length;i++){ var c=ch[i]; if(n>=c.unitStart&&n<c.unitStart+c.unitCount) return {i:i,u:n}; } return null; }
+  if(u!=null&&u!==''){ var n=+u; if(!isNaN(n)){ var r=unitChunk(n); if(r) return r; return {u:n}; } }
+  if(s){ var i=findChunk(b,s); if(i>=0) return {i:i,s:s,u:ch[i]&&ch[i].unitStart}; }
+  if(pos&&pos.u!=null){ var n=+pos.u; if(!isNaN(n)){ var r=unitChunk(n); if(r) return r; return {u:n}; } }
+  if(pos&&pos.s){ var i=findChunk(b,pos.s); if(i>=0) return {i:i,s:pos.s,u:ch[i]&&ch[i].unitStart}; }
   return {i:0};
 }
-function mergeItems(){ var p=st.prog, items=[],i=0; if(!p) return; while(i<p.chunks.length&&p.itemsBy[i]){ items=items.concat(p.itemsBy[i]); i++; } st.items=items; }
-function numsKnown(){ var p=st.prog; return !p||p.complete||!p.start||!!p.merged; }  /* current 1..n are real only with a prefix from the start */
+function numsKnown(){ return true; }  /* whole book is paginated in memory before first paint */
 function markTiming(which){ var t=st.timing; if(!t) return; if(which==='first'&&t.first==null) t.first=performance.now(); if(which==='full'&&t.full==null) t.full=performance.now(); }
-function refreshLayout(anchor){ var p=st.prog; if(p){ mergeItems(); p.complete=p.loaded.every(Boolean); } paginate(anchor); if(p&&p.complete) markTiming('full'); hook('progress'); }
-function loadChunk(i){ var p=st.prog, c=p.chunks[i]; if(!c) return Promise.resolve(); if(p.loaded[i]) return Promise.resolve(i); if(p.promises[i]) return p.promises[i];
-  p.promises[i]=getJSON('books/'+c.file).then(function(ch){ p.itemsBy[i]=buildItems({blocks:ch.blocks||[]}, c.unitStart, i===0); p.loaded[i]=true; return i; });
-  return p.promises[i]; }
 function headingAnchor(title){ for(var i=0;i<st.items.length;i++){ var it=st.items[i]; if(it.t!=='head'||!it.units||!it.units.length) continue; var t=it.units.map(function(u){return (u.cs||[]).map(function(x){return x[0];}).join('');}).join(''); if(t===title||t.indexOf(title)>=0||title.indexOf(t)>=0) return it.units[0].i; } return null; }
-function gotoSection(s){ var b=st.book, p=st.prog; if(!isProgBook(b)){ var a=headingAnchor(s); if(a!=null){ paginate(a); return Promise.resolve(a); } return Promise.resolve(null); }
-  var i=findChunk(b,s); if(i<0) return Promise.resolve(null);
-  return loadChunk(i).then(function(){
-    var pre=0; while(pre<p.chunks.length&&p.loaded[pre]) pre++;
-    var want=p.chunks[i].title, a=null;
-    if(i<pre){ refreshLayout(p.chunks[i].unitStart); a=headingAnchor(want)||headingAnchor(s); if(a!=null) paginate(a); return a; }
-    p.start=i; p.merged=false; p.applied=0; st.items=p.itemsBy[i]||[];
-    paginate(p.chunks[i].unitStart); label();
-    a=headingAnchor(want)||headingAnchor(s); if(a!=null) paginate(a); hook('progress'); return a;
-  }); }
+function gotoSection(s){ var a=headingAnchor(s); if(a!=null){ paginate(a); return Promise.resolve(a); } return Promise.resolve(null); }
 function isProgBook(b){ return !!(b&&b.progressive&&b.chunks&&b.chunks.length); }
-function openProgressive(b, want){
-  var start=(want&&want.i)||0, firstAnchor=(want&&want.u!=null)?+want.u:null;
-  st.prog={id:b.id, chunks:b.chunks, chars:b.chars, loaded:b.chunks.map(function(){return false;}), itemsBy:[], promises:[], complete:false, start:start, firstAnchor:firstAnchor, merged:start===0, applied:0};
-  st.book=b; st.timing={nav:performance.now(), first:null, full:null};
-  D.title=b.title; $('bt').textContent=b.title;
-  try{ var v=parseFloat(localStorage.getItem(sizeKey())); if(v>=-30&&v<=30) st.d=v; }catch(x){}
-  window.__reader=st;
-  function prefixLen(){ var p=st.prog,i=0; while(i<p.chunks.length&&p.loaded[i]) i++; return i; }
-  function applyNow(all){ if(!(st.book&&st.book.id===b.id)) return; var p=st.prog, pre=prefixLen(), a=anchorNow(); if(a==null) a=p.firstAnchor;
-    if(start>0&&pre<=start&&!all) return;                 // keep the opened 卷／品 on screen until 0..start can join it
-    if(start>0&&pre>start) p.merged=true;
-    if(all) p.complete=p.loaded.every(Boolean);
-    mergeItems(); p.complete=p.loaded.every(Boolean);
-    paginate(a); p.applied=pre; if(p.complete) markTiming('full'); hook('progress'); }
-  return loadChunk(start).then(function(){
-    mergeItems();
-    if(start===0){ /* items already 0 */ }
-    else { st.items=st.prog.itemsBy[start]||[]; }         // island: only the requested section, provisional page numbers
-    paginate(firstAnchor); label(); markTiming('first'); hook('book'); hook('layout');
-    if(want&&want.s&&firstAnchor==null){ var a=headingAnchor(want.s)||headingAnchor(st.prog.chunks[start].title); if(a!=null) paginate(a); }
-    if(D.fonts&&D.fonts.ready) D.fonts.ready.then(function(){ if(st.book&&st.book.id===b.id) relayout(); });
-    var order=[], i; for(i=0;i<start;i++) order.push(i); for(i=start+1;i<b.chunks.length;i++) order.push(i);
-    var inflight=0, next=0, applyT=0;
-    return new Promise(function(resolve,reject){
-      function scheduleApply(force){ clearTimeout(applyT); applyT=setTimeout(function(){ applyNow(force||st.prog.loaded.every(Boolean)); if(st.prog.complete) resolve(); }, force?0:80); }
-      function kick(){ if(!(st.book&&st.book.id===b.id)){ resolve(); return; }
-        while(inflight<4&&next<order.length){ (function(ci){ inflight++; loadChunk(ci).then(function(){ inflight--;
-          var pre=prefixLen(), p=st.prog;
-          if(p.loaded.every(Boolean)) scheduleApply(true);
-          else if(start>0&&pre>start&&!p.merged) scheduleApply(false);
-          kick(); }, reject); })(order[next++]); }
-        if(!inflight&&next>=order.length) scheduleApply(true);
-      }
-      kick();
-    });
+function loadChunks(b){
+  return Promise.all(b.chunks.map(function(c){ return getJSON('books/'+c.file); })).then(function(chs){
+    var blocks=[]; chs.forEach(function(ch){ (ch.blocks||[]).forEach(function(bl){ blocks.push(bl); }); });
+    var out={}; Object.keys(b).forEach(function(k){ if(k!=='chunks'&&k!=='progressive') out[k]=b[k]; });
+    out.id=b.id; out.title=b.title; out.title_zy=b.title_zy; out.short=b.short; out.translator=b.translator;
+    out.blocks=blocks; out.chunks=b.chunks; return out;
   });
 }
-function openSingle(b){
-  st.prog=null; st.book=b; st.timing={nav:performance.now(), first:null, full:null};
-  st.items=buildItems(b,0,true); D.title=b.title; $('bt').textContent=b.title;
-  try{ var v=parseFloat(localStorage.getItem(sizeKey())); if(v>=-30&&v<=30) st.d=v; }catch(x){}
-  paginate(null); markTiming('first'); markTiming('full');
-  if(D.fonts&&D.fonts.ready) D.fonts.ready.then(function(){ relayout(); });
-  window.__reader=st; hook('book');
+function loadBookData(b){
+  if(b&&b.blocks&&b.blocks.length) return Promise.resolve(b);
+  if(isProgBook(b)){
+    return getJSON('books/'+b.id+'.full.json').then(function(full){
+      if(!full||!full.blocks||!full.blocks.length) throw new Error('empty full');
+      full.chunks=b.chunks; return full;
+    }).catch(function(){ return loadChunks(b); });
+  }
+  return Promise.resolve(b);
+}
+function openBook(b, want){
+  st.prog=null; st.timing={nav:performance.now(), first:null, full:null};
+  window.__reader=st;
+  return loadBookData(b).then(function(book){
+    if(b&&b.chunks&&!book.chunks) book.chunks=b.chunks;
+    st.book=book;
+    D.title=book.title; $('bt').textContent=book.title;
+    try{ var v=parseFloat(localStorage.getItem(sizeKey())); if(v>=-30&&v<=30) st.d=v; }catch(x){}
+    st.items=buildItems(book,0,true);
+    var anchor=null;
+    if(want){
+      if(want.u!=null&&!isNaN(+want.u)) anchor=+want.u;
+      else if(want.s){ var a=headingAnchor(want.s); if(a!=null) anchor=a; else if(book.chunks&&want.i!=null&&book.chunks[want.i]) anchor=book.chunks[want.i].unitStart; }
+    }
+    paginate(anchor);
+    markTiming('first'); markTiming('full');
+    hook('book'); hook('layout');
+    if(D.fonts&&D.fonts.ready) D.fonts.ready.then(function(){ if(st.book&&st.book.id===book.id) relayout(); });
+  });
 }
 var id=new URLSearchParams(location.search).get('book');
 getJSON('books/index.json').then(function(idx){
   if(!id){ library(idx); return; }
   var e=idx.books.filter(function(b){return b.id===id;})[0];
   if(!e){ library(idx); return; }
-  return getJSON('books/'+(e.file||(e.id+'.json'))).then(function(b){
-    if(isProgBook(b)) return openProgressive(b, pickStart(b));
-    openSingle(b);
-  });
+  return getJSON('books/'+(e.file||(e.id+'.json'))).then(function(b){ return openBook(b, pickStart(b)); });
 }).catch(function(err){ D.body.insertAdjacentHTML('beforeend','<p style="position:fixed;top:40%;width:100%;text-align:center;font:16px system-ui">無法載入經文資料：'+esc(err.message)+'</p>'); });
 })();

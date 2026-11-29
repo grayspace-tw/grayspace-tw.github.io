@@ -213,8 +213,9 @@ function mark(i){
   return P.marked[0]||null;
 }
 function sheetOf(el){ var sh=el&&el.closest('.sheet'); return sh?st.sheets.indexOf(sh):-1; }
-function follow(i){ var e=mark(i), k=sheetOf(e); if(k>=0&&k!==st.cur){ log('turn',i,k); api.go(k,true); } }
+function follow(i){ if(api&&api.ensurePhrase) api.ensurePhrase(P.phr[i]); var e=mark(i), k=sheetOf(e); if(k>=0&&k!==st.cur){ log('turn',i,k); api.go(k,true); } }
 function firstOnSheet(k){
+  if(api&&api.ensureSheet) api.ensureSheet(k);
   var sh=st.sheets[k]; if(!sh) return 0;
   if(P.phr[0]&&P.phr[0].title&&!P.phr[0].end&&sh.querySelector('.tcol .tc:not([data-end])')) return 0;   // first page starts with the opening 經名
   var us=sh.querySelectorAll('.u[data-i]'), m=Infinity;
