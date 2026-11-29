@@ -753,13 +753,6 @@
    "kind": "homophone1"
   },
   {
-   "from": "舍",
-   "to": "捨",
-   "zy": "ㄕㄜˇ",
-   "count": 36,
-   "kind": "homophone1"
-  },
-  {
    "from": "娑",
    "to": "梭",
    "zy": "ㄙㄨㄛ",
@@ -779,6 +772,13 @@
    "zy": "ㄗㄨㄥˋ",
    "count": 35,
    "kind": "homophone2"
+  },
+  {
+   "from": "舍",
+   "to": "捨",
+   "zy": "ㄕㄜˇ",
+   "count": 35,
+   "kind": "homophone1"
   },
   {
    "from": "南",
@@ -1383,6 +1383,13 @@
    "kind": "homophone1"
   },
   {
+   "from": "舍",
+   "to": "社",
+   "zy": "ㄕㄜˋ",
+   "count": 13,
+   "kind": "homophone1"
+  },
+  {
    "from": "重",
    "to": "眾",
    "zy": "ㄓㄨㄥˋ",
@@ -1477,13 +1484,6 @@
    "from": "父",
    "to": "富",
    "zy": "ㄈㄨˋ",
-   "count": 12,
-   "kind": "homophone1"
-  },
-  {
-   "from": "舍",
-   "to": "社",
-   "zy": "ㄕㄜˋ",
    "count": 12,
    "kind": "homophone1"
   },
