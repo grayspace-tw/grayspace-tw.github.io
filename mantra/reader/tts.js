@@ -101,9 +101,8 @@ function build(){
     }
   }
   flush();
-  if(tc.length){ var last=''; if(P.phr.length&&!P.phr[P.phr.length-1].title) last=spoken(P.phr[P.phr.length-1]).replace(/[。．.\s　]/g,'');
-    if(last!==tc.join('')) P.phr.push(titlePhrase(true)); }   // 經末再唸一次經名；原文最後一句已是經名則不重複
-
+  if(tc.length && !(st.prog&&!st.prog.complete)){ var last=''; if(P.phr.length&&!P.phr[P.phr.length-1].title) last=spoken(P.phr[P.phr.length-1]).replace(/[。．.\s　]/g,'');
+    if(last!==tc.join('')) P.phr.push(titlePhrase(true)); }   // 經末再唸一次經名；原文最後一句已是經名則不重複；未載完的經不先加結尾
 }
 function allowPinyin(){ return !!(P.voice&&/google/i.test(P.voice.name)); }   // numbered pinyin was only checked with Google voices
 var SKIP='「」『』﹁﹂﹃﹄（）()︵︶《》〈〉【】〔〕︽︾︿﹀︻︼︹︺';
@@ -231,7 +230,7 @@ function firstOnSheet(k){
 function cancelNow(){ try{ SS.cancel(); }catch(e){} }
 function speak(i,sync){
   var g=++P.gen; clearTimeout(P.wd); P.idx=i;
-  if(i>=P.phr.length){ log('done',i); P.state='idle'; unmark(); ui(); msg('朗讀完畢'); return; }
+  if(i>=P.phr.length){ if(st.prog&&!st.prog.complete){ var last=P.phr[P.phr.length-1]; P.waiting=i; P.waitUnit=last&&last.units&&last.units.length?last.units[last.units.length-1].i:null; log('wait',i,P.waitUnit); return; } log('done',i); P.state='idle'; unmark(); ui(); msg('朗讀完畢'); return; }
   follow(i);
   var txt=spoken(P.phr[i]);
   if(!/[^\s，。、；：！？]/.test(txt)){ setTimeout(function(){ if(g===P.gen&&P.state==='playing') speak(i+1); },0); return; }
@@ -308,8 +307,19 @@ D.addEventListener('visibilitychange',function(){ if(D.hidden&&P.state==='playin
 window.addEventListener('pagehide',function(){ stop(); });
 D.addEventListener('click',function(e){ var a=e.target.closest&&e.target.closest('a[href]'); if(a&&P.state!=='idle'){ log('nav',P.idx,a.getAttribute('href')); stop(); } },true);
 if(SS){ try{ SS.getVoices(); if(SS.addEventListener) SS.addEventListener('voiceschanged',onVoices); else SS.onvoiceschanged=onVoices; }catch(e){} }
+function retarget(){ var ph=P.phr[P.idx], title=ph&&ph.title, end=ph&&ph.end, ui0=ph&&ph.units&&ph.units[0]&&ph.units[0].i;
+  build(); var i=0;
+  if(title){ for(var k=0;k<P.phr.length;k++) if(P.phr[k].title&&!!P.phr[k].end===end){ i=k; break; } }
+  else if(ui0!=null&&P.u2p[ui0]!=null) i=P.u2p[ui0];
+  else i=Math.min(P.idx, Math.max(0,P.phr.length-1));
+  P.idx=i; return i; }
 (window.__readerHooks=window.__readerHooks||[]).push(function(n){
-  if(n==='book'){ stop(); P.phr=[]; P.bookId=st.book&&st.book.id; loadSubs(P.bookId); }
+  if(n==='book'){ stop(); P.phr=[]; P.waiting=null; P.waitUnit=null; P.bookId=st.book&&st.book.id; loadSubs(P.bookId); }
+  else if(n==='progress'){ if(P.state==='idle'){ P.phr=[]; P.waiting=null; P.waitUnit=null; }
+    else { var waitU=P.waitUnit, wasWaiting=P.waiting!=null, i=retarget(), e=mark(i);
+      if(wasWaiting&&P.state==='playing'){ var ni=i; if(waitU!=null&&P.u2p[waitU]!=null) ni=P.u2p[waitU]+1; P.waiting=null; P.waitUnit=null;
+        if(ni<P.phr.length) speak(ni); else { P.waiting=ni; P.waitUnit=waitU; log('wait',ni,waitU); } }
+      else if(P.state==='playing'){ var k=sheetOf(e); if(k>=0&&k!==st.cur) api.go(k,false); } else P.pausedSheet=st.cur; } }
   else if(n==='layout'&&P.phr.length){ if(P.state!=='idle'){ var e=mark(P.idx); if(P.state==='playing'){ var k=sheetOf(e); if(k>=0&&k!==st.cur) api.go(k,false); } else P.pausedSheet=st.cur; } }
 });
 if(st.book){ P.bookId=st.book.id; loadSubs(P.bookId); }
