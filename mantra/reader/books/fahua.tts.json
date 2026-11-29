@@ -1,0 +1,3941 @@
+{
+ "book": "fahua",
+ "generated_by": "tools/tts_subs.py",
+ "note": "TTS-only substitutions for 朗讀; display text is unchanged. A sub applies where the text equals from AND its 注音 equals zy. Every polyphonic char is replaced by a one-reading homophone of its 注音 (see TTS-NOTES.md).",
+ "subs": [
+  {
+   "from": "無",
+   "to": "吳",
+   "zy": "ㄨˊ",
+   "count": 883,
+   "kind": "homophone2"
+  },
+  {
+   "from": "於",
+   "to": "魚",
+   "zy": "ㄩˊ",
+   "count": 747,
+   "kind": "homophone1"
+  },
+  {
+   "from": "菩",
+   "to": "葡",
+   "zy": "ㄆㄨˊ",
+   "count": 659,
+   "kind": "homophone2"
+  },
+  {
+   "from": "有",
+   "to": "友",
+   "zy": "ㄧㄡˇ",
+   "count": 623,
+   "kind": "homophone1"
+  },
+  {
+   "from": "得",
+   "to": "德",
+   "zy": "ㄉㄜˊ",
+   "count": 589,
+   "kind": "pinned"
+  },
+  {
+   "from": "生",
+   "to": "聲",
+   "zy": "ㄕㄥ",
+   "count": 536,
+   "kind": "homophone1"
+  },
+  {
+   "from": "若",
+   "to": "弱",
+   "zy": "ㄖㄨㄛˋ",
+   "count": 517,
+   "kind": "homophone1"
+  },
+  {
+   "from": "其",
+   "to": "旗",
+   "zy": "ㄑㄧˊ",
+   "count": 482,
+   "kind": "homophone1"
+  },
+  {
+   "from": "為",
+   "to": "維",
+   "zy": "ㄨㄟˊ",
+   "count": 456,
+   "kind": "homophone2"
+  },
+  {
+   "from": "羅",
+   "to": "邏",
+   "zy": "ㄌㄨㄛˊ",
+   "count": 422,
+   "kind": "homophone2"
+  },
+  {
+   "from": "子",
+   "to": "紫",
+   "zy": "ㄗˇ",
+   "count": 421,
+   "kind": "homophone1"
+  },
+  {
+   "from": "聞",
+   "to": "文",
+   "zy": "ㄨㄣˊ",
+   "count": 377,
+   "kind": "homophone2"
+  },
+  {
+   "from": "見",
+   "to": "建",
+   "zy": "ㄐㄧㄢˋ",
+   "count": 352,
+   "kind": "homophone1"
+  },
+  {
+   "from": "中",
+   "to": "終",
+   "zy": "ㄓㄨㄥ",
+   "count": 348,
+   "kind": "homophone1"
+  },
+  {
+   "from": "知",
+   "to": "支",
+   "zy": "ㄓ",
+   "count": 317,
+   "kind": "homophone2"
+  },
+  {
+   "from": "言",
+   "to": "岩",
+   "zy": "ㄧㄢˊ",
+   "count": 315,
+   "kind": "homophone1"
+  },
+  {
+   "from": "當",
+   "to": "噹",
+   "zy": "ㄉㄤ",
+   "count": 303,
+   "kind": "homophone1"
+  },
+  {
+   "from": "量",
+   "to": "輛",
+   "zy": "ㄌㄧㄤˋ",
+   "count": 282,
+   "kind": "homophone1"
+  },
+  {
+   "from": "種",
+   "to": "腫",
+   "zy": "ㄓㄨㄥˇ",
+   "count": 273,
+   "kind": "homophone1"
+  },
+  {
+   "from": "身",
+   "to": "深",
+   "zy": "ㄕㄣ",
+   "count": 258,
+   "kind": "homophone1"
+  },
+  {
+   "from": "復",
+   "to": "富",
+   "zy": "ㄈㄨˋ",
+   "count": 240,
+   "kind": "homophone1"
+  },
+  {
+   "from": "上",
+   "to": "尚",
+   "zy": "ㄕㄤˋ",
+   "count": 239,
+   "kind": "homophone2"
+  },
+  {
+   "from": "作",
+   "to": "做",
+   "zy": "ㄗㄨㄛˋ",
+   "count": 234,
+   "kind": "homophone1"
+  },
+  {
+   "from": "切",
+   "to": "竊",
+   "zy": "ㄑㄧㄝˋ",
+   "count": 225,
+   "kind": "homophone1"
+  },
+  {
+   "from": "行",
+   "to": "形",
+   "zy": "ㄒㄧㄥˊ",
+   "count": 225,
+   "kind": "homophone1"
+  },
+  {
+   "from": "百",
+   "to": "擺",
+   "zy": "ㄅㄞˇ",
+   "count": 208,
+   "kind": "homophone1"
+  },
+  {
+   "from": "度",
+   "to": "渡",
+   "zy": "ㄉㄨˋ",
+   "count": 198,
+   "kind": "homophone1"
+  },
+  {
+   "from": "供",
+   "to": "貢",
+   "zy": "ㄍㄨㄥˋ",
+   "count": 195,
+   "kind": "homophone1"
+  },
+  {
+   "from": "養",
+   "to": "漾",
+   "zy": "ㄧㄤˋ",
+   "count": 192,
+   "kind": "homophone1"
+  },
+  {
+   "from": "婆",
+   "to": "鄱",
+   "zy": "ㄆㄛˊ",
+   "count": 181,
+   "kind": "homophone2"
+  },
+  {
+   "from": "令",
+   "to": "另",
+   "zy": "ㄌㄧㄥˋ",
+   "count": 176,
+   "kind": "homophone1"
+  },
+  {
+   "from": "華",
+   "to": "花",
+   "zy": "ㄏㄨㄚ",
+   "count": 175,
+   "kind": "homophone1"
+  },
+  {
+   "from": "為",
+   "to": "位",
+   "zy": "ㄨㄟˋ",
+   "count": 162,
+   "kind": "homophone2"
+  },
+  {
+   "from": "便",
+   "to": "變",
+   "zy": "ㄅㄧㄢˋ",
+   "count": 161,
+   "kind": "homophone1"
+  },
+  {
+   "from": "數",
+   "to": "樹",
+   "zy": "ㄕㄨˋ",
+   "count": 157,
+   "kind": "homophone1"
+  },
+  {
+   "from": "音",
+   "to": "因",
+   "zy": "ㄧㄣ",
+   "count": 155,
+   "kind": "homophone1"
+  },
+  {
+   "from": "提",
+   "to": "題",
+   "zy": "ㄊㄧˊ",
+   "count": 152,
+   "kind": "homophone2"
+  },
+  {
+   "from": "比",
+   "to": "筆",
+   "zy": "ㄅㄧˇ",
+   "count": 147,
+   "kind": "homophone1"
+  },
+  {
+   "from": "摩",
+   "to": "魔",
+   "zy": "ㄇㄛˊ",
+   "count": 144,
+   "kind": "homophone1"
+  },
+  {
+   "from": "華",
+   "to": "猾",
+   "zy": "ㄏㄨㄚˊ",
+   "count": 144,
+   "kind": "homophone1"
+  },
+  {
+   "from": "舍",
+   "to": "社",
+   "zy": "ㄕㄜˋ",
+   "count": 143,
+   "kind": "homophone1"
+  },
+  {
+   "from": "處",
+   "to": "觸",
+   "zy": "ㄔㄨˋ",
+   "count": 143,
+   "kind": "homophone1"
+  },
+  {
+   "from": "解",
+   "to": "姐",
+   "zy": "ㄐㄧㄝˇ",
+   "count": 143,
+   "kind": "homophone2"
+  },
+  {
+   "from": "應",
+   "to": "英",
+   "zy": "ㄧㄥ",
+   "count": 134,
+   "kind": "homophone2"
+  },
+  {
+   "from": "與",
+   "to": "宇",
+   "zy": "ㄩˇ",
+   "count": 129,
+   "kind": "homophone1"
+  },
+  {
+   "from": "足",
+   "to": "族",
+   "zy": "ㄗㄨˊ",
+   "count": 128,
+   "kind": "homophone2"
+  },
+  {
+   "from": "相",
+   "to": "向",
+   "zy": "ㄒㄧㄤˋ",
+   "count": 123,
+   "kind": "homophone1"
+  },
+  {
+   "from": "乘",
+   "to": "成",
+   "zy": "ㄔㄥˊ",
+   "count": 122,
+   "kind": "homophone1"
+  },
+  {
+   "from": "化",
+   "to": "話",
+   "zy": "ㄏㄨㄚˋ",
+   "count": 116,
+   "kind": "homophone1"
+  },
+  {
+   "from": "難",
+   "to": "男",
+   "zy": "ㄋㄢˊ",
+   "count": 115,
+   "kind": "homophone1"
+  },
+  {
+   "from": "偈",
+   "to": "計",
+   "zy": "ㄐㄧˋ",
+   "count": 114,
+   "kind": "homophone1"
+  },
+  {
+   "from": "地",
+   "to": "第",
+   "zy": "ㄉㄧˋ",
+   "count": 114,
+   "kind": "homophone1"
+  },
+  {
+   "from": "從",
+   "to": "叢",
+   "zy": "ㄘㄨㄥˊ",
+   "count": 114,
+   "kind": "homophone2"
+  },
+  {
+   "from": "緣",
+   "to": "元",
+   "zy": "ㄩㄢˊ",
+   "count": 114,
+   "kind": "homophone1"
+  },
+  {
+   "from": "告",
+   "to": "誥",
+   "zy": "ㄍㄠˋ",
+   "count": 109,
+   "kind": "homophone1"
+  },
+  {
+   "from": "正",
+   "to": "証",
+   "zy": "ㄓㄥˋ",
+   "count": 104,
+   "kind": "homophone1"
+  },
+  {
+   "from": "間",
+   "to": "堅",
+   "zy": "ㄐㄧㄢ",
+   "count": 102,
+   "kind": "homophone1"
+  },
+  {
+   "from": "惡",
+   "to": "鄂",
+   "zy": "ㄜˋ",
+   "count": 100,
+   "kind": "homophone1"
+  },
+  {
+   "from": "教",
+   "to": "叫",
+   "zy": "ㄐㄧㄠˋ",
+   "count": 100,
+   "kind": "homophone1"
+  },
+  {
+   "from": "藐",
+   "to": "秒",
+   "zy": "ㄇㄧㄠˇ",
+   "count": 93,
+   "kind": "homophone1"
+  },
+  {
+   "from": "樂",
+   "to": "勒",
+   "zy": "ㄌㄜˋ",
+   "count": 91,
+   "kind": "homophone3"
+  },
+  {
+   "from": "盡",
+   "to": "進",
+   "zy": "ㄐㄧㄣˋ",
+   "count": 91,
+   "kind": "homophone1"
+  },
+  {
+   "from": "觀",
+   "to": "官",
+   "zy": "ㄍㄨㄢ",
+   "count": 91,
+   "kind": "homophone1"
+  },
+  {
+   "from": "分",
+   "to": "紛",
+   "zy": "ㄈㄣ",
+   "count": 85,
+   "kind": "homophone1"
+  },
+  {
+   "from": "曾",
+   "to": "層",
+   "zy": "ㄘㄥˊ",
+   "count": 82,
+   "kind": "homophone1"
+  },
+  {
+   "from": "父",
+   "to": "富",
+   "zy": "ㄈㄨˋ",
+   "count": 80,
+   "kind": "homophone1"
+  },
+  {
+   "from": "甚",
+   "to": "腎",
+   "zy": "ㄕㄣˋ",
+   "count": 78,
+   "kind": "homophone1"
+  },
+  {
+   "from": "聽",
+   "to": "廳",
+   "zy": "ㄊㄧㄥ",
+   "count": 76,
+   "kind": "homophone1"
+  },
+  {
+   "from": "讀",
+   "to": "獨",
+   "zy": "ㄉㄨˊ",
+   "count": 73,
+   "kind": "homophone1"
+  },
+  {
+   "from": "空",
+   "to": "崆",
+   "zy": "ㄎㄨㄥ",
+   "count": 70,
+   "kind": "homophone1"
+  },
+  {
+   "from": "思",
+   "to": "私",
+   "zy": "ㄙ",
+   "count": 68,
+   "kind": "homophone1"
+  },
+  {
+   "from": "遍",
+   "to": "變",
+   "zy": "ㄅㄧㄢˋ",
+   "count": 68,
+   "kind": "homophone1"
+  },
+  {
+   "from": "唯",
+   "to": "維",
+   "zy": "ㄨㄟˊ",
+   "count": 66,
+   "kind": "homophone2"
+  },
+  {
+   "from": "語",
+   "to": "宇",
+   "zy": "ㄩˇ",
+   "count": 66,
+   "kind": "homophone1"
+  },
+  {
+   "from": "非",
+   "to": "飛",
+   "zy": "ㄈㄟ",
+   "count": 66,
+   "kind": "homophone1"
+  },
+  {
+   "from": "那",
+   "to": "挪",
+   "zy": "ㄋㄨㄛˊ",
+   "count": 64,
+   "kind": "homophone1"
+  },
+  {
+   "from": "共",
+   "to": "貢",
+   "zy": "ㄍㄨㄥˋ",
+   "count": 63,
+   "kind": "homophone1"
+  },
+  {
+   "from": "脫",
+   "to": "托",
+   "zy": "ㄊㄨㄛ",
+   "count": 63,
+   "kind": "homophone1"
+  },
+  {
+   "from": "著",
+   "to": "酌",
+   "zy": "ㄓㄨㄛˊ",
+   "count": 63,
+   "kind": "homophone1"
+  },
+  {
+   "from": "衣",
+   "to": "伊",
+   "zy": "ㄧ",
+   "count": 62,
+   "kind": "homophone1"
+  },
+  {
+   "from": "發",
+   "to": " fa1 ",
+   "zy": "ㄈㄚ",
+   "count": 60,
+   "kind": "pinyin"
+  },
+  {
+   "from": "牟",
+   "to": "謀",
+   "zy": "ㄇㄡˊ",
+   "count": 59,
+   "kind": "homophone1"
+  },
+  {
+   "from": "合",
+   "to": "河",
+   "zy": "ㄏㄜˊ",
+   "count": 57,
+   "kind": "homophone1"
+  },
+  {
+   "from": "俱",
+   "to": "據",
+   "zy": "ㄐㄩˋ",
+   "count": 55,
+   "kind": "homophone1"
+  },
+  {
+   "from": "樂",
+   "to": "藥",
+   "zy": "ㄧㄠˋ",
+   "count": 55,
+   "kind": "homophone2"
+  },
+  {
+   "from": "伽",
+   "to": "茄",
+   "zy": "ㄑㄧㄝˊ",
+   "count": 53,
+   "kind": "homophone3"
+  },
+  {
+   "from": "微",
+   "to": "維",
+   "zy": "ㄨㄟˊ",
+   "count": 53,
+   "kind": "homophone2"
+  },
+  {
+   "from": "長",
+   "to": "掌",
+   "zy": "ㄓㄤˇ",
+   "count": 53,
+   "kind": "homophone1"
+  },
+  {
+   "from": "示",
+   "to": "世",
+   "zy": "ㄕˋ",
+   "count": 52,
+   "kind": "homophone1"
+  },
+  {
+   "from": "重",
+   "to": "蟲",
+   "zy": "ㄔㄨㄥˊ",
+   "count": 52,
+   "kind": "homophone2"
+  },
+  {
+   "from": "號",
+   "to": "耗",
+   "zy": "ㄏㄠˋ",
+   "count": 51,
+   "kind": "homophone2"
+  },
+  {
+   "from": "色",
+   "to": "瑟",
+   "zy": "ㄙㄜˋ",
+   "count": 50,
+   "kind": "homophone1"
+  },
+  {
+   "from": "親",
+   "to": "侵",
+   "zy": "ㄑㄧㄣ",
+   "count": 50,
+   "kind": "homophone2"
+  },
+  {
+   "from": "娑",
+   "to": "梭",
+   "zy": "ㄙㄨㄛ",
+   "count": 49,
+   "kind": "homophone2"
+  },
+  {
+   "from": "文",
+   "to": "紋",
+   "zy": "ㄨㄣˊ",
+   "count": 49,
+   "kind": "homophone2"
+  },
+  {
+   "from": "波",
+   "to": "撥",
+   "zy": "ㄅㄛ",
+   "count": 48,
+   "kind": "homophone2"
+  },
+  {
+   "from": "使",
+   "to": "史",
+   "zy": "ㄕˇ",
+   "count": 45,
+   "kind": "homophone1"
+  },
+  {
+   "from": "屬",
+   "to": "鼠",
+   "zy": "ㄕㄨˇ",
+   "count": 45,
+   "kind": "homophone1"
+  },
+  {
+   "from": "他",
+   "to": "她",
+   "zy": "ㄊㄚ",
+   "count": 44,
+   "kind": "homophone2"
+  },
+  {
+   "from": "好",
+   "to": " hao3 ",
+   "zy": "ㄏㄠˇ",
+   "count": 44,
+   "kind": "pinyin"
+  },
+  {
+   "from": "家",
+   "to": "加",
+   "zy": "ㄐㄧㄚ",
+   "count": 43,
+   "kind": "homophone1"
+  },
+  {
+   "from": "施",
+   "to": "師",
+   "zy": "ㄕ",
+   "count": 43,
+   "kind": "homophone1"
+  },
+  {
+   "from": "益",
+   "to": "議",
+   "zy": "ㄧˋ",
+   "count": 43,
+   "kind": "homophone1"
+  },
+  {
+   "from": "禪",
+   "to": "纏",
+   "zy": "ㄔㄢˊ",
+   "count": 42,
+   "kind": "homophone1"
+  },
+  {
+   "from": "祇",
+   "to": "旗",
+   "zy": "ㄑㄧˊ",
+   "count": 41,
+   "kind": "homophone1"
+  },
+  {
+   "from": "叉",
+   "to": "插",
+   "zy": "ㄔㄚ",
+   "count": 40,
+   "kind": "homophone2"
+  },
+  {
+   "from": "弟",
+   "to": "地",
+   "zy": "ㄉㄧˋ",
+   "count": 40,
+   "kind": "homophone1"
+  },
+  {
+   "from": "愍",
+   "to": "敏",
+   "zy": "ㄇㄧㄣˇ",
+   "count": 40,
+   "kind": "homophone1"
+  },
+  {
+   "from": "導",
+   "to": "島",
+   "zy": "ㄉㄠˇ",
+   "count": 39,
+   "kind": "homophone1"
+  },
+  {
+   "from": "散",
+   "to": " san4 ",
+   "zy": "ㄙㄢˋ",
+   "count": 39,
+   "kind": "pinyin"
+  },
+  {
+   "from": "昔",
+   "to": "席",
+   "zy": "ㄒㄧˊ",
+   "count": 39,
+   "kind": "homophone1"
+  },
+  {
+   "from": "戲",
+   "to": "係",
+   "zy": "ㄒㄧˋ",
+   "count": 38,
+   "kind": "homophone1"
+  },
+  {
+   "from": "雨",
+   "to": "宇",
+   "zy": "ㄩˇ",
+   "count": 38,
+   "kind": "homophone1"
+  },
+  {
+   "from": "食",
+   "to": "時",
+   "zy": "ㄕˊ",
+   "count": 38,
+   "kind": "homophone1"
+  },
+  {
+   "from": "他",
+   "to": "托",
+   "zy": "ㄊㄨㄛ",
+   "count": 37,
+   "kind": "homophone1"
+  },
+  {
+   "from": "稱",
+   "to": "撐",
+   "zy": "ㄔㄥ",
+   "count": 37,
+   "kind": "homophone1"
+  },
+  {
+   "from": "隱",
+   "to": "引",
+   "zy": "ㄧㄣˇ",
+   "count": 36,
+   "kind": "homophone1"
+  },
+  {
+   "from": "同",
+   "to": "銅",
+   "zy": "ㄊㄨㄥˊ",
+   "count": 35,
+   "kind": "homophone1"
+  },
+  {
+   "from": "會",
+   "to": "匯",
+   "zy": "ㄏㄨㄟˋ",
+   "count": 35,
+   "kind": "homophone1"
+  },
+  {
+   "from": "漸",
+   "to": "建",
+   "zy": "ㄐㄧㄢˋ",
+   "count": 35,
+   "kind": "homophone1"
+  },
+  {
+   "from": "覺",
+   "to": "絕",
+   "zy": "ㄐㄩㄝˊ",
+   "count": 35,
+   "kind": "homophone1"
+  },
+  {
+   "from": "頭",
+   "to": "投",
+   "zy": "ㄊㄡˊ",
+   "count": 35,
+   "kind": "homophone2"
+  },
+  {
+   "from": "次",
+   "to": "刺",
+   "zy": "ㄘˋ",
+   "count": 33,
+   "kind": "homophone2"
+  },
+  {
+   "from": "珞",
+   "to": "洛",
+   "zy": "ㄌㄨㄛˋ",
+   "count": 33,
+   "kind": "homophone1"
+  },
+  {
+   "from": "供",
+   "to": "工",
+   "zy": "ㄍㄨㄥ",
+   "count": 32,
+   "kind": "homophone1"
+  },
+  {
+   "from": "勝",
+   "to": "聖",
+   "zy": "ㄕㄥˋ",
+   "count": 32,
+   "kind": "homophone1"
+  },
+  {
+   "from": "夫",
+   "to": "敷",
+   "zy": "ㄈㄨ",
+   "count": 32,
+   "kind": "homophone1"
+  },
+  {
+   "from": "宿",
+   "to": "速",
+   "zy": "ㄙㄨˋ",
+   "count": 32,
+   "kind": "homophone1"
+  },
+  {
+   "from": "那",
+   "to": "納",
+   "zy": "ㄋㄚˋ",
+   "count": 32,
+   "kind": "homophone1"
+  },
+  {
+   "from": "長",
+   "to": "常",
+   "zy": "ㄔㄤˊ",
+   "count": 32,
+   "kind": "homophone1"
+  },
+  {
+   "from": "于",
+   "to": "魚",
+   "zy": "ㄩˊ",
+   "count": 31,
+   "kind": "homophone1"
+  },
+  {
+   "from": "將",
+   "to": "江",
+   "zy": "ㄐㄧㄤ",
+   "count": 31,
+   "kind": "homophone1"
+  },
+  {
+   "from": "并",
+   "to": "併",
+   "zy": "ㄅㄧㄥˋ",
+   "count": 31,
+   "kind": "homophone1"
+  },
+  {
+   "from": "藏",
+   "to": "倉",
+   "zy": "ㄘㄤˊ",
+   "count": 30,
+   "kind": "homophone3"
+  },
+  {
+   "from": "趣",
+   "to": "去",
+   "zy": "ㄑㄩˋ",
+   "count": 30,
+   "kind": "homophone2"
+  },
+  {
+   "from": "重",
+   "to": "眾",
+   "zy": "ㄓㄨㄥˋ",
+   "count": 30,
+   "kind": "homophone1"
+  },
+  {
+   "from": "不",
+   "to": "否",
+   "zy": "ㄈㄡˇ",
+   "count": 29,
+   "kind": "pinned"
+  },
+  {
+   "from": "乾",
+   "to": "前",
+   "zy": "ㄑㄧㄢˊ",
+   "count": 29,
+   "kind": "homophone2"
+  },
+  {
+   "from": "睺",
+   "to": "猴",
+   "zy": "ㄏㄡˊ",
+   "count": 29,
+   "kind": "homophone1"
+  },
+  {
+   "from": "識",
+   "to": "世",
+   "zy": "ㄕˋ",
+   "count": 29,
+   "kind": "homophone1"
+  },
+  {
+   "from": "辟",
+   "to": "屁",
+   "zy": "ㄆㄧˋ",
+   "count": 29,
+   "kind": "homophone1"
+  },
+  {
+   "from": "值",
+   "to": "直",
+   "zy": "ㄓˊ",
+   "count": 28,
+   "kind": "homophone1"
+  },
+  {
+   "from": "塞",
+   "to": "腮",
+   "zy": "ㄙㄞ",
+   "count": 28,
+   "kind": "homophone1"
+  },
+  {
+   "from": "先",
+   "to": "仙",
+   "zy": "ㄒㄧㄢ",
+   "count": 27,
+   "kind": "homophone2"
+  },
+  {
+   "from": "勒",
+   "to": " le4 ",
+   "zy": "ㄌㄜˋ",
+   "count": 27,
+   "kind": "pinyin"
+  },
+  {
+   "from": "宜",
+   "to": "儀",
+   "zy": "ㄧˊ",
+   "count": 26,
+   "kind": "homophone1"
+  },
+  {
+   "from": "還",
+   "to": "環",
+   "zy": "ㄏㄨㄢˊ",
+   "count": 26,
+   "kind": "homophone2"
+  },
+  {
+   "from": "干",
+   "to": "肝",
+   "zy": "ㄍㄢ",
+   "count": 24,
+   "kind": "homophone1"
+  },
+  {
+   "from": "調",
+   "to": "掉",
+   "zy": "ㄉㄧㄠˋ",
+   "count": 24,
+   "kind": "homophone2"
+  },
+  {
+   "from": "了",
+   "to": "瞭",
+   "zy": "ㄌㄧㄠˇ",
+   "count": 23,
+   "kind": "homophone3"
+  },
+  {
+   "from": "平",
+   "to": "評",
+   "zy": "ㄆㄧㄥˊ",
+   "count": 23,
+   "kind": "homophone1"
+  },
+  {
+   "from": "曼",
+   "to": "慢",
+   "zy": "ㄇㄢˋ",
+   "count": 23,
+   "kind": "homophone2"
+  },
+  {
+   "from": "葉",
+   "to": "社",
+   "zy": "ㄕㄜˋ",
+   "count": 23,
+   "kind": "homophone1"
+  },
+  {
+   "from": "蓋",
+   "to": "丐",
+   "zy": "ㄍㄞˋ",
+   "count": 23,
+   "kind": "homophone1"
+  },
+  {
+   "from": "賢",
+   "to": "閑",
+   "zy": "ㄒㄧㄢˊ",
+   "count": 23,
+   "kind": "homophone1"
+  },
+  {
+   "from": "場",
+   "to": "常",
+   "zy": "ㄔㄤˊ",
+   "count": 22,
+   "kind": "homophone1"
+  },
+  {
+   "from": "更",
+   "to": " geng4 ",
+   "zy": "ㄍㄥˋ",
+   "count": 22,
+   "kind": "pinyin"
+  },
+  {
+   "from": "樂",
+   "to": "月",
+   "zy": "ㄩㄝˋ",
+   "count": 22,
+   "kind": "homophone2"
+  },
+  {
+   "from": "剎",
+   "to": "詫",
+   "zy": "ㄔㄚˋ",
+   "count": 21,
+   "kind": "homophone2"
+  },
+  {
+   "from": "息",
+   "to": "席",
+   "zy": "ㄒㄧˊ",
+   "count": 21,
+   "kind": "homophone1"
+  },
+  {
+   "from": "御",
+   "to": "域",
+   "zy": "ㄩˋ",
+   "count": 20,
+   "kind": "homophone1"
+  },
+  {
+   "from": "墮",
+   "to": "舵",
+   "zy": "ㄉㄨㄛˋ",
+   "count": 19,
+   "kind": "homophone1"
+  },
+  {
+   "from": "耶",
+   "to": "爺",
+   "zy": "ㄧㄝˊ",
+   "count": 19,
+   "kind": "homophone1"
+  },
+  {
+   "from": "寂",
+   "to": "級",
+   "zy": "ㄐㄧˊ",
+   "count": 18,
+   "kind": "homophone1"
+  },
+  {
+   "from": "憍",
+   "to": "交",
+   "zy": "ㄐㄧㄠ",
+   "count": 18,
+   "kind": "homophone1"
+  },
+  {
+   "from": "相",
+   "to": "香",
+   "zy": "ㄒㄧㄤ",
+   "count": 18,
+   "kind": "homophone1"
+  },
+  {
+   "from": "難",
+   "to": " nan4 ",
+   "zy": "ㄋㄢˋ",
+   "count": 18,
+   "kind": "pinyin"
+  },
+  {
+   "from": "憙",
+   "to": "喜",
+   "zy": "ㄒㄧˇ",
+   "count": 17,
+   "kind": "homophone2"
+  },
+  {
+   "from": "業",
+   "to": "夜",
+   "zy": "ㄧㄝˋ",
+   "count": 17,
+   "kind": "homophone1"
+  },
+  {
+   "from": "究",
+   "to": "就",
+   "zy": "ㄐㄧㄡˋ",
+   "count": 17,
+   "kind": "homophone1"
+  },
+  {
+   "from": "邪",
+   "to": "協",
+   "zy": "ㄒㄧㄝˊ",
+   "count": 17,
+   "kind": "homophone1"
+  },
+  {
+   "from": "尋",
+   "to": "詢",
+   "zy": "ㄒㄩㄣˊ",
+   "count": 16,
+   "kind": "homophone1"
+  },
+  {
+   "from": "居",
+   "to": "拘",
+   "zy": "ㄐㄩ",
+   "count": 16,
+   "kind": "homophone2"
+  },
+  {
+   "from": "當",
+   "to": "盪",
+   "zy": "ㄉㄤˋ",
+   "count": 16,
+   "kind": "homophone1"
+  },
+  {
+   "from": "落",
+   "to": "洛",
+   "zy": "ㄌㄨㄛˋ",
+   "count": 16,
+   "kind": "homophone1"
+  },
+  {
+   "from": "辱",
+   "to": "入",
+   "zy": "ㄖㄨˋ",
+   "count": 16,
+   "kind": "homophone2"
+  },
+  {
+   "from": "和",
+   "to": "河",
+   "zy": "ㄏㄜˊ",
+   "count": 15,
+   "kind": "homophone1"
+  },
+  {
+   "from": "守",
+   "to": "手",
+   "zy": "ㄕㄡˇ",
+   "count": 15,
+   "kind": "homophone1"
+  },
+  {
+   "from": "害",
+   "to": "駭",
+   "zy": "ㄏㄞˋ",
+   "count": 15,
+   "kind": "homophone1"
+  },
+  {
+   "from": "獲",
+   "to": "貨",
+   "zy": "ㄏㄨㄛˋ",
+   "count": 15,
+   "kind": "homophone1"
+  },
+  {
+   "from": "穢",
+   "to": "匯",
+   "zy": "ㄏㄨㄟˋ",
+   "count": 15,
+   "kind": "homophone1"
+  },
+  {
+   "from": "臺",
+   "to": "颱",
+   "zy": "ㄊㄞˊ",
+   "count": 15,
+   "kind": "homophone1"
+  },
+  {
+   "from": "臾",
+   "to": "魚",
+   "zy": "ㄩˊ",
+   "count": 15,
+   "kind": "homophone1"
+  },
+  {
+   "from": "量",
+   "to": "良",
+   "zy": "ㄌㄧㄤˊ",
+   "count": 15,
+   "kind": "homophone2"
+  },
+  {
+   "from": "闍",
+   "to": "舌",
+   "zy": "ㄕㄜˊ",
+   "count": 15,
+   "kind": "homophone2"
+  },
+  {
+   "from": "露",
+   "to": "錄",
+   "zy": "ㄌㄨˋ",
+   "count": 15,
+   "kind": "homophone1"
+  },
+  {
+   "from": "吾",
+   "to": "吳",
+   "zy": "ㄨˊ",
+   "count": 14,
+   "kind": "homophone2"
+  },
+  {
+   "from": "畜",
+   "to": "觸",
+   "zy": "ㄔㄨˋ",
+   "count": 14,
+   "kind": "homophone1"
+  },
+  {
+   "from": "浮",
+   "to": "福",
+   "zy": "ㄈㄨˊ",
+   "count": 13,
+   "kind": "homophone2"
+  },
+  {
+   "from": "癡",
+   "to": "喫",
+   "zy": "ㄔ",
+   "count": 13,
+   "kind": "homophone2"
+  },
+  {
+   "from": "莫",
+   "to": "末",
+   "zy": "ㄇㄛˋ",
+   "count": 13,
+   "kind": "homophone1"
+  },
+  {
+   "from": "葉",
+   "to": "夜",
+   "zy": "ㄧㄝˋ",
+   "count": 13,
+   "kind": "homophone1"
+  },
+  {
+   "from": "賜",
+   "to": "刺",
+   "zy": "ㄘˋ",
+   "count": 13,
+   "kind": "homophone2"
+  },
+  {
+   "from": "幢",
+   "to": "床",
+   "zy": "ㄔㄨㄤˊ",
+   "count": 12,
+   "kind": "pinned"
+  },
+  {
+   "from": "怨",
+   "to": "院",
+   "zy": "ㄩㄢˋ",
+   "count": 12,
+   "kind": "homophone1"
+  },
+  {
+   "from": "曼",
+   "to": "蠻",
+   "zy": "ㄇㄢˊ",
+   "count": 12,
+   "kind": "homophone1"
+  },
+  {
+   "from": "歸",
+   "to": "規",
+   "zy": "ㄍㄨㄟ",
+   "count": 12,
+   "kind": "homophone2"
+  },
+  {
+   "from": "渴",
+   "to": "坷",
+   "zy": "ㄎㄜˇ",
+   "count": 12,
+   "kind": "homophone2"
+  },
+  {
+   "from": "藏",
+   "to": "葬",
+   "zy": "ㄗㄤˋ",
+   "count": 12,
+   "kind": "homophone1"
+  },
+  {
+   "from": "飲",
+   "to": "引",
+   "zy": "ㄧㄣˇ",
+   "count": 12,
+   "kind": "homophone1"
+  },
+  {
+   "from": "假",
+   "to": "甲",
+   "zy": "ㄐㄧㄚˇ",
+   "count": 11,
+   "kind": "homophone2"
+  },
+  {
+   "from": "卷",
+   "to": "眷",
+   "zy": "ㄐㄩㄢˋ",
+   "count": 11,
+   "kind": "homophone1"
+  },
+  {
+   "from": "句",
+   "to": "據",
+   "zy": "ㄐㄩˋ",
+   "count": 11,
+   "kind": "homophone1"
+  },
+  {
+   "from": "坊",
+   "to": "方",
+   "zy": "ㄈㄤ",
+   "count": 11,
+   "kind": "homophone2"
+  },
+  {
+   "from": "擁",
+   "to": "永",
+   "zy": "ㄩㄥˇ",
+   "count": 11,
+   "kind": "homophone1"
+  },
+  {
+   "from": "擊",
+   "to": "級",
+   "zy": "ㄐㄧˊ",
+   "count": 11,
+   "kind": "homophone1"
+  },
+  {
+   "from": "枝",
+   "to": "支",
+   "zy": "ㄓ",
+   "count": 11,
+   "kind": "homophone2"
+  },
+  {
+   "from": "濟",
+   "to": "計",
+   "zy": "ㄐㄧˋ",
+   "count": 11,
+   "kind": "homophone1"
+  },
+  {
+   "from": "結",
+   "to": "截",
+   "zy": "ㄐㄧㄝˊ",
+   "count": 11,
+   "kind": "homophone1"
+  },
+  {
+   "from": "衰",
+   "to": "摔",
+   "zy": "ㄕㄨㄞ",
+   "count": 11,
+   "kind": "homophone1"
+  },
+  {
+   "from": "頌",
+   "to": "送",
+   "zy": "ㄙㄨㄥˋ",
+   "count": 11,
+   "kind": "homophone1"
+  },
+  {
+   "from": "厭",
+   "to": "驗",
+   "zy": "ㄧㄢˋ",
+   "count": 10,
+   "kind": "homophone1"
+  },
+  {
+   "from": "曜",
+   "to": "藥",
+   "zy": "ㄧㄠˋ",
+   "count": 10,
+   "kind": "homophone2"
+  },
+  {
+   "from": "殖",
+   "to": "直",
+   "zy": "ㄓˊ",
+   "count": 10,
+   "kind": "homophone1"
+  },
+  {
+   "from": "泥",
+   "to": "尼",
+   "zy": "ㄋㄧˊ",
+   "count": 10,
+   "kind": "homophone2"
+  },
+  {
+   "from": "祕",
+   "to": "密",
+   "zy": "ㄇㄧˋ",
+   "count": 10,
+   "kind": "homophone1"
+  },
+  {
+   "from": "答",
+   "to": "韃",
+   "zy": "ㄉㄚˊ",
+   "count": 10,
+   "kind": "homophone2"
+  },
+  {
+   "from": "西",
+   "to": "希",
+   "zy": "ㄒㄧ",
+   "count": 10,
+   "kind": "homophone1"
+  },
+  {
+   "from": "要",
+   "to": "藥",
+   "zy": "ㄧㄠˋ",
+   "count": 10,
+   "kind": "homophone2"
+  },
+  {
+   "from": "雨",
+   "to": "域",
+   "zy": "ㄩˋ",
+   "count": 10,
+   "kind": "homophone1"
+  },
+  {
+   "from": "風",
+   "to": "丰",
+   "zy": "ㄈㄥ",
+   "count": 10,
+   "kind": "homophone1"
+  },
+  {
+   "from": "𤦲",
+   "to": "衢",
+   "zy": "ㄑㄩˊ",
+   "count": 10,
+   "kind": "homophone1"
+  },
+  {
+   "from": "南",
+   "to": "男",
+   "zy": "ㄋㄢˊ",
+   "count": 9,
+   "kind": "homophone1"
+  },
+  {
+   "from": "吹",
+   "to": "炊",
+   "zy": "ㄔㄨㄟ",
+   "count": 9,
+   "kind": "homophone2"
+  },
+  {
+   "from": "始",
+   "to": "史",
+   "zy": "ㄕˇ",
+   "count": 9,
+   "kind": "homophone1"
+  },
+  {
+   "from": "宿",
+   "to": "秀",
+   "zy": "ㄒㄧㄡˋ",
+   "count": 9,
+   "kind": "homophone1"
+  },
+  {
+   "from": "忘",
+   "to": "望",
+   "zy": "ㄨㄤˋ",
+   "count": 9,
+   "kind": "homophone1"
+  },
+  {
+   "from": "惓",
+   "to": "全",
+   "zy": "ㄑㄩㄢˊ",
+   "count": 9,
+   "kind": "homophone1"
+  },
+  {
+   "from": "惜",
+   "to": "席",
+   "zy": "ㄒㄧˊ",
+   "count": 9,
+   "kind": "homophone1"
+  },
+  {
+   "from": "旋",
+   "to": "懸",
+   "zy": "ㄒㄩㄢˊ",
+   "count": 9,
+   "kind": "homophone1"
+  },
+  {
+   "from": "曲",
+   "to": "驅",
+   "zy": "ㄑㄩ",
+   "count": 9,
+   "kind": "homophone1"
+  },
+  {
+   "from": "給",
+   "to": "己",
+   "zy": "ㄐㄧˇ",
+   "count": 9,
+   "kind": "homophone2"
+  },
+  {
+   "from": "繒",
+   "to": "增",
+   "zy": "ㄗㄥ",
+   "count": 9,
+   "kind": "homophone2"
+  },
+  {
+   "from": "羊",
+   "to": "陽",
+   "zy": "ㄧㄤˊ",
+   "count": 9,
+   "kind": "homophone1"
+  },
+  {
+   "from": "蒙",
+   "to": "濛",
+   "zy": "ㄇㄥˊ",
+   "count": 9,
+   "kind": "homophone1"
+  },
+  {
+   "from": "被",
+   "to": "備",
+   "zy": "ㄅㄟˋ",
+   "count": 9,
+   "kind": "homophone1"
+  },
+  {
+   "from": "頗",
+   "to": "坡",
+   "zy": "ㄆㄛ",
+   "count": 9,
+   "kind": "homophone1"
+  },
+  {
+   "from": "乎",
+   "to": "忽",
+   "zy": "ㄏㄨ",
+   "count": 8,
+   "kind": "homophone1"
+  },
+  {
+   "from": "強",
+   "to": "牆",
+   "zy": "ㄑㄧㄤˊ",
+   "count": 8,
+   "kind": "homophone1"
+  },
+  {
+   "from": "攝",
+   "to": "社",
+   "zy": "ㄕㄜˋ",
+   "count": 8,
+   "kind": "homophone1"
+  },
+  {
+   "from": "教",
+   "to": "交",
+   "zy": "ㄐㄧㄠ",
+   "count": 8,
+   "kind": "homophone1"
+  },
+  {
+   "from": "禰",
+   "to": "麋",
+   "zy": "ㄇㄧˊ",
+   "count": 8,
+   "kind": "homophone1"
+  },
+  {
+   "from": "種",
+   "to": "眾",
+   "zy": "ㄓㄨㄥˋ",
+   "count": 8,
+   "kind": "homophone1"
+  },
+  {
+   "from": "空",
+   "to": "控",
+   "zy": "ㄎㄨㄥˋ",
+   "count": 8,
+   "kind": "homophone2"
+  },
+  {
+   "from": "耆",
+   "to": "旗",
+   "zy": "ㄑㄧˊ",
+   "count": 8,
+   "kind": "homophone1"
+  },
+  {
+   "from": "臭",
+   "to": " chou4 ",
+   "zy": "ㄔㄡˋ",
+   "count": 8,
+   "kind": "pinyin"
+  },
+  {
+   "from": "造",
+   "to": "灶",
+   "zy": "ㄗㄠˋ",
+   "count": 8,
+   "kind": "homophone1"
+  },
+  {
+   "from": "鉢",
+   "to": "撥",
+   "zy": "ㄅㄛ",
+   "count": 8,
+   "kind": "homophone2"
+  },
+  {
+   "from": "闇",
+   "to": "案",
+   "zy": "ㄢˋ",
+   "count": 8,
+   "kind": "homophone1"
+  },
+  {
+   "from": "倒",
+   "to": "島",
+   "zy": "ㄉㄠˇ",
+   "count": 7,
+   "kind": "homophone1"
+  },
+  {
+   "from": "僕",
+   "to": "葡",
+   "zy": "ㄆㄨˊ",
+   "count": 7,
+   "kind": "homophone2"
+  },
+  {
+   "from": "卷",
+   "to": "捲",
+   "zy": "ㄐㄩㄢˇ",
+   "count": 7,
+   "kind": "homophone2"
+  },
+  {
+   "from": "叢",
+   "to": "淙",
+   "zy": "ㄘㄨㄥˊ",
+   "count": 7,
+   "kind": "homophone2"
+  },
+  {
+   "from": "庫",
+   "to": "酷",
+   "zy": "ㄎㄨˋ",
+   "count": 7,
+   "kind": "homophone1"
+  },
+  {
+   "from": "暫",
+   "to": "贊",
+   "zy": "ㄗㄢˋ",
+   "count": 7,
+   "kind": "homophone1"
+  },
+  {
+   "from": "校",
+   "to": "笑",
+   "zy": "ㄒㄧㄠˋ",
+   "count": 7,
+   "kind": "homophone1"
+  },
+  {
+   "from": "沈",
+   "to": "審",
+   "zy": "ㄕㄣˇ",
+   "count": 7,
+   "kind": "homophone2"
+  },
+  {
+   "from": "沒",
+   "to": "末",
+   "zy": "ㄇㄛˋ",
+   "count": 7,
+   "kind": "homophone1"
+  },
+  {
+   "from": "玩",
+   "to": "萬",
+   "zy": "ㄨㄢˋ",
+   "count": 7,
+   "kind": "homophone1"
+  },
+  {
+   "from": "盛",
+   "to": "成",
+   "zy": "ㄔㄥˊ",
+   "count": 7,
+   "kind": "homophone1"
+  },
+  {
+   "from": "石",
+   "to": "時",
+   "zy": "ㄕˊ",
+   "count": 7,
+   "kind": "homophone1"
+  },
+  {
+   "from": "索",
+   "to": "所",
+   "zy": "ㄙㄨㄛˇ",
+   "count": 7,
+   "kind": "homophone1"
+  },
+  {
+   "from": "累",
+   "to": "類",
+   "zy": "ㄌㄟˋ",
+   "count": 7,
+   "kind": "homophone1"
+  },
+  {
+   "from": "縱",
+   "to": "粽",
+   "zy": "ㄗㄨㄥˋ",
+   "count": 7,
+   "kind": "homophone2"
+  },
+  {
+   "from": "聞",
+   "to": "問",
+   "zy": "ㄨㄣˋ",
+   "count": 7,
+   "kind": "homophone1"
+  },
+  {
+   "from": "豈",
+   "to": "起",
+   "zy": "ㄑㄧˇ",
+   "count": 7,
+   "kind": "homophone1"
+  },
+  {
+   "from": "質",
+   "to": "直",
+   "zy": "ㄓˊ",
+   "count": 7,
+   "kind": "homophone1"
+  },
+  {
+   "from": "髮",
+   "to": "法",
+   "zy": "ㄈㄚˇ",
+   "count": 7,
+   "kind": "homophone2"
+  },
+  {
+   "from": "乾",
+   "to": "肝",
+   "zy": "ㄍㄢ",
+   "count": 6,
+   "kind": "homophone1"
+  },
+  {
+   "from": "任",
+   "to": "認",
+   "zy": "ㄖㄣˋ",
+   "count": 6,
+   "kind": "homophone1"
+  },
+  {
+   "from": "哆",
+   "to": "多",
+   "zy": "ㄉㄨㄛ",
+   "count": 6,
+   "kind": "homophone2"
+  },
+  {
+   "from": "差",
+   "to": "插",
+   "zy": "ㄔㄚ",
+   "count": 6,
+   "kind": "homophone2"
+  },
+  {
+   "from": "待",
+   "to": "代",
+   "zy": "ㄉㄞˋ",
+   "count": 6,
+   "kind": "homophone1"
+  },
+  {
+   "from": "磨",
+   "to": "魔",
+   "zy": "ㄇㄛˊ",
+   "count": 6,
+   "kind": "homophone1"
+  },
+  {
+   "from": "繫",
+   "to": "係",
+   "zy": "ㄒㄧˋ",
+   "count": 6,
+   "kind": "homophone1"
+  },
+  {
+   "from": "遂",
+   "to": "碎",
+   "zy": "ㄙㄨㄟˋ",
+   "count": 6,
+   "kind": "homophone1"
+  },
+  {
+   "from": "陳",
+   "to": "沉",
+   "zy": "ㄔㄣˊ",
+   "count": 6,
+   "kind": "homophone1"
+  },
+  {
+   "from": "馱",
+   "to": "駝",
+   "zy": "ㄊㄨㄛˊ",
+   "count": 6,
+   "kind": "homophone1"
+  },
+  {
+   "from": "側",
+   "to": "策",
+   "zy": "ㄘㄜˋ",
+   "count": 5,
+   "kind": "homophone1"
+  },
+  {
+   "from": "冥",
+   "to": "明",
+   "zy": "ㄇㄧㄥˊ",
+   "count": 5,
+   "kind": "homophone2"
+  },
+  {
+   "from": "分",
+   "to": "奮",
+   "zy": "ㄈㄣˋ",
+   "count": 5,
+   "kind": "homophone1"
+  },
+  {
+   "from": "南",
+   "to": "拿",
+   "zy": "ㄋㄚˊ",
+   "count": 5,
+   "kind": "homophone1"
+  },
+  {
+   "from": "含",
+   "to": "韓",
+   "zy": "ㄏㄢˊ",
+   "count": 5,
+   "kind": "homophone1"
+  },
+  {
+   "from": "唯",
+   "to": "偉",
+   "zy": "ㄨㄟˇ",
+   "count": 5,
+   "kind": "homophone1"
+  },
+  {
+   "from": "單",
+   "to": "丹",
+   "zy": "ㄉㄢ",
+   "count": 5,
+   "kind": "homophone1"
+  },
+  {
+   "from": "奇",
+   "to": "旗",
+   "zy": "ㄑㄧˊ",
+   "count": 5,
+   "kind": "homophone1"
+  },
+  {
+   "from": "寧",
+   "to": "凝",
+   "zy": "ㄋㄧㄥˊ",
+   "count": 5,
+   "kind": "homophone1"
+  },
+  {
+   "from": "恣",
+   "to": "自",
+   "zy": "ㄗˋ",
+   "count": 5,
+   "kind": "homophone1"
+  },
+  {
+   "from": "柅",
+   "to": "你",
+   "zy": "ㄋㄧˇ",
+   "count": 5,
+   "kind": "homophone1"
+  },
+  {
+   "from": "治",
+   "to": "制",
+   "zy": "ㄓˋ",
+   "count": 5,
+   "kind": "homophone1"
+  },
+  {
+   "from": "無",
+   "to": "魔",
+   "zy": "ㄇㄛˊ",
+   "count": 5,
+   "kind": "homophone1"
+  },
+  {
+   "from": "爪",
+   "to": "找",
+   "zy": "ㄓㄠˇ",
+   "count": 5,
+   "kind": "homophone2"
+  },
+  {
+   "from": "犍",
+   "to": "堅",
+   "zy": "ㄐㄧㄢ",
+   "count": 5,
+   "kind": "homophone1"
+  },
+  {
+   "from": "肯",
+   "to": "懇",
+   "zy": "ㄎㄣˇ",
+   "count": 5,
+   "kind": "homophone1"
+  },
+  {
+   "from": "臂",
+   "to": "必",
+   "zy": "ㄅㄧˋ",
+   "count": 5,
+   "kind": "homophone1"
+  },
+  {
+   "from": "般",
+   "to": "班",
+   "zy": "ㄅㄢ",
+   "count": 5,
+   "kind": "homophone1"
+  },
+  {
+   "from": "蔔",
+   "to": "博",
+   "zy": "ㄅㄛˊ",
+   "count": 5,
+   "kind": "homophone1"
+  },
+  {
+   "from": "虎",
+   "to": "唬",
+   "zy": "ㄏㄨˇ",
+   "count": 5,
+   "kind": "homophone2"
+  },
+  {
+   "from": "裓",
+   "to": "閣",
+   "zy": "ㄍㄜˊ",
+   "count": 5,
+   "kind": "homophone1"
+  },
+  {
+   "from": "覲",
+   "to": "進",
+   "zy": "ㄐㄧㄣˋ",
+   "count": 5,
+   "kind": "homophone1"
+  },
+  {
+   "from": "諍",
+   "to": "征",
+   "zy": "ㄓㄥ",
+   "count": 5,
+   "kind": "homophone1"
+  },
+  {
+   "from": "谷",
+   "to": "股",
+   "zy": "ㄍㄨˇ",
+   "count": 5,
+   "kind": "homophone1"
+  },
+  {
+   "from": "適",
+   "to": "世",
+   "zy": "ㄕˋ",
+   "count": 5,
+   "kind": "homophone1"
+  },
+  {
+   "from": "里",
+   "to": "裡",
+   "zy": "ㄌㄧˇ",
+   "count": 5,
+   "kind": "homophone1"
+  },
+  {
+   "from": "錯",
+   "to": "措",
+   "zy": "ㄘㄨㄛˋ",
+   "count": 5,
+   "kind": "homophone2"
+  },
+  {
+   "from": "青",
+   "to": "清",
+   "zy": "ㄑㄧㄥ",
+   "count": 5,
+   "kind": "homophone2"
+  },
+  {
+   "from": "休",
+   "to": "修",
+   "zy": "ㄒㄧㄡ",
+   "count": 4,
+   "kind": "homophone1"
+  },
+  {
+   "from": "傭",
+   "to": "擁",
+   "zy": "ㄩㄥ",
+   "count": 4,
+   "kind": "homophone2"
+  },
+  {
+   "from": "僮",
+   "to": "銅",
+   "zy": "ㄊㄨㄥˊ",
+   "count": 4,
+   "kind": "homophone1"
+  },
+  {
+   "from": "免",
+   "to": "沔",
+   "zy": "ㄇㄧㄢˇ",
+   "count": 4,
+   "kind": "homophone1"
+  },
+  {
+   "from": "兒",
+   "to": "而",
+   "zy": "ㄦˊ",
+   "count": 4,
+   "kind": "homophone2"
+  },
+  {
+   "from": "列",
+   "to": "烈",
+   "zy": "ㄌㄧㄝˋ",
+   "count": 4,
+   "kind": "homophone1"
+  },
+  {
+   "from": "妻",
+   "to": "欺",
+   "zy": "ㄑㄧ",
+   "count": 4,
+   "kind": "homophone1"
+  },
+  {
+   "from": "婢",
+   "to": "必",
+   "zy": "ㄅㄧˋ",
+   "count": 4,
+   "kind": "homophone1"
+  },
+  {
+   "from": "少",
+   "to": "邵",
+   "zy": "ㄕㄠˋ",
+   "count": 4,
+   "kind": "homophone1"
+  },
+  {
+   "from": "幾",
+   "to": "己",
+   "zy": "ㄐㄧˇ",
+   "count": 4,
+   "kind": "homophone2"
+  },
+  {
+   "from": "怯",
+   "to": "確",
+   "zy": "ㄑㄩㄝˋ",
+   "count": 4,
+   "kind": "homophone1"
+  },
+  {
+   "from": "悶",
+   "to": "燜",
+   "zy": "ㄇㄣˋ",
+   "count": 4,
+   "kind": "homophone2"
+  },
+  {
+   "from": "擲",
+   "to": "直",
+   "zy": "ㄓˊ",
+   "count": 4,
+   "kind": "homophone1"
+  },
+  {
+   "from": "楯",
+   "to": "吮",
+   "zy": "ㄕㄨㄣˇ",
+   "count": 4,
+   "kind": "homophone1"
+  },
+  {
+   "from": "淺",
+   "to": "遣",
+   "zy": "ㄑㄧㄢˇ",
+   "count": 4,
+   "kind": "pinned"
+  },
+  {
+   "from": "澍",
+   "to": "樹",
+   "zy": "ㄕㄨˋ",
+   "count": 4,
+   "kind": "homophone1"
+  },
+  {
+   "from": "盛",
+   "to": "聖",
+   "zy": "ㄕㄥˋ",
+   "count": 4,
+   "kind": "homophone1"
+  },
+  {
+   "from": "究",
+   "to": "揪",
+   "zy": "ㄐㄧㄡ",
+   "count": 4,
+   "kind": "homophone1"
+  },
+  {
+   "from": "茂",
+   "to": "帽",
+   "zy": "ㄇㄠˋ",
+   "count": 4,
+   "kind": "homophone1"
+  },
+  {
+   "from": "蔽",
+   "to": "必",
+   "zy": "ㄅㄧˋ",
+   "count": 4,
+   "kind": "homophone1"
+  },
+  {
+   "from": "薄",
+   "to": "博",
+   "zy": "ㄅㄛˊ",
+   "count": 4,
+   "kind": "homophone1"
+  },
+  {
+   "from": "薄",
+   "to": "雹",
+   "zy": "ㄅㄠˊ",
+   "count": 4,
+   "kind": "homophone2"
+  },
+  {
+   "from": "蛇",
+   "to": "舌",
+   "zy": "ㄕㄜˊ",
+   "count": 4,
+   "kind": "homophone2"
+  },
+  {
+   "from": "行",
+   "to": "航",
+   "zy": "ㄏㄤˊ",
+   "count": 4,
+   "kind": "homophone1"
+  },
+  {
+   "from": "裏",
+   "to": "里",
+   "zy": "ㄌㄧˇ",
+   "count": 4,
+   "kind": "homophone1"
+  },
+  {
+   "from": "責",
+   "to": "則",
+   "zy": "ㄗㄜˊ",
+   "count": 4,
+   "kind": "homophone1"
+  },
+  {
+   "from": "踈",
+   "to": "書",
+   "zy": "ㄕㄨ",
+   "count": 4,
+   "kind": "homophone1"
+  },
+  {
+   "from": "車",
+   "to": "拘",
+   "zy": "ㄐㄩ",
+   "count": 4,
+   "kind": "homophone2"
+  },
+  {
+   "from": "輦",
+   "to": "碾",
+   "zy": "ㄋㄧㄢˇ",
+   "count": 4,
+   "kind": "homophone1"
+  },
+  {
+   "from": "養",
+   "to": "氧",
+   "zy": "ㄧㄤˇ",
+   "count": 4,
+   "kind": "homophone1"
+  },
+  {
+   "from": "鳥",
+   "to": "裊",
+   "zy": "ㄋㄧㄠˇ",
+   "count": 4,
+   "kind": "homophone1"
+  },
+  {
+   "from": "伺",
+   "to": "刺",
+   "zy": "ㄘˋ",
+   "count": 3,
+   "kind": "homophone2"
+  },
+  {
+   "from": "傾",
+   "to": "清",
+   "zy": "ㄑㄧㄥ",
+   "count": 3,
+   "kind": "homophone2"
+  },
+  {
+   "from": "勞",
+   "to": "牢",
+   "zy": "ㄌㄠˊ",
+   "count": 3,
+   "kind": "homophone2"
+  },
+  {
+   "from": "反",
+   "to": "返",
+   "zy": "ㄈㄢˇ",
+   "count": 3,
+   "kind": "homophone1"
+  },
+  {
+   "from": "呰",
+   "to": "紫",
+   "zy": "ㄗˇ",
+   "count": 3,
+   "kind": "homophone1"
+  },
+  {
+   "from": "咎",
+   "to": "就",
+   "zy": "ㄐㄧㄡˋ",
+   "count": 3,
+   "kind": "homophone1"
+  },
+  {
+   "from": "場",
+   "to": "廠",
+   "zy": "ㄔㄤˇ",
+   "count": 3,
+   "kind": "homophone1"
+  },
+  {
+   "from": "塞",
+   "to": "瑟",
+   "zy": "ㄙㄜˋ",
+   "count": 3,
+   "kind": "homophone1"
+  },
+  {
+   "from": "好",
+   "to": "耗",
+   "zy": "ㄏㄠˋ",
+   "count": 3,
+   "kind": "homophone2"
+  },
+  {
+   "from": "委",
+   "to": "偉",
+   "zy": "ㄨㄟˇ",
+   "count": 3,
+   "kind": "homophone1"
+  },
+  {
+   "from": "將",
+   "to": "匠",
+   "zy": "ㄐㄧㄤˋ",
+   "count": 3,
+   "kind": "homophone1"
+  },
+  {
+   "from": "差",
+   "to": "詫",
+   "zy": "ㄔㄚˋ",
+   "count": 3,
+   "kind": "homophone2"
+  },
+  {
+   "from": "張",
+   "to": "章",
+   "zy": "ㄓㄤ",
+   "count": 3,
+   "kind": "homophone2"
+  },
+  {
+   "from": "從",
+   "to": "粽",
+   "zy": "ㄗㄨㄥˋ",
+   "count": 3,
+   "kind": "homophone2"
+  },
+  {
+   "from": "惡",
+   "to": "物",
+   "zy": "ㄨˋ",
+   "count": 3,
+   "kind": "homophone1"
+  },
+  {
+   "from": "感",
+   "to": "敢",
+   "zy": "ㄍㄢˇ",
+   "count": 3,
+   "kind": "homophone1"
+  },
+  {
+   "from": "校",
+   "to": "叫",
+   "zy": "ㄐㄧㄠˋ",
+   "count": 3,
+   "kind": "homophone1"
+  },
+  {
+   "from": "殺",
+   "to": "砂",
+   "zy": "ㄕㄚ",
+   "count": 3,
+   "kind": "homophone1"
+  },
+  {
+   "from": "洽",
+   "to": "恰",
+   "zy": "ㄑㄧㄚˋ",
+   "count": 3,
+   "kind": "homophone1"
+  },
+  {
+   "from": "涼",
+   "to": "良",
+   "zy": "ㄌㄧㄤˊ",
+   "count": 3,
+   "kind": "homophone2"
+  },
+  {
+   "from": "漂",
+   "to": "飄",
+   "zy": "ㄆㄧㄠ",
+   "count": 3,
+   "kind": "homophone1"
+  },
+  {
+   "from": "濕",
+   "to": "師",
+   "zy": "ㄕ",
+   "count": 3,
+   "kind": "homophone1"
+  },
+  {
+   "from": "純",
+   "to": "脣",
+   "zy": "ㄔㄨㄣˊ",
+   "count": 3,
+   "kind": "homophone1"
+  },
+  {
+   "from": "縛",
+   "to": "福",
+   "zy": "ㄈㄨˊ",
+   "count": 3,
+   "kind": "homophone2"
+  },
+  {
+   "from": "羶",
+   "to": "山",
+   "zy": "ㄕㄢ",
+   "count": 3,
+   "kind": "homophone1"
+  },
+  {
+   "from": "背",
+   "to": "備",
+   "zy": "ㄅㄟˋ",
+   "count": 3,
+   "kind": "homophone1"
+  },
+  {
+   "from": "荼",
+   "to": "圖",
+   "zy": "ㄊㄨˊ",
+   "count": 3,
+   "kind": "homophone1"
+  },
+  {
+   "from": "蚖",
+   "to": "元",
+   "zy": "ㄩㄢˊ",
+   "count": 3,
+   "kind": "homophone1"
+  },
+  {
+   "from": "賈",
+   "to": "股",
+   "zy": "ㄍㄨˇ",
+   "count": 3,
+   "kind": "homophone1"
+  },
+  {
+   "from": "賒",
+   "to": "奢",
+   "zy": "ㄕㄜ",
+   "count": 3,
+   "kind": "homophone1"
+  },
+  {
+   "from": "質",
+   "to": "制",
+   "zy": "ㄓˋ",
+   "count": 3,
+   "kind": "homophone1"
+  },
+  {
+   "from": "迫",
+   "to": "破",
+   "zy": "ㄆㄛˋ",
+   "count": 3,
+   "kind": "homophone1"
+  },
+  {
+   "from": "追",
+   "to": "錐",
+   "zy": "ㄓㄨㄟ",
+   "count": 3,
+   "kind": "homophone1"
+  },
+  {
+   "from": "都",
+   "to": "兜",
+   "zy": "ㄉㄡ",
+   "count": 3,
+   "kind": "homophone1"
+  },
+  {
+   "from": "頓",
+   "to": "鈍",
+   "zy": "ㄉㄨㄣˋ",
+   "count": 3,
+   "kind": "homophone1"
+  },
+  {
+   "from": "頸",
+   "to": "警",
+   "zy": "ㄐㄧㄥˇ",
+   "count": 3,
+   "kind": "homophone1"
+  },
+  {
+   "from": "餚",
+   "to": "搖",
+   "zy": "ㄧㄠˊ",
+   "count": 3,
+   "kind": "homophone1"
+  },
+  {
+   "from": "饌",
+   "to": "撰",
+   "zy": "ㄓㄨㄢˋ",
+   "count": 3,
+   "kind": "homophone2"
+  },
+  {
+   "from": "鮮",
+   "to": "先",
+   "zy": "ㄒㄧㄢ",
+   "count": 3,
+   "kind": "homophone2"
+  },
+  {
+   "from": "估",
+   "to": "姑",
+   "zy": "ㄍㄨ",
+   "count": 2,
+   "kind": "homophone1"
+  },
+  {
+   "from": "偽",
+   "to": "位",
+   "zy": "ㄨㄟˋ",
+   "count": 2,
+   "kind": "homophone2"
+  },
+  {
+   "from": "剎",
+   "to": "砂",
+   "zy": "ㄕㄚ",
+   "count": 2,
+   "kind": "homophone1"
+  },
+  {
+   "from": "危",
+   "to": "維",
+   "zy": "ㄨㄟˊ",
+   "count": 2,
+   "kind": "homophone2"
+  },
+  {
+   "from": "原",
+   "to": "元",
+   "zy": "ㄩㄢˊ",
+   "count": 2,
+   "kind": "homophone1"
+  },
+  {
+   "from": "叔",
+   "to": "贖",
+   "zy": "ㄕㄨˊ",
+   "count": 2,
+   "kind": "homophone2"
+  },
+  {
+   "from": "咄",
+   "to": "舵",
+   "zy": "ㄉㄨㄛˋ",
+   "count": 2,
+   "kind": "homophone1"
+  },
+  {
+   "from": "唄",
+   "to": "敗",
+   "zy": "ㄅㄞˋ",
+   "count": 2,
+   "kind": "homophone1"
+  },
+  {
+   "from": "妊",
+   "to": "認",
+   "zy": "ㄖㄣˋ",
+   "count": 2,
+   "kind": "homophone1"
+  },
+  {
+   "from": "宛",
+   "to": "晚",
+   "zy": "ㄨㄢˇ",
+   "count": 2,
+   "kind": "homophone1"
+  },
+  {
+   "from": "尺",
+   "to": "齒",
+   "zy": "ㄔˇ",
+   "count": 2,
+   "kind": "homophone1"
+  },
+  {
+   "from": "屠",
+   "to": "圖",
+   "zy": "ㄊㄨˊ",
+   "count": 2,
+   "kind": "homophone1"
+  },
+  {
+   "from": "巍",
+   "to": "維",
+   "zy": "ㄨㄟˊ",
+   "count": 2,
+   "kind": "homophone2"
+  },
+  {
+   "from": "彈",
+   "to": "談",
+   "zy": "ㄊㄢˊ",
+   "count": 2,
+   "kind": "homophone1"
+  },
+  {
+   "from": "應",
+   "to": "映",
+   "zy": "ㄧㄥˋ",
+   "count": 2,
+   "kind": "homophone2"
+  },
+  {
+   "from": "捕",
+   "to": "補",
+   "zy": "ㄅㄨˇ",
+   "count": 2,
+   "kind": "homophone1"
+  },
+  {
+   "from": "揵",
+   "to": "堅",
+   "zy": "ㄐㄧㄢ",
+   "count": 2,
+   "kind": "homophone1"
+  },
+  {
+   "from": "擔",
+   "to": "丹",
+   "zy": "ㄉㄢ",
+   "count": 2,
+   "kind": "homophone1"
+  },
+  {
+   "from": "斜",
+   "to": "協",
+   "zy": "ㄒㄧㄝˊ",
+   "count": 2,
+   "kind": "homophone1"
+  },
+  {
+   "from": "更",
+   "to": "耕",
+   "zy": "ㄍㄥ",
+   "count": 2,
+   "kind": "homophone2"
+  },
+  {
+   "from": "机",
+   "to": "機",
+   "zy": "ㄐㄧ",
+   "count": 2,
+   "kind": "homophone1"
+  },
+  {
+   "from": "杻",
+   "to": "丑",
+   "zy": "ㄔㄡˇ",
+   "count": 2,
+   "kind": "homophone1"
+  },
+  {
+   "from": "枳",
+   "to": "止",
+   "zy": "ㄓˇ",
+   "count": 2,
+   "kind": "homophone1"
+  },
+  {
+   "from": "枷",
+   "to": "加",
+   "zy": "ㄐㄧㄚ",
+   "count": 2,
+   "kind": "homophone1"
+  },
+  {
+   "from": "梟",
+   "to": "消",
+   "zy": "ㄒㄧㄠ",
+   "count": 2,
+   "kind": "homophone1"
+  },
+  {
+   "from": "械",
+   "to": "謝",
+   "zy": "ㄒㄧㄝˋ",
+   "count": 2,
+   "kind": "homophone1"
+  },
+  {
+   "from": "焚",
+   "to": "汾",
+   "zy": "ㄈㄣˊ",
+   "count": 2,
+   "kind": "homophone2"
+  },
+  {
+   "from": "熟",
+   "to": "贖",
+   "zy": "ㄕㄨˊ",
+   "count": 2,
+   "kind": "homophone2"
+  },
+  {
+   "from": "率",
+   "to": "帥",
+   "zy": "ㄕㄨㄞˋ",
+   "count": 2,
+   "kind": "homophone2"
+  },
+  {
+   "from": "瘖",
+   "to": "因",
+   "zy": "ㄧㄣ",
+   "count": 2,
+   "kind": "homophone1"
+  },
+  {
+   "from": "睪",
+   "to": "高",
+   "zy": "ㄍㄠ",
+   "count": 2,
+   "kind": "homophone2"
+  },
+  {
+   "from": "瞑",
+   "to": "明",
+   "zy": "ㄇㄧㄥˊ",
+   "count": 2,
+   "kind": "homophone2"
+  },
+  {
+   "from": "瞿",
+   "to": "衢",
+   "zy": "ㄑㄩˊ",
+   "count": 2,
+   "kind": "homophone1"
+  },
+  {
+   "from": "禁",
+   "to": "進",
+   "zy": "ㄐㄧㄣˋ",
+   "count": 2,
+   "kind": "homophone1"
+  },
+  {
+   "from": "絡",
+   "to": "洛",
+   "zy": "ㄌㄨㄛˋ",
+   "count": 2,
+   "kind": "homophone1"
+  },
+  {
+   "from": "腳",
+   "to": "剿",
+   "zy": "ㄐㄧㄠˇ",
+   "count": 2,
+   "kind": "homophone2"
+  },
+  {
+   "from": "興",
+   "to": "星",
+   "zy": "ㄒㄧㄥ",
+   "count": 2,
+   "kind": "homophone1"
+  },
+  {
+   "from": "般",
+   "to": "撥",
+   "zy": "ㄅㄛ",
+   "count": 2,
+   "kind": "homophone2"
+  },
+  {
+   "from": "若",
+   "to": "惹",
+   "zy": "ㄖㄜˇ",
+   "count": 2,
+   "kind": "homophone2"
+  },
+  {
+   "from": "荷",
+   "to": "賀",
+   "zy": "ㄏㄜˋ",
+   "count": 2,
+   "kind": "homophone1"
+  },
+  {
+   "from": "莎",
+   "to": "梭",
+   "zy": "ㄙㄨㄛ",
+   "count": 2,
+   "kind": "homophone2"
+  },
+  {
+   "from": "萎",
+   "to": "威",
+   "zy": "ㄨㄟ",
+   "count": 2,
+   "kind": "homophone1"
+  },
+  {
+   "from": "蚰",
+   "to": "遊",
+   "zy": "ㄧㄡˊ",
+   "count": 2,
+   "kind": "homophone1"
+  },
+  {
+   "from": "蜒",
+   "to": "岩",
+   "zy": "ㄧㄢˊ",
+   "count": 2,
+   "kind": "homophone1"
+  },
+  {
+   "from": "行",
+   "to": "性",
+   "zy": "ㄒㄧㄥˋ",
+   "count": 2,
+   "kind": "homophone1"
+  },
+  {
+   "from": "角",
+   "to": "剿",
+   "zy": "ㄐㄧㄠˇ",
+   "count": 2,
+   "kind": "homophone2"
+  },
+  {
+   "from": "誨",
+   "to": "匯",
+   "zy": "ㄏㄨㄟˋ",
+   "count": 2,
+   "kind": "homophone1"
+  },
+  {
+   "from": "調",
+   "to": "條",
+   "zy": "ㄊㄧㄠˊ",
+   "count": 2,
+   "kind": "homophone2"
+  },
+  {
+   "from": "謦",
+   "to": "慶",
+   "zy": "ㄑㄧㄥˋ",
+   "count": 2,
+   "kind": "homophone2"
+  },
+  {
+   "from": "谿",
+   "to": "西",
+   "zy": "ㄒㄧ",
+   "count": 2,
+   "kind": "homophone1"
+  },
+  {
+   "from": "賃",
+   "to": "躪",
+   "zy": "ㄌㄧㄣˋ",
+   "count": 2,
+   "kind": "homophone1"
+  },
+  {
+   "from": "賓",
+   "to": "濱",
+   "zy": "ㄅㄧㄣ",
+   "count": 2,
+   "kind": "homophone1"
+  },
+  {
+   "from": "賜",
+   "to": "四",
+   "zy": "ㄙˋ",
+   "count": 2,
+   "kind": "homophone1"
+  },
+  {
+   "from": "蹈",
+   "to": "到",
+   "zy": "ㄉㄠˋ",
+   "count": 2,
+   "kind": "homophone1"
+  },
+  {
+   "from": "迎",
+   "to": "盈",
+   "zy": "ㄧㄥˊ",
+   "count": 2,
+   "kind": "homophone1"
+  },
+  {
+   "from": "鄙",
+   "to": "筆",
+   "zy": "ㄅㄧˇ",
+   "count": 2,
+   "kind": "homophone1"
+  },
+  {
+   "from": "鑿",
+   "to": "做",
+   "zy": "ㄗㄨㄛˋ",
+   "count": 2,
+   "kind": "homophone1"
+  },
+  {
+   "from": "降",
+   "to": "祥",
+   "zy": "ㄒㄧㄤˊ",
+   "count": 2,
+   "kind": "homophone1"
+  },
+  {
+   "from": "雇",
+   "to": "故",
+   "zy": "ㄍㄨˋ",
+   "count": 2,
+   "kind": "homophone1"
+  },
+  {
+   "from": "靡",
+   "to": "麋",
+   "zy": "ㄇㄧˊ",
+   "count": 2,
+   "kind": "homophone1"
+  },
+  {
+   "from": "頗",
+   "to": "叵",
+   "zy": "ㄆㄛˇ",
+   "count": 2,
+   "kind": "homophone1"
+  },
+  {
+   "from": "額",
+   "to": "鵝",
+   "zy": "ㄜˊ",
+   "count": 2,
+   "kind": "homophone1"
+  },
+  {
+   "from": "骨",
+   "to": "股",
+   "zy": "ㄍㄨˇ",
+   "count": 2,
+   "kind": "homophone1"
+  },
+  {
+   "from": "黧",
+   "to": "黎",
+   "zy": "ㄌㄧˊ",
+   "count": 2,
+   "kind": "homophone1"
+  },
+  {
+   "from": "𡎰",
+   "to": "持",
+   "zy": "ㄔˊ",
+   "count": 2,
+   "kind": "homophone1"
+  },
+  {
+   "from": "䟽",
+   "to": "書",
+   "zy": "ㄕㄨ",
+   "count": 1,
+   "kind": "homophone1"
+  },
+  {
+   "from": "䭾",
+   "to": "駝",
+   "zy": "ㄊㄨㄛˊ",
+   "count": 1,
+   "kind": "homophone1"
+  },
+  {
+   "from": "乞",
+   "to": "起",
+   "zy": "ㄑㄧˇ",
+   "count": 1,
+   "kind": "homophone1"
+  },
+  {
+   "from": "亶",
+   "to": "膽",
+   "zy": "ㄉㄢˇ",
+   "count": 1,
+   "kind": "homophone1"
+  },
+  {
+   "from": "似",
+   "to": "四",
+   "zy": "ㄙˋ",
+   "count": 1,
+   "kind": "homophone1"
+  },
+  {
+   "from": "佉",
+   "to": "驅",
+   "zy": "ㄑㄩ",
+   "count": 1,
+   "kind": "homophone1"
+  },
+  {
+   "from": "作",
+   "to": " zuo1 ",
+   "zy": "ㄗㄨㄛ",
+   "count": 1,
+   "kind": "pinyin"
+  },
+  {
+   "from": "傍",
+   "to": "棒",
+   "zy": "ㄅㄤˋ",
+   "count": 1,
+   "kind": "homophone1"
+  },
+  {
+   "from": "傍",
+   "to": "螃",
+   "zy": "ㄆㄤˊ",
+   "count": 1,
+   "kind": "homophone2"
+  },
+  {
+   "from": "傳",
+   "to": "船",
+   "zy": "ㄔㄨㄢˊ",
+   "count": 1,
+   "kind": "homophone1"
+  },
+  {
+   "from": "儐",
+   "to": "濱",
+   "zy": "ㄅㄧㄣ",
+   "count": 1,
+   "kind": "homophone1"
+  },
+  {
+   "from": "冠",
+   "to": "官",
+   "zy": "ㄍㄨㄢ",
+   "count": 1,
+   "kind": "homophone1"
+  },
+  {
+   "from": "券",
+   "to": "勸",
+   "zy": "ㄑㄩㄢˋ",
+   "count": 1,
+   "kind": "homophone1"
+  },
+  {
+   "from": "刻",
+   "to": "克",
+   "zy": "ㄎㄜˋ",
+   "count": 1,
+   "kind": "homophone1"
+  },
+  {
+   "from": "劇",
+   "to": "據",
+   "zy": "ㄐㄩˋ",
+   "count": 1,
+   "kind": "homophone1"
+  },
+  {
+   "from": "勝",
+   "to": "生",
+   "zy": "ㄕㄥ",
+   "count": 1,
+   "kind": "homophone1"
+  },
+  {
+   "from": "匱",
+   "to": "愧",
+   "zy": "ㄎㄨㄟˋ",
+   "count": 1,
+   "kind": "homophone1"
+  },
+  {
+   "from": "匹",
+   "to": "癖",
+   "zy": "ㄆㄧˇ",
+   "count": 1,
+   "kind": "homophone2"
+  },
+  {
+   "from": "卒",
+   "to": "族",
+   "zy": "ㄗㄨˊ",
+   "count": 1,
+   "kind": "homophone2"
+  },
+  {
+   "from": "咽",
+   "to": "驗",
+   "zy": "ㄧㄢˋ",
+   "count": 1,
+   "kind": "homophone1"
+  },
+  {
+   "from": "唼",
+   "to": "霎",
+   "zy": "ㄕㄚˋ",
+   "count": 1,
+   "kind": "homophone1"
+  },
+  {
+   "from": "喎",
+   "to": " kuai1 ",
+   "zy": "ㄎㄨㄞ",
+   "count": 1,
+   "kind": "pinyin"
+  },
+  {
+   "from": "嘊",
+   "to": "皚",
+   "zy": "ㄞˊ",
+   "count": 1,
+   "kind": "homophone4"
+  },
+  {
+   "from": "嚼",
+   "to": "絕",
+   "zy": "ㄐㄩㄝˊ",
+   "count": 1,
+   "kind": "homophone1"
+  },
+  {
+   "from": "塼",
+   "to": "專",
+   "zy": "ㄓㄨㄢ",
+   "count": 1,
+   "kind": "homophone2"
+  },
+  {
+   "from": "壑",
+   "to": "貨",
+   "zy": "ㄏㄨㄛˋ",
+   "count": 1,
+   "kind": "homophone1"
+  },
+  {
+   "from": "奧",
+   "to": "傲",
+   "zy": "ㄠˋ",
+   "count": 1,
+   "kind": "homophone2"
+  },
+  {
+   "from": "嬈",
+   "to": "饒",
+   "zy": "ㄖㄠˊ",
+   "count": 1,
+   "kind": "homophone1"
+  },
+  {
+   "from": "孚",
+   "to": "敷",
+   "zy": "ㄈㄨ",
+   "count": 1,
+   "kind": "homophone1"
+  },
+  {
+   "from": "尾",
+   "to": "偉",
+   "zy": "ㄨㄟˇ",
+   "count": 1,
+   "kind": "homophone1"
+  },
+  {
+   "from": "屎",
+   "to": "史",
+   "zy": "ㄕˇ",
+   "count": 1,
+   "kind": "homophone1"
+  },
+  {
+   "from": "屏",
+   "to": "評",
+   "zy": "ㄆㄧㄥˊ",
+   "count": 1,
+   "kind": "homophone1"
+  },
+  {
+   "from": "差",
+   "to": "釵",
+   "zy": "ㄔㄞ",
+   "count": 1,
+   "kind": "homophone2"
+  },
+  {
+   "from": "巷",
+   "to": "向",
+   "zy": "ㄒㄧㄤˋ",
+   "count": 1,
+   "kind": "homophone1"
+  },
+  {
+   "from": "庵",
+   "to": "安",
+   "zy": "ㄢ",
+   "count": 1,
+   "kind": "homophone1"
+  },
+  {
+   "from": "強",
+   "to": "繈",
+   "zy": "ㄑㄧㄤˇ",
+   "count": 1,
+   "kind": "homophone4"
+  },
+  {
+   "from": "微",
+   "to": "威",
+   "zy": "ㄨㄟ",
+   "count": 1,
+   "kind": "homophone1"
+  },
+  {
+   "from": "悚",
+   "to": "聳",
+   "zy": "ㄙㄨㄥˇ",
+   "count": 1,
+   "kind": "homophone1"
+  },
+  {
+   "from": "惔",
+   "to": "談",
+   "zy": "ㄊㄢˊ",
+   "count": 1,
+   "kind": "homophone1"
+  },
+  {
+   "from": "扠",
+   "to": "插",
+   "zy": "ㄔㄚ",
+   "count": 1,
+   "kind": "homophone2"
+  },
+  {
+   "from": "把",
+   "to": "靶",
+   "zy": "ㄅㄚˇ",
+   "count": 1,
+   "kind": "homophone2"
+  },
+  {
+   "from": "折",
+   "to": "哲",
+   "zy": "ㄓㄜˊ",
+   "count": 1,
+   "kind": "homophone1"
+  },
+  {
+   "from": "拂",
+   "to": "福",
+   "zy": "ㄈㄨˊ",
+   "count": 1,
+   "kind": "homophone2"
+  },
+  {
+   "from": "拾",
+   "to": "時",
+   "zy": "ㄕˊ",
+   "count": 1,
+   "kind": "homophone1"
+  },
+  {
+   "from": "排",
+   "to": "牌",
+   "zy": "ㄆㄞˊ",
+   "count": 1,
+   "kind": "homophone1"
+  },
+  {
+   "from": "掬",
+   "to": "局",
+   "zy": "ㄐㄩˊ",
+   "count": 1,
+   "kind": "homophone1"
+  },
+  {
+   "from": "撮",
+   "to": "磋",
+   "zy": "ㄘㄨㄛ",
+   "count": 1,
+   "kind": "homophone1"
+  },
+  {
+   "from": "擇",
+   "to": "則",
+   "zy": "ㄗㄜˊ",
+   "count": 1,
+   "kind": "homophone1"
+  },
+  {
+   "from": "數",
+   "to": "鼠",
+   "zy": "ㄕㄨˇ",
+   "count": 1,
+   "kind": "homophone1"
+  },
+  {
+   "from": "斗",
+   "to": "抖",
+   "zy": "ㄉㄡˇ",
+   "count": 1,
+   "kind": "homophone1"
+  },
+  {
+   "from": "晃",
+   "to": "謊",
+   "zy": "ㄏㄨㄤˇ",
+   "count": 1,
+   "kind": "homophone1"
+  },
+  {
+   "from": "暴",
+   "to": "報",
+   "zy": "ㄅㄠˋ",
+   "count": 1,
+   "kind": "homophone2"
+  },
+  {
+   "from": "曲",
+   "to": "取",
+   "zy": "ㄑㄩˇ",
+   "count": 1,
+   "kind": "homophone2"
+  },
+  {
+   "from": "枕",
+   "to": "診",
+   "zy": "ㄓㄣˇ",
+   "count": 1,
+   "kind": "homophone2"
+  },
+  {
+   "from": "橫",
+   "to": "衡",
+   "zy": "ㄏㄥˊ",
+   "count": 1,
+   "kind": "homophone1"
+  },
+  {
+   "from": "橫",
+   "to": " heng4 ",
+   "zy": "ㄏㄥˋ",
+   "count": 1,
+   "kind": "pinyin"
+  },
+  {
+   "from": "氏",
+   "to": "世",
+   "zy": "ㄕˋ",
+   "count": 1,
+   "kind": "homophone1"
+  },
+  {
+   "from": "汲",
+   "to": "級",
+   "zy": "ㄐㄧˊ",
+   "count": 1,
+   "kind": "homophone1"
+  },
+  {
+   "from": "法",
+   "to": "罰",
+   "zy": "ㄈㄚˊ",
+   "count": 1,
+   "kind": "homophone1"
+  },
+  {
+   "from": "泡",
+   "to": "皰",
+   "zy": "ㄆㄠˋ",
+   "count": 1,
+   "kind": "homophone1"
+  },
+  {
+   "from": "渧",
+   "to": "地",
+   "zy": "ㄉㄧˋ",
+   "count": 1,
+   "kind": "homophone1"
+  },
+  {
+   "from": "漆",
+   "to": "欺",
+   "zy": "ㄑㄧ",
+   "count": 1,
+   "kind": "homophone1"
+  },
+  {
+   "from": "漚",
+   "to": "毆",
+   "zy": "ㄡ",
+   "count": 1,
+   "kind": "homophone2"
+  },
+  {
+   "from": "熢",
+   "to": "丰",
+   "zy": "ㄈㄥ",
+   "count": 1,
+   "kind": "homophone1"
+  },
+  {
+   "from": "燥",
+   "to": "灶",
+   "zy": "ㄗㄠˋ",
+   "count": 1,
+   "kind": "homophone1"
+  },
+  {
+   "from": "爆",
+   "to": "報",
+   "zy": "ㄅㄠˋ",
+   "count": 1,
+   "kind": "homophone2"
+  },
+  {
+   "from": "犛",
+   "to": "黎",
+   "zy": "ㄌㄧˊ",
+   "count": 1,
+   "kind": "homophone1"
+  },
+  {
+   "from": "癬",
+   "to": "選",
+   "zy": "ㄒㄩㄢˇ",
+   "count": 1,
+   "kind": "homophone2"
+  },
+  {
+   "from": "眇",
+   "to": "秒",
+   "zy": "ㄇㄧㄠˇ",
+   "count": 1,
+   "kind": "homophone1"
+  },
+  {
+   "from": "看",
+   "to": "瞰",
+   "zy": "ㄎㄢˋ",
+   "count": 1,
+   "kind": "homophone1"
+  },
+  {
+   "from": "矜",
+   "to": "今",
+   "zy": "ㄐㄧㄣ",
+   "count": 1,
+   "kind": "homophone1"
+  },
+  {
+   "from": "稟",
+   "to": "秉",
+   "zy": "ㄅㄧㄥˇ",
+   "count": 1,
+   "kind": "homophone1"
+  },
+  {
+   "from": "稽",
+   "to": "起",
+   "zy": "ㄑㄧˇ",
+   "count": 1,
+   "kind": "homophone1"
+  },
+  {
+   "from": "穴",
+   "to": " xue4 ",
+   "zy": "ㄒㄩㄝˋ",
+   "count": 1,
+   "kind": "pinyin"
+  },
+  {
+   "from": "穴",
+   "to": "學",
+   "zy": "ㄒㄩㄝˊ",
+   "count": 1,
+   "kind": "homophone2"
+  },
+  {
+   "from": "籍",
+   "to": "級",
+   "zy": "ㄐㄧˊ",
+   "count": 1,
+   "kind": "homophone1"
+  },
+  {
+   "from": "紀",
+   "to": "計",
+   "zy": "ㄐㄧˋ",
+   "count": 1,
+   "kind": "homophone1"
+  },
+  {
+   "from": "絞",
+   "to": "剿",
+   "zy": "ㄐㄧㄠˇ",
+   "count": 1,
+   "kind": "homophone2"
+  },
+  {
+   "from": "絺",
+   "to": "喫",
+   "zy": "ㄔ",
+   "count": 1,
+   "kind": "homophone2"
+  },
+  {
+   "from": "綖",
+   "to": "岩",
+   "zy": "ㄧㄢˊ",
+   "count": 1,
+   "kind": "homophone1"
+  },
+  {
+   "from": "縮",
+   "to": "梭",
+   "zy": "ㄙㄨㄛ",
+   "count": 1,
+   "kind": "homophone2"
+  },
+  {
+   "from": "胗",
+   "to": "真",
+   "zy": "ㄓㄣ",
+   "count": 1,
+   "kind": "homophone1"
+  },
+  {
+   "from": "芥",
+   "to": "介",
+   "zy": "ㄐㄧㄝˋ",
+   "count": 1,
+   "kind": "homophone2"
+  },
+  {
+   "from": "苫",
+   "to": "山",
+   "zy": "ㄕㄢ",
+   "count": 1,
+   "kind": "homophone1"
+  },
+  {
+   "from": "蔓",
+   "to": "慢",
+   "zy": "ㄇㄢˋ",
+   "count": 1,
+   "kind": "homophone2"
+  },
+  {
+   "from": "藉",
+   "to": "級",
+   "zy": "ㄐㄧˊ",
+   "count": 1,
+   "kind": "homophone1"
+  },
+  {
+   "from": "蜋",
+   "to": "廊",
+   "zy": "ㄌㄤˊ",
+   "count": 1,
+   "kind": "homophone1"
+  },
+  {
+   "from": "血",
+   "to": " xie3 ",
+   "zy": "ㄒㄧㄝˇ",
+   "count": 1,
+   "kind": "pinyin"
+  },
+  {
+   "from": "諷",
+   "to": "奉",
+   "zy": "ㄈㄥˋ",
+   "count": 1,
+   "kind": "homophone1"
+  },
+  {
+   "from": "謙",
+   "to": "千",
+   "zy": "ㄑㄧㄢ",
+   "count": 1,
+   "kind": "homophone1"
+  },
+  {
+   "from": "貿",
+   "to": "帽",
+   "zy": "ㄇㄠˋ",
+   "count": 1,
+   "kind": "homophone1"
+  },
+  {
+   "from": "蹬",
+   "to": "鄧",
+   "zy": "ㄉㄥˋ",
+   "count": 1,
+   "kind": "homophone1"
+  },
+  {
+   "from": "蹲",
+   "to": "墩",
+   "zy": "ㄉㄨㄣ",
+   "count": 1,
+   "kind": "homophone1"
+  },
+  {
+   "from": "載",
+   "to": "在",
+   "zy": "ㄗㄞˋ",
+   "count": 1,
+   "kind": "homophone1"
+  },
+  {
+   "from": "避",
+   "to": "必",
+   "zy": "ㄅㄧˋ",
+   "count": 1,
+   "kind": "homophone1"
+  },
+  {
+   "from": "醋",
+   "to": "促",
+   "zy": "ㄘㄨˋ",
+   "count": 1,
+   "kind": "homophone2"
+  },
+  {
+   "from": "鈸",
+   "to": "拔",
+   "zy": "ㄅㄚˊ",
+   "count": 1,
+   "kind": "homophone2"
+  },
+  {
+   "from": "鉛",
+   "to": "千",
+   "zy": "ㄑㄧㄢ",
+   "count": 1,
+   "kind": "homophone1"
+  },
+  {
+   "from": "錫",
+   "to": "席",
+   "zy": "ㄒㄧˊ",
+   "count": 1,
+   "kind": "homophone1"
+  },
+  {
+   "from": "鐃",
+   "to": "撓",
+   "zy": "ㄋㄠˊ",
+   "count": 1,
+   "kind": "homophone2"
+  },
+  {
+   "from": "鑰",
+   "to": "藥",
+   "zy": "ㄧㄠˋ",
+   "count": 1,
+   "kind": "homophone2"
+  },
+  {
+   "from": "間",
+   "to": "建",
+   "zy": "ㄐㄧㄢˋ",
+   "count": 1,
+   "kind": "homophone1"
+  },
+  {
+   "from": "降",
+   "to": "匠",
+   "zy": "ㄐㄧㄤˋ",
+   "count": 1,
+   "kind": "homophone1"
+  },
+  {
+   "from": "陰",
+   "to": "因",
+   "zy": "ㄧㄣ",
+   "count": 1,
+   "kind": "homophone1"
+  },
+  {
+   "from": "陸",
+   "to": "錄",
+   "zy": "ㄌㄨˋ",
+   "count": 1,
+   "kind": "homophone1"
+  },
+  {
+   "from": "隘",
+   "to": "愛",
+   "zy": "ㄞˋ",
+   "count": 1,
+   "kind": "homophone1"
+  },
+  {
+   "from": "靉",
+   "to": "愛",
+   "zy": "ㄞˋ",
+   "count": 1,
+   "kind": "homophone1"
+  },
+  {
+   "from": "鞞",
+   "to": "鼻",
+   "zy": "ㄅㄧˊ",
+   "count": 1,
+   "kind": "homophone1"
+  },
+  {
+   "from": "鞞",
+   "to": "秉",
+   "zy": "ㄅㄧㄥˇ",
+   "count": 1,
+   "kind": "homophone1"
+  },
+  {
+   "from": "頞",
+   "to": "鄂",
+   "zy": "ㄜˋ",
+   "count": 1,
+   "kind": "homophone1"
+  },
+  {
+   "from": "馲",
+   "to": "哲",
+   "zy": "ㄓㄜˊ",
+   "count": 1,
+   "kind": "homophone1"
+  },
+  {
+   "from": "騃",
+   "to": "皚",
+   "zy": "ㄞˊ",
+   "count": 1,
+   "kind": "homophone4"
+  },
+  {
+   "from": "騫",
+   "to": "千",
+   "zy": "ㄑㄧㄢ",
+   "count": 1,
+   "kind": "homophone1"
+  },
+  {
+   "from": "鵲",
+   "to": "確",
+   "zy": "ㄑㄩㄝˋ",
+   "count": 1,
+   "kind": "homophone1"
+  },
+  {
+   "from": "鹽",
+   "to": "岩",
+   "zy": "ㄧㄢˊ",
+   "count": 1,
+   "kind": "homophone1"
+  },
+  {
+   "from": "黮",
+   "to": "坦",
+   "zy": "ㄊㄢˇ",
+   "count": 1,
+   "kind": "homophone1"
+  },
+  {
+   "from": "齊",
+   "to": "旗",
+   "zy": "ㄑㄧˊ",
+   "count": 1,
+   "kind": "homophone1"
+  },
+  {
+   "from": "龜",
+   "to": "規",
+   "zy": "ㄍㄨㄟ",
+   "count": 1,
+   "kind": "homophone2"
+  },
+  {
+   "from": "𧂐",
+   "to": "機",
+   "zy": "ㄐㄧ",
+   "count": 1,
+   "kind": "homophone1"
+  },
+  {
+   "from": "𩑔",
+   "to": "哭",
+   "zy": "ㄎㄨ",
+   "count": 1,
+   "kind": "homophone1"
+  },
+  {
+   "from": "𪙁",
+   "to": "渣",
+   "zy": "ㄓㄚ",
+   "count": 1,
+   "kind": "homophone2"
+  }
+ ]
+}

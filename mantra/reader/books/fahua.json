@@ -1,0 +1,106 @@
+{
+ "id": "fahua",
+ "title": "妙法蓮華經",
+ "title_zy": "ㄇㄧㄠˋ ㄈㄚˇ ㄌㄧㄢˊ ㄏㄨㄚˊ ㄐㄧㄥ",
+ "short": "法華經",
+ "translator": "姚秦 鳩摩羅什譯",
+ "from": "CBETA 大正藏 T09n0262 妙法蓮華經（7 卷 28 品）",
+ "source": {
+  "cite": "CBETA, T09, no. 262, p. 1c15–62b01",
+  "url": "https://cbetaonline.dila.edu.tw/zh/T09n0262_p0001c19",
+  "api": "https://cbdata.dila.edu.tw/stable/juans?edition=CBETA&work=T0262&juan=1",
+  "lines": "T09n0262_p0001c18 – T09n0262_p0062a29（正文；卷題譯者行見各卷卷首及卷末）",
+  "fetched": "2026-11-29 (Asia/Taipei)"
+ },
+ "notes": [
+  "經文依 CBETA 大正藏 T09n0262《妙法蓮華經》（姚秦 鳩摩羅什譯，七卷二十八品；p. 1c18–62a29，「序品第一」至「皆大歡喜，受持佛語，作禮而去」）。標點、分段、偈頌行款照 CBETA。譯者題署依 CBETA 工作檔「姚秦 鳩摩羅什譯」；各卷經首作「後秦龜茲國三藏法師鳩摩羅什奉詔譯」，未寫入正文。",
+  "未收卷首／卷末經名與譯者行，亦未收卷首御製序、道宣《弘傳序》、卷七《御製觀世音普門品經序》、僧叡《後序》及紹興題記。夾注、校勘與大正藏 ◎、[＊] 記號未寫入經文。品題用字依 CBETA（如「從地踊出品」，不作「湧」）。為便於分卷閱讀，於各卷開頭加短題「卷第一」至「卷第七」。",
+  "CBETA 工作檔全經 CJK 72,072 字，與本經閱讀頁用字核對：正文 69,603（含品題 319、偈頌 24,610、真言 413、其餘散文 44,261）＋夾注 231（皆在陀羅尼）＋卷題 112＋譯者行 112＋未收序跋 2,014＝72,072，完全相符。另加卷題「卷第一」至「卷第七」21 字，閱讀頁共 69,624 字。",
+  "真言／陀羅尼依所誦音節收入（陀羅尼品五呪及普賢菩薩勸發品「阿檀地」呪），夾注中的反切（如「途賣反」「羊鳴音」）及句讀標記（一、二、三…）均不入正文（體例同楞嚴咒夾注、六波羅蜜多經與千光眼經陀羅尼）。",
+  "注音依教育部《重編國語辭典修訂本》詞條優先，破音字依語境選讀；「一」「不」一律標本調。問句句尾的「不」及答語「不也」之「不」作「否」，讀 ㄈㄡˇ，朗讀唸「否」。觀世音菩薩普門品之「功德多不？」與「一分奉…」之「分」（ㄈㄣˋ）、「應時得消散」之「應」（ㄧㄥˋ）與既有獨立〈普門品〉讀法一致。CBETA 正文「車𤦲」保留原形，讀 ㄑㄩˊ（獨立〈普門品〉排印作「車渠」，同音）。",
+  "觀世音 ㄍㄨㄢ ㄕˋ ㄧㄣ；南無 ㄋㄚˊ ㄇㄛˊ。罕用字 𤦲、𪙁、𩑔、𧂐、𡎰 保留原形。",
+  "本書七卷，依卷切段（books/fahua.json 清單＋01.json–07.json；完整檔 fahua.full.json），閱讀頁一次載入完整檔並只繪附近幾頁。破音字逐處依句意判讀（判讀紀錄 tools/readings/decisions/fahua.tsv）。既有獨立〈普門品〉書目（pumenpin）不改動。"
+ ],
+ "progressive": true,
+ "chars": 69624,
+ "units": 69624,
+ "chunks": [
+  {
+   "id": "j01",
+   "file": "fahua/01.json",
+   "title": "卷第一",
+   "title_zy": "ㄐㄩㄢˇ ㄉㄧˋ ㄧ",
+   "chars": 9107,
+   "blocks": 52,
+   "blockStart": 0,
+   "unitStart": 0,
+   "unitCount": 9107
+  },
+  {
+   "id": "j02",
+   "file": "fahua/02.json",
+   "title": "卷第二",
+   "title_zy": "ㄐㄩㄢˇ ㄉㄧˋ ㄦˋ",
+   "chars": 9880,
+   "blocks": 46,
+   "blockStart": 52,
+   "unitStart": 9107,
+   "unitCount": 9880
+  },
+  {
+   "id": "j03",
+   "file": "fahua/03.json",
+   "title": "卷第三",
+   "title_zy": "ㄐㄩㄢˇ ㄉㄧˋ ㄙㄢ",
+   "chars": 9418,
+   "blocks": 75,
+   "blockStart": 98,
+   "unitStart": 18987,
+   "unitCount": 9418
+  },
+  {
+   "id": "j04",
+   "file": "fahua/04.json",
+   "title": "卷第四",
+   "title_zy": "ㄐㄩㄢˇ ㄉㄧˋ ㄙˋ",
+   "chars": 11321,
+   "blocks": 116,
+   "blockStart": 173,
+   "unitStart": 28405,
+   "unitCount": 11321
+  },
+  {
+   "id": "j05",
+   "file": "fahua/05.json",
+   "title": "卷第五",
+   "title_zy": "ㄐㄩㄢˇ ㄉㄧˋ ㄨˇ",
+   "chars": 10736,
+   "blocks": 84,
+   "blockStart": 289,
+   "unitStart": 39726,
+   "unitCount": 10736
+  },
+  {
+   "id": "j06",
+   "file": "fahua/06.json",
+   "title": "卷第六",
+   "title_zy": "ㄐㄩㄢˇ ㄉㄧˋ ㄌㄧㄡˋ",
+   "chars": 10327,
+   "blocks": 76,
+   "blockStart": 373,
+   "unitStart": 50462,
+   "unitCount": 10327
+  },
+  {
+   "id": "j07",
+   "file": "fahua/07.json",
+   "title": "卷第七",
+   "title_zy": "ㄐㄩㄢˇ ㄉㄧˋ ㄑㄧ",
+   "chars": 8835,
+   "blocks": 96,
+   "blockStart": 449,
+   "unitStart": 60789,
+   "unitCount": 8835
+  }
+ ]
+}
