@@ -1,0 +1,138 @@
+{
+ "id": "liuboluomi",
+ "title": "大乘理趣六波羅蜜多經",
+ "title_zy": "ㄉㄚˋ ㄔㄥˊ ㄌㄧˇ ㄑㄩˋ ㄌㄧㄡˋ ㄅㄛ ㄌㄨㄛˊ ㄇㄧˋ ㄉㄨㄛ ㄐㄧㄥ",
+ "short": "六波羅蜜多經",
+ "translator": "唐 般若譯",
+ "from": "CBETA 大正藏 T08n0261 大乘理趣六波羅蜜多經（10 卷）",
+ "source": {
+  "cite": "CBETA, T08, no. 261, p. 865a01–917b12",
+  "url": "https://cbetaonline.dila.edu.tw/zh/T08n0261_p0865b23",
+  "api": "https://cbdata.dila.edu.tw/stable/juans?edition=CBETA&work=T0261&juan=1–10",
+  "lines": "T08n0261_p0865b23 – T08n0261_p0917b11（正文；御製序見 p. 865a03–b21，卷題譯者行見各卷卷首卷末）",
+  "fetched": "2026-11-29 (Asia/Taipei)"
+ },
+ "notes": [
+  "經文依 CBETA 大正藏 T08n0261《大乘理趣六波羅蜜多經》（唐 般若譯，10 卷；p. 865b23–917b11，「歸依三寶品第一」／「如是我聞」至「皆大歡喜，信受奉行」）。標點、分段、偈頌行款照 CBETA。品題為大正藏正文所有（含卷九「靜慮波羅蜜多品第九之餘」「般若波羅蜜多品第十之一」等分卷標題）。",
+  "未收卷首御製《大乘理趣六波羅蜜多經序》（p. 865a03–b21，685 字，體例同本站《楞嚴經》不收序文），亦未收各卷卷首經名、譯者行與卷末題。夾注、校勘與大正藏 ◎ 記號未寫入經文。",
+  "CBETA 工作檔全經 CJK 72,711 字，與本經閱讀頁用字核對：正文 70,807（十卷分計見下）＋夾注 859＋卷題 260＋譯者行 100＋御製序 685＝72,711，完全相符。閱讀頁另加「卷第一」至「卷第十」標題（共 30 字）。",
+  "注音依教育部《重編國語辭典修訂本》詞條優先，破音字依語境選讀；「一」「不」一律標本調。問句句尾的「不」及答語「不也」之「不」作「否」，讀 ㄈㄡˇ，朗讀唸「否」。",
+  "般若 ㄅㄛ ㄖㄜˇ；波羅蜜多 ㄅㄛ ㄌㄨㄛˊ ㄇㄧˋ ㄉㄨㄛ；陀羅尼 ㄊㄨㄛˊ ㄌㄨㄛˊ ㄋㄧˊ；王舍城、精舍、房舍之「舍」讀 ㄕㄜˋ；南謨／南莫（namo）ㄋㄚˊ ㄇㄛˊ；莎訶 ㄙㄨㄛ ㄏㄜ；真言字「嚩」讀 ㄨㄚ（va），不取字典 ㄇㄛˊ。",
+  "閱讀頁依十卷分批載入。破音字逐處依句意判讀（判讀紀錄 tools/readings/decisions/liuboluomi.tsv）。"
+ ],
+ "progressive": true,
+ "chars": 70837,
+ "units": 70837,
+ "chunks": [
+  {
+   "id": "j01",
+   "file": "liuboluomi/01.json",
+   "title": "卷第一",
+   "title_zy": "ㄐㄩㄢˇ ㄉㄧˋ ㄧ",
+   "chars": 6260,
+   "blocks": 23,
+   "blockStart": 0,
+   "unitStart": 0,
+   "unitCount": 6260
+  },
+  {
+   "id": "j02",
+   "file": "liuboluomi/02.json",
+   "title": "卷第二",
+   "title_zy": "ㄐㄩㄢˇ ㄉㄧˋ ㄦˋ",
+   "chars": 7332,
+   "blocks": 101,
+   "blockStart": 23,
+   "unitStart": 6260,
+   "unitCount": 7332
+  },
+  {
+   "id": "j03",
+   "file": "liuboluomi/03.json",
+   "title": "卷第三",
+   "title_zy": "ㄐㄩㄢˇ ㄉㄧˋ ㄙㄢ",
+   "chars": 8118,
+   "blocks": 18,
+   "blockStart": 124,
+   "unitStart": 13592,
+   "unitCount": 8118
+  },
+  {
+   "id": "j04",
+   "file": "liuboluomi/04.json",
+   "title": "卷第四",
+   "title_zy": "ㄐㄩㄢˇ ㄉㄧˋ ㄙˋ",
+   "chars": 7178,
+   "blocks": 38,
+   "blockStart": 142,
+   "unitStart": 21710,
+   "unitCount": 7178
+  },
+  {
+   "id": "j05",
+   "file": "liuboluomi/05.json",
+   "title": "卷第五",
+   "title_zy": "ㄐㄩㄢˇ ㄉㄧˋ ㄨˇ",
+   "chars": 5856,
+   "blocks": 30,
+   "blockStart": 180,
+   "unitStart": 28888,
+   "unitCount": 5856
+  },
+  {
+   "id": "j06",
+   "file": "liuboluomi/06.json",
+   "title": "卷第六",
+   "title_zy": "ㄐㄩㄢˇ ㄉㄧˋ ㄌㄧㄡˋ",
+   "chars": 5924,
+   "blocks": 49,
+   "blockStart": 210,
+   "unitStart": 34744,
+   "unitCount": 5924
+  },
+  {
+   "id": "j07",
+   "file": "liuboluomi/07.json",
+   "title": "卷第七",
+   "title_zy": "ㄐㄩㄢˇ ㄉㄧˋ ㄑㄧ",
+   "chars": 5212,
+   "blocks": 23,
+   "blockStart": 259,
+   "unitStart": 40668,
+   "unitCount": 5212
+  },
+  {
+   "id": "j08",
+   "file": "liuboluomi/08.json",
+   "title": "卷第八",
+   "title_zy": "ㄐㄩㄢˇ ㄉㄧˋ ㄅㄚ",
+   "chars": 7575,
+   "blocks": 31,
+   "blockStart": 282,
+   "unitStart": 45880,
+   "unitCount": 7575
+  },
+  {
+   "id": "j09",
+   "file": "liuboluomi/09.json",
+   "title": "卷第九",
+   "title_zy": "ㄐㄩㄢˇ ㄉㄧˋ ㄐㄧㄡˇ",
+   "chars": 8421,
+   "blocks": 36,
+   "blockStart": 313,
+   "unitStart": 53455,
+   "unitCount": 8421
+  },
+  {
+   "id": "j10",
+   "file": "liuboluomi/10.json",
+   "title": "卷第十",
+   "title_zy": "ㄐㄩㄢˇ ㄉㄧˋ ㄕˊ",
+   "chars": 8961,
+   "blocks": 50,
+   "blockStart": 349,
+   "unitStart": 61876,
+   "unitCount": 8961
+  }
+ ]
+}
