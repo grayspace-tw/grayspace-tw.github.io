@@ -235,12 +235,56 @@ function ensurePhrase(ph){
   var k=sheetOfUnit(u); if(k>=0) ensureWindow(k);
 }
 function hook(n){ (window.__readerHooks||[]).forEach(function(f){ try{ f(n,st); }catch(e){ console.error(e); } }); }
-function anchorNow(){ var sh=st.sheets[st.cur]; if(!sh) return null; var cl=sh.querySelectorAll('.col[data-u]'); for(var i=0;i<cl.length;i++){ if(cl[i].dataset.u!=='') return +cl[i].dataset.u; } return null; }
+function headingText(it){ return (it.units||[]).map(function(u){ return (u.cs||[]).map(function(x){return x[0];}).join(''); }).join(''); }
+function isJuanTitle(t){ return /^卷/.test(t||''); }
+function isPinTitle(t){ return /品/.test(t||'') && !isJuanTitle(t); }
+function pageOfUnit(uid){
+  if(uid==null||!st.pages) return null;
+  if(uid===-1) return 1;
+  if(uid===-2){ for(var q=st.pages.length-1;q>=0;q--) if(st.pages[q].endTitle) return q+1; return st.pages.length||null; }
+  for(var p=0;p<st.pages.length;p++){
+    var P=st.pages[p];
+    if(P.cols&&P.cols.some(function(cl){ return ((cl.uid||cl.ui||[]).indexOf(uid)>=0); })) return p+1;
+  }
+  return null;
+}
+function tocEntries(){
+  var out=[];
+  (st.items||[]).forEach(function(it){
+    if(it.t!=='head'||!it.units||!it.units.length) return;
+    var title=headingText(it); if(!title) return;
+    var kind=isJuanTitle(title)?'juan':isPinTitle(title)?'pin':null;
+    if(!kind) return;
+    var u=it.units[0].i;
+    out.push({kind:kind,title:title,u:u,page:pageOfUnit(u)});
+  });
+  return out;
+}
+/* First text unit on a sheet, from in-memory pages (works even if the sheet is still a placeholder). */
+function anchorAt(si){
+  if(si==null) si=st.cur;
+  var per=(st.layout&&st.layout.per)||(st.spread?2:1);
+  if(!st.pages||!st.pages.length) return null;
+  var p0=Math.max(0,si)*per;
+  for(var p=p0;p<p0+per && p<st.pages.length;p++){
+    var P=st.pages[p];
+    for(var c=0;c<(P.cols||[]).length;c++){
+      var uid=P.cols[c].uid||P.cols[c].ui||[];
+      if(uid.length && uid[0]!=null && uid[0]!=='') return {u:+uid[0],o:0};
+    }
+    if(P.title) return {u:-1,o:0};
+    if(P.endTitle) return {u:-2,o:0};
+  }
+  return null;
+}
+function anchorNow(){ var a=anchorAt(st.cur); return a?a.u:null; }
 function relayout(){ paginate(anchorNow()); }
 function later(){ clearTimeout(st.rt); st.rt=setTimeout(relayout,150); }
 /* ---- paging ---- */
 function label(){ var n=st.sheets.length, per=st.spread?2:1, el=$('pn');
   $('pv').disabled=!n||st.cur<=0; $('nx').disabled=!n||st.cur>=n-1;
+  var home=$('home'); if(home) home.disabled=!n||st.cur<=0;
+  syncJumpMenu();
   if(!n){ el.textContent=''; return; }
   var a=st.cur*per+1, b=Math.min(st.pages.length,st.cur*per+per);
   var cur=(a===b?'第'+a+'頁':'第'+a+'・'+b+'頁');
@@ -249,11 +293,24 @@ function label(){ var n=st.sheets.length, per=st.spread?2:1, el=$('pn');
   el.innerHTML='<span class="pcur"></span><span class="ptot is-pending" aria-hidden="true"></span>';
   el.querySelector('.pcur').textContent=numsKnown()?cur:''; }
 window.__readerAPI={st:st,go:function(k,smooth){go(k,smooth);},relayout:function(){relayout();},gotoSection:function(s){return gotoSection(s);},
-  ensureSheet:function(si){ensureSheet(si);},ensurePhrase:function(ph){ensurePhrase(ph);},sheetOfUnit:sheetOfUnit};
+  ensureSheet:function(si){ensureSheet(si);},ensurePhrase:function(ph){ensurePhrase(ph);},sheetOfUnit:sheetOfUnit,
+  goHome:function(){goHome();},tocEntries:tocEntries,pageOfUnit:pageOfUnit,
+  openJump:function(){openJump(true);},closeJump:function(){closeJump();},
+  rememberUnit:function(u,o){rememberUnit(u,o);},posKey:posKey,readPos:readPos,savePos:savePos};
 function go(k,smooth){ var n=st.sheets.length; if(!n) return; k=Math.max(0,Math.min(n-1,k)); st.cur=k; ensureWindow(k); sc.scrollTo({top:st.sheets[k].offsetTop,behavior:smooth?'smooth':'auto'}); label(); laterPos(); }
 function step(d){ go(st.cur+d,true); }
-sc.addEventListener('scroll',function(){ if(st.sf) return; st.sf=requestAnimationFrame(function(){ st.sf=0; var y=sc.scrollTop+sc.clientHeight*.4,k=0; for(var i=0;i<st.sheets.length;i++){ if(st.sheets[i].offsetTop<=y) k=i; else break; } if(k!==st.cur){ st.cur=k; label(); laterPos(); } ensureWindow(k); }); },{passive:true});
+sc.addEventListener('scroll',function(){ closeJump(); if(st.sf) return; st.sf=requestAnimationFrame(function(){ st.sf=0; var y=sc.scrollTop+sc.clientHeight*.4,k=0; for(var i=0;i<st.sheets.length;i++){ if(st.sheets[i].offsetTop<=y) k=i; else break; } if(k!==st.cur){ st.cur=k; label(); laterPos(); } ensureWindow(k); }); },{passive:true});
 $('pv').onclick=function(){step(-1);}; $('nx').onclick=function(){step(1);};
+if($('home')) $('home').onclick=function(){ goHome(); };
+if($('jbtn')) $('jbtn').onclick=function(e){ e.preventDefault(); e.stopPropagation(); openJump(); };
+if($('jmenu')) $('jmenu').onclick=onJumpMenuClick;
+if($('rtoast-from')) $('rtoast-from').onclick=function(){ goHome(); };
+D.addEventListener('click',function(e){ var j=$('jump'); if(j&&!j.contains(e.target)) closeJump(); });
+D.addEventListener('keydown',function(e){ if(e.key==='Escape'||e.key==='Esc') closeJump(); });
+function onJumpReposition(){ var m=$('jmenu'); if(m&&!m.hidden) placeJumpMenu(); }
+window.addEventListener('resize',onJumpReposition);
+if(window.visualViewport) window.visualViewport.addEventListener('resize',onJumpReposition);
+window.addEventListener('orientationchange',onJumpReposition);
 $('fm').onclick=function(){ zoom(-2); }; $('fp').onclick=function(){ zoom(2); };
 function zoom(d){ var a=anchorNow(), b=Math.round(defSize()*bookScale()); st.d=Math.max(16-b,Math.min(60-b,(st.d||0)+d)); try{localStorage.setItem(sizeKey(),st.d);}catch(e){} paginate(a); }
 /* ---- fullscreen: Fullscreen API (+webkit); iPhone Safari has no element fullscreen -> immersive mode (bars hidden) ---- */
@@ -305,9 +362,107 @@ function library(idx){ app.hidden=true; $('libv').hidden=false; D.title='注音�
    now fetches the complete book (books/<id>.full.json, falling back to all chunks in parallel) so pagination
    can run in memory and the total page count is known on first paint. Chunk files stay on the server unused. */
 function posKey(id){ return 'reader.pos.'+id; }
-function readPos(id){ try{ var j=JSON.parse(localStorage.getItem(posKey(id))||'null'); if(j&&(j.u!=null||j.s)) return j; }catch(e){} return null; }
-function savePos(){ var b=st.book; if(!b||!b.id) return; var u=anchorNow(); if(u==null) return; try{ localStorage.setItem(posKey(b.id), JSON.stringify({u:u,t:Date.now()})); }catch(e){} }
+function readPos(id){
+  try{
+    var j=JSON.parse(localStorage.getItem(posKey(id))||'null');
+    if(!j||typeof j!=='object') return null;
+    if(j.u!=null){ var n=+j.u; if(!isFinite(n)) return null; j.u=n; }
+    if(j.o!=null){ var o=+j.o; j.o=(isFinite(o)&&o>=0)?o:0; } else j.o=0;
+    if(j.u==null && !j.s) return null;
+    return j;
+  }catch(e){ return null; }
+}
+function unitKnown(n){
+  if(n===-1||n===-2) return true;
+  if(typeof n!=='number'||!isFinite(n)||n<0) return false;
+  if(!st.items||!st.items.length) return true;
+  for(var i=0;i<st.items.length;i++){ var us=st.items[i].units||[]; for(var j=0;j<us.length;j++) if(us[j].i===n) return true; }
+  return false;
+}
+function savePos(){
+  var b=st.book; if(!b||!b.id) return;
+  var a=anchorAt(st.cur); if(!a||a.u==null) return;
+  try{ localStorage.setItem(posKey(b.id), JSON.stringify({u:a.u,o:a.o||0,t:Date.now()})); }catch(e){}
+}
+function rememberUnit(u,o){
+  var b=st.book; if(!b||!b.id||u==null||!isFinite(+u)) return;
+  try{ localStorage.setItem(posKey(b.id), JSON.stringify({u:+u,o:+o||0,t:Date.now()})); }catch(e){}
+}
 var savePosT=0; function laterPos(){ clearTimeout(savePosT); savePosT=setTimeout(savePos,400); }
+function flushPos(){ clearTimeout(savePosT); savePos(); }
+D.addEventListener('visibilitychange',function(){ if(D.hidden) flushPos(); });
+window.addEventListener('pagehide',flushPos);
+
+function hideResumeToast(){ var el=$('rtoast'); if(!el) return; el.hidden=true; if(st.toastT){ clearTimeout(st.toastT); st.toastT=0; } }
+function showResumeToast(page){
+  var el=$('rtoast'), msg=$('rtoast-msg'); if(!el||!msg) return;
+  msg.textContent='已接續上次閱讀（第'+(page||1)+'頁）';
+  el.hidden=false;
+  if(st.toastT) clearTimeout(st.toastT);
+  st.toastT=setTimeout(hideResumeToast,7000);
+}
+function goHome(){ closeJump(); hideResumeToast(); go(0,false); }
+
+var JUMP_MARGIN=8;
+function clearJumpPos(){
+  var box=$('jmenu'); if(!box) return;
+  box.style.position=''; box.style.left=''; box.style.right=''; box.style.top='';
+  box.style.bottom=''; box.style.transform=''; box.style.maxWidth=''; box.style.maxHeight=''; box.style.width='';
+}
+function closeJump(){ var m=$('jmenu'), b=$('jbtn'); if(m){ m.hidden=true; clearJumpPos(); } if(b) b.setAttribute('aria-expanded','false'); }
+/* Keep the 卷／品 menu fully inside the viewport (≥8px on every side), at 360 / 390 / desktop. */
+function placeJumpMenu(){
+  var box=$('jmenu'), jump=$('jump'); if(!box||box.hidden||!jump) return;
+  var margin=JUMP_MARGIN, vw=window.innerWidth, vh=window.innerHeight;
+  box.style.position='fixed'; box.style.transform='none'; box.style.right='auto'; box.style.bottom='auto';
+  box.style.left='0'; box.style.top='0'; box.style.width='';
+  box.style.maxWidth=(vw-2*margin)+'px';
+  box.style.maxHeight=Math.min(Math.round(vh*0.6),420,vh-2*margin)+'px';
+  var br=box.getBoundingClientRect(), jr=jump.getBoundingClientRect();
+  var w=Math.min(br.width, vw-2*margin), h=Math.min(br.height, vh-2*margin);
+  var left=jr.left;
+  if(left+w>vw-margin) left=vw-margin-w;
+  if(left<margin) left=margin;
+  var top=jr.top-h-8;
+  if(top<margin){
+    var avail=jr.top-margin-8;
+    if(avail>=80){ box.style.maxHeight=Math.max(80,avail)+'px'; br=box.getBoundingClientRect(); h=Math.min(br.height,avail); }
+    top=jr.top-h-8;
+    if(top<margin) top=margin;
+  }
+  if(top+h>vh-margin){ box.style.maxHeight=Math.max(80,vh-margin-top)+'px'; }
+  box.style.left=Math.round(left)+'px';
+  box.style.top=Math.round(top)+'px';
+}
+function syncJumpMenu(){
+  var box=$('jmenu'), btn=$('jbtn'), wrap=$('jump'); if(!box) return;
+  var entries=tocEntries();
+  if(wrap) wrap.classList.toggle('has-toc', entries.length>0);
+  if(!entries.length){ if(btn) btn.hidden=true; box.hidden=true; box.innerHTML=''; return; }
+  if(btn) btn.hidden=false;
+  var wasOpen=!box.hidden;
+  var h='<button type="button" role="menuitem" class="jm-home" data-go="home">回第1頁<span>第1頁</span></button>';
+  entries.forEach(function(e){
+    h+='<button type="button" role="menuitem" class="jm-'+e.kind+'" data-u="'+e.u+'">'+esc(e.title)+'<span>'+(e.page!=null?('第'+e.page+'頁'):'')+'</span></button>';
+  });
+  box.innerHTML=h;
+  if(!wasOpen) box.hidden=true;
+  else placeJumpMenu();
+}
+function openJump(force){
+  var box=$('jmenu'), btn=$('jbtn'); if(!box||!btn||btn.hidden) return;
+  syncJumpMenu();
+  var open=force===true?true:(box.hidden);
+  box.hidden=!open; btn.setAttribute('aria-expanded',open?'true':'false');
+  if(open){ requestAnimationFrame(function(){ placeJumpMenu(); }); } else clearJumpPos();
+}
+function onJumpMenuClick(e){
+  var b=e.target.closest('button'); if(!b) return;
+  if(b.getAttribute('data-go')==='home'){ goHome(); return; }
+  var u=b.getAttribute('data-u'); if(u==null||u==='') return;
+  closeJump(); hideResumeToast();
+  var k=sheetOfUnit(+u); if(k>=0) go(k,false);
+}
 function findChunk(b,s){
   var ch=b&&b.chunks; if(!ch||!ch.length) return -1;
   var k=String(s==null?'':s).trim(); if(!k) return -1;
@@ -317,13 +472,14 @@ function findChunk(b,s){
   return -1;
 }
 function pickStart(b){
-  var q=new URLSearchParams(location.search), s=q.get('juan')||q.get('pin')||q.get('s'), u=q.get('u'), pos=readPos(b.id), ch=b.chunks||[];
-  /* URL parameters beat a leftover saved place, so ?juan=5 / ?pin=13 / ?u= always open that section. */
+  var q=new URLSearchParams(location.search), s=q.get('juan')||q.get('pin')||q.get('s'), u=q.get('u'), page=q.get('page'), pos=readPos(b.id), ch=b.chunks||[];
+  /* URL parameters beat a leftover saved place, so ?juan=5 / ?pin=13 / ?u= / ?page= always open that section. */
   function unitChunk(n){ for(var i=0;i<ch.length;i++){ var c=ch[i]; if(n>=c.unitStart&&n<c.unitStart+c.unitCount) return {i:i,u:n}; } return null; }
-  if(u!=null&&u!==''){ var n=+u; if(!isNaN(n)){ var r=unitChunk(n); if(r) return r; return {u:n}; } }
-  if(s){ var i=findChunk(b,s); if(i>=0) return {i:i,s:s,u:ch[i]&&ch[i].unitStart}; }
-  if(pos&&pos.u!=null){ var n=+pos.u; if(!isNaN(n)){ var r=unitChunk(n); if(r) return r; return {u:n}; } }
-  if(pos&&pos.s){ var i=findChunk(b,pos.s); if(i>=0) return {i:i,s:pos.s,u:ch[i]&&ch[i].unitStart}; }
+  if(u!=null&&u!==''){ var n=+u; if(!isNaN(n)){ var r=unitChunk(n); if(r){ r.fromUrl=true; return r; } return {u:n,fromUrl:true}; } }
+  if(s){ var i=findChunk(b,s); if(i>=0) return {i:i,s:s,u:ch[i]&&ch[i].unitStart,fromUrl:true}; }
+  if(page!=null&&page!==''){ var n=+page; if(!isNaN(n)&&n>=1) return {page:n,fromUrl:true}; }
+  if(pos&&pos.u!=null){ var n=+pos.u; if(!isNaN(n)){ var r=unitChunk(n); if(r){ r.restored=true; r.o=pos.o||0; return r; } return {u:n,o:pos.o||0,restored:true}; } }
+  if(pos&&pos.s){ var i=findChunk(b,pos.s); if(i>=0) return {i:i,s:pos.s,u:ch[i]&&ch[i].unitStart,restored:true}; }
   return {i:0};
 }
 function numsKnown(){ return true; }  /* whole book is paginated in memory before first paint */
@@ -358,15 +514,31 @@ function openBook(b, want){
     D.title=book.title; $('bt').textContent=book.title;
     try{ var v=parseFloat(localStorage.getItem(sizeKey())); if(v>=-30&&v<=30) st.d=v; }catch(x){}
     st.items=buildItems(book,0,true);
-    var anchor=null;
+    var anchor=null, restored=false, pageQ=null;
     if(want){
-      if(want.u!=null&&!isNaN(+want.u)) anchor=+want.u;
-      else if(want.s){ var a=headingAnchor(want.s); if(a!=null) anchor=a; else if(book.chunks&&want.i!=null&&book.chunks[want.i]) anchor=book.chunks[want.i].unitStart; }
+      if(want.page!=null&&want.fromUrl) pageQ=+want.page;
+      else if(want.u!=null&&!isNaN(+want.u)){
+        if(!want.restored||unitKnown(+want.u)){ anchor=+want.u; restored=!!want.restored; }
+      } else if(want.s){ var a=headingAnchor(want.s); if(a!=null) anchor=a; else if(book.chunks&&want.i!=null&&book.chunks[want.i]) anchor=book.chunks[want.i].unitStart; }
     }
     paginate(anchor);
+    if(pageQ!=null && !isNaN(pageQ) && st.pages&&st.pages.length){
+      var pi=Math.max(0,Math.min(st.pages.length-1,pageQ-1));
+      go(Math.floor(pi/((st.layout&&st.layout.per)||1)), false);
+      restored=false;
+    }
+    if(restored && anchor!=null && st.cur>0) showResumeToast(pageOfUnit(anchor)|| (st.cur*((st.layout&&st.layout.per)||1)+1));
+    else hideResumeToast();
+    syncJumpMenu();
     markTiming('first'); markTiming('full');
     hook('book'); hook('layout');
-    if(D.fonts&&D.fonts.ready) D.fonts.ready.then(function(){ if(st.book&&st.book.id===book.id) relayout(); });
+    if(D.fonts&&D.fonts.ready) D.fonts.ready.then(function(){
+      if(st.book&&st.book.id===book.id){
+        relayout();
+        if(restored && st.cur>0){ var pg=pageOfUnit(anchor); if(pg) showResumeToast(pg); }
+        syncJumpMenu();
+      }
+    });
   });
 }
 var id=new URLSearchParams(location.search).get('book');

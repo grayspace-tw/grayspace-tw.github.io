@@ -213,7 +213,7 @@ function mark(i){
   return P.marked[0]||null;
 }
 function sheetOf(el){ var sh=el&&el.closest('.sheet'); return sh?st.sheets.indexOf(sh):-1; }
-function follow(i){ if(api&&api.ensurePhrase) api.ensurePhrase(P.phr[i]); var e=mark(i), k=sheetOf(e); if(k>=0&&k!==st.cur){ log('turn',i,k); api.go(k,true); } }
+function follow(i){ if(api&&api.ensurePhrase) api.ensurePhrase(P.phr[i]); var e=mark(i), k=sheetOf(e); if(k>=0&&k!==st.cur){ log('turn',i,k); api.go(k,true); } if(api&&api.rememberUnit){ var ph=P.phr[i]; if(ph&&ph.title) api.rememberUnit(ph.end?-2:-1,0); else { var u=ph&&ph.units&&ph.units[0]&&ph.units[0].i; if(u!=null) api.rememberUnit(u,0); } } }
 function firstOnSheet(k){
   if(api&&api.ensureSheet) api.ensureSheet(k);
   var sh=st.sheets[k]; if(!sh) return 0;
