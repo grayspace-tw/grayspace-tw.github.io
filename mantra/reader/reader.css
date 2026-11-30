@@ -120,4 +120,31 @@ body{font-family:var(--kai)}
   #libv .tfs{padding:6px 7px}#libv .tfs .lt{display:none}
 }
 @media (max-width:340px){#bar .appsw a{padding:6px 5px}#bar a,#bar button{padding:6px 6px}}
-@media print{#bar,#nav,#fx,#tmsg{display:none}}
+/* 首頁 + 卷／品跳轉（River 2026-11-30）：貼在頁碼旁，不改版面 */
+#jump{position:relative;display:inline-flex;align-items:stretch;flex:none;border:1px solid var(--ui);border-radius:999px;overflow:visible}
+#jump #home,#jump #jbtn{border:0;border-radius:999px;background:transparent;min-width:0;padding:7px 12px}
+#jump #jbtn{padding:7px 8px 7px 4px;margin-left:-4px;border-radius:0 999px 999px 0}
+#jump #home{border-radius:999px}
+#jump.has-toc #home{border-radius:999px 0 0 999px;padding-right:8px}
+#jump #home:disabled{opacity:.4;cursor:default}
+#jmenu{position:absolute;bottom:calc(100% + 8px);left:0;z-index:13;min-width:12em;max-width:min(28em,calc(100vw - 16px));max-height:min(60vh,420px);overflow:auto;
+  background:#fffdf8;border:1px solid var(--rule);border-radius:12px;box-shadow:0 8px 28px rgba(40,30,16,.16);padding:6px;overscroll-behavior:contain;box-sizing:border-box}
+#jmenu[hidden]{display:none}
+#jmenu button{display:flex;align-items:baseline;justify-content:space-between;gap:12px;width:100%;text-align:left;
+  font:15px/1.35 system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;color:var(--ink);background:transparent;
+  border:0;border-radius:8px;padding:8px 10px;cursor:pointer;white-space:normal}
+#jmenu button span{flex:none;color:#7a6a58;font-size:13px;font-family:var(--kai)}
+#jmenu button:hover,#jmenu button:focus{background:#f3e9da;outline:none}
+#jmenu .jm-home{color:var(--ui);font-weight:600}
+#jmenu .jm-juan{font-weight:600}
+#rtoast{position:fixed;z-index:12;left:50%;bottom:calc(58px + env(safe-area-inset-bottom));transform:translateX(-50%);
+  display:flex;align-items:center;gap:10px;max-width:min(94vw,440px);
+  padding:8px 8px 8px 14px;border-radius:999px;background:rgba(251,248,241,.96);
+  border:1px solid var(--rule);color:var(--ink);font:14px/1.35 system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;
+  box-shadow:0 4px 16px rgba(40,30,16,.12)}
+#rtoast[hidden]{display:none}
+#rtoast button{font:inherit;color:var(--ui);background:#fffdf8;border:1px solid var(--ui);border-radius:999px;padding:5px 12px;cursor:pointer;white-space:nowrap}
+@media (max-width:600px){
+  #jump #home{padding:7px 10px}
+}
+@media print{#bar,#nav,#fx,#tmsg,#rtoast,#jmenu{display:none}}

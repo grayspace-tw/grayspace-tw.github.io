@@ -1,0 +1,49 @@
+{
+ "id": "wenshu-bore",
+ "title": "文殊師利所說摩訶般若波羅蜜經",
+ "title_zy": "ㄨㄣˊ ㄕㄨ ㄕ ㄌㄧˋ ㄙㄨㄛˇ ㄕㄨㄛ ㄇㄛˊ ㄏㄜ ㄅㄛ ㄖㄜˇ ㄅㄛ ㄌㄨㄛˊ ㄇㄧˋ ㄐㄧㄥ",
+ "short": "文殊般若經",
+ "translator": "梁 曼陀羅仙譯",
+ "from": "CBETA 大正藏 T08n0232 文殊師利所說摩訶般若波羅蜜經（2 卷：卷上、卷下）",
+ "source": {
+  "cite": "CBETA, T08, no. 232, p. 726a25–732c09",
+  "url": "https://cbetaonline.dila.edu.tw/zh/T08n0232_p0726a29",
+  "api": "https://cbdata.dila.edu.tw/stable/juans?edition=CBETA&work=T0232&juan=1",
+  "lines": "T08n0232_p0726a29 – T08n0232_p0732c08（正文；卷題譯者行見各卷卷首及卷末）",
+  "fetched": "2026-11-29 (Asia/Taipei)"
+ },
+ "notes": [
+  "經文依 CBETA 大正藏 T08n0232《文殊師利所說摩訶般若波羅蜜經》（梁 曼陀羅仙譯，卷上、卷下；p. 726a29–732c08，「如是我聞」至「聞說般若波羅蜜，歡喜奉行」）。標點、分段照 CBETA。譯者題署依 CBETA 工作檔「梁 曼陀羅仙譯」；各卷經首作「梁扶南國三藏曼陀羅仙譯」，未寫入正文。本經無品題、無偈頌段落、無陀羅尼。",
+  "未收卷首／卷末經名與譯者行。夾注、校勘與大正藏 ◎、[＊] 記號未寫入經文。為便於分卷閱讀，於各卷開頭加短題「卷上」「卷下」。",
+  "CBETA 工作檔全經 CJK 9,369 字，與本經閱讀頁用字核對：正文 9,283＋卷題 64（卷首、卷末經名各二）＋譯者行 22＝9,369，完全相符。另加短題「卷上」「卷下」4 字，閱讀頁共 9,287 字。",
+  "注音依教育部《重編國語辭典修訂本》詞條優先，破音字依語境選讀；「一」「不」一律標本調。問句句尾的「不」及答語「不也」之「不」作「否」，讀 ㄈㄡˇ，朗讀唸「否」。優婆塞之「塞」讀 ㄙㄞ，與妙法蓮華經及獨立〈普門品〉一致（詞庫舊作 ㄙㄜˋ，本經不從）。那由他 ㄋㄨㄛˊ；舍利弗、舍衛 ㄕㄜˋ；般若 ㄅㄛ ㄖㄜˇ。",
+  "本書二卷，依卷切段（books/wenshu-bore.json 清單＋01.json–02.json；完整檔 wenshu-bore.full.json），閱讀頁一次載入完整檔並只繪附近幾頁。破音字逐處依句意判讀（判讀紀錄 tools/readings/decisions/wenshu-bore.tsv）。"
+ ],
+ "progressive": true,
+ "chars": 9287,
+ "units": 9287,
+ "chunks": [
+  {
+   "id": "j01",
+   "file": "wenshu-bore/01.json",
+   "title": "卷上",
+   "title_zy": "ㄐㄩㄢˇ ㄕㄤˋ",
+   "chars": 4491,
+   "blocks": 71,
+   "blockStart": 0,
+   "unitStart": 0,
+   "unitCount": 4491
+  },
+  {
+   "id": "j02",
+   "file": "wenshu-bore/02.json",
+   "title": "卷下",
+   "title_zy": "ㄐㄩㄢˇ ㄒㄧㄚˋ",
+   "chars": 4796,
+   "blocks": 42,
+   "blockStart": 71,
+   "unitStart": 4491,
+   "unitCount": 4796
+  }
+ ]
+}

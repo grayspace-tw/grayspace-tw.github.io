@@ -20,10 +20,11 @@
     <button id="fs" type="button" class="fsb" title="全螢幕（Esc 離開）" aria-label="全螢幕">⛶<span class="lt2"> 全螢幕</span></button>
   </div>
   <div id="sc" tabindex="-1" aria-live="off"></div>
-  <div id="nav"><button id="pv" type="button">‹ 上一頁</button><span id="pn" aria-live="polite"></span><button id="nx" type="button">下一頁 ›</button></div>
+  <div id="nav"><button id="pv" type="button">‹ 上一頁</button><span id="jump" class="jump"><button id="home" type="button" aria-label="回第1頁">首頁</button><button id="jbtn" type="button" hidden aria-label="跳到卷或品" aria-haspopup="true" aria-expanded="false" aria-controls="jmenu">▾</button><div id="jmenu" hidden role="menu" aria-label="卷與品"></div></span><span id="pn" aria-live="polite"></span><button id="nx" type="button">下一頁 ›</button></div>
   <button id="fx" type="button" hidden title="離開全螢幕（Esc）">✕ 離開全螢幕</button>
   <div id="tpl" hidden></div>
   <div id="tmsg" role="status" hidden></div>
+  <div id="rtoast" role="status" hidden><span id="rtoast-msg"></span><button type="button" id="rtoast-from">從頭開始</button></div>
 </div>
 <div id="libv" hidden><button id="tfsLib" class="tfs" type="button" title="全螢幕（Tesla 車機）" aria-label="全螢幕">⛶<span class="lt"> 全螢幕</span></button><div class="swrow"><nav class="appsw" aria-label="切換：咒語練習／經文閱讀"><a href="../">咒語練習</a><a href="./" aria-current="page">經文閱讀</a></nav></div><ul id="libl"></ul><p class="lnote">點經名開始閱讀。直書、一頁一個畫面；寬螢幕左右兩頁並排。</p></div>
 <script src="reader.js"></script>
