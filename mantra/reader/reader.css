@@ -142,6 +142,7 @@ body{font-family:var(--kai)}
 #jmenu button:hover,#jmenu button:focus{background:#f3e9da;outline:none}
 #jmenu .jm-home{color:var(--ui);font-weight:600}
 #jmenu .jm-juan{font-weight:600}
+#jmenu .jm-sub{padding-left:22px;font-weight:400}
 #rtoast{position:fixed;z-index:12;left:50%;bottom:calc(58px + env(safe-area-inset-bottom));transform:translateX(-50%);
   display:flex;align-items:center;gap:10px;max-width:min(94vw,440px);
   padding:8px 8px 8px 14px;border-radius:999px;background:rgba(251,248,241,.96);

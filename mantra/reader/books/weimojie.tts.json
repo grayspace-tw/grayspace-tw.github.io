@@ -18,18 +18,18 @@
    "kind": "homophone2"
   },
   {
-   "from": "為",
-   "to": "維",
-   "zy": "ㄨㄟˊ",
-   "count": 356,
-   "kind": "homophone2"
-  },
-  {
    "from": "生",
    "to": "聲",
    "zy": "ㄕㄥ",
    "count": 343,
    "kind": "homophone1"
+  },
+  {
+   "from": "為",
+   "to": "維",
+   "zy": "ㄨㄟˊ",
+   "count": 316,
+   "kind": "homophone2"
   },
   {
    "from": "於",
@@ -233,6 +233,13 @@
    "zy": "ㄊㄨㄛ",
    "count": 64,
    "kind": "homophone1"
+  },
+  {
+   "from": "為",
+   "to": "位",
+   "zy": "ㄨㄟˋ",
+   "count": 62,
+   "kind": "homophone2"
   },
   {
    "from": "盡",
@@ -632,13 +639,6 @@
    "zy": "ㄅㄧˇ",
    "count": 22,
    "kind": "homophone1"
-  },
-  {
-   "from": "為",
-   "to": "位",
-   "zy": "ㄨㄟˋ",
-   "count": 22,
-   "kind": "homophone2"
   },
   {
    "from": "禪",
