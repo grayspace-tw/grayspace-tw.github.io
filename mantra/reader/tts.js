@@ -10,10 +10,11 @@
    Tap/click a character: start (idle) or jump (playing/paused) to the phrase that contains it.
    經名: read first (phrase 0, from book.title + book.title_zy, highlighted on the title column) and again after the last sentence (closing 經名, same 注音); the 譯者 line is not read.
    Playback controls live in the top toolbar (the old bottom floating bar is gone, River 2026-11-21).
-   Voice: a Taiwan Mandarin voice is chosen automatically (lang zh-TW / zh_TW / zh-Hant-TW / cmn-TW / cmn-Hant-TW, or a
-   known Taiwan voice name); the list is re-read when the browser loads it late (voiceschanged).
-   Beside the speed button: 女／男 and 臺／陸／港 (only options whose voices exist on this device). A change restarts
-   the current sentence; choices are remembered (localStorage reader.ttsGender, reader.ttsRegion, reader.ttsVoice).
+   Voice: a Taiwan Mandarin voice is chosen automatically for 「預設」 (lang zh-TW / zh_TW / zh-Hant-TW / cmn-TW / cmn-Hant-TW, or a
+   known Taiwan voice name). Beside the speed button, 「聲音」 lists zh voices (zh-TW, then zh-HK, zh-CN, other zh) plus 「預設」.
+   A chosen voiceURI is remembered (localStorage reader.ttsVoice); if it is missing on load, fall back to 「預設」 silently.
+   The list is re-read on voiceschanged and a short poll (Chrome / iOS Safari often load voices late). Changing the voice
+   mid-read restarts the current phrase (same as a rate change).
    Quotes/brackets never start a phrase on their own, and are never sent to the voice (River 2026-11-23).
    Rates: 1×／1.25×／1.5×／1.75× (River 2026-12-01). Phrasing is the same at every speed: one utterance per 1×-style phrase (flush at ，。、；：！？ or a verse/space break; quotes do not start a phrase). The 2026-11-23 clause-merge / short-sentence fold is not used (River prefers sentence boundaries over fewer pauses).
    Cap is 48 characters at every speed. When a cap would cut mid-word, the phrase is split after the last ，。、；：！？ (River 2026-12-01, 楞嚴經「嚴淨毘尼」).
@@ -162,66 +163,189 @@ function isTW(v){ var l=norm(v.lang);
 function isHK(v){ var l=norm(v.lang), n=v.name||''; return /^(zh|cmn|yue)(-hant)?-(hk|mo)\b/.test(l)||/hk|yue/.test(l)||/香港|粵語|粤語|cantonese/i.test(n); }
 function isCN(v){ if(isTW(v)||isHK(v)) return false; var l=norm(v.lang); return /^(zh|cmn)/.test(l)||/普通[话話]|mainland|中國大陸|中国大陆|xiaoxiao|曉曉|晓晓|ting-?ting|婷婷|yunxi/i.test(v.name||''); }
 function isZh(v){ return isTW(v)||isCN(v)||isHK(v); }
-function voices(){ try{ return (SS&&SS.getVoices())||[]; }catch(e){ return []; } }
-function vid(v){ return v.voiceURI||v.name; }
+function langIsZh(v){ return /^zh([-_]|$)/i.test(norm(v.lang)); }
+var _mockVoices=null;
+function voices(){ if(_mockVoices) return _mockVoices.slice(); try{ return (SS&&SS.getVoices())||[]; }catch(e){ return []; } }
+function setVoices(list){ _mockVoices=list?list.slice():null; voicesReady=true; onVoices(); }
+function vid(v){ return (v&&(v.voiceURI||v.name))||''; }
 function twRank(v){ var n=v.name, pref=[/google/i,/natural|online/i,/premium|enhanced|增強|高音質/i,/美佳|mei-?jia/i,/hsiao|曉|yunjhe|雲哲|hanhan|涵涵|yating|雅婷|zhiwei|志瑋/i];
   for(var k=0;k<pref.length;k++) if(pref[k].test(n)) return k; return pref.length; }
+/* Heuristic used only by 「預設」 auto-pick (女／男 filter). Picker labels use the explicit map below and do not guess. */
 function voiceGender(v){ var n=v.name||'';
   if(/男|male|\bman\b|yun-?jhe|雲哲|zhiwei|志瑋|yunxi|雲希|yunyang|雲揚|kang-?kang|yunjian|雲健/i.test(n)) return 'M';
   if(/女|female|woman|girl|美佳|mei-?jia|hsiao-?chen|曉臻|hsiao-?yu|曉雨|yating|雅婷|hanhan|涵涵|ting-?ting|婷婷|xiao-?xiao|曉曉|晓晓|huihui|慧慧|google\s*(國語|普通话|普通話|粤語|粵語)/i.test(n)) return 'F';
   return ''; }
+/* Built-in name map for 男／女 hints on the picker. Only these (and close official spellings). Unknown names get no hint. */
+var GENDER_MAP=[
+  {re:/han-?han|涵涵/i, g:'F'},
+  {re:/hsiao-?chen|曉臻|晓臻/i, g:'F'},
+  {re:/ya-?ting|yating|雅婷/i, g:'F'},
+  {re:/zhi-?wei|zhiwei|志瑋|志玮/i, g:'M'},
+  {re:/yun-?jhe|yunjhe|雲哲|云哲/i, g:'M'},
+  {re:/mei-?jia|meijia|美佳/i, g:'F'},
+  {re:/sin-?ji|sinji/i, g:'F'},
+  {re:/ting-?ting|tingting|婷婷/i, g:'F'},
+  {re:/li-?mu|limu|李牧/i, g:'M'},
+  {re:/(^|[^a-z\u00c0-\u024f])han([^a-z\u00c0-\u024f]|$)/i, g:'M'},
+  {re:/國語\s*[（(]\s*(臺灣|台灣)/i, g:'F'}
+];
+function mapGender(v){ var n=v&&v.name||''; for(var i=0;i<GENDER_MAP.length;i++) if(GENDER_MAP[i].re.test(n)) return GENDER_MAP[i].g; return ''; }
 function voiceRegion(v){ return isTW(v)?'TW':isHK(v)?'HK':isCN(v)?'CN':''; }
+function regionLabel(v){
+  var l=norm(v&&v.lang);
+  if(/-(tw)\b/.test(l)||isTW(v)) return '台灣';
+  if(/-(hk|mo)\b/.test(l)||isHK(v)) return '香港';
+  if(/-(cn|hans|sg)\b/.test(l)||isCN(v)) return '中國';
+  return '';
+}
 function byRegion(reg){ return voices().filter(function(v){ return voiceRegion(v)===reg; }).sort(function(a,b){ return twRank(a)-twRank(b); }); }
 function regionsAvail(){ return ['TW','CN','HK'].filter(function(r){ return byRegion(r).length; }); }
 function gendersAvail(reg){ var vs=byRegion(reg||P.region), g={};
   vs.forEach(function(v){ var x=voiceGender(v); if(x) g[x]=true; });
   return ['F','M'].filter(function(x){ return g[x]; }); }
-function sorted(){ var vs=voices(), tw=vs.filter(isTW), zh=vs.filter(function(v){ return !isTW(v)&&(isCN(v)||isHK(v)); });
-  tw.sort(function(a,b){ return twRank(a)-twRank(b); }); return {tw:tw,zh:zh,all:vs}; }
+function zhVoices(){
+  var vs=voices().filter(langIsZh);
+  vs.sort(function(a,b){
+    var ra=voiceRegion(a), rb=voiceRegion(b);
+    var oa={TW:0,HK:1,CN:2}[ra]; if(oa==null) oa=3;
+    var ob={TW:0,HK:1,CN:2}[rb]; if(ob==null) ob=3;
+    if(oa!==ob) return oa-ob;
+    var ta=twRank(a), tb=twRank(b); if(ta!==tb) return ta-tb;
+    return String(a.name||'').localeCompare(String(b.name||''),'zh');
+  });
+  return vs;
+}
 function saved(){ try{ return localStorage.getItem(VKEY)||''; }catch(e){ return ''; } }
+var pickedURI=saved()||'';   // empty = 「預設」
+var voicesReady=false;       // Chrome / iOS often deliver a partial or empty list first
 function pickVoice(){
-  var rs=regionsAvail(); if(!rs.length){ var all=sorted(); return all.tw[0]||all.zh[0]||undefined; }
+  var list=zhVoices(), all=voices();
+  if(pickedURI){
+    var hit=list.filter(function(v){ return vid(v)===pickedURI||v.name===pickedURI; })[0]
+      || all.filter(function(v){ return vid(v)===pickedURI||v.name===pickedURI; })[0];
+    if(hit) return hit;
+    /* Empty or still-arriving list: keep the saved URI and use a temporary auto voice.
+       Only after the list is ready and the URI is still missing, fall back to 「預設」 silently. */
+    if(all.length && voicesReady){ pickedURI=''; try{ localStorage.removeItem(VKEY); }catch(e){} }
+  }
+  var rs=regionsAvail(); if(!rs.length){ return list[0]||all.filter(isZh)[0]||undefined; }
   if(rs.indexOf(P.region)<0) P.region=rs[0];
   var vs=byRegion(P.region), gs=gendersAvail(P.region);
   if(gs.length && gs.indexOf(P.gender)<0) P.gender=gs[0];
   var prefer=vs.filter(function(v){ var g=voiceGender(v); return !g||g===P.gender; });
   var pool=prefer.length?prefer:vs;
-  var id=saved();
-  if(id){ var m=pool.filter(function(v){ return vid(v)===id||v.name===id; })[0]; if(m) return m; }
-  return pool[0]||vs[0]||null;
+  return pool[0]||vs[0]||list[0]||null;
 }
 function speakLang(v){ return v?(isTW(v)?'zh-TW':isHK(v)?'zh-HK':isCN(v)?'zh-CN':String(v.lang).replace(/_/g,'-')):'zh-TW'; }
-function shortName(v){ return String(v.name).replace(/^Microsoft\s+/,'').replace(/\s*Online\s*\(Natural\)/i,'').replace(/\s*-\s*Chinese.*$/i,'').replace(/\u00a0/g,' '); }
+function shortName(v){ return String(v.name||'').replace(/^Microsoft\s+/,'').replace(/\s*Online\s*\(Natural\)/i,'').replace(/\s*-\s*Chinese.*$/i,'').replace(/\u00a0/g,' ').trim(); }
+function voiceLabel(v){
+  var parts=[shortName(v)], r=regionLabel(v), g=mapGender(v);
+  if(r) parts.push(r);
+  if(g) parts.push(g==='M'?'男':'女');
+  return parts.join(' ');
+}
 var LANG_LAB={TW:'臺',CN:'陸',HK:'港'}, LANG_ARIA={TW:'臺灣國語',CN:'大陸普通話',HK:'香港粵語'};
 var GEN_LAB={F:'女',M:'男'}, GEN_ARIA={F:'女聲',M:'男聲'};
 function applyVoice(restart){
   var v=pickVoice(); P.voice=v||null;
-  try{ if(v) localStorage.setItem(VKEY,vid(v)); }catch(e){}
   voiceMenu();
   if(restart&&P.state==='playing'&&v){ log('voice',P.idx,v.name); start(P.idx); }
 }
+function setVoice(uri){
+  if(!uri){ pickedURI=''; try{ localStorage.removeItem(VKEY); }catch(e){} }
+  else { pickedURI=String(uri); try{ localStorage.setItem(VKEY,pickedURI); }catch(e){} }
+  var v=pickVoice(); P.voice=v||null;
+  log('voice',P.idx,v?v.name:'default');
+  voiceMenu(); ui();
+  if(P.state==='playing'){ var i=P.idx; setTimeout(function(){ if(P.state==='playing'&&P.idx===i) start(i); },0); }
+}
+function closeVoiceMenu(){
+  var m=$('tpvmenu'), b=$('tpvbtn');
+  if(m){ m.hidden=true; m.style.position=''; m.style.left=''; m.style.top=''; m.style.right=''; m.style.bottom=''; m.style.maxWidth=''; m.style.maxHeight=''; m.style.width=''; }
+  if(b) b.setAttribute('aria-expanded','false');
+}
+function placeVoiceMenu(){
+  var box=$('tpvmenu'), btn=$('tpvbtn'); if(!box||box.hidden||!btn) return;
+  var margin=8, vw=window.innerWidth, vh=window.innerHeight;
+  box.style.position='fixed'; box.style.right='auto'; box.style.bottom='auto';
+  box.style.left='0'; box.style.top='0'; box.style.width='';
+  box.style.maxWidth=(vw-2*margin)+'px';
+  box.style.maxHeight=Math.min(Math.round(vh*0.6),420,vh-2*margin)+'px';
+  var br=box.getBoundingClientRect(), jr=btn.getBoundingClientRect();
+  var w=Math.min(br.width, vw-2*margin), h=Math.min(br.height, vh-2*margin);
+  var left=jr.left;
+  if(left+w>vw-margin) left=vw-margin-w;
+  if(left<margin) left=margin;
+  var top=jr.bottom+8;
+  if(top+h>vh-margin){
+    var above=jr.top-margin-8;
+    if(above>=h || above>vh-margin-top){ top=jr.top-h-8; if(top<margin){ box.style.maxHeight=Math.max(80,jr.top-margin-8)+'px'; br=box.getBoundingClientRect(); h=Math.min(br.height,jr.top-margin-8); top=jr.top-h-8; if(top<margin) top=margin; } }
+    else { box.style.maxHeight=Math.max(80,vh-margin-top)+'px'; }
+  }
+  box.style.left=Math.round(left)+'px';
+  box.style.top=Math.round(top)+'px';
+}
+function fillVoiceMenu(){
+  var box=$('tpvmenu'); if(!box) return;
+  var zh=zhVoices(), h='<button type="button" role="option" data-uri="" aria-selected="'+(pickedURI?'false':'true')+'">預設</button>';
+  zh.forEach(function(v){
+    var id=vid(v), sel=pickedURI&&(pickedURI===id||pickedURI===v.name);
+    h+='<button type="button" role="option" data-uri="'+String(id).replace(/&/g,'&amp;').replace(/"/g,'&quot;')+'" aria-selected="'+(sel?'true':'false')+'">'+escVoice(voiceLabel(v))+'</button>';
+  });
+  box.innerHTML=h;
+}
+function escVoice(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;'); }
+function openVoiceMenu(force){
+  var box=$('tpvmenu'), btn=$('tpvbtn'); if(!box||!btn) return;
+  try{ if(SS&&SS.getVoices) SS.getVoices(); }catch(e){}   // iOS often fills the list only after a gesture
+  fillVoiceMenu();
+  var open=force===true?true:box.hidden;
+  box.hidden=!open; btn.setAttribute('aria-expanded',open?'true':'false');
+  if(open){ requestAnimationFrame(function(){ placeVoiceMenu(); }); }
+  else closeVoiceMenu();
+}
+function onVoiceMenuClick(e){
+  var b=e.target.closest('button'); if(!b) return;
+  var uri=b.getAttribute('data-uri');
+  closeVoiceMenu();
+  setVoice(uri||'');
+}
 function voiceMenu(){
-  var pg=$('tpgen'), pl=$('tplang'), rs=regionsAvail(), gs=gendersAvail(P.region);
-  if(pl){ pl.hidden=rs.length<1; if(rs.indexOf(P.region)<0&&rs[0]) P.region=rs[0];
-    pl.textContent=LANG_LAB[P.region]||'臺'; pl.title='地區：'+(LANG_ARIA[P.region]||''); pl.setAttribute('aria-label','朗讀地區：'+(LANG_ARIA[P.region]||''));
-    pl.disabled=rs.length<2; }
-  if(pg){ pg.hidden=gs.length<1; if(gs.indexOf(P.gender)<0&&gs[0]) P.gender=gs[0];
-    pg.textContent=GEN_LAB[P.gender]||'女'; pg.title='性別：'+(GEN_ARIA[P.gender]||''); pg.setAttribute('aria-label','朗讀性別：'+(GEN_ARIA[P.gender]||''));
-    pg.disabled=gs.length<2; }
-  if(pv) pv.hidden=true;   // compact 女／男＋臺／陸／港 replace the long name list (still in the DOM, unused)
+  var pg=$('tpgen'), pl=$('tplang');
+  if(pl) pl.hidden=true;
+  if(pg) pg.hidden=true;
+  var btn=$('tpvbtn'), box=$('tpvmenu');
+  if(btn){ btn.hidden=false; btn.setAttribute('aria-label', pickedURI&&P.voice?('朗讀聲音：'+voiceLabel(P.voice)):'朗讀聲音：預設'); }
+  if(box&&!box.hidden){ fillVoiceMenu(); placeVoiceMenu(); }
+  else if(box) fillVoiceMenu();
 }
 function onVoices(){
-  if(P.state==='idle'){ P.voice=null; ui(); return; }
-  var v=pickVoice();
-  if(v&&v!==P.voice){ P.voice=v; log('voice',P.idx,v.name); if(P.state==='playing') start(P.idx); }
+  var prev=P.voice&&vid(P.voice), v=pickVoice(), now=v&&vid(v);
+  if(prev===now){ voiceMenu(); return; }
+  P.voice=v||null;
+  if(P.state==='playing'&&v){ log('voice',P.idx,v.name); start(P.idx); }
   ui();
 }
-function setRegion(){ var rs=regionsAvail(); if(rs.length<2) return; P.region=rs[(Math.max(0,rs.indexOf(P.region))+1)%rs.length];
+function setRegion(){ if(pickedURI) return; var rs=regionsAvail(); if(rs.length<2) return; P.region=rs[(Math.max(0,rs.indexOf(P.region))+1)%rs.length];
   try{ localStorage.setItem(RKEY,P.region); }catch(e){} log('region',P.idx,P.region); applyVoice(true); ui(); }
-function setGender(){ var gs=gendersAvail(P.region); if(gs.length<2) return; P.gender=gs[(Math.max(0,gs.indexOf(P.gender))+1)%gs.length];
+function setGender(){ if(pickedURI) return; var gs=gendersAvail(P.region); if(gs.length<2) return; P.gender=gs[(Math.max(0,gs.indexOf(P.gender))+1)%gs.length];
   try{ localStorage.setItem(GKEY,P.gender); }catch(e){} log('gender',P.idx,P.gender); applyVoice(true); ui(); }
-
-/* ---- highlight + page follow ---- */
+function hookVoices(){
+  if(!SS) return;
+  var n=0;
+  function tick(){
+    try{ SS.getVoices(); }catch(e){}
+    n++;
+    if(n>=8 && !_mockVoices) voicesReady=true;
+    onVoices();
+    if(n<8) setTimeout(tick, n<4?120:400);   // iOS Safari may never fire voiceschanged
+  }
+  try{
+    var onCh=function(){ if(!_mockVoices && voices().length){ setTimeout(function(){ if(!_mockVoices){ voicesReady=true; onVoices(); } }, 400); } else onVoices(); };
+    if(SS.addEventListener) SS.addEventListener('voiceschanged',onCh); else SS.onvoiceschanged=onCh;
+  }catch(e){}
+  tick();
+}
 function unmark(){ P.marked.forEach(function(e){ e.classList.remove('tts-on'); }); P.marked=[]; }
 function mark(i){
   unmark(); var ph=P.phr[i]; if(!ph) return null;
@@ -252,7 +376,8 @@ function speak(i,sync){
   follow(i);
   var txt=spoken(P.phr[i]);
   if(!/[^\s，。、；：！？]/.test(txt)){ setTimeout(function(){ if(g===P.gen&&P.state==='playing') speak(i+1); },0); return; }
-  var u=new UT(txt); u.lang=speakLang(P.voice); if(P.voice) u.voice=P.voice; u.rate=P.rate;
+  var u=new UT(txt); u.lang=speakLang(P.voice); u.rate=P.rate;
+  try{ if(P.voice) u.voice=P.voice; }catch(e){}   // mock / non-SpeechSynthesisVoice objects must not throw
   u.onstart=function(){ if(g===P.gen) log('start',i); };
   u.onend=function(){ if(g!==P.gen){ log('stale-end',i); return; } log('end',i); clearTimeout(P.wd); P.errs=0; if(P.state==='playing') speak(i+1); };
   u.onerror=function(e){ if(g!==P.gen) return; var er=e&&e.error; log('error',i,er);
@@ -261,7 +386,8 @@ function speak(i,sync){
     if(++P.errs>3){ stop(); msg('朗讀發生錯誤（'+er+'），已停止。'); return; }
     speak(i+1); };
   P.cur=u;   // keep a reference (Chrome may otherwise drop the events)
-  function go(){ if(g!==P.gen||P.state!=='playing') return; log('speak',i,txt); SS.speak(u);
+  function go(){ if(g!==P.gen||P.state!=='playing') return; log('speak',i,txt);
+    try{ SS.speak(u); }catch(e){ log('error',i,String(e&&e.message||e)); return; }
     var lim=8000+Array.from(txt).length*700/P.rate;   // no onend in time (engine stuck): skip to the next phrase
     P.wd=setTimeout(function(){ if(g!==P.gen||P.state!=='playing') return; log('watchdog',i); P.gen++; cancelNow(); setTimeout(function(){ if(P.state==='playing') speak(i+1); },150); },lim); }
   if(sync) go(); else setTimeout(go,0);
@@ -275,6 +401,7 @@ function play(at){
   if(!SS||!UT){ msg('這個瀏覽器不支援朗讀（speechSynthesis）。'); return; }
   if(!st.book||!st.sheets.length) return;
   if(P.state==='playing'&&at==null) return;
+  try{ if(SS.getVoices) SS.getVoices(); }catch(e){}
   var v=(P.state!=='idle'&&P.voice)?P.voice:pickVoice();
   if(v===null){ msg('這台裝置沒有中文語音，無法朗讀。可在系統設定加入「中文（臺灣）」語音後再試。',9000); return; }
   P.voice=v||null;
@@ -324,7 +451,15 @@ if(pp) pp.onclick=tp.onclick; if(ps) ps.onclick=stop; if(pr) pr.onclick=setRate;
 D.addEventListener('visibilitychange',function(){ if(D.hidden&&P.state==='playing'){ log('hidden',P.idx); pause(); } });
 window.addEventListener('pagehide',function(){ stop(); });
 D.addEventListener('click',function(e){ var a=e.target.closest&&e.target.closest('a[href]'); if(a&&P.state!=='idle'){ log('nav',P.idx,a.getAttribute('href')); stop(); } },true);
-if(SS){ try{ SS.getVoices(); if(SS.addEventListener) SS.addEventListener('voiceschanged',onVoices); else SS.onvoiceschanged=onVoices; }catch(e){} }
+hookVoices();
+(function(){
+  var btn=$('tpvbtn'), box=$('tpvmenu');
+  if(btn) btn.onclick=function(e){ e.stopPropagation(); openVoiceMenu(); };
+  if(box) box.onclick=onVoiceMenuClick;
+  D.addEventListener('click',function(e){ var m=$('tpvmenu'), b=$('tpvbtn'); if(!m||m.hidden) return; if((m.contains&&m.contains(e.target))||(b&&b.contains&&b.contains(e.target))) return; closeVoiceMenu(); },true);
+  D.addEventListener('keydown',function(e){ if(e.key==='Escape') closeVoiceMenu(); });
+  window.addEventListener('resize',function(){ var m=$('tpvmenu'); if(m&&!m.hidden) placeVoiceMenu(); });
+})();
 function retarget(){ var ph=P.phr[P.idx], title=ph&&ph.title, end=ph&&ph.end, ui0=ph&&ph.units&&ph.units[0]&&ph.units[0].i;
   build(); var i=0;
   if(title){ for(var k=0;k<P.phr.length;k++) if(P.phr[k].title&&!!P.phr[k].end===end){ i=k; break; } }
@@ -342,5 +477,5 @@ function retarget(){ var ph=P.phr[P.idx], title=ph&&ph.title, end=ph&&ph.end, ui
 });
 if(st.book){ P.bookId=st.book.id; loadSubs(P.bookId); }
 ui();
-window.__tts={P:P,pickVoice:pickVoice,isTW:isTW,isHK:isHK,isCN:isCN,voiceGender:voiceGender,voiceRegion:voiceRegion,play:play,pause:pause,stop:stop,spoken:function(i){ if(!P.phr.length) build(); return spoken(P.phr[i]); },build:build,firstOnSheet:firstOnSheet,phraseCap:phraseCap,unitInfo:unitInfo,setRate:setRate,setRegion:setRegion,setGender:setGender};
+window.__tts={P:P,pickVoice:pickVoice,isTW:isTW,isHK:isHK,isCN:isCN,voiceGender:voiceGender,voiceRegion:voiceRegion,mapGender:mapGender,voiceLabel:voiceLabel,zhVoices:zhVoices,setVoices:setVoices,setVoice:setVoice,openVoiceMenu:openVoiceMenu,closeVoiceMenu:closeVoiceMenu,pickedURI:function(){return pickedURI;},restoreVoice:function(){ pickedURI=saved()||''; var v=pickVoice(); P.voice=v||null; voiceMenu(); return {picked:pickedURI, name:v&&v.name}; },play:play,pause:pause,stop:stop,spoken:function(i){ if(!P.phr.length) build(); return spoken(P.phr[i]); },build:build,firstOnSheet:firstOnSheet,phraseCap:phraseCap,unitInfo:unitInfo,setRate:setRate,setRegion:setRegion,setGender:setGender};
 })();

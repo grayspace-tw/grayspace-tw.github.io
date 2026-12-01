@@ -15,8 +15,15 @@ body{font-family:var(--kai)}
 #tctl{display:inline-flex;align-items:center;flex-wrap:nowrap;gap:8px;flex:none}
 #tctl[hidden]{display:none}
 #tctl #tpr,#tctl #tpgen,#tctl #tplang{min-width:2.6em}
-#tctl select{font:inherit;color:var(--ui);background:#fffdf8;border:1px solid var(--ui);border-radius:8px;padding:6px 8px;max-width:9.5em;text-overflow:ellipsis;cursor:pointer}
-#tctl select[hidden]{display:none}
+#tvoice{position:relative;display:inline-flex;flex:none}
+#tpvbtn{min-width:0}
+#tpvmenu{position:absolute;top:calc(100% + 8px);left:0;z-index:14;min-width:14em;max-width:min(28em,calc(100vw - 16px));max-height:min(60vh,420px);overflow:auto;
+  background:#fffdf8;border:1px solid var(--rule);border-radius:12px;box-shadow:0 8px 28px rgba(40,30,16,.16);padding:6px;overscroll-behavior:contain;box-sizing:border-box}
+#tpvmenu[hidden]{display:none}
+#tpvmenu button{display:block;width:100%;text-align:left;font:15px/1.35 system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;color:var(--ink);background:transparent;
+  border:0;border-radius:8px;padding:8px 10px;cursor:pointer;white-space:normal}
+#tpvmenu button:hover,#tpvmenu button:focus{background:#f3e9da;outline:none}
+#tpvmenu button[aria-selected=true]{font-weight:600;color:var(--ui)}
 #bar{border-bottom:1px solid var(--rule);padding-top:max(6px,env(safe-area-inset-top))}
 #nav{border-top:1px solid var(--rule);justify-content:center;gap:14px;padding-bottom:max(6px,env(safe-area-inset-bottom))}
 #bar .bt{flex:1;min-width:0;text-align:center;font-family:var(--kai);font-size:18px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.08em}
@@ -113,17 +120,17 @@ body{font-family:var(--kai)}
 @media (max-width:500px){
   #bar .lt2{display:none}
   #bar{gap:4px;padding-left:max(6px,env(safe-area-inset-left));padding-right:max(6px,env(safe-area-inset-right))}
-  #bar a,#bar button,#tctl select{padding:6px 7px}#bar .g button{min-width:30px;padding:6px 4px}
+  #bar a,#bar button{padding:6px 7px}#bar .g button{min-width:30px;padding:6px 4px}
   #bar .appsw a{padding:6px 7px;font-size:13px}
-  #tctl{gap:2px}#tctl button{padding:6px 5px}#tctl #tpr,#tctl #tpgen,#tctl #tplang{min-width:2em}#tctl select{max-width:5.5em;padding:6px 4px}
-  html.tts-act #bar .g,html.tts-act #tctl #tpv{display:none}  /* 朗讀中收起 A± 與長語音清單，避免換行；語速／女男／地區仍留在 ▶ 旁 */
+  #tctl{gap:2px}#tctl button{padding:6px 5px}#tctl #tpr,#tctl #tpgen,#tctl #tplang,#tctl #tpvbtn{min-width:2em}
+  html.tts-act #bar .g{display:none}  /* 朗讀中收起 A±，避免換行；語速與「聲音」仍留在 ▶ 旁 */
   #libv .tfs{padding:6px 7px}#libv .tfs .lt{display:none}
 }
 @media (max-width:340px){#bar .appsw a{padding:6px 5px}#bar a,#bar button{padding:6px 6px}}
 @media (max-width:360px){
   html.tts-act #tctl{gap:0}
   html.tts-act #tctl button{padding:6px 3px;font-size:13px}
-  html.tts-act #tctl #tpr,html.tts-act #tctl #tpgen,html.tts-act #tctl #tplang{min-width:0;padding:6px 2px}
+  html.tts-act #tctl #tpr,html.tts-act #tctl #tpgen,html.tts-act #tctl #tplang,html.tts-act #tctl #tpvbtn{min-width:0;padding:6px 2px}
 }
 /* 首頁 + 卷／品跳轉（River 2026-11-30）：貼在頁碼旁，不改版面 */
 #jump{position:relative;display:inline-flex;align-items:stretch;flex:none;border:1px solid var(--ui);border-radius:999px;overflow:visible}
