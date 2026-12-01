@@ -120,6 +120,11 @@ body{font-family:var(--kai)}
   #libv .tfs{padding:6px 7px}#libv .tfs .lt{display:none}
 }
 @media (max-width:340px){#bar .appsw a{padding:6px 5px}#bar a,#bar button{padding:6px 6px}}
+@media (max-width:360px){
+  html.tts-act #tctl{gap:0}
+  html.tts-act #tctl button{padding:6px 3px;font-size:13px}
+  html.tts-act #tctl #tpr,html.tts-act #tctl #tpgen,html.tts-act #tctl #tplang{min-width:0;padding:6px 2px}
+}
 /* 首頁 + 卷／品跳轉（River 2026-11-30）：貼在頁碼旁，不改版面 */
 #jump{position:relative;display:inline-flex;align-items:stretch;flex:none;border:1px solid var(--ui);border-radius:999px;overflow:visible}
 #jump #home,#jump #jbtn{border:0;border-radius:999px;background:transparent;min-width:0;padding:7px 12px}
