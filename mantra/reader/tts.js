@@ -15,7 +15,9 @@
    Beside the speed button: 女／男 and 臺／陸／港 (only options whose voices exist on this device). A change restarts
    the current sentence; choices are remembered (localStorage reader.ttsGender, reader.ttsRegion, reader.ttsVoice).
    Quotes/brackets never start a phrase on their own, and are never sent to the voice (River 2026-11-23).
-   At 1.25×／1.5×, consecutive clauses (，、；：) are merged so the engine's own pauses scale with rate; 1× phrasing is unchanged. */
+   Rates: 1×／1.25×／1.5×／1.75× (River 2026-12-01). Phrasing is the same at every speed: one utterance per 1×-style phrase (flush at ，。、；：！？ or a verse/space break; quotes do not start a phrase). The 2026-11-23 clause-merge / short-sentence fold is not used (River prefers sentence boundaries over fewer pauses).
+   Cap is 48 characters at every speed. When a cap would cut mid-word, the phrase is split after the last ，。、；：！？ (River 2026-12-01, 楞嚴經「嚴淨毘尼」).
+   A phrase never spans two sheets, so auto page-turn can follow each utterance; phrases are rebuilt after re-pagination. */
 (function(){
 'use strict';
 var D=document, $=function(i){return D.getElementById(i);};
@@ -23,7 +25,7 @@ var api=window.__readerAPI; if(!api) return;
 var st=api.st, sc=$('sc');
 var SS=window.speechSynthesis, UT=window.SpeechSynthesisUtterance;
 var STOP='，。、；：！？', HAN=/[\u3400-\u9fff\uf900-\ufaff\u{20000}-\u{3ffff}]/u;
-var RATES=[1,1.25,1.5];   // River 2026-11-20: only 1×, 1.25×, 1.5× (rate passed as is)
+var RATES=[1,1.25,1.5,1.75];   // River 2026-12-01: 1.75× after 1.5× (rate passed as is)
 var P={phr:[],u2p:{},idx:0,gen:0,state:'idle',rate:1,voice:null,region:'TW',gender:'F',subs:[],bookId:null,pausedSheet:-1,wd:0,errs:0,marked:[],cur:null,log:[],msgT:0};
 try{ var r=parseFloat(localStorage.getItem('reader.ttsRate')); if(RATES.indexOf(r)>=0) P.rate=r; else if(!isNaN(r)) localStorage.setItem('reader.ttsRate','1'); }catch(e){}   // an old saved 2 / 0.75 / 0.5 -> 1×
 var RKEY='reader.ttsRegion', GKEY='reader.ttsGender';
@@ -47,14 +49,13 @@ function ui(){
 }
 
 /* ---- phrases from the book data ---- */
-function phraseCap(){ return P.rate>=1.5?72:P.rate>=1.25?60:48; }
+function phraseCap(){ return 48; }   // same 1× cap at every rate (River 2026-12-01)
 function unitInfo(u){
   var has=false, last='', space=false;
   (u.cs||[]).forEach(function(x){ var c=x[0]; if(c==='\u3000') space=true; if(c===' '||c==='\u3000') return; last=c; if(STOP.indexOf(c)>=0) has=true; });
   var close=!!last && '」』）》〉】〕'.indexOf(last)>=0;
   return {hasStop:has, last:last, spaceEnd:space&&!has&&!close, quoteOnly:close&&!has, sentEnd: /[。！？]/.test((u.cs||[]).map(function(x){return x[0];}).join('')), clauseEnd:has};
 }
-function itemLen(it){ var n=0; (it.units||[]).forEach(function(u){ n+=u.k; }); return n; }
 function build(){
   P.phr=[]; P.u2p={};
   /* 經名 first (River 2026-11-20「經名 怎麼都沒唸」): one phrase from book.title + book.title_zy (the 注音 is not shown;
@@ -63,42 +64,58 @@ function build(){
   function titlePhrase(end){ var tz=String(b.title_zy||'').trim().split(/\s+/);
     return {title:true,end:!!end,units:[{i:end?-2:-1,k:tc.length,end:true,cs:tc.map(function(c,q){ return [c,tz.length===tc.length?tz[q]:'-']; }).concat([['。','-']])}]}; }
   if(tc.length) P.phr.push(titlePhrase(false));
-  var cap=phraseCap(), fast=P.rate>=1.25, mergeSent=P.rate>=1.5;
+  var cap=phraseCap();
   var cur=[], n=0;
   function flush(){ if(cur.length){ var k=P.phr.length; P.phr.push({units:cur}); cur.forEach(function(u){ if(u.i!=null) P.u2p[u.i]=k; }); } cur=[]; n=0; }
-  var items=st.items, pending=false;
+  var sheetMap={};
+  if(st.pages&&st.layout){
+    var per=st.layout.per||1;
+    for(var p=0;p<st.pages.length;p++){
+      var sh=Math.floor(p/per), cols=st.pages[p].cols||[];
+      for(var ci=0;ci<cols.length;ci++){
+        var ids=cols[ci].uid||cols[ci].ui||[];
+        for(var xi=0;xi<ids.length;xi++) sheetMap[ids[xi]]=sh;
+      }
+    }
+  }
+  function unitSheet(u){
+    if(!u||u.i==null) return -1;
+    if(u.i===-1) return 0;
+    if(u.i===-2) return (st.sheets&&st.sheets.length)?st.sheets.length-1:-1;
+    return (u.i in sheetMap)?sheetMap[u.i]:-1;
+  }
+  function capFlush(){
+    /* Prefer the last clause/sentence stop so a cap does not cut mid-word (e.g. 嚴|淨毘尼). */
+    var j=-1;
+    for(var i=0;i<cur.length;i++){
+      var inf0=unitInfo(cur[i]);
+      if((inf0.hasStop||inf0.sentEnd) && i+1<cur.length) j=i+1;
+    }
+    if(j>0){ var rest=cur.slice(j); cur=cur.slice(0,j); flush(); cur=rest; n=0; for(var r=0;r<cur.length;r++) n+=cur[r].k; }
+    else flush();
+  }
+  var items=st.items;
   for(var ii=0;ii<items.length;ii++){
     var it=items[ii];
     if(it.t!=='sent'&&it.t!=='head') continue;
     var isHead=it.t==='head';
     if(isHead && cur.length) flush();
     it.units.forEach(function(u){
+      if(cur.length){
+        var s0=unitSheet(cur[0]), s1=unitSheet(u);
+        if(s0>=0 && s1>=0 && s0!==s1) flush();   // never span sheets (auto page-turn)
+      }
+      if(cur.length && n+u.k>cap) capFlush();
       if(cur.length && n+u.k>cap) flush();
       cur.push(u); n+=u.k;
       var inf=unitInfo(u);
-      if(n>=cap){ flush(); return; }
+      if(n>=cap){ capFlush(); if(n>=cap) flush(); if(!cur.length) return; }
       if(inf.quoteOnly) return;                 // 」／』／） alone: do not flush (River 2026-11-23)
-      if(!fast){ if(inf.hasStop||inf.spaceEnd) flush(); return; }
-      if(inf.sentEnd){
-        if(mergeSent && !isHead && n<cap*0.55){ pending=true; return; }  // 1.5×: hold a short sentence to merge with the next
-        flush(); pending=false;
-      }
+      if(inf.hasStop||inf.spaceEnd) flush();
     });
-    if(isHead){ flush(); pending=false; continue; }
-    if(!fast){
-      if(cur.length && unitInfo(cur[cur.length-1]).quoteOnly) continue; // stitch into the next item
-      flush();
-    } else if(pending){
-      var nxt=null;
-      for(var jj=ii+1;jj<items.length;jj++){ if(items[jj].t==='sent'||items[jj].t==='head'){ nxt=items[jj]; break; } }
-      if(!nxt||nxt.t==='head'||n+itemLen(nxt)>cap){ flush(); pending=false; }
-      /* else keep cur and fold the next short sentence into this utterance */
-    } else if(!cur.length){ }
-    else {
-      /* 1.25×: flush at item end only if this item ended with 。！？ (already flushed) or was quote-only (carry) */
-      if(cur.length && !unitInfo(cur[cur.length-1]).quoteOnly && !unitInfo(cur[cur.length-1]).clauseEnd && !unitInfo(cur[cur.length-1]).sentEnd)
-        flush();  // verse line / no punct: keep 1×-style item boundary when it is not a clause
-    }
+    if(isHead){ flush(); continue; }
+    if(cur.length && unitInfo(cur[cur.length-1]).quoteOnly) continue; // stitch into the next item
+    flush();
   }
   flush();
   if(tc.length && !(st.prog&&!st.prog.complete)){ var last=''; if(P.phr.length&&!P.phr[P.phr.length-1].title) last=spoken(P.phr[P.phr.length-1]).replace(/[。．.\s　]/g,'');
@@ -321,7 +338,7 @@ function retarget(){ var ph=P.phr[P.idx], title=ph&&ph.title, end=ph&&ph.end, ui
       if(wasWaiting&&P.state==='playing'){ var ni=i; if(waitU!=null&&P.u2p[waitU]!=null) ni=P.u2p[waitU]+1; P.waiting=null; P.waitUnit=null;
         if(ni<P.phr.length) speak(ni); else { P.waiting=ni; P.waitUnit=waitU; log('wait',ni,waitU); } }
       else if(P.state==='playing'){ var k=sheetOf(e); if(k>=0&&k!==st.cur) api.go(k,false); } else P.pausedSheet=st.cur; } }
-  else if(n==='layout'&&P.phr.length){ if(P.state!=='idle'){ var e=mark(P.idx); if(P.state==='playing'){ var k=sheetOf(e); if(k>=0&&k!==st.cur) api.go(k,false); } else P.pausedSheet=st.cur; } }
+  else if(n==='layout'){ if(P.phr.length){ if(P.state!=='idle'){ var i=retarget(); var e=mark(i); if(P.state==='playing'){ var k=sheetOf(e); if(k>=0&&k!==st.cur) api.go(k,false); } else P.pausedSheet=st.cur; } else P.phr=[]; } }
 });
 if(st.book){ P.bookId=st.book.id; loadSubs(P.bookId); }
 ui();
