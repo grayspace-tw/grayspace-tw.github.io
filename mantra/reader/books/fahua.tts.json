@@ -347,13 +347,6 @@
    "kind": "homophone1"
   },
   {
-   "from": "難",
-   "to": "男",
-   "zy": "ㄋㄢˊ",
-   "count": 115,
-   "kind": "homophone1"
-  },
-  {
    "from": "偈",
    "to": "計",
    "zy": "ㄐㄧˋ",
@@ -386,6 +379,13 @@
    "to": "誥",
    "zy": "ㄍㄠˋ",
    "count": 109,
+   "kind": "homophone1"
+  },
+  {
+   "from": "難",
+   "to": "男",
+   "zy": "ㄋㄢˊ",
+   "count": 105,
    "kind": "homophone1"
   },
   {
@@ -1005,6 +1005,13 @@
    "kind": "homophone1"
   },
   {
+   "from": "難",
+   "to": " nan4 ",
+   "zy": "ㄋㄢˋ",
+   "count": 28,
+   "kind": "pinyin"
+  },
+  {
    "from": "先",
    "to": "仙",
    "zy": "ㄒㄧㄢ",
@@ -1164,13 +1171,6 @@
    "zy": "ㄒㄧㄤ",
    "count": 18,
    "kind": "homophone1"
-  },
-  {
-   "from": "難",
-   "to": " nan4 ",
-   "zy": "ㄋㄢˋ",
-   "count": 18,
-   "kind": "pinyin"
   },
   {
    "from": "憙",

@@ -7,21 +7,21 @@
    "from": "南",
    "to": "拿",
    "zy": "ㄋㄚˊ",
-   "count": 172,
+   "count": 176,
    "kind": "homophone1"
   },
   {
    "from": "無",
    "to": "魔",
    "zy": "ㄇㄛˊ",
-   "count": 172,
+   "count": 176,
    "kind": "homophone1"
   },
   {
    "from": "菩",
    "to": "葡",
    "zy": "ㄆㄨˊ",
-   "count": 32,
+   "count": 36,
    "kind": "homophone2"
   },
   {
@@ -35,7 +35,7 @@
    "from": "摩",
    "to": "魔",
    "zy": "ㄇㄛˊ",
-   "count": 13,
+   "count": 17,
    "kind": "homophone1"
   },
   {
@@ -67,6 +67,13 @@
    "kind": "homophone1"
   },
   {
+   "from": "音",
+   "to": "因",
+   "zy": "ㄧㄣ",
+   "count": 7,
+   "kind": "homophone1"
+  },
+  {
    "from": "切",
    "to": "竊",
    "zy": "ㄑㄧㄝˋ",
@@ -81,11 +88,11 @@
    "kind": "homophone1"
   },
   {
-   "from": "音",
-   "to": "因",
-   "zy": "ㄧㄣ",
-   "count": 6,
-   "kind": "homophone1"
+   "from": "上",
+   "to": "尚",
+   "zy": "ㄕㄤˋ",
+   "count": 5,
+   "kind": "homophone2"
   },
   {
    "from": "幢",
@@ -128,13 +135,6 @@
    "zy": "ㄋㄚˋ",
    "count": 5,
    "kind": "homophone1"
-  },
-  {
-   "from": "上",
-   "to": "尚",
-   "zy": "ㄕㄤˋ",
-   "count": 4,
-   "kind": "homophone2"
   },
   {
    "from": "南",
