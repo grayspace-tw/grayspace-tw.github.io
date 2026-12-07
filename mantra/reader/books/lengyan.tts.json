@@ -63,7 +63,7 @@
    "from": "難",
    "to": "男",
    "zy": "ㄋㄢˊ",
-   "count": 474,
+   "count": 473,
    "kind": "homophone1"
   },
   {
@@ -1096,6 +1096,13 @@
    "kind": "homophone1"
   },
   {
+   "from": "難",
+   "to": " nan4 ",
+   "zy": "ㄋㄢˋ",
+   "count": 19,
+   "kind": "pinyin"
+  },
+  {
    "from": "厭",
    "to": "驗",
    "zy": "ㄧㄢˋ",
@@ -1150,13 +1157,6 @@
    "zy": "ㄔㄤˊ",
    "count": 18,
    "kind": "homophone1"
-  },
-  {
-   "from": "難",
-   "to": " nan4 ",
-   "zy": "ㄋㄢˋ",
-   "count": 18,
-   "kind": "pinyin"
   },
   {
    "from": "乾",

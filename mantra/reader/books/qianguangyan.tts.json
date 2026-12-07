@@ -403,13 +403,6 @@
    "kind": "homophone1"
   },
   {
-   "from": "難",
-   "to": "男",
-   "zy": "ㄋㄢˊ",
-   "count": 8,
-   "kind": "homophone1"
-  },
-  {
    "from": "頭",
    "to": "投",
    "zy": "ㄊㄡˊ",
@@ -532,6 +525,13 @@
    "from": "錫",
    "to": "席",
    "zy": "ㄒㄧˊ",
+   "count": 6,
+   "kind": "homophone1"
+  },
+  {
+   "from": "難",
+   "to": "男",
+   "zy": "ㄋㄢˊ",
    "count": 6,
    "kind": "homophone1"
   },
@@ -1206,6 +1206,13 @@
    "zy": "ㄧㄣˇ",
    "count": 2,
    "kind": "homophone1"
+  },
+  {
+   "from": "難",
+   "to": " nan4 ",
+   "zy": "ㄋㄢˋ",
+   "count": 2,
+   "kind": "pinyin"
   },
   {
    "from": "食",

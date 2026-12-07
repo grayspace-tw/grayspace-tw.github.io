@@ -774,13 +774,6 @@
    "kind": "homophone2"
   },
   {
-   "from": "難",
-   "to": "男",
-   "zy": "ㄋㄢˊ",
-   "count": 10,
-   "kind": "homophone1"
-  },
-  {
    "from": "叉",
    "to": "插",
    "zy": "ㄔㄚ",
@@ -935,6 +928,13 @@
    "kind": "homophone2"
   },
   {
+   "from": "難",
+   "to": "男",
+   "zy": "ㄋㄢˊ",
+   "count": 7,
+   "kind": "homophone1"
+  },
+  {
    "from": "共",
    "to": "貢",
    "zy": "ㄍㄨㄥˋ",
@@ -982,6 +982,13 @@
    "zy": "ㄌㄟˋ",
    "count": 6,
    "kind": "homophone1"
+  },
+  {
+   "from": "難",
+   "to": " nan4 ",
+   "zy": "ㄋㄢˋ",
+   "count": 6,
+   "kind": "pinyin"
   },
   {
    "from": "于",
@@ -1332,13 +1339,6 @@
    "zy": "ㄔㄨㄥˊ",
    "count": 3,
    "kind": "homophone2"
-  },
-  {
-   "from": "難",
-   "to": " nan4 ",
-   "zy": "ㄋㄢˋ",
-   "count": 3,
-   "kind": "pinyin"
   },
   {
    "from": "髮",

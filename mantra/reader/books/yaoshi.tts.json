@@ -74,13 +74,6 @@
    "kind": "homophone1"
   },
   {
-   "from": "難",
-   "to": "男",
-   "zy": "ㄋㄢˊ",
-   "count": 28,
-   "kind": "homophone1"
-  },
-  {
    "from": "種",
    "to": "腫",
    "zy": "ㄓㄨㄥˇ",
@@ -121,6 +114,13 @@
    "zy": "ㄌㄨㄛˊ",
    "count": 21,
    "kind": "homophone2"
+  },
+  {
+   "from": "難",
+   "to": "男",
+   "zy": "ㄋㄢˊ",
+   "count": 21,
+   "kind": "homophone1"
   },
   {
    "from": "身",
@@ -240,6 +240,13 @@
    "zy": "ㄐㄧㄢˋ",
    "count": 15,
    "kind": "homophone1"
+  },
+  {
+   "from": "難",
+   "to": " nan4 ",
+   "zy": "ㄋㄢˋ",
+   "count": 15,
+   "kind": "pinyin"
   },
   {
    "from": "供",
@@ -380,13 +387,6 @@
    "zy": "ㄗㄨˊ",
    "count": 8,
    "kind": "homophone2"
-  },
-  {
-   "from": "難",
-   "to": " nan4 ",
-   "zy": "ㄋㄢˋ",
-   "count": 8,
-   "kind": "pinyin"
   },
   {
    "from": "非",
