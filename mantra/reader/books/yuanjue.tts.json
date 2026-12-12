@@ -228,6 +228,13 @@
    "kind": "homophone1"
   },
   {
+   "from": "他",
+   "to": "她",
+   "zy": "ㄊㄚ",
+   "count": 31,
+   "kind": "homophone2"
+  },
+  {
    "from": "先",
    "to": "仙",
    "zy": "ㄒㄧㄢ",
@@ -260,13 +267,6 @@
    "to": "纏",
    "zy": "ㄔㄢˊ",
    "count": 27,
-   "kind": "homophone1"
-  },
-  {
-   "from": "他",
-   "to": "托",
-   "zy": "ㄊㄨㄛ",
-   "count": 26,
    "kind": "homophone1"
   },
   {
@@ -725,13 +725,6 @@
    "kind": "homophone1"
   },
   {
-   "from": "他",
-   "to": "她",
-   "zy": "ㄊㄚ",
-   "count": 5,
-   "kind": "homophone2"
-  },
-  {
    "from": "勒",
    "to": " le4 ",
    "zy": "ㄌㄜˋ",
@@ -900,6 +893,13 @@
    "kind": "homophone1"
   },
   {
+   "from": "剎",
+   "to": "詫",
+   "zy": "ㄔㄚˋ",
+   "count": 3,
+   "kind": "homophone2"
+  },
+  {
    "from": "和",
    "to": "河",
    "zy": "ㄏㄜˊ",
@@ -1003,13 +1003,6 @@
    "zy": "ㄩˊ",
    "count": 2,
    "kind": "homophone1"
-  },
-  {
-   "from": "剎",
-   "to": "詫",
-   "zy": "ㄔㄚˋ",
-   "count": 2,
-   "kind": "homophone2"
   },
   {
    "from": "勝",
@@ -1194,13 +1187,6 @@
    "kind": "homophone1"
   },
   {
-   "from": "剎",
-   "to": "砂",
-   "zy": "ㄕㄚ",
-   "count": 1,
-   "kind": "homophone1"
-  },
-  {
    "from": "卷",
    "to": "捲",
    "zy": "ㄐㄩㄢˇ",
@@ -1223,8 +1209,8 @@
   },
   {
    "from": "塞",
-   "to": "腮",
-   "zy": "ㄙㄞ",
+   "to": "瑟",
+   "zy": "ㄙㄜˋ",
    "count": 1,
    "kind": "homophone1"
   },

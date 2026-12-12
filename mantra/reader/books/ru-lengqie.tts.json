@@ -438,6 +438,13 @@
    "kind": "homophone1"
   },
   {
+   "from": "剎",
+   "to": "詫",
+   "zy": "ㄔㄚˋ",
+   "count": 64,
+   "kind": "homophone2"
+  },
+  {
    "from": "思",
    "to": "私",
    "zy": "ㄙ",
@@ -494,18 +501,18 @@
    "kind": "homophone1"
   },
   {
-   "from": "藏",
-   "to": "倉",
-   "zy": "ㄘㄤˊ",
-   "count": 56,
-   "kind": "homophone3"
-  },
-  {
    "from": "業",
    "to": "夜",
    "zy": "ㄧㄝˋ",
    "count": 55,
    "kind": "homophone1"
+  },
+  {
+   "from": "藏",
+   "to": "倉",
+   "zy": "ㄘㄤˊ",
+   "count": 55,
+   "kind": "homophone3"
   },
   {
    "from": "造",
@@ -648,13 +655,6 @@
    "kind": "homophone2"
   },
   {
-   "from": "剎",
-   "to": "砂",
-   "zy": "ㄕㄚ",
-   "count": 33,
-   "kind": "homophone1"
-  },
-  {
    "from": "漸",
    "to": "建",
    "zy": "ㄐㄧㄢˋ",
@@ -676,18 +676,18 @@
    "kind": "homophone2"
   },
   {
-   "from": "剎",
-   "to": "詫",
-   "zy": "ㄔㄚˋ",
-   "count": 31,
-   "kind": "homophone2"
-  },
-  {
    "from": "足",
    "to": "族",
    "zy": "ㄗㄨˊ",
    "count": 31,
    "kind": "homophone2"
+  },
+  {
+   "from": "藏",
+   "to": "葬",
+   "zy": "ㄗㄤˋ",
+   "count": 30,
+   "kind": "homophone1"
   },
   {
    "from": "乾",
@@ -707,13 +707,6 @@
    "from": "教",
    "to": "叫",
    "zy": "ㄐㄧㄠˋ",
-   "count": 29,
-   "kind": "homophone1"
-  },
-  {
-   "from": "藏",
-   "to": "葬",
-   "zy": "ㄗㄤˋ",
    "count": 29,
    "kind": "homophone1"
   },
