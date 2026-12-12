@@ -45,18 +45,56 @@ export type RollView = {
 
 type Box = { x: number; y: number; w: number; h: number };
 
-const LYRIC_FONT = '700 15px "WenQuanYi Micro Hei", "Droid Sans Fallback", sans-serif';
+const LYRIC_FONT = '700 22px "WenQuanYi Micro Hei", "Droid Sans Fallback", sans-serif';
 /** Fraction of the window that sits behind the playhead, so the head stays near 28% of the plot. */
 const PLAYHEAD_LEAD = 0.28;
 /** Seconds of exponential smoothing for the vertical pitch window. */
 const PITCH_TAU = 0.75;
 /** Largest vertical move in one frame, so a new phrase cannot read as a page flip. */
 const PITCH_MAX_STEP = 0.45;
-const CHIP_H = 20;
+const CHIP_H = 29;
+const CHIP_PAD_X = 4;
+const CHIP_RADIUS = 8;
 const LANE_COUNT = 6;
+const IN_TUNE = '#10B981';
+const NEAR_TUNE = '#F59E0B';
+const OFF_TUNE = '#EF4444';
 
 type LaneCache = { id: string; lanes: Map<string, number> };
 let laneCache: LaneCache | null = null;
+
+export type PitchTone = '' | 'ok' | 'near' | 'bad';
+
+export type PitchDeviation = {
+  cents: number | null;
+  color: string;
+  alpha: number;
+  label: string | null;
+  tone: PitchTone;
+};
+
+/** Sung midi minus the transposed target. Live pitch is not octave-folded. */
+export function pitchDeviation(sungMidi: number, targetMidi: number | null): PitchDeviation {
+  if (targetMidi == null || !Number.isFinite(sungMidi)) {
+    return { cents: null, color: IN_TUNE, alpha: 0.55, label: null, tone: '' };
+  }
+  const cents = Math.round((sungMidi - targetMidi) * 100);
+  const abs = Math.abs(cents);
+  if (abs <= 35) {
+    return { cents, color: IN_TUNE, alpha: 0.95, label: '準', tone: 'ok' };
+  }
+  const label = cents > 0 ? `↑ +${cents}¢` : `↓ ${cents}¢`;
+  if (abs <= 80) return { cents, color: NEAR_TUNE, alpha: 1, label, tone: 'near' };
+  return { cents, color: OFF_TUNE, alpha: 1, label, tone: 'bad' };
+}
+
+function targetMidiAt(notes: MelodyNote[], time: number): number | null {
+  let found: number | null = null;
+  for (const note of notes) {
+    if (time >= note.start && time < note.start + note.duration) found = note.midi;
+  }
+  return found;
+}
 
 function color(name: string, fallback: string): string {
   const value = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
@@ -232,20 +270,13 @@ function pitchTarget(
   belowPx: number,
 ): { min: number; max: number } {
   const span = Math.max(0, hi - lo);
-  const top = innerH > 1 ? Math.min(0.42, Math.max(0, abovePx) / innerH) : 0.2;
-  const bot = innerH > 1 ? Math.min(0.42, Math.max(0, belowPx) / innerH) : 0.2;
-  const denom = Math.max(0.2, 1 - top - bot);
-  const range = Math.max(16, span / denom);
-  const padHigh = Math.max(4.5, top * range);
-  const padLow = Math.max(4.5, bot * range);
-  let min = lo - padLow;
-  let max = hi + padHigh;
-  if (max - min < 16) {
-    const mid = (lo + hi) / 2;
-    min = mid - 8;
-    max = mid + 8;
-  }
-  return { min, max };
+  const top = innerH > 1 ? Math.min(0.24, Math.max(0, abovePx) / innerH) : 0.16;
+  const bot = innerH > 1 ? Math.min(0.24, Math.max(0, belowPx) / innerH) : 0.16;
+  const denom = Math.max(0.52, 1 - top - bot);
+  const range = Math.min(24, Math.max(18, span / denom));
+  const mid = (lo + hi) / 2;
+  const tilt = ((top - bot) / 2) * range;
+  return { min: mid - range / 2 + tilt, max: mid + range / 2 + tilt };
 }
 
 function laneShift(lane: number, noteH: number): number {
@@ -283,7 +314,7 @@ function assignLanes(
   noteH: number,
   height: number,
 ): Map<string, number> {
-  const padX = 3;
+  const padX = CHIP_PAD_X;
   const placed: Box[] = [];
   const lanes = new Map<string, number>();
   ctx.font = LYRIC_FONT;
@@ -360,7 +391,7 @@ function placeLyrics(
     lanes = assignLanes(ctx, items, xOf, yOf, noteH, height);
     laneCache = { id, lanes };
   }
-  const padX = 3;
+  const padX = CHIP_PAD_X;
   ctx.font = LYRIC_FONT;
   const drawn: RollGlyph[] = [];
   for (const item of items) {
@@ -429,7 +460,7 @@ function paintLyrics(
       ctx.shadowBlur = 10;
     }
     ctx.beginPath();
-    ctx.roundRect(glyph.x, glyph.y, glyph.w, glyph.h, 6);
+    ctx.roundRect(glyph.x, glyph.y, glyph.w, glyph.h, CHIP_RADIUS);
     ctx.fillStyle = glyph.active ? color('--accent', '#2563EB') : color('--chip', '#1F2937');
     ctx.fill();
     ctx.shadowColor = 'transparent';
@@ -438,10 +469,118 @@ function paintLyrics(
     ctx.strokeStyle = glyph.active ? 'rgba(37, 99, 235, 0.25)' : 'rgba(255, 255, 255, 0.16)';
     ctx.stroke();
     ctx.fillStyle = '#FFFFFF';
-    ctx.fillText(glyph.text, glyph.x + 3, glyph.y + glyph.h / 2);
+    ctx.fillText(glyph.text, glyph.x + CHIP_PAD_X, glyph.y + glyph.h / 2);
     ctx.restore();
   }
   ctx.restore();
+}
+
+function paintPitchDots(
+  ctx: CanvasRenderingContext2D,
+  pitches: PitchMark[],
+  notes: MelodyNote[],
+  xOf: (time: number) => number,
+  yOf: (midi: number) => number,
+  t0: number,
+  t1: number,
+  height: number,
+) {
+  for (const pitch of pitches) {
+    if (pitch.time < t0 || pitch.time > t1) continue;
+    const y = yOf(pitch.midi);
+    if (y < -6 || y > height + 6) continue;
+    const dev = pitchDeviation(pitch.midi, targetMidiAt(notes, pitch.time));
+    ctx.globalAlpha = dev.alpha;
+    ctx.fillStyle = dev.color;
+    ctx.beginPath();
+    ctx.arc(xOf(pitch.time), y, 4, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+}
+
+function paintDeviationPill(
+  ctx: CanvasRenderingContext2D,
+  label: string,
+  color: string,
+  x: number,
+  y: number,
+  width: number,
+  height: number,
+) {
+  ctx.save();
+  ctx.font = '700 12px "WenQuanYi Micro Hei", "Droid Sans Fallback", sans-serif';
+  ctx.textAlign = 'left';
+  ctx.textBaseline = 'middle';
+  const textW = Math.ceil(ctx.measureText(label).width);
+  const pillH = 20;
+  const pillW = textW + 12;
+  let left = x + 10;
+  if (left + pillW > width - 4) left = x - 10 - pillW;
+  if (left < 2) left = 2;
+  if (left + pillW > width - 2) left = Math.max(2, width - 2 - pillW);
+  let top = Math.round(y - pillH / 2);
+  if (top < 2) top = 2;
+  if (top + pillH > height - 2) top = height - 2 - pillH;
+  ctx.beginPath();
+  ctx.roundRect(left, top, pillW, pillH, 999);
+  ctx.fillStyle = color;
+  ctx.fill();
+  ctx.fillStyle = '#FFFFFF';
+  ctx.fillText(label, left + 6, top + pillH / 2);
+  ctx.restore();
+}
+
+function paintLiveCallout(
+  ctx: CanvasRenderingContext2D,
+  pitches: PitchMark[],
+  notes: MelodyNote[],
+  playhead: number,
+  xOf: (time: number) => number,
+  yOf: (midi: number) => number,
+  width: number,
+  height: number,
+) {
+  let live: PitchMark | null = null;
+  let bestDt = Number.POSITIVE_INFINITY;
+  for (const pitch of pitches) {
+    const dt = Math.abs(pitch.time - playhead);
+    if (dt > 0.35) continue;
+    if (!live || dt < bestDt - 1e-4 || (Math.abs(dt - bestDt) <= 1e-4 && pitch.time >= live.time)) {
+      live = pitch;
+      bestDt = dt;
+    }
+  }
+  if (!live) return;
+  const target = targetMidiAt(notes, live.time);
+  const dev = pitchDeviation(live.midi, target);
+  const x = xOf(live.time);
+  const y = Math.max(8, Math.min(height - 8, yOf(live.midi)));
+  if (target != null && dev.label) {
+    const yTarget = Math.max(6, Math.min(height - 6, yOf(target)));
+    ctx.save();
+    ctx.strokeStyle = dev.color;
+    ctx.globalAlpha = 0.8;
+    ctx.setLineDash([3, 3]);
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(x, y);
+    ctx.lineTo(x, yTarget);
+    ctx.stroke();
+    ctx.restore();
+  }
+  ctx.save();
+  ctx.fillStyle = dev.color;
+  ctx.globalAlpha = target == null ? 0.7 : 1;
+  ctx.beginPath();
+  ctx.arc(x, y, 6, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.lineWidth = 1.5;
+  ctx.strokeStyle = '#FFFFFF';
+  ctx.globalAlpha = 1;
+  ctx.stroke();
+  ctx.restore();
+  if (target != null && dev.label) paintDeviationPill(ctx, dev.label, dev.color, x, y, width, height);
 }
 
 export function paintWaveform(canvas: HTMLCanvasElement, peaks: ArrayLike<number>) {
@@ -524,7 +663,9 @@ export function drawRoll(
     let targetMax: number;
     if (samples.length) {
       const range = bounds(samples) ?? { lo: 60, hi: 72 };
-      const reach = 14 / 2 + 2 + CHIP_H + 2 * (CHIP_H + 3) + 6;
+      // Primary lane plus a small margin. Two extra stacked lanes would
+      // claim ~0.42 of the roll and stretch a 29px chip out to ~36 semitones.
+      const reach = 14 / 2 + 2 + CHIP_H + 8;
       const abovePx = Math.max(0, reach - innerTop);
       const belowPx = Math.max(0, reach - (height - innerTop - innerH));
       const target = pitchTarget(range.lo, range.hi, innerH, abovePx, belowPx);
@@ -655,13 +796,7 @@ export function drawRoll(
     ctx.setLineDash([]);
   }
 
-  for (const pitch of opts.pitches) {
-    if (pitch.time < t0 || pitch.time > t1) continue;
-    ctx.fillStyle = pitch.color;
-    ctx.beginPath();
-    ctx.arc(xOf(pitch.time), yOf(pitch.midi), 3.5, 0, Math.PI * 2);
-    ctx.fill();
-  }
+  paintPitchDots(ctx, opts.pitches, opts.notes, xOf, yOf, t0, t1, height);
 
   if (playhead >= t0 - 0.02 && playhead <= t1 + 0.02) {
     const px = playheadX;
@@ -677,6 +812,8 @@ export function drawRoll(
     ctx.shadowBlur = 0;
     ctx.lineWidth = 1;
   }
+
+  paintLiveCallout(ctx, opts.pitches, opts.notes, playhead, xOf, yOf, width, height);
 
   if (emptyHint) paintGapHint(ctx, emptyHint, padL + plot / 2, height / 2, Math.max(80, plot - 12));
   return view;

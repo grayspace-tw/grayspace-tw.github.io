@@ -130,7 +130,7 @@ canvas.roll { height: 252px; touch-action: pan-y; }
 .jianpu[hidden] { display: none !important; }
 .lyric-bar {
   margin: 0 0 8px;
-  padding: 8px 12px 7px;
+  padding: 6px 12px 5px;
   border-radius: 14px;
   background: var(--card);
   border: 1px solid var(--line);
@@ -139,15 +139,15 @@ canvas.roll { height: 252px; touch-action: pan-y; }
 }
 .lyric-now, .lyric-next {
   margin: 0;
+  min-width: 0;
   overflow: hidden;
-  text-overflow: ellipsis;
   white-space: nowrap;
 }
 .lyric-now {
-  font-size: 1.2rem;
+  font-size: clamp(1.45rem, 6.8vw, 1.8rem);
   font-weight: 800;
-  line-height: 1.45;
-  letter-spacing: 0.03em;
+  line-height: 1.25;
+  letter-spacing: 0.01em;
 }
 .lyric-now.wait { color: var(--muted); font-weight: 650; }
 .lyric-now .ch, .lyric-now .punct { border-radius: 5px; }
@@ -160,8 +160,8 @@ canvas.roll { height: 252px; touch-action: pan-y; }
 .lyric-next {
   margin-top: 1px;
   color: var(--muted);
-  font-size: 0.92rem;
-  line-height: 1.35;
+  font-size: clamp(1.1rem, 5vw, 1.38rem);
+  line-height: 1.25;
 }
 .roll-tools {
   display: flex;
@@ -240,13 +240,41 @@ button.jp.on {
 .jp .acc { font-size: 12px; margin-right: 1px; line-height: 1.1; }
 .jp b { font-size: 1.45rem; line-height: 1; }
 .jp small { display: block; text-align: center; font-size: 11px; opacity: 0.8; }
-.live { font-variant-numeric: tabular-nums; font-weight: 700; min-width: 0; }
-.live.ok { color: var(--ok); }
-.live.bad { color: var(--bad); }
-.live.flat { color: var(--flat); }
-#btn-midi, #btn-live { width: 100%; }
-.live-row { margin-top: 10px; }
-.live-row #btn-live { width: auto; flex: 0 0 auto; }
+#btn-midi { width: 100%; }
+.roll-stage { position: relative; min-width: 0; }
+.live-readout {
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  z-index: 1;
+  max-width: calc(100% - 56px);
+  margin: 0;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid var(--line);
+  box-shadow: 0 1px 4px rgba(17, 24, 39, 0.08);
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.35;
+  pointer-events: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.live-readout.ok { color: #10B981; }
+.live-readout.near { color: #F59E0B; }
+.live-readout.bad { color: #EF4444; }
+.transport #btn-play,
+.transport #btn-live {
+  flex: 1 1 0;
+  min-width: 0;
+  padding-left: 8px;
+  padding-right: 8px;
+}
+.transport .clock { flex: 0 0 auto; font-size: 0.82rem; min-width: 6.6rem; }
 .status { min-height: 1.5em; margin: 10px 0 0; font-weight: 650; }
 .status.error { color: var(--bad); }
 
