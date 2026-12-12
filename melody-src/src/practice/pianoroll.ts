@@ -87,7 +87,14 @@ export function drawRoll(
   let t1 = duration;
   if (duration > 16) {
     const windowSec = 12;
-    t0 = opts.playhead - windowSec * 0.28;
+    const lead = windowSec * 0.28;
+    let focus = opts.playhead;
+    const showsNotes = opts.notes.some((note) => note.start < focus + (windowSec - lead) && note.start + note.duration > focus - lead);
+    if (opts.notes.length && !showsNotes) {
+      const upcoming = opts.notes.find((note) => note.start >= focus - 0.05);
+      focus = (upcoming ?? opts.notes[opts.notes.length - 1]).start;
+    }
+    t0 = focus - lead;
     t1 = t0 + windowSec;
     if (t0 < 0) {
       t0 = 0;
@@ -178,13 +185,15 @@ export function drawRoll(
     ctx.fill();
   }
 
-  const px = xOf(Math.min(t1, Math.max(t0, playhead)));
-  ctx.strokeStyle = color('--playhead', '#d4533b');
-  ctx.lineWidth = 2;
-  ctx.beginPath();
-  ctx.moveTo(px, 4);
-  ctx.lineTo(px, height - 4);
-  ctx.stroke();
-  ctx.lineWidth = 1;
+  if (playhead >= t0 - 0.02 && playhead <= t1 + 0.02) {
+    const px = xOf(Math.min(t1, Math.max(t0, playhead)));
+    ctx.strokeStyle = color('--playhead', '#d4533b');
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(px, 4);
+    ctx.lineTo(px, height - 4);
+    ctx.stroke();
+    ctx.lineWidth = 1;
+  }
   return view;
 }

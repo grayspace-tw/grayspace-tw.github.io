@@ -4,8 +4,15 @@ import { getAudioContext } from '../audio/context';
 
 export type PlayMode = 'original' | 'guide' | 'mix';
 
+function keepPitch(audio: HTMLAudioElement) {
+  audio.preservesPitch = true;
+  const webkit = audio as HTMLAudioElement & { webkitPreservesPitch?: boolean };
+  webkit.webkitPreservesPitch = true;
+}
+
 export class PracticePlayer {
   readonly audio = new Audio();
+  readonly backing = new Audio();
   notes: MelodyNote[] = [];
   transpose = 0;
   mode: PlayMode = 'mix';
@@ -14,11 +21,18 @@ export class PracticePlayer {
   pointA: number | null = null;
   pointB: number | null = null;
   duration = 0;
+  library = false;
+  hasBacking = false;
+  vocalsLevel = 0.9;
+  backingLevel = 0;
+  guideLevel = 1;
   onTick: (() => void) | null = null;
   onEnded: (() => void) | null = null;
+  onMediaError: ((which: 'vocals' | 'backing') => void) | null = null;
 
   private ctx: AudioContext | null = null;
   private mediaGain: GainNode | null = null;
+  private backingGain: GainNode | null = null;
   private guideGain: GainNode | null = null;
   private osc: OscillatorNode | null = null;
   private oscGain: GainNode | null = null;
@@ -30,19 +44,40 @@ export class PracticePlayer {
   constructor() {
     this.audio.preload = 'auto';
     this.audio.setAttribute('playsinline', '');
-    this.audio.preservesPitch = true;
-    const webkit = this.audio as HTMLAudioElement & { webkitPreservesPitch?: boolean };
-    webkit.webkitPreservesPitch = true;
+    this.backing.preload = 'auto';
+    this.backing.setAttribute('playsinline', '');
+    keepPitch(this.audio);
+    keepPitch(this.backing);
     this.audio.addEventListener('ended', () => {
+      this.backing.pause();
       this.stopOsc();
       cancelAnimationFrame(this.raf);
       this.onEnded?.();
       this.onTick?.();
     });
+    this.audio.addEventListener('loadedmetadata', () => {
+      if (Number.isFinite(this.audio.duration) && this.audio.duration > 0) {
+        this.duration = this.audio.duration;
+      }
+      this.setSpeed(this.speed);
+      this.onTick?.();
+    });
+    this.backing.addEventListener('loadedmetadata', () => {
+      this.backing.playbackRate = this.speed;
+      keepPitch(this.backing);
+    });
+    this.audio.addEventListener('error', () => this.onMediaError?.('vocals'));
+    this.backing.addEventListener('error', () => {
+      if (this.hasBacking) this.onMediaError?.('backing');
+    });
   }
 
   get preservesPitch(): boolean {
     return this.audio.preservesPitch !== false;
+  }
+
+  get backingPreservesPitch(): boolean {
+    return this.backing.preservesPitch !== false;
   }
 
   get playing(): boolean {
@@ -53,13 +88,51 @@ export class PracticePlayer {
     return this.audio.currentTime || 0;
   }
 
+  get backingTime(): number {
+    return this.hasBacking ? this.backing.currentTime || 0 : 0;
+  }
+
+  get backingRate(): number {
+    return this.backing.playbackRate;
+  }
+
+  get mediaReady(): boolean {
+    return this.audio.readyState >= 1;
+  }
+
+  get backingReady(): boolean {
+    return !this.hasBacking || this.backing.readyState >= 1;
+  }
+
   load(blob: Blob, duration: number) {
     this.pause();
     if (this.url) URL.revokeObjectURL(this.url);
     this.url = URL.createObjectURL(blob);
     this.duration = duration;
     this.audio.src = this.url;
+    keepPitch(this.audio);
     this.audio.load();
+  }
+
+  loadSource(src: string, duration: number) {
+    this.pause();
+    this.duration = duration;
+    this.audio.src = src;
+    keepPitch(this.audio);
+    this.audio.load();
+  }
+
+  loadBacking(src: string) {
+    this.hasBacking = true;
+    this.backing.src = src;
+    keepPitch(this.backing);
+    this.backing.load();
+  }
+
+  clearBacking() {
+    this.hasBacking = false;
+    this.backing.pause();
+    this.backing.removeAttribute('src');
   }
 
   setNotes(notes: MelodyNote[]) {
@@ -75,15 +148,29 @@ export class PracticePlayer {
   setMode(mode: PlayMode) {
     this.mode = mode;
     this.applyGains();
-    if (mode === 'original') this.stopOsc();
+    if (!this.guideOn()) this.stopOsc();
+  }
+
+  setLibrary(on: boolean) {
+    this.library = on;
+    this.applyGains();
+    if (!this.guideOn()) this.stopOsc();
+  }
+
+  setMix(vocals: number, backing: number, guide: number) {
+    this.vocalsLevel = vocals;
+    this.backingLevel = backing;
+    this.guideLevel = guide;
+    this.applyGains();
+    if (guide <= 0.001) this.stopOsc();
   }
 
   setSpeed(speed: number) {
     this.speed = speed;
-    this.audio.playbackRate = speed;
-    this.audio.preservesPitch = true;
-    const webkit = this.audio as HTMLAudioElement & { webkitPreservesPitch?: boolean };
-    webkit.webkitPreservesPitch = true;
+    for (const el of [this.audio, this.backing]) {
+      el.playbackRate = speed;
+      keepPitch(el);
+    }
   }
 
   setLoop(on: boolean) {
@@ -92,15 +179,17 @@ export class PracticePlayer {
 
   seek(time: number) {
     const next = Math.min(this.duration || 0, Math.max(0, time));
-    try {
-      this.audio.currentTime = next;
-    } catch {
-      this.audio.addEventListener('loadedmetadata', () => {
-        this.audio.currentTime = next;
-      }, { once: true });
+    const apply = () => {
+      this.place(this.audio, next);
+      if (this.hasBacking) this.place(this.backing, next);
+      this.stopOsc();
+      this.onTick?.();
+    };
+    if (this.audio.readyState >= 1) {
+      apply();
+      return;
     }
-    this.stopOsc();
-    this.onTick?.();
+    this.audio.addEventListener('loadedmetadata', apply, { once: true });
   }
 
   toggle() {
@@ -118,39 +207,72 @@ export class PracticePlayer {
     void this.ctx.resume();
     this.setSpeed(this.speed);
     this.applyGains();
-    const started = this.audio.play();
-    void started.then(() => {
+    if (this.hasBacking) {
+      this.place(this.backing, this.audio.currentTime || 0);
+      void this.backing.play().catch(() => undefined);
+    }
+    void this.audio.play().then(() => {
       this.tick();
     }).catch(() => {
+      this.pause();
       this.onEnded?.();
     });
   }
 
   pause() {
     this.audio.pause();
+    this.backing.pause();
     this.stopOsc();
     cancelAnimationFrame(this.raf);
   }
 
+  private place(audio: HTMLAudioElement, time: number) {
+    const apply = () => {
+      try {
+        audio.currentTime = time;
+      } catch {
+        /* a seek can still be rejected right as metadata arrives */
+      }
+    };
+    if (audio.readyState >= 1) {
+      apply();
+      return;
+    }
+    audio.addEventListener('loadedmetadata', apply, { once: true });
+  }
+
   private ensureGraph() {
     if (this.connected || !this.ctx) return;
-    const source = this.ctx.createMediaElementSource(this.audio);
+    const vocalSource = this.ctx.createMediaElementSource(this.audio);
+    const backingSource = this.ctx.createMediaElementSource(this.backing);
     this.mediaGain = this.ctx.createGain();
+    this.backingGain = this.ctx.createGain();
     this.guideGain = this.ctx.createGain();
-    source.connect(this.mediaGain);
+    vocalSource.connect(this.mediaGain);
+    backingSource.connect(this.backingGain);
     this.mediaGain.connect(this.ctx.destination);
+    this.backingGain.connect(this.ctx.destination);
     this.guideGain.connect(this.ctx.destination);
     this.connected = true;
     this.applyGains();
   }
 
   private applyGains() {
-    if (!this.ctx || !this.mediaGain || !this.guideGain) return;
+    if (!this.ctx || !this.mediaGain || !this.backingGain || !this.guideGain) return;
     const now = this.ctx.currentTime;
-    const media = this.mode === 'guide' ? 0.0001 : 0.9;
-    const guide = this.mode === 'original' ? 0.0001 : 1;
-    this.mediaGain.gain.setTargetAtTime(media, now, 0.015);
-    this.guideGain.gain.setTargetAtTime(guide, now, 0.015);
+    const media = this.library ? this.vocalsLevel : (this.mode === 'guide' ? 0 : 0.9);
+    const backing = this.library ? this.backingLevel : 0;
+    const guide = this.library
+      ? this.guideLevel
+      : (this.mode === 'original' ? 0 : 1);
+    this.mediaGain.gain.setTargetAtTime(Math.max(0, media), now, 0.015);
+    this.backingGain.gain.setTargetAtTime(Math.max(0, backing), now, 0.015);
+    this.guideGain.gain.setTargetAtTime(Math.max(0, guide), now, 0.015);
+  }
+
+  private guideOn(): boolean {
+    if (this.library) return this.guideLevel > 0.02;
+    return this.mode !== 'original';
   }
 
   private noteAt(time: number): MelodyNote | null {
@@ -162,7 +284,7 @@ export class PracticePlayer {
   }
 
   private syncGuide(time: number) {
-    if (!this.ctx || !this.guideGain || this.mode === 'original' || !this.playing) {
+    if (!this.ctx || !this.guideGain || !this.guideOn() || !this.playing) {
       this.stopOsc();
       return;
     }
@@ -206,13 +328,22 @@ export class PracticePlayer {
     this.currentMidi = null;
   }
 
+  private alignBacking() {
+    if (!this.hasBacking || this.backing.readyState < 1) return;
+    const drift = this.backing.currentTime - this.audio.currentTime;
+    if (Math.abs(drift) > 0.08) this.place(this.backing, this.audio.currentTime);
+  }
+
   private tick = () => {
     if (this.audio.paused) return;
     const a = this.pointA;
     const b = this.pointB;
     if (this.loop && a != null && b != null && b > a + 0.05 && this.audio.currentTime >= b - 0.02) {
-      this.audio.currentTime = a;
+      this.place(this.audio, a);
+      if (this.hasBacking) this.place(this.backing, a);
       this.stopOsc();
+    } else {
+      this.alignBacking();
     }
     this.syncGuide(this.audio.currentTime);
     this.onTick?.();

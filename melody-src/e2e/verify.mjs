@@ -19,6 +19,7 @@ const TYPES = {
   '.txt': 'text/plain; charset=utf-8',
   '.mid': 'audio/midi',
   '.wav': 'audio/wav',
+  '.mp3': 'audio/mpeg',
   '.map': 'application/json',
 };
 
@@ -33,19 +34,46 @@ function startServer(root) {
       res.end('forbidden');
       return;
     }
-    fs.readFile(file, (error, data) => {
-      if (error) {
+    fs.stat(file, (error, stat) => {
+      if (error || !stat.isFile()) {
         res.writeHead(404, { 'content-type': 'text/plain; charset=utf-8' });
         res.end('not found');
         return;
       }
       const type = TYPES[path.extname(file)] ?? 'application/octet-stream';
+      const range = req.headers.range;
+      if (range) {
+        const match = /^bytes=(\d*)-(\d*)$/.exec(String(range));
+        if (!match) {
+          res.writeHead(416, { 'content-range': `bytes */${stat.size}` });
+          res.end();
+          return;
+        }
+        const start = match[1] ? Number(match[1]) : 0;
+        let end = match[2] ? Number(match[2]) : stat.size - 1;
+        if (!Number.isFinite(start) || !Number.isFinite(end) || start > end || start >= stat.size) {
+          res.writeHead(416, { 'content-range': `bytes */${stat.size}` });
+          res.end();
+          return;
+        }
+        end = Math.min(end, stat.size - 1);
+        res.writeHead(206, {
+          'content-type': type,
+          'content-length': end - start + 1,
+          'content-range': `bytes ${start}-${end}/${stat.size}`,
+          'accept-ranges': 'bytes',
+          'cache-control': 'no-store',
+        });
+        fs.createReadStream(file, { start, end }).pipe(res);
+        return;
+      }
       res.writeHead(200, {
         'content-type': type,
-        'content-length': data.length,
+        'content-length': stat.size,
+        'accept-ranges': 'bytes',
         'cache-control': 'no-store',
       });
-      res.end(data);
+      fs.createReadStream(file).pipe(res);
     });
   });
   return new Promise((resolve) => {
@@ -55,6 +83,47 @@ function startServer(root) {
 
 function assert(condition, message) {
   if (!condition) throw new Error(message);
+}
+
+function readVlq(bytes, index) {
+  let value = 0;
+  let byte = 0;
+  do {
+    byte = bytes[index++];
+    value = (value << 7) | (byte & 0x7f);
+  } while (byte & 0x80);
+  return { value, index };
+}
+
+function countNoteOns(bytes) {
+  let index = 14;
+  if (bytes.toString('ascii', index, index + 4) !== 'MTrk') throw new Error('MIDI track missing');
+  index += 8;
+  let running = 0;
+  let noteOns = 0;
+  while (index < bytes.length) {
+    const delta = readVlq(bytes, index);
+    index = delta.index;
+    if (index >= bytes.length) break;
+    let status = bytes[index];
+    if (status >= 0x80) {
+      running = status;
+      index += 1;
+    } else {
+      status = running;
+    }
+    if (status === 0xff) {
+      const type = bytes[index++];
+      const length = readVlq(bytes, index);
+      index = length.index + length.value;
+      if (type === 0x2f) break;
+      continue;
+    }
+    const dataBytes = (status & 0xf0) === 0xc0 || (status & 0xf0) === 0xd0 ? 1 : 2;
+    if ((status & 0xf0) === 0x90 && bytes[index + 1] > 0) noteOns += 1;
+    index += dataBytes;
+  }
+  return noteOns;
 }
 
 function matchCount(expected, actual) {
@@ -101,16 +170,27 @@ try {
   });
   page.on('pageerror', (error) => errors.push(String(error)));
   page.on('requestfailed', (request) => {
-    failed.push(`${request.url()} ${request.failure()?.errorText ?? ''}`);
+    const reason = request.failure()?.errorText ?? '';
+    // Media elements abort the previous fetch when seeking or when the src changes.
+    if (reason.includes('ERR_ABORTED')) return;
+    failed.push(`${request.url()} ${reason}`);
   });
   page.on('response', (response) => {
     responses.push({ url: response.url(), status: response.status() });
     if (response.status() >= 400) failed.push(`${response.status()} ${response.url()}`);
   });
 
-  await page.goto(`${origin}/melody/`, { waitUntil: 'networkidle0', timeout: 60000 });
-  await page.waitForFunction(() => document.querySelector('#status')?.dataset.state === 'ready', { timeout: 60000 });
-  await page.screenshot({ path: path.join(outDir, 'loaded.png') });
+  await page.goto(`${origin}/melody/`, { waitUntil: 'load', timeout: 60000 });
+  await page.waitForFunction(() => {
+    const state = window.__melody?.state();
+    return !!state
+      && state.view === 'library'
+      && state.notes.length > 50
+      && state.mediaReady
+      && state.backingReady
+      && state.phrases.length >= 15;
+  }, { timeout: 30000 });
+  await page.screenshot({ path: path.join(outDir, 'library-top.png') });
 
   const layout = async (label) => {
     const report = await page.evaluate(() => {
@@ -124,11 +204,32 @@ try {
           overflow.push(`${el.tagName}.${el.className} left=${rect.left.toFixed(1)} right=${rect.right.toFixed(1)}`);
         }
       }
+      const clipToScrollers = (el, rect) => {
+        let top = rect.top;
+        let left = rect.left;
+        let right = rect.right;
+        let bottom = rect.bottom;
+        let parent = el.parentElement;
+        while (parent) {
+          const style = getComputedStyle(parent);
+          if (/(auto|scroll|hidden)/.test(`${style.overflowX}${style.overflowY}`)) {
+            const box = parent.getBoundingClientRect();
+            left = Math.max(left, box.left);
+            right = Math.min(right, box.right);
+            top = Math.max(top, box.top);
+            bottom = Math.min(bottom, box.bottom);
+          }
+          parent = parent.parentElement;
+        }
+        return { left, top, right, bottom };
+      };
       const controls = [...document.querySelectorAll('button, select, input[type="range"]')]
         .filter((el) => !el.closest('#jianpu'))
         .map((el) => {
-          const rect = el.getBoundingClientRect();
-          return { id: el.id || el.textContent?.trim() || el.tagName, rect, hidden: rect.width < 1 || rect.height < 1 };
+          const raw = el.getBoundingClientRect();
+          const rect = clipToScrollers(el, raw);
+          const hidden = rect.right - rect.left < 1 || rect.bottom - rect.top < 1;
+          return { id: el.id || el.textContent?.trim() || el.tagName, rect, hidden };
         })
         .filter((item) => !item.hidden);
       const overlaps = [];
@@ -152,7 +253,136 @@ try {
     assert(report.overlaps.length === 0, `${label} overlapping controls: ${report.overlaps.join(' | ')}`);
     assert(report.scrollWidth <= report.clientWidth + 1, `${label} document scrollWidth ${report.scrollWidth} > ${report.clientWidth}`);
   };
-  await layout('initial');
+  await layout('library');
+
+  const songReady = await page.evaluate(() => {
+    const state = window.__melody.state();
+    const label = document.querySelector('#key-label')?.textContent ?? '';
+    const song = document.querySelector('#song-list .song')?.textContent ?? '';
+    const phrase = document.querySelector('#phrases .phrase-meta')?.textContent ?? '';
+    const preview = document.querySelector('#phrases .preview')?.textContent ?? '';
+    const tab = document.querySelector('#tab-library')?.getAttribute('aria-selected');
+    const spans = state.phrases.map((item) => item.end - item.start);
+    const tokens = [...document.querySelectorAll('#jianpu .jp')].map((el) => el.dataset.degree);
+    const canvas = document.querySelector('#roll');
+    const ctx = canvas.getContext('2d');
+    const pixels = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+    let diff = 0;
+    const first = `${pixels[0]},${pixels[1]},${pixels[2]}`;
+    for (let i = 0; i < pixels.length; i += 64) {
+      const key = `${pixels[i]},${pixels[i + 1]},${pixels[i + 2]}`;
+      if (key !== first) diff += 1;
+    }
+    return {
+      title: state.songTitle,
+      artist: state.songArtist,
+      label,
+      song,
+      phrase,
+      preview,
+      tab,
+      phrases: state.phrases.length,
+      min: Math.min(...spans),
+      max: Math.max(...spans),
+      tokens: tokens.length,
+      degreesOk: tokens.every((degree) => /^[1-7]$/.test(degree ?? '')),
+      diff,
+      preset: state.mixer.preset,
+      hasBacking: state.hasBacking,
+    };
+  });
+  assert(songReady.tab === 'true', 'song library is not the default tab');
+  assert(songReady.title.includes('甲乙丙丁') && songReady.artist.includes('李佳薇'), JSON.stringify(songReady));
+  assert(songReady.song.includes('甲乙丙丁') && songReady.song.includes('李佳薇'), songReady.song);
+  assert(songReady.label.includes('F') && songReady.label.includes('大調'), songReady.label);
+  assert(songReady.phrase.includes('第 1 句') && songReady.phrase.includes('00:17'), songReady.phrase);
+  assert(/\d/.test(songReady.preview), `phrase preview missing: ${songReady.preview}`);
+  assert(songReady.phrases >= 15 && songReady.min >= 2 && songReady.max <= 11, JSON.stringify(songReady));
+  assert(songReady.tokens === songReady.tokens && songReady.tokens > 50 && songReady.degreesOk, 'jianpu did not render');
+  assert(songReady.diff > 30, 'piano roll looks blank');
+  assert(songReady.preset === 'song' && songReady.hasBacking, JSON.stringify(songReady));
+  const saw = (suffix) => responses.some((item) => item.url.includes(suffix) && item.status >= 200 && item.status < 400);
+  assert(saw('/melody/songs/index.json'), 'songs/index.json was not loaded');
+  assert(saw('/melody/songs/strangers/melody.json'), 'melody.json was not loaded');
+  assert(saw('/melody/songs/strangers/vocals.mp3'), 'vocals.mp3 was not loaded');
+  assert(saw('/melody/songs/strangers/backing.mp3'), 'backing.mp3 was not loaded');
+
+  await page.click('[data-preset="vocals"]');
+  await page.click('[data-preset="backing"]');
+  await page.click('[data-preset="karaoke"]');
+  const mixed = await page.evaluate(() => window.__melody.state().mixer);
+  assert(mixed.preset === 'karaoke' && mixed.vocals === 0 && Math.abs(mixed.backing - 0.85) < 0.001 && mixed.guide === 1, JSON.stringify(mixed));
+
+  const phrase = await page.$eval('#phrases [data-index="0"] .phrase-jump', (el) => ({
+    start: Number(el.dataset.start),
+    end: Number(el.dataset.end),
+  }));
+  await page.click('#phrases [data-index="0"] .phrase-jump');
+  const jumped = await page.evaluate(() => {
+    const state = window.__melody.state();
+    return { t: state.playTime, a: state.pointA, b: state.pointB, loop: state.loop, phrase: state.phraseLoop };
+  });
+  assert(jumped.loop && jumped.phrase === 0, `phrase loop was not armed: ${JSON.stringify(jumped)}`);
+  assert(Math.abs(jumped.t - phrase.start) < 0.15, `playhead ${jumped.t} did not jump to ${phrase.start}`);
+  assert(Math.abs(jumped.a - phrase.start) < 0.02 && Math.abs(jumped.b - phrase.end) < 0.02, JSON.stringify(jumped));
+  await page.click('#btn-play');
+  await page.waitForFunction((start) => window.__melody.state().playTime > start + 0.8, { timeout: 8000 }, phrase.start);
+  const synced = await page.evaluate(() => {
+    const state = window.__melody.state();
+    return { t: state.playTime, b: state.backingTime, rate: state.playbackRate, backingRate: state.backingRate };
+  });
+  assert(Math.abs(synced.t - synced.b) < 0.2, `vocals and backing drifted: ${JSON.stringify(synced)}`);
+  await page.waitForFunction((start) => window.__melody.state().playTime < start + 0.45, { timeout: 8000 }, phrase.start);
+  const wrapped = await page.evaluate(() => window.__melody.state());
+  assert(wrapped.loop && wrapped.playTime < phrase.start + 0.7, `phrase did not loop: ${wrapped.playTime}`);
+  if (wrapped.playing) await page.click('#btn-play');
+  await page.evaluate(() => document.querySelector('#roll').scrollIntoView({ block: 'start' }));
+  await page.screenshot({ path: path.join(outDir, 'library-practice.png') });
+  await layout('phrase');
+
+  await page.click('[data-speed="0.75"]');
+  const slowed = await page.evaluate(() => {
+    const state = window.__melody.state();
+    return {
+      speed: state.speed,
+      rate: state.playbackRate,
+      backingRate: state.backingRate,
+      preserves: state.preservesPitch,
+      backingPreserves: state.backingPreservesPitch,
+    };
+  });
+  assert(slowed.speed === 0.75 && Math.abs(slowed.rate - 0.75) < 0.001 && Math.abs(slowed.backingRate - 0.75) < 0.001, JSON.stringify(slowed));
+  assert(slowed.preserves === true && slowed.backingPreserves === true, 'preservesPitch should stay on for both tracks');
+
+  const beforePhrase = await page.evaluate(() => ({
+    degrees: [...document.querySelectorAll('#jianpu .jp')].map((el) => el.dataset.degree).join(''),
+    concert: window.__melody.state().concert,
+  }));
+  await page.click('#tr-up');
+  const shifted = await page.evaluate(() => {
+    const state = window.__melody.state();
+    return {
+      transpose: state.transpose,
+      concert: state.concert,
+      degrees: [...document.querySelectorAll('#jianpu .jp')].map((el) => el.dataset.degree).join(''),
+    };
+  });
+  assert(shifted.transpose === 1, `transpose should be +1, got ${shifted.transpose}`);
+  assert(shifted.degrees === beforePhrase.degrees, 'auto-key 簡譜 degrees should stay stable when transposing');
+  assert(shifted.concert !== beforePhrase.concert, shifted.concert);
+  await page.click('#tr-reset');
+
+  await page.click('#btn-midi');
+  const libraryMidi = await page.evaluate(() => window.__melody.state().lastMidiBase64);
+  assert(libraryMidi, 'library MIDI export produced no bytes');
+  const libraryBytes = Buffer.from(libraryMidi, 'base64');
+  assert(libraryBytes.subarray(0, 4).toString('ascii') === 'MThd', 'library MIDI header missing');
+  const libraryNotes = await page.evaluate(() => window.__melody.state().notes.length);
+  assert(countNoteOns(libraryBytes) === libraryNotes, `library MIDI note-ons != ${libraryNotes}`);
+
+  await page.click('#tab-record');
+  await page.waitForFunction(() => document.querySelector('#status')?.dataset.state === 'ready', { timeout: 60000 });
+  await layout('record');
 
   const modelHits = responses.filter((item) => item.url.includes('/melody/model/'));
   assert(modelHits.some((item) => item.url.endsWith('model.json') && item.status === 200), 'model.json was not loaded');
