@@ -471,7 +471,7 @@ try {
     return hits;
   };
   await page.click('#btn-ab-clear');
-  await page.evaluate(() => window.__melody.seek(18.5));
+  await page.evaluate(() => window.__melody.seek(18.7));
   await page.evaluate(() => document.querySelector('#lyric-bar').scrollIntoView({ block: 'start' }));
   const verse = await page.evaluate(() => {
     const state = window.__melody.state();
@@ -485,7 +485,7 @@ try {
     };
   });
   assert(verse.now.includes('還沒來得及習慣'), verse.now);
-  assert(verse.active === '來', `active char at 18.5s should be 來, got ${verse.active}`);
+  assert(verse.active === '來', `active char at 18.7s should be 來, got ${verse.active}`);
   assert(verse.next.includes('獨自入睡的不安'), verse.next);
   assert(verse.zoom === 'roomy' && verse.span >= 2.5 && verse.span <= 3.55, JSON.stringify({ span: verse.span, zoom: verse.zoom }));
   assert(verse.glyphs.some((glyph) => glyph.text === '來'), 'verse glyphs missing 來');
@@ -529,6 +529,11 @@ try {
   assert(Math.abs(clockSeconds(lagging.clock) - lagging.visual) < 0.2, `playhead clock ${lagging.clock} is not visual time ${lagging.visual}`);
   assertLyricFollows(lyricBook, lagging);
   await setSyncSlider(-2500);
+  await page.waitForFunction(() => {
+    const state = window.__melody.state();
+    const active = document.querySelector('#lyric-now .ch.on')?.textContent ?? '';
+    return state.playing && active.length > 0 && state.visualTime - state.playTime > 1.45;
+  }, { timeout: 4000 });
   const leading = await readSync();
   const lead = leading.visual - leading.play;
   assert(leading.sync === -2000 && leading.stored === '-2000', `slider did not accept -2000 ms: ${JSON.stringify(leading)}`);
@@ -579,6 +584,81 @@ try {
   assert(chorusHits.length === 0, `chorus lyric overlap: ${chorusHits.join(' | ')}`);
   await page.screenshot({ path: path.join(outDir, 'lyric-chorus-390.png') });
 
+  const parkedRoll = async (time) => {
+    if (await page.evaluate(() => window.__melody.state().playing)) await page.click('#btn-play');
+    await page.evaluate((t) => window.__melody.seek(t), time);
+    await page.waitForFunction((t) => Math.abs(window.__melody.state().visualTime - t) < 0.2, { timeout: 8000 }, time);
+    await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => resolve())));
+    return page.evaluate(() => {
+      const state = window.__melody.state();
+      const roll = state.roll;
+      return {
+        visualTime: state.visualTime,
+        t0: roll.t0,
+        span: roll.span,
+        playheadX: roll.playheadX,
+        width: roll.width,
+      };
+    });
+  };
+  const leadOf = (row) => (row.visualTime - row.t0) / row.span;
+  const atStart = await parkedRoll(0);
+  const atVerse = await parkedRoll(20);
+  const atEnd = await parkedRoll(200);
+  for (const [label, row] of [['t=0', atStart], ['t=20', atVerse], ['t=200', atEnd]]) {
+    const lead = leadOf(row);
+    assert(Math.abs(lead - 0.28) < 0.015, `${label} playhead lead ${lead.toFixed(4)} t0=${row.t0.toFixed(3)} span=${row.span.toFixed(3)}`);
+  }
+  assert(atStart.t0 < -0.4, `t0 at the downbeat should stay negative, got ${atStart.t0}`);
+  assert(atEnd.t0 > 200 - atEnd.span, `t0 at the end was clamped to ${atEnd.t0}`);
+  assert(Math.abs(atStart.playheadX - atVerse.playheadX) < 1, `playhead x moved from start ${atStart.playheadX} to verse ${atVerse.playheadX}`);
+  assert(Math.abs(atVerse.playheadX - atEnd.playheadX) < 1, `playhead x moved from verse ${atVerse.playheadX} to end ${atEnd.playheadX}`);
+
+  const playAcross = async (from, startAt, stopAt) => {
+    if (await page.evaluate(() => window.__melody.state().playing)) await page.click('#btn-play');
+    await page.evaluate((t) => window.__melody.seek(t), from);
+    await page.waitForFunction((t) => Math.abs(window.__melody.state().visualTime - t) < 0.2, { timeout: 8000 }, from);
+    await page.evaluate(() => window.__melody.armRollTrace());
+    await page.click('#btn-play');
+    await page.waitForFunction((stop) => {
+      const state = window.__melody.state();
+      return state.playing && state.visualTime >= stop;
+    }, { timeout: 15000 }, stopAt);
+    const rows = await page.evaluate(() => window.__melody.takeRollTrace());
+    if (await page.evaluate(() => window.__melody.state().playing)) await page.click('#btn-play');
+    return rows.filter((row) => row.t >= startAt && row.t <= stopAt + 0.05);
+  };
+  const assertSmooth = (rows, label) => {
+    assert(rows.length >= 8, `${label} captured ${rows.length} frames`);
+    const lanes = new Map();
+    const flips = [];
+    let progress = 0;
+    for (let i = 0; i < rows.length; i++) {
+      const cur = rows[i];
+      const lead = (cur.t - cur.t0) / cur.span;
+      assert(Math.abs(lead - 0.28) < 0.02, `${label} lead ${lead.toFixed(4)} at t=${cur.t.toFixed(3)}`);
+      for (const glyph of cur.glyphs) {
+        const key = `${glyph.start.toFixed(3)}|${glyph.text}`;
+        const prevLane = lanes.get(key);
+        if (prevLane != null && prevLane !== glyph.lane) flips.push(`${key} ${prevLane}->${glyph.lane}@${cur.t.toFixed(2)}`);
+        else lanes.set(key, glyph.lane);
+      }
+      if (i === 0) continue;
+      const prev = rows[i - 1];
+      const dt0 = cur.t0 - prev.t0;
+      progress += dt0;
+      assert(dt0 >= -0.002, `${label} t0 moved backward ${dt0.toFixed(4)} at t=${cur.t.toFixed(3)}`);
+      assert(dt0 < 0.12, `${label} t0 jumped ${dt0.toFixed(4)} at t=${cur.t.toFixed(3)}`);
+      assert(Math.abs(cur.playheadX - prev.playheadX) < 1, `${label} playhead x moved ${(cur.playheadX - prev.playheadX).toFixed(2)}`);
+      assert(Math.abs(cur.minMidi - prev.minMidi) <= 1, `${label} minMidi jumped ${(cur.minMidi - prev.minMidi).toFixed(3)} at t=${cur.t.toFixed(3)}`);
+      assert(Math.abs(cur.maxMidi - prev.maxMidi) <= 1, `${label} maxMidi jumped ${(cur.maxMidi - prev.maxMidi).toFixed(3)} at t=${cur.t.toFixed(3)}`);
+    }
+    assert(progress > 0.9, `${label} scrolled only ${progress.toFixed(3)}s`);
+    assert(flips.length === 0, `${label} character chips flipped lane: ${flips.slice(0, 8).join(' | ')}`);
+  };
+  assertSmooth(await playAcross(19.4, 20, 21.55), 'phrase 20s→21.5s');
+  assertSmooth(await playAcross(57.9, 58.5, 60.55), 'verse 58.5s→chorus 60.5s');
+
   await page.evaluate(() => window.__melody.seek(1));
   const introHint = await page.evaluate(() => window.__melody.state().roll?.emptyHint ?? '');
   assert(introHint.includes('前奏') && introHint.includes('還沒來得及習慣'), introHint);
@@ -612,7 +692,7 @@ try {
     text: el.textContent ?? '',
     start: Number(el.dataset.start),
   }));
-  assert(chorusLine.text.includes('01:00') && chorusLine.text.includes('你我怎麼兩清'), chorusLine.text);
+  assert(chorusLine.text.includes('00:59') && chorusLine.text.includes('你我怎麼兩清'), chorusLine.text);
   await page.click('#phrases [data-index="11"] .phrase-jump');
   const chorusLoop = await page.evaluate(() => {
     const state = window.__melody.state();

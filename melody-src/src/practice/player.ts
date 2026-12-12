@@ -44,6 +44,13 @@ export class PracticePlayer {
   private connected = false;
   private holdTime: number | null = null;
   private holding = false;
+  /**
+   * Wall-clock extrapolation between coarse `currentTime` samples.
+   * `media`/`wall` are the anchor, `sample` is the last published element time.
+   */
+  private clock: { media: number; wall: number; rate: number; sample: number } | null = null;
+  /** Set when the user seeks while paused, so the pitch window can jump once. */
+  private pitchSnap = false;
 
   constructor() {
     this.audio.preload = 'auto';
@@ -56,6 +63,7 @@ export class PracticePlayer {
       this.backing.pause();
       this.stopOsc();
       cancelAnimationFrame(this.raf);
+      this.resetClock();
       this.onEnded?.();
       this.onTick?.();
     });
@@ -105,13 +113,60 @@ export class PracticePlayer {
    * lags by the Web Audio output delay plus the user's sync trim, because
    * currentTime reports the decode position ahead of the speakers.
    * The trim itself is not capped here; the slider stores ±2000 ms.
+   * Between coarse currentTime ticks the value keeps moving with
+   * performance.now() × playbackRate.
    */
   get visualTime(): number {
-    const media = this.currentTime;
-    if (!this.playing) return media;
     const rate = this.audio.playbackRate || 1;
+    if (!this.playing) return this.currentTime;
+    let media = this.smoothedMediaTime();
+    if (this.duration > 0) media = Math.min(this.duration, media);
     const trim = Number.isFinite(this.syncOffsetSec) ? this.syncOffsetSec : 0;
     return Math.max(0, media - (this.autoLatency() + trim) * rate);
+  }
+
+  private resetClock() {
+    this.clock = null;
+  }
+
+  /**
+   * Interpolate between HTMLAudioElement.currentTime updates.
+   * A newly published sample eases the anchor forward so the picture does
+   * not step. Seek, pause, and speed changes drop the anchor; the next read
+   * grabs the element clock again.
+   */
+  private smoothedMediaTime(): number {
+    const raw = this.audio.currentTime;
+    const sample = Number.isFinite(raw) ? raw : 0;
+    const rate = this.audio.playbackRate || this.speed || 1;
+    const now = performance.now();
+    const clock = this.clock;
+    if (!clock || Math.abs(clock.rate - rate) > 0.0001) {
+      this.clock = { media: sample, wall: now, rate, sample };
+      return sample;
+    }
+    const predicted = clock.media + ((now - clock.wall) / 1000) * clock.rate;
+    const seekBack = sample < clock.sample - 0.45;
+    const seekForward = sample > predicted + 0.45;
+    if (seekBack || seekForward) {
+      this.clock = { media: sample, wall: now, rate, sample };
+      return sample;
+    }
+    if (sample > clock.sample + 0.0004) {
+      if (sample > predicted + 0.0005) {
+        const corrected = predicted + (sample - predicted) * 0.35;
+        this.clock = { media: corrected, wall: now, rate, sample };
+        return corrected;
+      }
+      clock.sample = sample;
+    }
+    const published = clock.sample;
+    const cap = published + 0.28 * rate;
+    if (predicted > cap) {
+      this.clock = { media: cap, wall: now, rate, sample: published };
+      return cap;
+    }
+    return predicted;
   }
 
   private autoLatency(): number {
@@ -202,11 +257,23 @@ export class PracticePlayer {
   }
 
   setSpeed(speed: number) {
+    const carried = this.playing && this.clock ? this.smoothedMediaTime() : null;
     this.speed = speed;
     for (const el of [this.audio, this.backing]) {
       el.playbackRate = speed;
       keepPitch(el);
     }
+    if (carried != null) {
+      const raw = this.audio.currentTime;
+      this.clock = {
+        media: carried,
+        wall: performance.now(),
+        rate: speed,
+        sample: Number.isFinite(raw) ? raw : 0,
+      };
+      return;
+    }
+    this.resetClock();
   }
 
   setLoop(on: boolean) {
@@ -216,7 +283,16 @@ export class PracticePlayer {
   seek(time: number) {
     const cap = this.duration > 0 ? this.duration : Math.max(0, time);
     this.holdTime = Math.min(cap, Math.max(0, time));
+    if (!this.playing) this.pitchSnap = true;
+    this.resetClock();
     this.commitHold();
+  }
+
+  /** True once after a paused seek, so the roll can snap the pitch window. */
+  consumePitchSnap(): boolean {
+    const snap = this.pitchSnap;
+    this.pitchSnap = false;
+    return snap;
   }
 
   private commitHold() {
@@ -266,6 +342,7 @@ export class PracticePlayer {
     }
     void this.audio.play().then(() => {
       this.holdTime = null;
+      this.resetClock();
       this.tick();
     }).catch(() => {
       this.pause();
@@ -278,6 +355,7 @@ export class PracticePlayer {
     this.backing.pause();
     this.stopOsc();
     cancelAnimationFrame(this.raf);
+    this.resetClock();
   }
 
   private place(audio: HTMLAudioElement, time: number) {

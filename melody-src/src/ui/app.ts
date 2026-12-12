@@ -13,6 +13,7 @@ import { extractMonophonic } from '../melody/monophonic';
 import type { MelodyNote } from '../melody/pitch';
 import { loadRecognizer, notesFromActivations, transcribe, type Activations } from '../melody/recognize';
 import { drawRoll, paintWaveform, timeAt, type PitchMark, type RollLyric, type RollView, type RollZoom } from '../practice/pianoroll';
+import type { RollTraceRow } from '../vite-env';
 import { PracticePlayer, type PlayMode } from '../practice/player';
 import { loadCatalog, loadSong, tonicOf, type LyricLine, type SongData, type SongPhrase, type SongSummary } from '../songs/catalog';
 
@@ -216,7 +217,8 @@ export class App {
   private rollZoom: RollZoom = 'roomy';
   private jianpuOpen = false;
   private pitchFrame: { min: number; max: number } | null = null;
-  private frameTime = 0;
+  private frameStamp = 0;
+  private rollTrace: RollTraceRow[] | null = null;
   private lyricKey = '';
   private syncMs = readSyncMs();
   private mix: MixLevels = defaultLibraryMemory().mix;
@@ -309,6 +311,14 @@ export class App {
       demoPitches: DEMO_PITCHES.slice(),
       seek: (time: number) => {
         this.player.seek(time);
+      },
+      armRollTrace: () => {
+        this.rollTrace = [];
+      },
+      takeRollTrace: () => {
+        const rows = this.rollTrace ?? [];
+        this.rollTrace = null;
+        return rows;
       },
     };
     window.addEventListener('pagehide', () => this.stopLive());
@@ -1354,32 +1364,15 @@ export class App {
     return glyphs;
   }
 
-  private sectionLine(): LyricLine | null {
-    const lines = this.lyrics;
-    if (!lines.length) return null;
-    const time = this.player.visualTime;
-    const hit = lines.find((line) => time >= line.start && time < line.end);
-    if (hit) return hit;
-    const upcoming = lines.find((line) => line.start >= time - 0.05);
-    if (upcoming && upcoming.start - time < 0.8) return upcoming;
-    if (!upcoming) return lines[lines.length - 1];
-    return null;
-  }
-
-  private sectionMidis(): number[] {
-    const line = this.sectionLine();
-    if (line?.chars.length) return line.chars.map((glyph) => glyph.midi);
-    const time = this.player.visualTime;
-    const near = this.melody.filter((note) => note.start < time + 2.2 && note.start + note.duration > time - 1.2);
-    return (near.length ? near : this.melody).map((note) => note.midi);
-  }
-
   private draw() {
     if (this.practice.hidden) return;
     const lyric = this.screen === 'library' && this.lyrics.length > 0;
+    const now = performance.now();
+    const dt = this.frameStamp > 0 ? Math.max(0, (now - this.frameStamp) / 1000) : 0;
+    this.frameStamp = now;
     const time = this.player.visualTime;
-    const jumped = Math.abs(time - this.frameTime) > 0.45 || this.pitchFrame == null;
-    const line = lyric ? this.sectionLine() : null;
+    const playing = this.player.playing;
+    const snap = this.pitchFrame == null || this.player.consumePitchSnap();
     this.view = drawRoll(this.roll, {
       notes: this.displayNotes(),
       duration: this.player.duration,
@@ -1390,16 +1383,30 @@ export class App {
       lyrics: lyric ? this.lyricGlyphs() : [],
       zoom: lyric ? this.rollZoom : undefined,
       transpose: this.transpose,
-      sectionMidis: lyric ? this.sectionMidis() : undefined,
-      line: line ? { start: line.start, end: line.end } : null,
-      frame: lyric && !jumped ? this.pitchFrame : null,
+      frame: lyric && !snap ? this.pitchFrame : null,
+      frameDt: dt,
+      lockLanes: lyric && playing,
       cues: lyric
         ? this.lyrics.map((item) => ({ text: item.display || item.text, start: item.start }))
         : undefined,
     });
-    this.frameTime = time;
     if (lyric && this.view) this.pitchFrame = { min: this.view.minMidi, max: this.view.maxMidi };
     else this.pitchFrame = null;
+    if (this.rollTrace && this.view) {
+      this.rollTrace.push({
+        t: time,
+        t0: this.view.t0,
+        span: this.view.t1 - this.view.t0,
+        playheadX: this.view.playheadX,
+        minMidi: this.view.minMidi,
+        maxMidi: this.view.maxMidi,
+        glyphs: this.view.glyphs.map((glyph) => ({
+          text: glyph.text,
+          start: glyph.start,
+          lane: glyph.lane,
+        })),
+      });
+    }
   }
 
   private onFrame() {
@@ -1863,6 +1870,7 @@ export class App {
         span: this.view.t1 - this.view.t0,
         minMidi: this.view.minMidi,
         maxMidi: this.view.maxMidi,
+        playheadX: this.view.playheadX,
         width: this.view.width,
         height: this.view.height,
         glyphs: this.view.glyphs.map((glyph) => ({
@@ -1872,6 +1880,8 @@ export class App {
           w: glyph.w,
           h: glyph.h,
           midi: glyph.midi,
+          start: glyph.start,
+          lane: glyph.lane,
         })),
         emptyHint: this.view.emptyHint,
       } : null,
