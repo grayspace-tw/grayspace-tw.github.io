@@ -9,6 +9,32 @@ const repoRoot = path.resolve(here, '../..');
 const outDir = '/tmp/melody-e2e';
 fs.mkdirSync(outDir, { recursive: true });
 
+function lyricAt(lyrics, time) {
+  for (const line of lyrics) {
+    if (time < line.start || time >= line.end) continue;
+    const glyph = line.chars.find((item) => time >= item.start && time < item.end);
+    return { line: line.display || line.text, ch: glyph?.text ?? '' };
+  }
+  return { line: '', ch: '' };
+}
+
+function assertLyricFollows(lyrics, sample) {
+  const near = [-0.12, -0.06, 0, 0.06, 0.12]
+    .map((delta) => lyricAt(lyrics, sample.visual + delta))
+    .filter((hit) => hit.ch);
+  const media = lyricAt(lyrics, sample.play);
+  const matched = near.filter((hit) => hit.ch === sample.active && sample.now.includes(hit.line));
+  assert(matched.length > 0, `active「${sample.active}」in「${sample.now}」is not the lyric at visual ${sample.visual.toFixed(3)} (${near.map((hit) => hit.ch).join('/')})`);
+  assert(matched.some((hit) => hit.line !== media.line), `lyric highlight stayed on the media line「${media.line}」at ${sample.play.toFixed(3)}`);
+  assert(sample.glyphs.includes(sample.active), `piano roll glyphs ${sample.glyphs.join('')} missing「${sample.active}」`);
+}
+
+function clockSeconds(text) {
+  const match = /^(\d+):(\d+(?:\.\d+)?)/.exec(String(text).trim());
+  if (!match) return Number.NaN;
+  return Number(match[1]) * 60 + Number(match[2]);
+}
+
 const TYPES = {
   '.html': 'text/html; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8',
@@ -180,6 +206,9 @@ try {
     if (response.status() >= 400) failed.push(`${response.status()} ${response.url()}`);
   });
 
+  await page.evaluateOnNewDocument(() => {
+    localStorage.setItem('melody-sync-ms', '2500');
+  });
   await page.goto(`${origin}/melody/`, { waitUntil: 'load', timeout: 60000 });
   await page.waitForFunction(() => {
     const state = window.__melody?.state();
@@ -253,6 +282,50 @@ try {
     assert(report.overlaps.length === 0, `${label} overlapping controls: ${report.overlaps.join(' | ')}`);
     assert(report.scrollWidth <= report.clientWidth + 1, `${label} document scrollWidth ${report.scrollWidth} > ${report.clientWidth}`);
   };
+  const loadedSync = await page.evaluate(() => {
+    const input = document.querySelector('#sync-offset');
+    const state = window.__melody.state();
+    return {
+      syncMs: state.syncMs,
+      min: input.min,
+      max: input.max,
+      step: input.step,
+      value: input.value,
+      label: document.querySelector('#sync-val')?.textContent ?? '',
+      zero: document.querySelector('#sync-zero')?.textContent ?? '',
+      zeroDisabled: document.querySelector('#sync-zero')?.disabled ?? null,
+    };
+  });
+  assert(loadedSync.syncMs === 2000 && loadedSync.value === '2000', `stored 2500 ms was not clamped to 2000: ${JSON.stringify(loadedSync)}`);
+  assert(loadedSync.min === '-2000' && loadedSync.max === '2000' && loadedSync.step === '25', JSON.stringify(loadedSync));
+  assert(loadedSync.label === '+2000 ms', loadedSync.label);
+  assert(loadedSync.zero === '歸零' && loadedSync.zeroDisabled === false, JSON.stringify(loadedSync));
+  await page.evaluate(() => { document.querySelector('#mixer').open = true; });
+  const syncBox = await page.evaluate(() => {
+    const box = (sel) => {
+      const rect = document.querySelector(sel).getBoundingClientRect();
+      return { left: rect.left, right: rect.right, top: rect.top, bottom: rect.bottom, height: rect.height };
+    };
+    return { val: box('#sync-val'), zero: box('#sync-zero'), slider: box('#sync-offset'), width: window.innerWidth };
+  });
+  assert(syncBox.zero.left >= syncBox.val.right - 1, `歸零 should sit beside the ms readout ${JSON.stringify(syncBox)}`);
+  assert(Math.abs((syncBox.zero.top + syncBox.zero.bottom) / 2 - (syncBox.val.top + syncBox.val.bottom) / 2) < 18, JSON.stringify(syncBox));
+  assert(syncBox.slider.top >= syncBox.zero.bottom - 2, `slider should stay under the readout ${JSON.stringify(syncBox)}`);
+  assert(syncBox.zero.right <= syncBox.width + 1 && syncBox.zero.height >= 36, JSON.stringify(syncBox));
+  await layout('sync +2000');
+  await page.evaluate(() => document.querySelector('#sync-zero').scrollIntoView({ block: 'center' }));
+  await page.screenshot({ path: path.join(outDir, 'sync-trim-2000.png') });
+  await page.click('#sync-zero');
+  const clearedSync = await page.evaluate(() => ({
+    syncMs: window.__melody.state().syncMs,
+    label: document.querySelector('#sync-val')?.textContent ?? '',
+    value: document.querySelector('#sync-offset')?.value ?? '',
+    stored: localStorage.getItem('melody-sync-ms'),
+    zeroDisabled: document.querySelector('#sync-zero')?.disabled ?? null,
+  }));
+  assert(clearedSync.syncMs === 0 && clearedSync.value === '0' && clearedSync.label === '0 ms', JSON.stringify(clearedSync));
+  assert(clearedSync.stored === '0' && clearedSync.zeroDisabled === true, JSON.stringify(clearedSync));
+  await page.evaluate(() => { document.querySelector('#mixer').open = false; });
   await layout('library');
 
   const songReady = await page.evaluate(() => {
@@ -419,6 +492,73 @@ try {
   const verseHits = glyphCrowded(verse.glyphs);
   assert(verseHits.length === 0, `verse lyric overlap: ${verseHits.join(' | ')}`);
   await page.screenshot({ path: path.join(outDir, 'lyric-verse-390.png') });
+
+  const lyricBook = JSON.parse(fs.readFileSync(path.join(repoRoot, 'melody/songs/strangers/melody.json'), 'utf8')).lyrics;
+  const readSync = () => page.evaluate(() => {
+    const state = window.__melody.state();
+    return {
+      play: state.playTime,
+      visual: state.visualTime,
+      sync: state.syncMs,
+      playing: state.playing,
+      active: document.querySelector('#lyric-now .ch.on')?.textContent ?? '',
+      now: document.querySelector('#lyric-now')?.textContent ?? '',
+      clock: document.querySelector('#playhead')?.textContent ?? '',
+      t0: state.roll?.t0 ?? null,
+      t1: state.roll?.t1 ?? null,
+      glyphs: (state.roll?.glyphs ?? []).map((glyph) => glyph.text),
+      pitchTimes: state.pitchTimes ?? [],
+      stored: localStorage.getItem('melody-sync-ms'),
+    };
+  });
+  const setSyncSlider = (ms) => page.evaluate((next) => {
+    const input = document.querySelector('#sync-offset');
+    input.value = String(next);
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+  }, ms);
+  await page.evaluate(() => window.__melody.seek(25.2));
+  await setSyncSlider(2500);
+  const pinned = await readSync();
+  assert(pinned.sync === 2000 && pinned.stored === '2000', `slider did not accept +2000 ms: ${JSON.stringify(pinned)}`);
+  await page.click('#btn-play');
+  await page.waitForFunction(() => window.__melody.state().playing && window.__melody.state().playTime > 25.45, { timeout: 8000 });
+  const lagging = await readSync();
+  const lag = lagging.play - lagging.visual;
+  assert(lagging.playing && lag > 1.95 && lag < 2.55, `+2000 ms did not delay the picture: ${JSON.stringify(lagging)}`);
+  assert(lagging.visual >= lagging.t0 - 0.08 && lagging.visual <= lagging.t1 + 0.08, `piano roll is not following visual time ${JSON.stringify(lagging)}`);
+  assert(Math.abs(clockSeconds(lagging.clock) - lagging.visual) < 0.2, `playhead clock ${lagging.clock} is not visual time ${lagging.visual}`);
+  assertLyricFollows(lyricBook, lagging);
+  await setSyncSlider(-2500);
+  const leading = await readSync();
+  const lead = leading.visual - leading.play;
+  assert(leading.sync === -2000 && leading.stored === '-2000', `slider did not accept -2000 ms: ${JSON.stringify(leading)}`);
+  assert(leading.playing && lead > 1.45 && lead < 2.08, `-2000 ms did not advance the picture: ${JSON.stringify(leading)}`);
+  assert(leading.visual >= leading.t0 - 0.08 && leading.visual <= leading.t1 + 0.08, `piano roll missed the leading playhead ${JSON.stringify(leading)}`);
+  assert(Math.abs(clockSeconds(leading.clock) - leading.visual) < 0.2, `playhead clock ${leading.clock} is not visual time ${leading.visual}`);
+  assertLyricFollows(lyricBook, leading);
+  await page.evaluate(() => {
+    const proto = AnalyserNode.prototype;
+    window.__melodyRestoreAnalyser = proto.getFloatTimeDomainData;
+    proto.getFloatTimeDomainData = function (array) {
+      const rate = this.context.sampleRate || 48000;
+      for (let i = 0; i < array.length; i++) array[i] = 0.5 * Math.sin((2 * Math.PI * 440 * i) / rate);
+    };
+  });
+  await page.click('#btn-live');
+  await page.waitForFunction(() => (window.__melody.state().pitchTimes ?? []).length > 0, { timeout: 4000 });
+  const voiced = await readSync();
+  const dot = voiced.pitchTimes[voiced.pitchTimes.length - 1];
+  assert(Math.abs(dot - voiced.visual) < 0.45, `pitch dot ${dot} is not on visual time ${voiced.visual} (media ${voiced.play})`);
+  assert(Math.abs(dot - voiced.play) > 1.4, `pitch dot ${dot} followed media time ${voiced.play} instead of the sync offset`);
+  await page.click('#btn-live');
+  await page.evaluate(() => {
+    if (window.__melodyRestoreAnalyser) AnalyserNode.prototype.getFloatTimeDomainData = window.__melodyRestoreAnalyser;
+  });
+  await page.click('#sync-zero');
+  const zeroed = await readSync();
+  assert(zeroed.sync === 0 && zeroed.stored === '0', JSON.stringify(zeroed));
+  assert(Math.abs(zeroed.play - zeroed.visual) < 0.6, `歸零 left a picture offset: ${JSON.stringify(zeroed)}`);
+  if (zeroed.playing) await page.click('#btn-play');
 
   await page.evaluate(() => window.__melody.seek(61.5));
   const chorus = await page.evaluate(() => {

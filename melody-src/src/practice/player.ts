@@ -100,16 +100,18 @@ export class PracticePlayer {
   }
 
   /**
-   * Time the piano roll, lyric highlight, and playhead should show.
-   * While paused this is the media clock. While playing it lags by the
-   * Web Audio output delay plus the user's sync trim, because currentTime
-   * reports the decode position ahead of the speakers.
+   * Time the piano roll, lyric highlight, playhead, and live pitch dots
+   * should show. While paused this is the media clock. While playing it
+   * lags by the Web Audio output delay plus the user's sync trim, because
+   * currentTime reports the decode position ahead of the speakers.
+   * The trim itself is not capped here; the slider stores ±2000 ms.
    */
   get visualTime(): number {
     const media = this.currentTime;
     if (!this.playing) return media;
     const rate = this.audio.playbackRate || 1;
-    return Math.max(0, media - (this.autoLatency() + this.syncOffsetSec) * rate);
+    const trim = Number.isFinite(this.syncOffsetSec) ? this.syncOffsetSec : 0;
+    return Math.max(0, media - (this.autoLatency() + trim) * rate);
   }
 
   private autoLatency(): number {
