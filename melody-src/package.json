@@ -4,17 +4,10 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "copy-model": "node scripts/copy-model.mjs",
-    "predev": "node scripts/copy-model.mjs",
-    "prebuild": "node scripts/copy-model.mjs",
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "song": "node scripts/build-song.mjs",
     "verify": "node e2e/verify.mjs"
-  },
-  "dependencies": {
-    "@spotify/basic-pitch": "1.0.1",
-    "@tensorflow/tfjs": "3.21.0"
   },
   "devDependencies": {
     "puppeteer-core": "24.15.0",

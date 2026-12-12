@@ -583,27 +583,6 @@ function paintLiveCallout(
   if (target != null && dev.label) paintDeviationPill(ctx, dev.label, dev.color, x, y, width, height);
 }
 
-export function paintWaveform(canvas: HTMLCanvasElement, peaks: ArrayLike<number>) {
-  const fitted = fitCanvas(canvas);
-  if (!fitted) return;
-  const { ctx, width, height } = fitted;
-  ctx.clearRect(0, 0, width, height);
-  ctx.fillStyle = color('--plot', '#FFFFFF');
-  ctx.fillRect(0, 0, width, height);
-  ctx.fillStyle = color('--note', '#60A5FA');
-  const mid = height / 2;
-  const n = peaks.length;
-  if (!n) return;
-  const barW = width / n;
-  for (let i = 0; i < n; i++) {
-    const amp = Math.max(0, Math.min(1, peaks[i]));
-    const h = Math.max(1, amp * (height - 8));
-    ctx.globalAlpha = 0.9;
-    ctx.fillRect(i * barW, mid - h / 2, Math.max(1, barW - 1), h);
-  }
-  ctx.globalAlpha = 1;
-}
-
 export function timeAt(x: number, view: RollView): number {
   const inner = Math.max(1, view.plot);
   const rel = Math.min(1, Math.max(0, (x - view.padL) / inner));
