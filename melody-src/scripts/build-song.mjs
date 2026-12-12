@@ -161,6 +161,14 @@ mkdirSync(songDir, { recursive: true });
 cpSync(path.join(srcDir, 'vocals.mp3'), path.join(songDir, 'vocals.mp3'));
 cpSync(path.join(srcDir, 'backing.mp3'), path.join(songDir, 'backing.mp3'));
 
+let keptLyrics;
+try {
+  const prev = JSON.parse(readFileSync(path.join(songDir, 'melody.json'), 'utf8'));
+  if (Array.isArray(prev.lyrics) && prev.lyrics.length) keptLyrics = prev.lyrics;
+} catch {
+  keptLyrics = undefined;
+}
+
 const melody = {
   id: SONG.id,
   title: SONG.title,
@@ -181,6 +189,7 @@ const melody = {
   })),
   phrases,
 };
+if (keptLyrics) melody.lyrics = keptLyrics;
 
 writeFileSync(path.join(songDir, 'melody.json'), `${JSON.stringify(melody)}\n`);
 

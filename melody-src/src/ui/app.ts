@@ -12,9 +12,9 @@ import { encodeMidi } from '../melody/midi';
 import { extractMonophonic } from '../melody/monophonic';
 import type { MelodyNote } from '../melody/pitch';
 import { loadRecognizer, notesFromActivations, transcribe, type Activations } from '../melody/recognize';
-import { drawRoll, paintWaveform, timeAt, type PitchMark, type RollView } from '../practice/pianoroll';
+import { drawRoll, paintWaveform, timeAt, type PitchMark, type RollLyric, type RollView, type RollZoom } from '../practice/pianoroll';
 import { PracticePlayer, type PlayMode } from '../practice/player';
-import { loadCatalog, loadSong, tonicOf, type SongData, type SongPhrase, type SongSummary } from '../songs/catalog';
+import { loadCatalog, loadSong, tonicOf, type LyricLine, type SongData, type SongPhrase, type SongSummary } from '../songs/catalog';
 
 const FILTER_DEFAULT = 28;
 
@@ -186,9 +186,15 @@ export class App {
   private song: SongData | null = null;
   private selectedId = '';
   private phrases: SongPhrase[] = [];
+  private lyrics: LyricLine[] = [];
   private phraseLoop: number | null = null;
   private phraseVersion = '';
   private shownPhrase = -1;
+  private rollZoom: RollZoom = 'roomy';
+  private jianpuOpen = false;
+  private pitchFrame: { min: number; max: number } | null = null;
+  private frameTime = 0;
+  private lyricKey = '';
   private mix: MixLevels = defaultLibraryMemory().mix;
   private lastLevel: LevelMemory = defaultLibraryMemory().lastLevel;
   private lib: LibraryMemory = defaultLibraryMemory();
@@ -246,6 +252,14 @@ export class App {
   private speedHint!: HTMLParagraphElement;
   private phraseWrap!: HTMLElement;
   private phrasesEl!: HTMLElement;
+  private phraseTitle!: HTMLElement;
+  private phraseHint!: HTMLParagraphElement;
+  private lyricBar!: HTMLElement;
+  private lyricNow!: HTMLParagraphElement;
+  private lyricNext!: HTMLParagraphElement;
+  private rollTools!: HTMLElement;
+  private jianpuBtn!: HTMLButtonElement;
+  private rollHint!: HTMLParagraphElement;
 
   constructor(private readonly root: HTMLElement) {}
 
@@ -262,6 +276,9 @@ export class App {
       extract: extractMonophonic,
       yinHz: (freq) => this.yinHz(freq),
       demoPitches: DEMO_PITCHES.slice(),
+      seek: (time: number) => {
+        this.player.seek(time);
+      },
     };
     window.addEventListener('pagehide', () => this.stopLive());
     void this.bootLibrary();
@@ -272,7 +289,7 @@ export class App {
       <div class="wrap">
         <header>
           <h1>旋律練唱</h1>
-          <p class="sub">選一首已分軌的歌，原唱、伴奏和鋼琴導唱可以分開調，再用簡譜跟樂句練。也可以自己錄音或上傳，辨識只在這支裝置上進行。</p>
+          <p class="sub">選一首已分軌的歌，原唱、伴奏和鋼琴導唱可以分開調，歌詞會跟著旋律的高低起伏。也可以自己錄音或上傳，辨識只在這支裝置上進行。</p>
         </header>
         <div class="tabs" role="tablist" aria-label="練唱方式">
           <button id="tab-library" type="button" role="tab" aria-selected="true" aria-controls="view-library" class="on">曲庫練唱</button>
@@ -355,8 +372,19 @@ export class App {
           <p class="solfege" id="key-label">簡譜　1 = C　大調</p>
           <p class="concert" id="concert-key">導唱調：C 大調</p>
           <div id="jianpu" class="jianpu" aria-label="簡譜"></div>
-          <canvas id="roll" class="roll" width="360" height="232" aria-label="旋律琴卷"></canvas>
-          <p class="hint">點琴卷可以跳到那個位置。</p>
+          <div id="lyric-bar" class="lyric-bar" hidden>
+            <p id="lyric-now" class="lyric-now"></p>
+            <p id="lyric-next" class="lyric-next"></p>
+          </div>
+          <div id="roll-tools" class="roll-tools" hidden>
+            <div class="zoom" role="group" aria-label="琴卷間距">
+              <button type="button" data-zoom="roomy" class="on" aria-pressed="true">寬鬆</button>
+              <button type="button" data-zoom="standard" aria-pressed="false">標準</button>
+            </div>
+            <button id="btn-jianpu" type="button" aria-expanded="false">簡譜</button>
+          </div>
+          <canvas id="roll" class="roll" width="360" height="252" aria-label="旋律琴卷"></canvas>
+          <p id="roll-hint" class="hint">點琴卷可以跳到那個位置。</p>
           <div class="transport">
             <button id="btn-play" class="play primary" type="button">播放</button>
             <span class="clock" id="playhead">0:00.0 / 0:00.0</span>
@@ -374,8 +402,8 @@ export class App {
           </div>
           <p id="speed-hint" class="hint">降速不變調：原錄音維持音高，導唱只把節奏拉長。</p>
           <div id="phrase-wrap" class="phrase-wrap" hidden>
-            <h3>樂句</h3>
-            <p class="hint">點一句會跳到那裡並打開單句循環。再按「循環」可以關掉。下面的 A–B 仍可自己設區間。</p>
+            <h3 id="phrase-title">樂句</h3>
+            <p id="phrase-hint" class="hint">點一句會跳到那裡並打開單句循環。再按「循環」可以關掉。下面的 A–B 仍可自己設區間。</p>
             <div id="phrases" class="phrases"></div>
           </div>
           <div class="ab">
@@ -450,6 +478,14 @@ export class App {
     this.speedHint = q('speed-hint');
     this.phraseWrap = q('phrase-wrap');
     this.phrasesEl = q('phrases');
+    this.phraseTitle = q('phrase-title');
+    this.phraseHint = q('phrase-hint');
+    this.lyricBar = q('lyric-bar');
+    this.lyricNow = q('lyric-now');
+    this.lyricNext = q('lyric-next');
+    this.rollTools = q('roll-tools');
+    this.jianpuBtn = q('btn-jianpu');
+    this.rollHint = q('roll-hint');
 
     this.tabLibrary.addEventListener('click', () => this.showView('library'));
     this.tabRecord.addEventListener('click', () => this.showView('record'));
@@ -461,6 +497,20 @@ export class App {
     this.muteGuide.addEventListener('click', () => this.toggleMute('guide'));
     this.root.querySelectorAll<HTMLButtonElement>('[data-preset]').forEach((button) => {
       button.addEventListener('click', () => this.applyPreset(button.dataset.preset ?? ''));
+    });
+    this.rollTools.querySelectorAll<HTMLButtonElement>('[data-zoom]').forEach((button) => {
+      button.addEventListener('click', () => {
+        const zoom: RollZoom = button.dataset.zoom === 'standard' ? 'standard' : 'roomy';
+        if (zoom === this.rollZoom) return;
+        this.rollZoom = zoom;
+        this.syncLyricChrome();
+        this.draw();
+      });
+    });
+    this.jianpuBtn.addEventListener('click', () => {
+      this.jianpuOpen = !this.jianpuOpen;
+      this.syncLyricChrome();
+      this.markJianpu();
     });
     this.recBtn.addEventListener('click', () => void this.toggleRecord());
     this.fileBtn.addEventListener('click', () => this.fileInput.click());
@@ -592,7 +642,10 @@ export class App {
     this.player.clearBacking();
     this.ensureModel();
     this.phrases = [];
+    this.lyrics = [];
     this.phraseLoop = null;
+    this.pitchFrame = null;
+    this.lyricKey = '';
     const stash = this.recordStash;
     if (!stash) {
       this.practice.hidden = true;
@@ -724,12 +777,26 @@ export class App {
     this.polyCount = song.notes.length;
     this.lowDrop = null;
     this.highDrop = null;
-    this.phrases = song.phrases;
+    this.lyrics = song.lyrics;
+    this.phrases = song.lyrics.length
+      ? song.lyrics.map((line) => ({
+        index: line.index,
+        start: line.start,
+        end: line.end,
+        text: line.display || line.text,
+      }))
+      : song.phrases;
     this.detected = { tonic: tonicOf(song.key), mode: song.mode };
     this.pitchTrail = [];
     this.jianpuVersion = '';
     this.phraseVersion = '';
     this.shownPhrase = -1;
+    this.pitchFrame = null;
+    this.lyricKey = '';
+    if (reset) {
+      this.jianpuOpen = false;
+      this.rollZoom = 'roomy';
+    }
     this.lastMidi = null;
     this.midiName = `${song.id}.mid`;
     this.player.setLibrary(true);
@@ -742,7 +809,7 @@ export class App {
     this.player.pointA = settings.pointA;
     this.player.pointB = settings.pointB;
     this.player.setLoop(settings.loop);
-    const entry = reset ? (song.phrases[0]?.start ?? 0) : settings.time;
+    const entry = reset ? (this.phrases[0]?.start ?? 0) : settings.time;
     if (entry > 0) this.player.seek(entry);
     this.mixer.hidden = false;
     this.practice.hidden = false;
@@ -820,6 +887,19 @@ export class App {
     this.onFrame();
   }
 
+  private tapLyric(index: number) {
+    const phrase = this.phrases[index];
+    if (!phrase) return;
+    const wasLooping = this.phraseLoop === index && this.player.loop;
+    this.phraseLoop = index;
+    this.player.pointA = phrase.start;
+    this.player.pointB = phrase.end;
+    this.player.setLoop(!wasLooping);
+    this.player.seek(phrase.start);
+    this.renderLoop();
+    this.onFrame();
+  }
+
   private togglePhraseLoop(index: number) {
     if (this.phraseLoop === index && this.player.loop) {
       this.player.setLoop(false);
@@ -834,15 +914,22 @@ export class App {
     const library = this.screen === 'library' && this.phrases.length > 0;
     this.phraseWrap.hidden = !library;
     if (!library) return;
+    const lyric = this.lyrics.length > 0;
+    this.phraseTitle.textContent = lyric ? '歌詞' : '樂句';
+    this.phraseHint.textContent = lyric
+      ? '點一句歌詞會跳到那裡，並切換單句循環。下面的 A–B 仍可自己設區間。'
+      : '點一句會跳到那裡並打開單句循環。再按「循環」可以關掉。下面的 A–B 仍可自己設區間。';
     const spelling = this.spellingKey();
-    const version = `${this.song?.id ?? ''}|${this.transpose}|${spelling.tonic}|${spelling.mode}|${this.phrases.length}`;
+    const version = lyric
+      ? `lyric|${this.song?.id ?? ''}|${this.phrases.map((phrase) => `${phrase.start}:${phrase.text ?? ''}`).join('|')}`
+      : `${this.song?.id ?? ''}|${this.transpose}|${spelling.tonic}|${spelling.mode}|${this.phrases.length}`;
     if (version !== this.phraseVersion) {
       this.phraseVersion = version;
       this.shownPhrase = -1;
       this.phrasesEl.replaceChildren();
       this.phrases.forEach((phrase, index) => {
         const row = document.createElement('div');
-        row.className = 'phrase';
+        row.className = lyric ? 'phrase lyric' : 'phrase';
         row.dataset.index = String(index);
         const jump = document.createElement('button');
         jump.type = 'button';
@@ -851,18 +938,26 @@ export class App {
         jump.dataset.end = String(phrase.end);
         const meta = document.createElement('span');
         meta.className = 'phrase-meta';
-        meta.textContent = `第 ${phrase.index} 句　${formatMark(phrase.start)}–${formatMark(phrase.end)}`;
-        const preview = document.createElement('span');
-        preview.className = 'preview';
-        preview.textContent = jianpuPreview(this.phraseNotes(phrase), spelling.tonic, spelling.mode);
-        jump.append(meta, preview);
-        jump.addEventListener('click', () => this.selectPhrase(index));
-        const loop = document.createElement('button');
-        loop.type = 'button';
-        loop.className = 'phrase-loop';
-        loop.setAttribute('aria-label', `循環第 ${phrase.index} 句`);
-        loop.addEventListener('click', () => this.togglePhraseLoop(index));
-        row.append(jump, loop);
+        if (lyric && phrase.text) {
+          meta.textContent = `${formatMark(phrase.start)}  ${phrase.text}`;
+          jump.setAttribute('aria-label', `${formatMark(phrase.start)} ${phrase.text}`);
+          jump.append(meta);
+          jump.addEventListener('click', () => this.tapLyric(index));
+          row.append(jump);
+        } else {
+          meta.textContent = `第 ${phrase.index} 句　${formatMark(phrase.start)}–${formatMark(phrase.end)}`;
+          const preview = document.createElement('span');
+          preview.className = 'preview';
+          preview.textContent = jianpuPreview(this.phraseNotes(phrase), spelling.tonic, spelling.mode);
+          jump.append(meta, preview);
+          jump.addEventListener('click', () => this.selectPhrase(index));
+          const loop = document.createElement('button');
+          loop.type = 'button';
+          loop.className = 'phrase-loop';
+          loop.setAttribute('aria-label', `循環第 ${phrase.index} 句`);
+          loop.addEventListener('click', () => this.togglePhraseLoop(index));
+          row.append(jump, loop);
+        }
         this.phrasesEl.append(row);
       });
     }
@@ -881,12 +976,16 @@ export class App {
       const index = Number(row.dataset.index);
       const looping = this.phraseLoop === index && this.player.loop;
       row.classList.toggle('here', index === here);
-      row.querySelector('.phrase-jump')?.classList.toggle('on', looping);
+      const jump = row.querySelector<HTMLButtonElement>('.phrase-jump');
+      jump?.classList.toggle('on', looping);
       const loop = row.querySelector<HTMLButtonElement>('.phrase-loop');
-      if (!loop) return;
-      loop.classList.toggle('on', looping);
-      loop.setAttribute('aria-pressed', String(looping));
-      loop.textContent = looping ? '循環中' : '循環';
+      if (loop) {
+        loop.classList.toggle('on', looping);
+        loop.setAttribute('aria-pressed', String(looping));
+        loop.textContent = looping ? '循環中' : '循環';
+      } else if (jump) {
+        jump.setAttribute('aria-pressed', String(looping));
+      }
     });
     if (here !== this.shownPhrase) {
       this.shownPhrase = here;
@@ -985,7 +1084,10 @@ export class App {
       this.player.setLibrary(false);
       this.player.clearBacking();
       this.phrases = [];
+      this.lyrics = [];
       this.phraseLoop = null;
+      this.pitchFrame = null;
+      this.lyricKey = '';
       this.midiName = 'melody.mid';
       const wav = encodeWav(buffer);
       this.recordWav = wav;
@@ -1054,6 +1156,10 @@ export class App {
     this.speedHint.textContent = library
       ? '降速不變調：原唱與伴奏維持音高，導唱只把節奏拉長。'
       : '降速不變調：原錄音維持音高，導唱只把節奏拉長。';
+    this.rollHint.textContent = this.lyrics.length && this.screen === 'library'
+      ? '點琴卷可以跳到那個位置。字跟在音高上，一起升降。'
+      : '點琴卷可以跳到那個位置。';
+    this.syncLyricChrome();
     this.renderJianpu();
     this.renderPhrases();
     this.renderLoop();
@@ -1127,7 +1233,10 @@ export class App {
       const phrase = this.phrases[this.phraseLoop];
       if (phrase) {
         const state = this.player.loop ? '，循環開' : '，循環關';
-        this.abLabel.textContent = `單句循環　第 ${phrase.index} 句　${formatMark(phrase.start)}–${formatMark(phrase.end)}${state}`;
+        const label = phrase.text
+          ? `${formatMark(phrase.start)}　${phrase.text}`
+          : `第 ${phrase.index} 句　${formatMark(phrase.start)}–${formatMark(phrase.end)}`;
+        this.abLabel.textContent = `單句循環　${label}${state}`;
         return;
       }
     }
@@ -1144,16 +1253,65 @@ export class App {
     this.abLabel.textContent = `A ${aText}　B ${bText}${this.player.loop ? '，循環開' : ''}`;
   }
 
+  private lyricGlyphs(): RollLyric[] {
+    const shift = this.transpose;
+    const glyphs: RollLyric[] = [];
+    for (const line of this.lyrics) {
+      for (const glyph of line.chars) {
+        glyphs.push({
+          text: glyph.text,
+          start: glyph.start,
+          end: glyph.end,
+          midi: glyph.midi + shift,
+        });
+      }
+    }
+    return glyphs;
+  }
+
+  private sectionLine(): LyricLine | null {
+    const lines = this.lyrics;
+    if (!lines.length) return null;
+    const time = this.player.currentTime;
+    const hit = lines.find((line) => time >= line.start && time < line.end);
+    if (hit) return hit;
+    const upcoming = lines.find((line) => line.start >= time - 0.05);
+    if (upcoming && upcoming.start - time < 0.8) return upcoming;
+    if (!upcoming) return lines[lines.length - 1];
+    return null;
+  }
+
+  private sectionMidis(): number[] {
+    const line = this.sectionLine();
+    if (line?.chars.length) return line.chars.map((glyph) => glyph.midi);
+    const time = this.player.currentTime;
+    const near = this.melody.filter((note) => note.start < time + 2.2 && note.start + note.duration > time - 1.2);
+    return (near.length ? near : this.melody).map((note) => note.midi);
+  }
+
   private draw() {
     if (this.practice.hidden) return;
+    const lyric = this.screen === 'library' && this.lyrics.length > 0;
+    const time = this.player.currentTime;
+    const jumped = Math.abs(time - this.frameTime) > 0.45 || this.pitchFrame == null;
+    const line = lyric ? this.sectionLine() : null;
     this.view = drawRoll(this.roll, {
       notes: this.displayNotes(),
       duration: this.player.duration,
-      playhead: this.player.currentTime,
+      playhead: time,
       pointA: this.player.pointA,
       pointB: this.player.pointB,
       pitches: this.pitchTrail,
+      lyrics: lyric ? this.lyricGlyphs() : [],
+      zoom: lyric ? this.rollZoom : undefined,
+      transpose: this.transpose,
+      sectionMidis: lyric ? this.sectionMidis() : undefined,
+      line: line ? { start: line.start, end: line.end } : null,
+      frame: lyric && !jumped ? this.pitchFrame : null,
     });
+    this.frameTime = time;
+    if (lyric && this.view) this.pitchFrame = { min: this.view.minMidi, max: this.view.maxMidi };
+    else this.pitchFrame = null;
   }
 
   private onFrame() {
@@ -1161,7 +1319,71 @@ export class App {
     this.syncPlayButton();
     this.markJianpu();
     this.markPhrases();
+    this.renderLyricBar();
     this.draw();
+  }
+
+  private syncLyricChrome() {
+    const lyric = this.screen === 'library' && this.lyrics.length > 0;
+    this.lyricBar.hidden = !lyric;
+    this.rollTools.hidden = !lyric;
+    this.jianpu.hidden = lyric && !this.jianpuOpen;
+    this.jianpuBtn.setAttribute('aria-expanded', String(lyric && this.jianpuOpen));
+    this.jianpuBtn.classList.toggle('on', lyric && this.jianpuOpen);
+    this.rollTools.querySelectorAll<HTMLButtonElement>('[data-zoom]').forEach((button) => {
+      const on = button.dataset.zoom === this.rollZoom;
+      button.classList.toggle('on', on);
+      button.setAttribute('aria-pressed', String(on));
+    });
+  }
+
+  private lyricCursor(): { current: LyricLine | null; next: LyricLine | null; live: boolean } {
+    const lines = this.lyrics;
+    if (!lines.length) return { current: null, next: null, live: false };
+    const time = this.player.currentTime;
+    const index = lines.findIndex((line) => time >= line.start && time < line.end);
+    if (index >= 0) return { current: lines[index], next: lines[index + 1] ?? null, live: true };
+    const upcoming = lines.findIndex((line) => line.start >= time - 0.05);
+    if (upcoming >= 0) return { current: lines[upcoming], next: lines[upcoming + 1] ?? null, live: false };
+    return { current: lines[lines.length - 1], next: null, live: false };
+  }
+
+  private fillLyricLine(host: HTMLElement, line: LyricLine | null) {
+    host.replaceChildren();
+    if (!line) return;
+    const display = line.display || line.text;
+    let cursor = 0;
+    for (const char of display) {
+      const span = document.createElement('span');
+      if (cursor < line.chars.length && char === line.chars[cursor].text) {
+        span.className = 'ch';
+        cursor += 1;
+      } else {
+        span.className = 'punct';
+      }
+      span.textContent = char;
+      host.append(span);
+    }
+  }
+
+  private renderLyricBar() {
+    if (this.lyricBar.hidden) return;
+    const time = this.player.currentTime;
+    const { current, next, live } = this.lyricCursor();
+    const key = `${current?.index ?? 'none'}|${live ? 'live' : 'wait'}`;
+    if (key !== this.lyricKey) {
+      this.lyricKey = key;
+      this.fillLyricLine(this.lyricNow, current);
+      this.lyricNext.textContent = next ? (next.display || next.text) : '';
+    }
+    this.lyricNow.classList.toggle('wait', !live);
+    let active = -1;
+    if (live && current) {
+      active = current.chars.findIndex((glyph) => time >= glyph.start && time < glyph.end);
+    }
+    this.lyricNow.querySelectorAll<HTMLElement>('.ch').forEach((el, index) => {
+      el.classList.toggle('on', index === active);
+    });
   }
 
   private syncPlayButton() {
@@ -1538,8 +1760,33 @@ export class App {
       view: this.screen,
       songTitle: this.song?.title ?? '',
       songArtist: this.song?.artist ?? '',
-      phrases: this.phrases.map((phrase) => ({ index: phrase.index, start: phrase.start, end: phrase.end })),
+      phrases: this.phrases.map((phrase) => ({
+        index: phrase.index,
+        start: phrase.start,
+        end: phrase.end,
+        text: phrase.text ?? '',
+      })),
       phraseLoop: this.phraseLoop,
+      lyricCount: this.lyrics.length,
+      lyricChars: this.lyrics.reduce((sum, line) => sum + line.chars.length, 0),
+      rollZoom: this.rollZoom,
+      roll: this.view ? {
+        t0: this.view.t0,
+        t1: this.view.t1,
+        span: this.view.t1 - this.view.t0,
+        minMidi: this.view.minMidi,
+        maxMidi: this.view.maxMidi,
+        width: this.view.width,
+        height: this.view.height,
+        glyphs: this.view.glyphs.map((glyph) => ({
+          text: glyph.text,
+          x: glyph.x,
+          y: glyph.y,
+          w: glyph.w,
+          h: glyph.h,
+          midi: glyph.midi,
+        })),
+      } : null,
       mixer: {
         vocals: this.player.vocalsLevel,
         backing: this.player.backingLevel,

@@ -7,6 +7,7 @@ export type MelodyDebug = {
   extract: (notes: MelodyNote[], amount: number) => MelodyNote[];
   yinHz: (freq: number) => number | null;
   demoPitches: number[];
+  seek: (time: number) => void;
 };
 
 declare global {

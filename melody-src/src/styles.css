@@ -142,7 +142,58 @@ canvas.wave, canvas.roll {
   border: 1px solid var(--line);
 }
 canvas.wave { height: 72px; margin-top: 4px; }
-canvas.roll { height: 232px; touch-action: pan-y; }
+canvas.roll { height: 252px; touch-action: pan-y; }
+.lyric-bar[hidden],
+.roll-tools[hidden],
+.jianpu[hidden] { display: none !important; }
+.lyric-bar {
+  margin: 2px 0 8px;
+  padding: 8px 10px 7px;
+  border-radius: 12px;
+  background: var(--plot);
+  border: 1px solid var(--line);
+  min-width: 0;
+}
+.lyric-now, .lyric-next {
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.lyric-now {
+  font-size: 1.2rem;
+  font-weight: 800;
+  line-height: 1.45;
+  letter-spacing: 0.03em;
+}
+.lyric-now.wait { color: var(--muted); font-weight: 650; }
+.lyric-now .ch, .lyric-now .punct { border-radius: 5px; }
+.lyric-now .ch.on {
+  background: var(--note-on);
+  color: #1c140c;
+  padding: 0 2px;
+}
+.lyric-next {
+  margin-top: 1px;
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.35;
+}
+.roll-tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0 0 6px;
+  min-width: 0;
+}
+.zoom { display: flex; gap: 6px; min-width: 0; }
+.zoom button, #btn-jianpu {
+  min-height: 40px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.88rem;
+}
 .meter {
   height: 10px;
   margin-top: 8px;
@@ -296,7 +347,18 @@ button.phrase-jump {
   padding: 6px 10px;
 }
 .phrase.here .phrase-jump { box-shadow: inset 3px 0 0 var(--note-on); }
-.phrase-meta { font-weight: 700; }
+.phrase-meta { font-weight: 700; font-variant-numeric: tabular-nums; }
+.phrase.lyric { grid-template-columns: minmax(0, 1fr); }
+.phrase.lyric .phrase-jump {
+  flex-direction: row;
+  align-items: baseline;
+  white-space: nowrap;
+}
+.phrase.lyric .phrase-meta {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
 .preview {
   display: block;
   max-width: 100%;

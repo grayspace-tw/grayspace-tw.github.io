@@ -261,6 +261,7 @@ try {
     const song = document.querySelector('#song-list .song')?.textContent ?? '';
     const phrase = document.querySelector('#phrases .phrase-meta')?.textContent ?? '';
     const preview = document.querySelector('#phrases .preview')?.textContent ?? '';
+    const lyricNow = document.querySelector('#lyric-now')?.textContent ?? '';
     const tab = document.querySelector('#tab-library')?.getAttribute('aria-selected');
     const spans = state.phrases.map((item) => item.end - item.start);
     const tokens = [...document.querySelectorAll('#jianpu .jp')].map((el) => el.dataset.degree);
@@ -280,6 +281,9 @@ try {
       song,
       phrase,
       preview,
+      lyricNow,
+      lyricCount: state.lyricCount,
+      lyricChars: state.lyricChars,
       tab,
       phrases: state.phrases.length,
       min: Math.min(...spans),
@@ -295,9 +299,10 @@ try {
   assert(songReady.title.includes('甲乙丙丁') && songReady.artist.includes('李佳薇'), JSON.stringify(songReady));
   assert(songReady.song.includes('甲乙丙丁') && songReady.song.includes('李佳薇'), songReady.song);
   assert(songReady.label.includes('F') && songReady.label.includes('大調'), songReady.label);
-  assert(songReady.phrase.includes('第 1 句') && songReady.phrase.includes('00:17'), songReady.phrase);
-  assert(/\d/.test(songReady.preview), `phrase preview missing: ${songReady.preview}`);
-  assert(songReady.phrases >= 15 && songReady.min >= 2 && songReady.max <= 11, JSON.stringify(songReady));
+  assert(songReady.phrase.includes('00:17') && songReady.phrase.includes('還沒來得及習慣'), songReady.phrase);
+  assert(songReady.lyricNow.includes('還沒來得及習慣'), songReady.lyricNow);
+  assert(songReady.lyricCount === 42 && songReady.lyricChars === 356, JSON.stringify(songReady));
+  assert(songReady.phrases === 42 && songReady.min >= 1.2 && songReady.max <= 8, JSON.stringify(songReady));
   assert(songReady.tokens === songReady.tokens && songReady.tokens > 50 && songReady.degreesOk, 'jianpu did not render');
   assert(songReady.diff > 30, 'piano roll looks blank');
   assert(songReady.preset === 'song' && songReady.hasBacking, JSON.stringify(songReady));
@@ -339,6 +344,102 @@ try {
   await page.evaluate(() => document.querySelector('#roll').scrollIntoView({ block: 'start' }));
   await page.screenshot({ path: path.join(outDir, 'library-practice.png') });
   await layout('phrase');
+
+  const glyphCrowded = (glyphs) => {
+    const gap = 3;
+    const hits = [];
+    for (let i = 0; i < glyphs.length; i++) {
+      for (let j = i + 1; j < glyphs.length; j++) {
+        const a = glyphs[i];
+        const b = glyphs[j];
+        const overlap = a.x < b.x + b.w + gap && a.x + a.w + gap > b.x
+          && a.y < b.y + b.h + gap && a.y + a.h + gap > b.y;
+        if (overlap) hits.push(`${a.text}@${a.x.toFixed(0)} ∩ ${b.text}@${b.x.toFixed(0)}`);
+      }
+    }
+    return hits;
+  };
+  await page.click('#btn-ab-clear');
+  await page.evaluate(() => window.__melody.seek(18.5));
+  await page.evaluate(() => document.querySelector('#lyric-bar').scrollIntoView({ block: 'start' }));
+  const verse = await page.evaluate(() => {
+    const state = window.__melody.state();
+    return {
+      now: document.querySelector('#lyric-now')?.textContent ?? '',
+      active: document.querySelector('#lyric-now .ch.on')?.textContent ?? '',
+      next: document.querySelector('#lyric-next')?.textContent ?? '',
+      span: state.roll?.span ?? 0,
+      glyphs: state.roll?.glyphs ?? [],
+      zoom: state.rollZoom,
+    };
+  });
+  assert(verse.now.includes('還沒來得及習慣'), verse.now);
+  assert(verse.active === '來', `active char at 18.5s should be 來, got ${verse.active}`);
+  assert(verse.next.includes('獨自入睡的不安'), verse.next);
+  assert(verse.zoom === 'roomy' && verse.span >= 2.5 && verse.span <= 3.55, JSON.stringify({ span: verse.span, zoom: verse.zoom }));
+  assert(verse.glyphs.some((glyph) => glyph.text === '來'), 'verse glyphs missing 來');
+  const verseHits = glyphCrowded(verse.glyphs);
+  assert(verseHits.length === 0, `verse lyric overlap: ${verseHits.join(' | ')}`);
+  await page.screenshot({ path: path.join(outDir, 'lyric-verse-390.png') });
+
+  await page.evaluate(() => window.__melody.seek(61.5));
+  const chorus = await page.evaluate(() => {
+    const state = window.__melody.state();
+    return {
+      now: document.querySelector('#lyric-now')?.textContent ?? '',
+      active: document.querySelector('#lyric-now .ch.on')?.textContent ?? '',
+      next: document.querySelector('#lyric-next')?.textContent ?? '',
+      glyphs: state.roll?.glyphs ?? [],
+      span: state.roll?.span ?? 0,
+    };
+  });
+  assert(chorus.now.includes('你我怎麼兩清') && chorus.now.includes('怎麼忍心'), chorus.now);
+  assert(chorus.active === '兩', `active char at 61.5s should be 兩, got ${chorus.active}`);
+  assert(chorus.next.includes('怎麼做回甲乙丙丁'), chorus.next);
+  assert(chorus.glyphs.filter((glyph) => glyph.text === '怎').length >= 1, 'chorus glyphs missing 怎');
+  const chorusHits = glyphCrowded(chorus.glyphs);
+  assert(chorusHits.length === 0, `chorus lyric overlap: ${chorusHits.join(' | ')}`);
+  await page.screenshot({ path: path.join(outDir, 'lyric-chorus-390.png') });
+
+  await page.evaluate(() => window.__melody.seek(18.5));
+  const beforeLift = await page.evaluate(() => {
+    const glyph = window.__melody.state().roll.glyphs.find((item) => item.text === '來');
+    return { y: glyph.y, midi: glyph.midi };
+  });
+  for (let step = 0; step < 6; step++) await page.click('#tr-up');
+  const lifted = await page.evaluate(() => {
+    const state = window.__melody.state();
+    const glyph = state.roll.glyphs.find((item) => item.text === '來');
+    return { y: glyph.y, midi: glyph.midi, transpose: state.transpose };
+  });
+  assert(lifted.transpose === 6, `transpose should be +6, got ${lifted.transpose}`);
+  assert(lifted.midi === beforeLift.midi + 6, `lyric midi ${lifted.midi} did not follow transpose from ${beforeLift.midi}`);
+  assert(lifted.y < beforeLift.y - 12, `lyric y ${lifted.y} did not rise from ${beforeLift.y}`);
+  await page.screenshot({ path: path.join(outDir, 'lyric-transpose-390.png') });
+  await page.click('#tr-reset');
+
+  await page.click('[data-zoom="standard"]');
+  const standard = await page.evaluate(() => window.__melody.state().roll.span);
+  assert(standard > verse.span + 0.8, `standard zoom span ${standard} should be wider than roomy ${verse.span}`);
+  await layout('standard zoom');
+  await page.click('[data-zoom="roomy"]');
+
+  const chorusLine = await page.$eval('#phrases [data-index="11"] .phrase-jump', (el) => ({
+    text: el.textContent ?? '',
+    start: Number(el.dataset.start),
+  }));
+  assert(chorusLine.text.includes('01:00') && chorusLine.text.includes('你我怎麼兩清'), chorusLine.text);
+  await page.click('#phrases [data-index="11"] .phrase-jump');
+  const chorusLoop = await page.evaluate(() => {
+    const state = window.__melody.state();
+    return { t: state.playTime, loop: state.loop, phrase: state.phraseLoop, a: state.pointA };
+  });
+  assert(chorusLoop.loop && chorusLoop.phrase === 11, JSON.stringify(chorusLoop));
+  assert(Math.abs(chorusLoop.t - chorusLine.start) < 0.15, `playhead ${chorusLoop.t} did not jump to ${chorusLine.start}`);
+  await page.click('#phrases [data-index="11"] .phrase-jump');
+  const chorusOff = await page.evaluate(() => window.__melody.state().loop);
+  assert(chorusOff === false, 'tapping the lyric line again should toggle the loop off');
+  await page.click('#btn-ab-clear');
 
   await page.click('[data-speed="0.75"]');
   const slowed = await page.evaluate(() => {
