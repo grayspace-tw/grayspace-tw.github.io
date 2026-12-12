@@ -452,6 +452,13 @@
    "kind": "homophone1"
   },
   {
+   "from": "他",
+   "to": "她",
+   "zy": "ㄊㄚ",
+   "count": 9,
+   "kind": "homophone2"
+  },
+  {
    "from": "種",
    "to": "腫",
    "zy": "ㄓㄨㄥˇ",
@@ -471,13 +478,6 @@
    "zy": "ㄍㄞˋ",
    "count": 9,
    "kind": "homophone1"
-  },
-  {
-   "from": "他",
-   "to": "她",
-   "zy": "ㄊㄚ",
-   "count": 8,
-   "kind": "homophone2"
   },
   {
    "from": "牟",
@@ -747,8 +747,8 @@
   },
   {
    "from": "塞",
-   "to": "腮",
-   "zy": "ㄙㄞ",
+   "to": "瑟",
+   "zy": "ㄙㄜˋ",
    "count": 4,
    "kind": "homophone1"
   },
@@ -935,6 +935,13 @@
    "kind": "homophone1"
   },
   {
+   "from": "耶",
+   "to": "爺",
+   "zy": "ㄧㄝˊ",
+   "count": 3,
+   "kind": "homophone1"
+  },
+  {
    "from": "臾",
    "to": "魚",
    "zy": "ㄩˊ",
@@ -989,13 +996,6 @@
    "zy": "ㄌㄨㄛˊ",
    "count": 2,
    "kind": "homophone2"
-  },
-  {
-   "from": "他",
-   "to": "托",
-   "zy": "ㄊㄨㄛ",
-   "count": 2,
-   "kind": "homophone1"
   },
   {
    "from": "佉",
@@ -1115,13 +1115,6 @@
    "zy": "ㄔㄨㄣˊ",
    "count": 2,
    "kind": "homophone1"
-  },
-  {
-   "from": "耶",
-   "to": "噎",
-   "zy": "ㄧㄝ",
-   "count": 2,
-   "kind": "homophone2"
   },
   {
    "from": "臂",
@@ -1267,6 +1260,13 @@
    "from": "于",
    "to": "魚",
    "zy": "ㄩˊ",
+   "count": 1,
+   "kind": "homophone1"
+  },
+  {
+   "from": "他",
+   "to": "托",
+   "zy": "ㄊㄨㄛ",
    "count": 1,
    "kind": "homophone1"
   },
@@ -1556,13 +1556,6 @@
    "zy": "ㄈㄨˊ",
    "count": 1,
    "kind": "homophone2"
-  },
-  {
-   "from": "耶",
-   "to": "爺",
-   "zy": "ㄧㄝˊ",
-   "count": 1,
-   "kind": "homophone1"
   },
   {
    "from": "舍",

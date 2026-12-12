@@ -207,6 +207,13 @@
    "kind": "homophone1"
   },
   {
+   "from": "華",
+   "to": "花",
+   "zy": "ㄏㄨㄚ",
+   "count": 192,
+   "kind": "homophone1"
+  },
+  {
    "from": "養",
    "to": "漾",
    "zy": "ㄧㄤˋ",
@@ -225,13 +232,6 @@
    "to": "另",
    "zy": "ㄌㄧㄥˋ",
    "count": 176,
-   "kind": "homophone1"
-  },
-  {
-   "from": "華",
-   "to": "花",
-   "zy": "ㄏㄨㄚ",
-   "count": 175,
    "kind": "homophone1"
   },
   {
@@ -277,13 +277,6 @@
    "kind": "homophone1"
   },
   {
-   "from": "華",
-   "to": "猾",
-   "zy": "ㄏㄨㄚˊ",
-   "count": 144,
-   "kind": "homophone1"
-  },
-  {
    "from": "舍",
    "to": "社",
    "zy": "ㄕㄜˋ",
@@ -324,6 +317,13 @@
    "zy": "ㄗㄨˊ",
    "count": 128,
    "kind": "homophone2"
+  },
+  {
+   "from": "華",
+   "to": "猾",
+   "zy": "ㄏㄨㄚˊ",
+   "count": 127,
+   "kind": "homophone1"
   },
   {
    "from": "相",
@@ -424,13 +424,6 @@
    "kind": "homophone1"
   },
   {
-   "from": "樂",
-   "to": "勒",
-   "zy": "ㄌㄜˋ",
-   "count": 91,
-   "kind": "homophone3"
-  },
-  {
    "from": "盡",
    "to": "進",
    "zy": "ㄐㄧㄣˋ",
@@ -443,6 +436,13 @@
    "zy": "ㄍㄨㄢ",
    "count": 91,
    "kind": "homophone1"
+  },
+  {
+   "from": "樂",
+   "to": "勒",
+   "zy": "ㄌㄜˋ",
+   "count": 90,
+   "kind": "homophone3"
   },
   {
    "from": "分",
@@ -921,6 +921,13 @@
    "kind": "homophone1"
   },
   {
+   "from": "塞",
+   "to": "瑟",
+   "zy": "ㄙㄜˋ",
+   "count": 31,
+   "kind": "homophone1"
+  },
+  {
    "from": "將",
    "to": "江",
    "zy": "ㄐㄧㄤ",
@@ -998,13 +1005,6 @@
    "kind": "homophone1"
   },
   {
-   "from": "塞",
-   "to": "腮",
-   "zy": "ㄙㄞ",
-   "count": 28,
-   "kind": "homophone1"
-  },
-  {
    "from": "難",
    "to": " nan4 ",
    "zy": "ㄋㄢˋ",
@@ -1075,6 +1075,13 @@
    "kind": "homophone2"
   },
   {
+   "from": "樂",
+   "to": "月",
+   "zy": "ㄩㄝˋ",
+   "count": 23,
+   "kind": "homophone2"
+  },
+  {
    "from": "葉",
    "to": "社",
    "zy": "ㄕㄜˋ",
@@ -1096,6 +1103,13 @@
    "kind": "homophone1"
   },
   {
+   "from": "剎",
+   "to": "詫",
+   "zy": "ㄔㄚˋ",
+   "count": 22,
+   "kind": "homophone2"
+  },
+  {
    "from": "場",
    "to": "常",
    "zy": "ㄔㄤˊ",
@@ -1108,20 +1122,6 @@
    "zy": "ㄍㄥˋ",
    "count": 22,
    "kind": "pinyin"
-  },
-  {
-   "from": "樂",
-   "to": "月",
-   "zy": "ㄩㄝˋ",
-   "count": 22,
-   "kind": "homophone2"
-  },
-  {
-   "from": "剎",
-   "to": "詫",
-   "zy": "ㄔㄚˋ",
-   "count": 21,
-   "kind": "homophone2"
   },
   {
    "from": "息",
@@ -2412,13 +2412,6 @@
    "kind": "homophone1"
   },
   {
-   "from": "塞",
-   "to": "瑟",
-   "zy": "ㄙㄜˋ",
-   "count": 3,
-   "kind": "homophone1"
-  },
-  {
    "from": "好",
    "to": "耗",
    "zy": "ㄏㄠˋ",
@@ -2648,13 +2641,6 @@
    "zy": "ㄨㄟˋ",
    "count": 2,
    "kind": "homophone2"
-  },
-  {
-   "from": "剎",
-   "to": "砂",
-   "zy": "ㄕㄚ",
-   "count": 2,
-   "kind": "homophone1"
   },
   {
    "from": "危",
@@ -3185,6 +3171,13 @@
    "from": "刻",
    "to": "克",
    "zy": "ㄎㄜˋ",
+   "count": 1,
+   "kind": "homophone1"
+  },
+  {
+   "from": "剎",
+   "to": "砂",
+   "zy": "ㄕㄚ",
    "count": 1,
    "kind": "homophone1"
   },
