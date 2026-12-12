@@ -36,12 +36,18 @@ function formatLength(seconds: number): string {
 }
 
 const SYNC_KEY = 'melody-sync-ms';
+const SYNC_LIMIT_MS = 2000;
+const SYNC_STEP_MS = 25;
+
+function clampSyncMs(ms: number): number {
+  if (!Number.isFinite(ms)) return 0;
+  const snapped = Math.round(ms / SYNC_STEP_MS) * SYNC_STEP_MS;
+  return Math.max(-SYNC_LIMIT_MS, Math.min(SYNC_LIMIT_MS, snapped));
+}
 
 function readSyncMs(): number {
   try {
-    const raw = Number(localStorage.getItem(SYNC_KEY));
-    if (!Number.isFinite(raw)) return 0;
-    return Math.max(-400, Math.min(400, Math.round(raw / 25) * 25));
+    return clampSyncMs(Number(localStorage.getItem(SYNC_KEY)));
   } catch {
     return 0;
   }
@@ -272,6 +278,7 @@ export class App {
   private muteGuide!: HTMLButtonElement;
   private syncInput!: HTMLInputElement;
   private syncVal!: HTMLElement;
+  private syncZero!: HTMLButtonElement;
   private modeSeg!: HTMLElement;
   private speedHint!: HTMLParagraphElement;
   private phraseWrap!: HTMLElement;
@@ -413,9 +420,12 @@ export class App {
             </div>
             <p class="hint">三軌用同一個播放時間，快轉、變速、循環都不會分開。</p>
             <div class="sync-row">
-              <label class="lab" for="sync-offset">同步微調 <span id="sync-val">0 ms</span></label>
-              <input id="sync-offset" type="range" min="-400" max="400" step="25" value="0" aria-label="同步微調">
-              <p class="hint">畫面跑在聲音前面時往右調（藍牙耳機常見 +150～300 ms）。</p>
+              <div class="sync-head">
+                <label class="lab" for="sync-offset">同步微調 <span id="sync-val">0 ms</span></label>
+                <button id="sync-zero" type="button" disabled aria-label="同步微調歸零">歸零</button>
+              </div>
+              <input id="sync-offset" type="range" min="${-SYNC_LIMIT_MS}" max="${SYNC_LIMIT_MS}" step="${SYNC_STEP_MS}" value="0" aria-label="同步微調">
+              <p class="hint">畫面跑在聲音前面時往右調（藍牙耳機常見 +150～300 ms，可調 ±2000 ms）。</p>
             </div>
           </details>
           <div id="phrase-wrap" class="phrase-wrap" hidden>
@@ -513,6 +523,7 @@ export class App {
     this.muteGuide = q('mute-guide');
     this.syncInput = q('sync-offset');
     this.syncVal = q('sync-val');
+    this.syncZero = q('sync-zero');
     this.modeSeg = q('mode-seg');
     this.speedHint = q('speed-hint');
     this.phraseWrap = q('phrase-wrap');
@@ -537,8 +548,10 @@ export class App {
     this.muteGuide.addEventListener('click', () => this.toggleMute('guide'));
     this.syncInput.value = String(this.syncMs);
     this.syncVal.textContent = formatSync(this.syncMs);
+    this.syncZero.disabled = this.syncMs === 0;
     this.player.syncOffsetSec = this.syncMs / 1000;
     this.syncInput.addEventListener('input', () => this.setSync(Number(this.syncInput.value)));
+    this.syncZero.addEventListener('click', () => this.setSync(0));
     this.root.querySelectorAll<HTMLButtonElement>('[data-preset]').forEach((button) => {
       button.addEventListener('click', () => this.applyPreset(button.dataset.preset ?? ''));
     });
@@ -878,10 +891,11 @@ export class App {
   }
 
   private setSync(ms: number) {
-    const snapped = Math.max(-400, Math.min(400, Math.round(ms / 25) * 25));
+    const snapped = clampSyncMs(ms);
     this.syncMs = snapped;
     this.syncInput.value = String(snapped);
     this.syncVal.textContent = formatSync(snapped);
+    this.syncZero.disabled = snapped === 0;
     this.player.syncOffsetSec = snapped / 1000;
     try {
       localStorage.setItem(SYNC_KEY, String(snapped));
@@ -1816,6 +1830,7 @@ export class App {
       playTime: this.player.currentTime,
       visualTime: this.player.visualTime,
       syncMs: this.syncMs,
+      pitchTimes: this.pitchTrail.map((point) => point.time),
       duration: this.player.duration,
       playing: this.player.playing,
       speed: this.player.speed,

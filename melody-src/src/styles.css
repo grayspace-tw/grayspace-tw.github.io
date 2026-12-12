@@ -468,5 +468,24 @@ button.phrase-loop { min-width: 4.5rem; padding-left: 8px; padding-right: 8px; }
   border-radius: 8px;
 }
 .sync-row { margin-top: 12px; }
+.sync-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.sync-head .lab {
+  flex: 1;
+  min-width: 0;
+  align-items: center;
+}
 .sync-row .lab { font-size: 0.95rem; }
+#sync-val { font-variant-numeric: tabular-nums; white-space: nowrap; }
+#sync-zero {
+  flex: none;
+  min-height: 40px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.88rem;
+  white-space: nowrap;
+}
 .sync-row .hint { margin: 2px 0 0; }
