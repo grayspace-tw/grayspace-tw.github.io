@@ -1,2 +1,4 @@
 mantra/reader/tools/__pycache__/
 *.pyc
+melody-src/node_modules/
+melody-src/public/model/
