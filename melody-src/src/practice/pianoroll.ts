@@ -22,6 +22,9 @@ export type RollGlyph = {
   w: number;
   h: number;
   midi: number;
+  start: number;
+  /** 0 above the bar, 1 below, then further stacked rows. Stable for a character. */
+  lane: number;
   active: boolean;
 };
 
@@ -34,6 +37,8 @@ export type RollView = {
   height: number;
   minMidi: number;
   maxMidi: number;
+  /** Pixel x of the playhead. Stays put while the roll scrolls. */
+  playheadX: number;
   glyphs: RollGlyph[];
   emptyHint: string | null;
 };
@@ -41,6 +46,17 @@ export type RollView = {
 type Box = { x: number; y: number; w: number; h: number };
 
 const LYRIC_FONT = '700 15px "WenQuanYi Micro Hei", "Droid Sans Fallback", sans-serif';
+/** Fraction of the window that sits behind the playhead, so the head stays near 28% of the plot. */
+const PLAYHEAD_LEAD = 0.28;
+/** Seconds of exponential smoothing for the vertical pitch window. */
+const PITCH_TAU = 0.75;
+/** Largest vertical move in one frame, so a new phrase cannot read as a page flip. */
+const PITCH_MAX_STEP = 0.45;
+const CHIP_H = 20;
+const LANE_COUNT = 6;
+
+type LaneCache = { id: string; lanes: Map<string, number> };
+let laneCache: LaneCache | null = null;
 
 function color(name: string, fallback: string): string {
   const value = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
@@ -162,38 +178,159 @@ function hits(a: Box, b: Box, gap = 4): boolean {
     && a.y + a.h + gap > b.y;
 }
 
-function lyricWindow(
-  zoom: RollZoom,
-  plot: number,
-  duration: number,
-  playhead: number,
-  line: { start: number; end: number } | null | undefined,
-): { t0: number; t1: number } {
+function rollSpan(zoom: RollZoom, plot: number, duration: number): number {
   const roomy = zoom === 'roomy';
   const density = roomy ? 118 : 74;
   let windowSec = plot / Math.max(1, density);
   windowSec = roomy
-    ? Math.min(3.45, Math.max(2.6, windowSec))
-    : Math.min(6.2, Math.max(4.1, windowSec));
-  windowSec = Math.min(windowSec, Math.max(0.5, duration));
-  const lineNear = !!line && playhead >= line.start - 0.25 && playhead < line.end + 0.08;
-  let t0 = playhead - windowSec * 0.32;
-  if (line && lineNear) {
-    const origin = line.start - Math.min(0.12, windowSec * 0.04);
-    // Keep the sung character left of center, but scroll once the line runs past the window
-    // so fast syllables are not crushed against the right edge.
-    t0 = Math.max(origin, playhead - windowSec * 0.4);
+    ? Math.min(3.45, Math.max(3.38, windowSec))
+    : Math.min(6.2, Math.max(4.25, windowSec));
+  return Math.min(windowSec, Math.max(0.5, duration));
+}
+
+/** Fixed playhead lead. t0 may be negative so the head never jumps at the start or the end. */
+function scrollWindow(span: number, playhead: number): { t0: number; t1: number } {
+  const t0 = playhead - span * PLAYHEAD_LEAD;
+  return { t0, t1: t0 + span };
+}
+
+function approach(current: number, target: number, dt: number): number {
+  if (!(dt > 0) || current === target) return current;
+  const alpha = 1 - Math.exp(-Math.min(0.05, dt) / PITCH_TAU);
+  let next = current + (target - current) * alpha;
+  const step = next - current;
+  if (step > PITCH_MAX_STEP) next = current + PITCH_MAX_STEP;
+  else if (step < -PITCH_MAX_STEP) next = current - PITCH_MAX_STEP;
+  return next;
+}
+
+function lookaheadMidis(
+  notes: MelodyNote[],
+  lyrics: RollLyric[] | undefined,
+  playhead: number,
+  shift: number,
+): number[] {
+  const a = playhead - 1;
+  const b = playhead + 4;
+  const values: number[] = [];
+  for (const note of notes) {
+    if (note.start + note.duration <= a || note.start >= b) continue;
+    values.push(note.midi - shift);
   }
-  let t1 = t0 + windowSec;
-  if (t0 < 0) {
-    t0 = 0;
-    t1 = Math.min(duration, windowSec);
+  for (const glyph of lyrics ?? []) {
+    if (glyph.end <= a || glyph.start >= b) continue;
+    values.push(glyph.midi - shift);
   }
-  if (t1 > duration) {
-    t1 = duration;
-    t0 = Math.max(0, duration - windowSec);
+  return values;
+}
+
+function pitchTarget(
+  lo: number,
+  hi: number,
+  innerH: number,
+  abovePx: number,
+  belowPx: number,
+): { min: number; max: number } {
+  const span = Math.max(0, hi - lo);
+  const top = innerH > 1 ? Math.min(0.42, Math.max(0, abovePx) / innerH) : 0.2;
+  const bot = innerH > 1 ? Math.min(0.42, Math.max(0, belowPx) / innerH) : 0.2;
+  const denom = Math.max(0.2, 1 - top - bot);
+  const range = Math.max(16, span / denom);
+  const padHigh = Math.max(4.5, top * range);
+  const padLow = Math.max(4.5, bot * range);
+  let min = lo - padLow;
+  let max = hi + padHigh;
+  if (max - min < 16) {
+    const mid = (lo + hi) / 2;
+    min = mid - 8;
+    max = mid + 8;
   }
-  return { t0, t1 };
+  return { min, max };
+}
+
+function laneShift(lane: number, noteH: number): number {
+  const step = CHIP_H + 3;
+  const level = Math.floor(lane / 2);
+  if (lane % 2 === 0) return -(noteH / 2 + CHIP_H + 2) - level * step;
+  return noteH / 2 + 2 + level * step;
+}
+
+function layoutId(lyrics: RollLyric[], plot: number, span: number, height: number): string {
+  let hash = lyrics.length * 131 + Math.round(plot * 10) * 17 + Math.round(span * 1000) + height * 13;
+  for (const glyph of lyrics) {
+    hash = (Math.imul(hash, 33) + Math.round(glyph.start * 1000) + Math.round(glyph.midi * 20) + glyph.text.charCodeAt(0)) | 0;
+  }
+  return String(hash);
+}
+
+function keyedLyrics(lyrics: RollLyric[]): { glyph: RollLyric; key: string }[] {
+  const items = lyrics.map((glyph, index) => ({ glyph, index }));
+  items.sort((a, b) => a.glyph.start - b.glyph.start || a.glyph.midi - b.glyph.midi || a.index - b.index);
+  const seen = new Map<string, number>();
+  return items.map(({ glyph }) => {
+    const base = `${glyph.start.toFixed(3)}|${glyph.text}|${glyph.midi.toFixed(2)}`;
+    const n = seen.get(base) ?? 0;
+    seen.set(base, n + 1);
+    return { glyph, key: n ? `${base}|${n}` : base };
+  });
+}
+
+function assignLanes(
+  ctx: CanvasRenderingContext2D,
+  items: { glyph: RollLyric; key: string }[],
+  xOf: (time: number) => number,
+  yOf: (midi: number) => number,
+  noteH: number,
+  height: number,
+): Map<string, number> {
+  const padX = 3;
+  const placed: Box[] = [];
+  const lanes = new Map<string, number>();
+  ctx.font = LYRIC_FONT;
+  for (const item of items) {
+    const w = Math.ceil(ctx.measureText(item.glyph.text).width) + padX * 2;
+    const x = xOf(item.glyph.start);
+    const barY = yOf(item.glyph.midi);
+    const fitting: number[] = [];
+    for (let lane = 0; lane < LANE_COUNT; lane++) {
+      const y = barY + laneShift(lane, noteH);
+      if (y >= 2 && y + CHIP_H <= height - 2) fitting.push(lane);
+    }
+    const order = fitting.length ? fitting : [0, 1, 2, 3, 4, 5];
+    let chosen = order[0];
+    let found = false;
+    for (const lane of order) {
+      const box = { x, y: barY + laneShift(lane, noteH), w, h: CHIP_H };
+      if (!placed.some((prev) => hits(box, prev))) {
+        chosen = lane;
+        found = true;
+        placed.push(box);
+        break;
+      }
+    }
+    if (!found) {
+      let bestScore = Number.POSITIVE_INFINITY;
+      let bestLane = order[0];
+      for (const lane of order) {
+        const box = { x, y: barY + laneShift(lane, noteH), w, h: CHIP_H };
+        let score = 0;
+        for (const prev of placed) {
+          if (!hits(box, prev, 0)) continue;
+          const overlapW = Math.min(box.x + box.w, prev.x + prev.w) - Math.max(box.x, prev.x);
+          const overlapH = Math.min(box.y + box.h, prev.y + prev.h) - Math.max(box.y, prev.y);
+          score += Math.max(0, overlapW) * Math.max(0, overlapH);
+        }
+        if (score < bestScore) {
+          bestScore = score;
+          bestLane = lane;
+        }
+      }
+      chosen = bestLane;
+      placed.push({ x, y: barY + laneShift(chosen, noteH), w, h: CHIP_H });
+    }
+    lanes.set(item.key, chosen);
+  }
+  return lanes;
 }
 
 function placeLyrics(
@@ -206,67 +343,42 @@ function placeLyrics(
   t0: number,
   t1: number,
   padL: number,
+  plot: number,
   width: number,
   height: number,
+  lockLanes: boolean,
 ): RollGlyph[] {
-  const boxH = 20;
+  const items = keyedLyrics(lyrics);
+  const id = layoutId(lyrics, plot, t1 - t0, height);
+  // Solve against every character, not the ones inside the plot, so a chip
+  // cannot flip when a neighbor scrolls across the edge. While playback
+  // glides the pitch window, keep that solution instead of re-picking.
+  let lanes: Map<string, number>;
+  if (lockLanes && laneCache?.id === id) {
+    lanes = laneCache.lanes;
+  } else {
+    lanes = assignLanes(ctx, items, xOf, yOf, noteH, height);
+    laneCache = { id, lanes };
+  }
   const padX = 3;
   ctx.font = LYRIC_FONT;
-  const items = lyrics
-    .filter((glyph) => glyph.start < t1 + 0.08 && glyph.end > t0 - 0.45)
-    .sort((a, b) => a.start - b.start || a.midi - b.midi);
-  const placed: Box[] = [];
   const drawn: RollGlyph[] = [];
-  for (const glyph of items) {
+  for (const item of items) {
+    const glyph = item.glyph;
+    if (glyph.start >= t1 + 0.08 || glyph.end <= t0 - 0.45) continue;
+    const lane = lanes.get(item.key) ?? 0;
     const w = Math.ceil(ctx.measureText(glyph.text).width) + padX * 2;
-    let x = xOf(glyph.start);
-    const barY = yOf(glyph.midi);
-    const above = barY - noteH / 2 - boxH - 2;
-    const below = barY + noteH / 2 + 2;
-    const step = boxH + 3;
-    const candidates = [above, below, above - step, below + step, above - step * 2, below + step * 2]
-      .filter((y) => y >= 2 && y + boxH <= height - 2);
-    let chosenY = candidates[0] ?? Math.max(2, Math.min(height - boxH - 2, above));
-    let found = false;
-    for (const nudge of [0, 4, 8, 12]) {
-      const nx = x + nudge;
-      for (const y of candidates) {
-        const box = { x: nx, y, w, h: boxH };
-        if (!placed.some((prev) => hits(box, prev))) {
-          x = nx;
-          chosenY = y;
-          found = true;
-          break;
-        }
-      }
-      if (found) break;
-    }
-    if (!found) {
-      let bestScore = Number.POSITIVE_INFINITY;
-      for (const y of candidates) {
-        const box = { x, y, w, h: boxH };
-        let score = 0;
-        for (const prev of placed) {
-          if (!hits(box, prev, 0)) continue;
-          const overlapW = Math.min(box.x + box.w, prev.x + prev.w) - Math.max(box.x, prev.x);
-          const overlapH = Math.min(box.y + box.h, prev.y + prev.h) - Math.max(box.y, prev.y);
-          score += Math.max(0, overlapW) * Math.max(0, overlapH);
-        }
-        if (score < bestScore) {
-          bestScore = score;
-          chosenY = y;
-        }
-      }
-    }
-    placed.push({ x, y: chosenY, w, h: boxH });
+    const x = xOf(glyph.start);
     if (x + w < padL || x > width - 4) continue;
     drawn.push({
       text: glyph.text,
       x,
-      y: chosenY,
+      y: yOf(glyph.midi) + laneShift(lane, noteH),
       w,
-      h: boxH,
+      h: CHIP_H,
       midi: glyph.midi,
+      start: glyph.start,
+      lane,
       active: playhead >= glyph.start && playhead < glyph.end,
     });
   }
@@ -371,9 +483,11 @@ export function drawRoll(
     lyrics?: RollLyric[];
     zoom?: RollZoom;
     transpose?: number;
-    sectionMidis?: number[];
-    line?: { start: number; end: number } | null;
     frame?: { min: number; max: number } | null;
+    /** Seconds since the previous painted frame. Used to ease the pitch window. */
+    frameDt?: number;
+    /** Keep each character's stagger while the pitch window is gliding. */
+    lockLanes?: boolean;
     cues?: { text: string; start: number }[];
   },
 ): RollView | null {
@@ -387,59 +501,48 @@ export function drawRoll(
   const bottomBand = opts.zoom ? 28 : 0;
   const duration = Math.max(0.5, opts.duration);
   const plot = Math.max(1, width - padL - (opts.zoom ? 22 : 10));
+  const innerTop = padT + labelBand;
+  const innerH = Math.max(48, height - innerTop - padB - bottomBand);
   let t0 = 0;
   let t1 = duration;
   if (opts.zoom) {
-    const windowed = lyricWindow(opts.zoom, plot, duration, opts.playhead, opts.line);
+    const windowed = scrollWindow(rollSpan(opts.zoom, plot, duration), opts.playhead);
     t0 = windowed.t0;
     t1 = windowed.t1;
   } else if (duration > 16) {
-    const windowSec = 12;
-    const lead = windowSec * 0.28;
-    let focus = opts.playhead;
-    const showsNotes = opts.notes.some((note) => note.start < focus + (windowSec - lead) && note.start + note.duration > focus - lead);
-    if (opts.notes.length && !showsNotes) {
-      const upcoming = opts.notes.find((note) => note.start >= focus - 0.05);
-      focus = (upcoming ?? opts.notes[opts.notes.length - 1]).start;
-    }
-    t0 = focus - lead;
-    t1 = t0 + windowSec;
-    if (t0 < 0) {
-      t0 = 0;
-      t1 = Math.min(duration, windowSec);
-    }
-    if (t1 > duration) {
-      t1 = duration;
-      t0 = Math.max(0, duration - windowSec);
-    }
+    const windowed = scrollWindow(12, opts.playhead);
+    t0 = windowed.t0;
+    t1 = windowed.t1;
   }
 
   let minMidi = 58;
   let maxMidi = 74;
   if (opts.zoom) {
     const shift = opts.transpose ?? 0;
-    const bases = opts.sectionMidis?.length
-      ? opts.sectionMidis
-      : opts.notes.map((note) => note.midi - shift);
-    const range = bounds(bases) ?? { lo: 60, hi: 72 };
-    const head = 8.2;
-    let targetMin = range.lo - head;
-    let targetMax = range.hi + head;
-    if (targetMax - targetMin < 16) {
-      const mid = (range.lo + range.hi) / 2;
-      targetMin = mid - 8;
-      targetMax = mid + 8;
+    const samples = lookaheadMidis(opts.notes, opts.lyrics, opts.playhead, shift);
+    let targetMin: number;
+    let targetMax: number;
+    if (samples.length) {
+      const range = bounds(samples) ?? { lo: 60, hi: 72 };
+      const reach = 14 / 2 + 2 + CHIP_H + 2 * (CHIP_H + 3) + 6;
+      const abovePx = Math.max(0, reach - innerTop);
+      const belowPx = Math.max(0, reach - (height - innerTop - innerH));
+      const target = pitchTarget(range.lo, range.hi, innerH, abovePx, belowPx);
+      targetMin = target.min;
+      targetMax = target.max;
+    } else if (opts.frame) {
+      targetMin = opts.frame.min;
+      targetMax = opts.frame.max;
+    } else {
+      targetMin = 58;
+      targetMax = 74;
     }
-    const prev = opts.frame;
-    if (!prev) {
+    if (opts.frame) {
+      minMidi = approach(opts.frame.min, targetMin, opts.frameDt ?? 0);
+      maxMidi = approach(opts.frame.max, targetMax, opts.frameDt ?? 0);
+    } else {
       minMidi = targetMin;
       maxMidi = targetMax;
-    } else {
-      const glide = 0.22;
-      minMidi = prev.min + (targetMin - prev.min) * glide;
-      maxMidi = prev.max + (targetMax - prev.max) * glide;
-      if (Math.abs(minMidi - targetMin) < 0.04) minMidi = targetMin;
-      if (Math.abs(maxMidi - targetMax) < 0.04) maxMidi = targetMax;
     }
   } else {
     const span = bounds(opts.notes.map((note) => note.midi));
@@ -458,10 +561,9 @@ export function drawRoll(
   const emptyHint = opts.zoom
     ? gapHint(opts.playhead, opts.notes, opts.lyrics, opts.cues, t0, t1)
     : null;
-  const view: RollView = { t0, t1, padL, plot, width, height, minMidi, maxMidi, glyphs, emptyHint };
-  const innerTop = padT + labelBand;
-  const innerH = Math.max(48, height - innerTop - padB - bottomBand);
   const xOf = (time: number) => padL + ((time - t0) / (t1 - t0)) * plot;
+  const playheadX = xOf(opts.playhead);
+  const view: RollView = { t0, t1, padL, plot, width, height, minMidi, maxMidi, playheadX, glyphs, emptyHint };
   const yOf = (midi: number) => innerTop + ((maxMidi - midi) / (maxMidi - minMidi)) * innerH;
   const noteH = opts.zoom
     ? Math.min(14, Math.max(8, (innerH / (maxMidi - minMidi)) * 0.55))
@@ -523,7 +625,21 @@ export function drawRoll(
   ctx.globalAlpha = 1;
 
   if (opts.zoom && opts.lyrics?.length) {
-    const placed = placeLyrics(ctx, opts.lyrics, playhead, xOf, yOf, noteH, t0, t1, padL, width, height);
+    const placed = placeLyrics(
+      ctx,
+      opts.lyrics,
+      playhead,
+      xOf,
+      yOf,
+      noteH,
+      t0,
+      t1,
+      padL,
+      plot,
+      width,
+      height,
+      !!opts.lockLanes,
+    );
     glyphs.push(...placed);
     paintLyrics(ctx, placed, yOf, noteH, padL, width, height);
   }
@@ -548,7 +664,7 @@ export function drawRoll(
   }
 
   if (playhead >= t0 - 0.02 && playhead <= t1 + 0.02) {
-    const px = xOf(Math.min(t1, Math.max(t0, playhead)));
+    const px = playheadX;
     ctx.strokeStyle = color('--playhead', '#2563EB');
     ctx.shadowColor = 'rgba(37, 99, 235, 0.25)';
     ctx.shadowBlur = 6;
