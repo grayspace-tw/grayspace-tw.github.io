@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "songs": [
+    {
+      "id": "strangers",
+      "title": "甲乙丙丁 Strangers",
+      "artist": "李佳薇",
+      "duration": 210.49,
+      "bpm": 65,
+      "key": "F",
+      "mode": "major",
+      "path": "strangers"
+    }
+  ]
+}

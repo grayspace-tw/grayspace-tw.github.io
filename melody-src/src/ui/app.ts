@@ -7,12 +7,14 @@ import { encodeWav } from '../audio/wav';
 import { detectPitch } from '../audio/yin';
 import { estimateKey, keyName, type KeyEstimate, type Mode } from '../melody/key';
 import { referenceTonicMidi, toJianpu } from '../melody/jianpu';
+import { jianpuPreview } from '../melody/phrases';
 import { encodeMidi } from '../melody/midi';
 import { extractMonophonic } from '../melody/monophonic';
 import type { MelodyNote } from '../melody/pitch';
 import { loadRecognizer, notesFromActivations, transcribe, type Activations } from '../melody/recognize';
 import { drawRoll, paintWaveform, timeAt, type PitchMark, type RollView } from '../practice/pianoroll';
 import { PracticePlayer, type PlayMode } from '../practice/player';
+import { loadCatalog, loadSong, tonicOf, type SongData, type SongPhrase, type SongSummary } from '../songs/catalog';
 
 const FILTER_DEFAULT = 28;
 
@@ -26,6 +28,89 @@ function formatClock(seconds: number, tenths = false): string {
 
 function formatSigned(value: number): string {
   return value > 0 ? `+${value}` : String(value);
+}
+
+function formatLength(seconds: number): string {
+  const total = Math.max(0, Math.round(Number.isFinite(seconds) ? seconds : 0));
+  return `${Math.floor(total / 60)}:${String(total % 60).padStart(2, '0')}`;
+}
+
+function formatMark(seconds: number): string {
+  const safe = Number.isFinite(seconds) ? Math.max(0, seconds) : 0;
+  const minutes = Math.floor(safe / 60);
+  const rest = Math.floor(safe % 60);
+  return `${String(minutes).padStart(2, '0')}:${String(rest).padStart(2, '0')}`;
+}
+
+type MixLevels = { vocals: number; backing: number; guide: number; preset: string };
+type LevelMemory = { vocals: number; backing: number; guide: number };
+type TrackName = 'vocals' | 'backing' | 'guide';
+
+type LibraryMemory = {
+  transpose: number;
+  keyChoice: string;
+  speed: number;
+  pointA: number | null;
+  pointB: number | null;
+  loop: boolean;
+  phraseIndex: number | null;
+  time: number;
+  mix: MixLevels;
+  lastLevel: LevelMemory;
+};
+
+type RecordMemory = {
+  wav: Blob;
+  melody: MelodyNote[];
+  polyCount: number;
+  transpose: number;
+  keyChoice: string;
+  detected: KeyEstimate;
+  filter: number;
+  lowDrop: number | null;
+  highDrop: number | null;
+  activations: Activations | null;
+  duration: number;
+  time: number;
+  speed: number;
+  mode: PlayMode;
+  pointA: number | null;
+  pointB: number | null;
+  loop: boolean;
+  peaks: Float32Array;
+};
+
+const PRESETS: Record<string, [number, number, number]> = {
+  song: [0.85, 0.85, 0],
+  vocals: [1, 0, 0],
+  backing: [0, 1, 0],
+  karaoke: [0, 0.85, 1],
+  guide: [0, 0, 1],
+};
+
+function presetFor(vocals: number, backing: number, guide: number): string {
+  for (const [name, levels] of Object.entries(PRESETS)) {
+    const near = Math.abs(levels[0] - vocals) < 0.011
+      && Math.abs(levels[1] - backing) < 0.011
+      && Math.abs(levels[2] - guide) < 0.011;
+    if (near) return name;
+  }
+  return '';
+}
+
+function defaultLibraryMemory(): LibraryMemory {
+  return {
+    transpose: 0,
+    keyChoice: 'auto',
+    speed: 1,
+    pointA: null,
+    pointB: null,
+    loop: false,
+    phraseIndex: null,
+    time: 0,
+    mix: { vocals: 0.85, backing: 0.85, guide: 0, preset: 'song' },
+    lastLevel: { vocals: 0.85, backing: 0.85, guide: 0.8 },
+  };
 }
 
 function peaksFromBuffer(buffer: AudioBuffer, columns = 160): Float32Array {
@@ -95,6 +180,22 @@ export class App {
   private recStarted = 0;
   private recRaf = 0;
   private recStopping = false;
+  private screen: 'library' | 'record' = 'library';
+  private modelStarted = false;
+  private catalog: SongSummary[] = [];
+  private song: SongData | null = null;
+  private selectedId = '';
+  private phrases: SongPhrase[] = [];
+  private phraseLoop: number | null = null;
+  private phraseVersion = '';
+  private shownPhrase = -1;
+  private mix: MixLevels = defaultLibraryMemory().mix;
+  private lastLevel: LevelMemory = defaultLibraryMemory().lastLevel;
+  private lib: LibraryMemory = defaultLibraryMemory();
+  private recordWav: Blob | null = null;
+  private recordPeaks: Float32Array = new Float32Array();
+  private recordStash: RecordMemory | null = null;
+  private midiName = 'melody.mid';
 
   private statusEl!: HTMLParagraphElement;
   private progressWrap!: HTMLDivElement;
@@ -127,6 +228,24 @@ export class App {
   private demoBtn!: HTMLButtonElement;
   private fileBtn!: HTMLButtonElement;
   private midiBtn!: HTMLButtonElement;
+  private tabLibrary!: HTMLButtonElement;
+  private tabRecord!: HTMLButtonElement;
+  private viewLibrary!: HTMLElement;
+  private viewRecord!: HTMLElement;
+  private songList!: HTMLElement;
+  private libStatus!: HTMLParagraphElement;
+  private mixer!: HTMLElement;
+  private mixVocals!: HTMLInputElement;
+  private mixBacking!: HTMLInputElement;
+  private mixGuide!: HTMLInputElement;
+  private muteVocals!: HTMLButtonElement;
+  private muteBacking!: HTMLButtonElement;
+  private muteGuide!: HTMLButtonElement;
+  private modeSeg!: HTMLElement;
+  private songMeta!: HTMLParagraphElement;
+  private speedHint!: HTMLParagraphElement;
+  private phraseWrap!: HTMLElement;
+  private phrasesEl!: HTMLElement;
 
   constructor(private readonly root: HTMLElement) {}
 
@@ -134,6 +253,10 @@ export class App {
     this.mount();
     this.player.onTick = () => this.onFrame();
     this.player.onEnded = () => this.syncPlayButton();
+    this.player.onMediaError = (which) => {
+      if (this.screen !== 'library') return;
+      this.setLibStatus(which === 'vocals' ? '原唱音檔無法播放。' : '伴奏音檔無法播放。', 'error');
+    };
     window.__melody = {
       state: () => this.snapshot(),
       extract: extractMonophonic,
@@ -141,7 +264,7 @@ export class App {
       demoPitches: DEMO_PITCHES.slice(),
     };
     window.addEventListener('pagehide', () => this.stopLive());
-    void this.bootModel();
+    void this.bootLibrary();
   }
 
   private mount() {
@@ -149,8 +272,46 @@ export class App {
       <div class="wrap">
         <header>
           <h1>旋律練唱</h1>
-          <p class="sub">把手機對準喇叭，錄下流行歌副歌。瀏覽器會抓出主旋律，接著用簡譜和鋼琴導唱練唱。錄音只留在這支裝置，不會上傳。</p>
+          <p class="sub">選一首已分軌的歌，原唱、伴奏和鋼琴導唱可以分開調，再用簡譜跟樂句練。也可以自己錄音或上傳，辨識只在這支裝置上進行。</p>
         </header>
+        <div class="tabs" role="tablist" aria-label="練唱方式">
+          <button id="tab-library" type="button" role="tab" aria-selected="true" aria-controls="view-library" class="on">曲庫練唱</button>
+          <button id="tab-record" type="button" role="tab" aria-selected="false" aria-controls="view-record">錄音／上傳</button>
+        </div>
+        <div id="view-library" class="view">
+          <section class="card">
+            <h2>分軌曲庫</h2>
+            <div id="song-list" class="song-list"></div>
+            <p id="lib-status" class="status" role="status" aria-live="polite">正在載入曲庫…</p>
+          </section>
+          <section class="card" id="mixer" hidden>
+            <h2>三軌混音</h2>
+            <div class="mix-row">
+              <label for="mix-vocals">原唱人聲</label>
+              <input id="mix-vocals" type="range" min="0" max="100" value="85" aria-label="原唱人聲音量">
+              <button id="mute-vocals" type="button" aria-pressed="false">開</button>
+            </div>
+            <div class="mix-row">
+              <label for="mix-backing">純伴奏</label>
+              <input id="mix-backing" type="range" min="0" max="100" value="85" aria-label="純伴奏音量">
+              <button id="mute-backing" type="button" aria-pressed="false">開</button>
+            </div>
+            <div class="mix-row">
+              <label for="mix-guide">鋼琴導唱</label>
+              <input id="mix-guide" type="range" min="0" max="100" value="0" aria-label="鋼琴導唱音量">
+              <button id="mute-guide" type="button" class="is-muted" aria-pressed="true">靜</button>
+            </div>
+            <div class="presets" role="group" aria-label="混音預設">
+              <button type="button" data-preset="song" class="on" aria-pressed="true">原曲</button>
+              <button type="button" data-preset="vocals" aria-pressed="false">純人聲</button>
+              <button type="button" data-preset="backing" aria-pressed="false">純伴奏</button>
+              <button type="button" data-preset="karaoke" aria-pressed="false">伴奏+導唱</button>
+              <button type="button" data-preset="guide" aria-pressed="false">純導唱</button>
+            </div>
+            <p class="hint">三軌用同一個播放時間，快轉、變速、循環都不會分開。</p>
+          </section>
+        </div>
+        <div id="view-record" class="view" hidden>
         <section class="card" id="input-card">
           <h2>錄一段副歌</h2>
           <div class="rec-row">
@@ -175,8 +336,10 @@ export class App {
           <p class="hint">調高會去掉比較短、比較弱的伴奏音。已分析過的結果會立刻重算，不用重錄。</p>
           <p id="prep" class="hint" hidden></p>
         </section>
+        </div>
         <section class="card" id="practice" hidden>
           <h2>練唱</h2>
+          <p id="song-meta" class="song-meta" hidden></p>
           <div class="keyhead">
             <label class="field">調性
               <select id="key"></select>
@@ -198,7 +361,7 @@ export class App {
             <button id="btn-play" class="play primary" type="button">播放</button>
             <span class="clock" id="playhead">0:00.0 / 0:00.0</span>
           </div>
-          <div class="seg" role="group" aria-label="播放模式">
+          <div id="mode-seg" class="seg" role="group" aria-label="播放模式">
             <button type="button" data-mode="original">原錄音</button>
             <button type="button" data-mode="guide">鋼琴導唱</button>
             <button type="button" data-mode="mix" class="on" aria-pressed="true">混合</button>
@@ -209,7 +372,12 @@ export class App {
             <button type="button" data-speed="0.85">0.85×</button>
             <button type="button" data-speed="1" class="on" aria-pressed="true">1.0×</button>
           </div>
-          <p class="hint">降速不變調：原錄音維持音高，導唱只把節奏拉長。</p>
+          <p id="speed-hint" class="hint">降速不變調：原錄音維持音高，導唱只把節奏拉長。</p>
+          <div id="phrase-wrap" class="phrase-wrap" hidden>
+            <h3>樂句</h3>
+            <p class="hint">點一句會跳到那裡並打開單句循環。再按「循環」可以關掉。下面的 A–B 仍可自己設區間。</p>
+            <div id="phrases" class="phrases"></div>
+          </div>
           <div class="ab">
             <button id="btn-a" type="button">設 A 點</button>
             <button id="btn-b" type="button">設 B 點</button>
@@ -225,7 +393,7 @@ export class App {
           <button id="btn-midi" type="button">下載 MIDI</button>
           <p id="note-count" class="hint"></p>
         </section>
-        <p class="foot">旋律辨識使用 Spotify Basic Pitch（Apache-2.0）與 TensorFlow.js，全程在瀏覽器內運算。</p>
+        <p class="foot">曲庫的人聲與伴奏已先分軌，旋律不用在手機上重算。錄音與上傳仍使用 Spotify Basic Pitch（Apache-2.0）與 TensorFlow.js，全程在瀏覽器內運算，不會上傳。</p>
       </div>`;
 
     const q = <T extends Element>(id: string) => {
@@ -264,7 +432,36 @@ export class App {
     this.demoBtn = q('btn-demo');
     this.fileBtn = q('btn-file');
     this.midiBtn = q('btn-midi');
+    this.tabLibrary = q('tab-library');
+    this.tabRecord = q('tab-record');
+    this.viewLibrary = q('view-library');
+    this.viewRecord = q('view-record');
+    this.songList = q('song-list');
+    this.libStatus = q('lib-status');
+    this.mixer = q('mixer');
+    this.mixVocals = q('mix-vocals');
+    this.mixBacking = q('mix-backing');
+    this.mixGuide = q('mix-guide');
+    this.muteVocals = q('mute-vocals');
+    this.muteBacking = q('mute-backing');
+    this.muteGuide = q('mute-guide');
+    this.modeSeg = q('mode-seg');
+    this.songMeta = q('song-meta');
+    this.speedHint = q('speed-hint');
+    this.phraseWrap = q('phrase-wrap');
+    this.phrasesEl = q('phrases');
 
+    this.tabLibrary.addEventListener('click', () => this.showView('library'));
+    this.tabRecord.addEventListener('click', () => this.showView('record'));
+    this.mixVocals.addEventListener('input', () => this.setLevel('vocals', Number(this.mixVocals.value) / 100, true));
+    this.mixBacking.addEventListener('input', () => this.setLevel('backing', Number(this.mixBacking.value) / 100, true));
+    this.mixGuide.addEventListener('input', () => this.setLevel('guide', Number(this.mixGuide.value) / 100, true));
+    this.muteVocals.addEventListener('click', () => this.toggleMute('vocals'));
+    this.muteBacking.addEventListener('click', () => this.toggleMute('backing'));
+    this.muteGuide.addEventListener('click', () => this.toggleMute('guide'));
+    this.root.querySelectorAll<HTMLButtonElement>('[data-preset]').forEach((button) => {
+      button.addEventListener('click', () => this.applyPreset(button.dataset.preset ?? ''));
+    });
     this.recBtn.addEventListener('click', () => void this.toggleRecord());
     this.fileBtn.addEventListener('click', () => this.fileInput.click());
     this.fileInput.addEventListener('change', () => {
@@ -302,6 +499,7 @@ export class App {
     this.loopBtn.addEventListener('click', () => {
       this.player.setLoop(!this.player.loop);
       this.renderLoop();
+      this.markPhrases();
     });
     this.liveBtn.addEventListener('click', () => void this.toggleLive());
     this.midiBtn.addEventListener('click', () => this.downloadMidi());
@@ -321,6 +519,383 @@ export class App {
     this.fillKeys();
     this.syncInputLocks();
     paintWaveform(this.wave, []);
+  }
+
+  private showView(next: 'library' | 'record') {
+    if (next === this.screen || this.recording || this.busy) return;
+    this.player.pause();
+    this.stopLive();
+    if (this.screen === 'library') this.stashLibrary();
+    if (this.screen === 'record') this.stashRecord();
+    this.screen = next;
+    this.viewLibrary.hidden = next !== 'library';
+    this.viewRecord.hidden = next !== 'record';
+    this.tabLibrary.classList.toggle('on', next === 'library');
+    this.tabRecord.classList.toggle('on', next === 'record');
+    this.tabLibrary.setAttribute('aria-selected', String(next === 'library'));
+    this.tabRecord.setAttribute('aria-selected', String(next === 'record'));
+    if (next === 'library') this.restoreLibrary();
+    else this.restoreRecord();
+  }
+
+  private stashLibrary() {
+    if (!this.song) return;
+    this.lib = {
+      transpose: this.transpose,
+      keyChoice: this.keyChoice,
+      speed: this.player.speed,
+      pointA: this.player.pointA,
+      pointB: this.player.pointB,
+      loop: this.player.loop,
+      phraseIndex: this.phraseLoop,
+      time: this.player.currentTime,
+      mix: { ...this.mix },
+      lastLevel: { ...this.lastLevel },
+    };
+  }
+
+  private stashRecord() {
+    if (!this.recordWav) return;
+    this.recordStash = {
+      wav: this.recordWav,
+      melody: this.melody.map((note) => ({ ...note })),
+      polyCount: this.polyCount,
+      transpose: this.transpose,
+      keyChoice: this.keyChoice,
+      detected: { ...this.detected },
+      filter: this.filter,
+      lowDrop: this.lowDrop,
+      highDrop: this.highDrop,
+      activations: this.activations,
+      duration: this.player.duration,
+      time: this.player.currentTime,
+      speed: this.player.speed,
+      mode: this.player.mode,
+      pointA: this.player.pointA,
+      pointB: this.player.pointB,
+      loop: this.player.loop,
+      peaks: this.recordPeaks,
+    };
+  }
+
+  private restoreLibrary() {
+    if (!this.song) {
+      this.practice.hidden = true;
+      this.player.setLibrary(true);
+      return;
+    }
+    this.applySong(false);
+  }
+
+  private restoreRecord() {
+    this.player.setLibrary(false);
+    this.player.clearBacking();
+    this.ensureModel();
+    this.phrases = [];
+    this.phraseLoop = null;
+    const stash = this.recordStash;
+    if (!stash) {
+      this.practice.hidden = true;
+      this.activations = null;
+      this.melody = [];
+      this.midiName = 'melody.mid';
+      this.player.pointA = null;
+      this.player.pointB = null;
+      this.player.setLoop(false);
+      this.setSpeed(1);
+      this.setMode('mix');
+      return;
+    }
+    this.activations = stash.activations;
+    this.melody = stash.melody.map((note) => ({ ...note }));
+    this.polyCount = stash.polyCount;
+    this.transpose = stash.transpose;
+    this.keyChoice = stash.keyChoice;
+    this.detected = { ...stash.detected };
+    this.filter = stash.filter;
+    this.filterInput.value = String(stash.filter);
+    this.filterVal.textContent = String(stash.filter);
+    this.lowDrop = stash.lowDrop;
+    this.highDrop = stash.highDrop;
+    this.midiName = 'melody.mid';
+    this.pitchTrail = [];
+    this.jianpuVersion = '';
+    this.lastMidi = null;
+    this.player.setNotes(this.melody);
+    this.player.setTranspose(this.transpose);
+    this.player.load(stash.wav, stash.duration);
+    this.setSpeed(stash.speed);
+    this.setMode(stash.mode);
+    this.player.pointA = stash.pointA;
+    this.player.pointB = stash.pointB;
+    this.player.setLoop(stash.loop);
+    if (stash.time > 0) this.player.seek(stash.time);
+    paintWaveform(this.wave, stash.peaks);
+    this.practice.hidden = false;
+    this.renderPractice();
+  }
+
+  private ensureModel() {
+    if (this.modelStarted) return;
+    this.modelStarted = true;
+    void this.bootModel();
+  }
+
+  private async bootLibrary() {
+    this.setLibStatus('正在載入曲庫…', 'loading');
+    try {
+      this.catalog = await loadCatalog();
+      this.renderSongList();
+      await this.openSong(this.catalog[0].id);
+    } catch (error) {
+      this.setLibStatus(error instanceof Error ? error.message : '曲庫載入失敗', 'error');
+    }
+  }
+
+  private async openSong(id: string) {
+    if (this.song?.id === id) {
+      this.selectedId = id;
+      this.renderSongList();
+      if (this.screen === 'library' && this.practice.hidden) this.applySong(false);
+      return;
+    }
+    const summary = this.catalog.find((song) => song.id === id);
+    if (!summary) return;
+    this.selectedId = id;
+    this.renderSongList();
+    this.setLibStatus(`正在載入${summary.title}…`, 'loading');
+    try {
+      const song = await loadSong(summary);
+      if (!song.notes.length) throw new Error('這首歌沒有旋律資料');
+      this.song = song;
+      if (this.screen === 'library') this.applySong(true);
+      this.setLibStatus('人聲、伴奏與旋律已備妥，直接練唱。', 'ready');
+    } catch (error) {
+      this.setLibStatus(error instanceof Error ? error.message : '歌曲載入失敗', 'error');
+    }
+  }
+
+  private renderSongList() {
+    this.songList.replaceChildren();
+    for (const song of this.catalog) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'song';
+      button.dataset.song = song.id;
+      const selected = song.id === this.selectedId;
+      button.classList.toggle('on', selected);
+      button.setAttribute('aria-pressed', String(selected));
+      const title = document.createElement('b');
+      title.textContent = song.title;
+      const meta = document.createElement('small');
+      meta.textContent = this.songBlurb(song);
+      button.append(title, meta);
+      button.addEventListener('click', () => void this.openSong(song.id));
+      this.songList.append(button);
+    }
+  }
+
+  private songBlurb(song: SongSummary): string {
+    let key = song.key;
+    try {
+      key = keyName(tonicOf(song.key), song.mode);
+    } catch {
+      key = song.key;
+    }
+    return [song.artist, key, song.bpm ? `${song.bpm} BPM` : '', formatLength(song.duration)].filter(Boolean).join(' · ');
+  }
+
+  private applySong(reset: boolean) {
+    const song = this.song;
+    if (!song) return;
+    const settings = reset ? defaultLibraryMemory() : this.lib;
+    this.transpose = settings.transpose;
+    this.keyChoice = settings.keyChoice;
+    this.phraseLoop = settings.phraseIndex;
+    this.mix = { ...settings.mix };
+    this.lastLevel = { ...settings.lastLevel };
+    this.lib = {
+      ...settings,
+      mix: { ...settings.mix },
+      lastLevel: { ...settings.lastLevel },
+    };
+    this.activations = null;
+    this.melody = song.notes;
+    this.polyCount = song.notes.length;
+    this.lowDrop = null;
+    this.highDrop = null;
+    this.phrases = song.phrases;
+    this.detected = { tonic: tonicOf(song.key), mode: song.mode };
+    this.pitchTrail = [];
+    this.jianpuVersion = '';
+    this.phraseVersion = '';
+    this.shownPhrase = -1;
+    this.lastMidi = null;
+    this.midiName = `${song.id}.mid`;
+    this.player.setLibrary(true);
+    this.player.setNotes(this.melody);
+    this.player.setTranspose(this.transpose);
+    this.player.setMix(this.mix.vocals, this.mix.backing, this.mix.guide);
+    this.player.loadSource(song.vocals, song.duration);
+    this.player.loadBacking(song.backing);
+    this.setSpeed(settings.speed);
+    this.player.pointA = settings.pointA;
+    this.player.pointB = settings.pointB;
+    this.player.setLoop(settings.loop);
+    const entry = reset ? (song.phrases[0]?.start ?? 0) : settings.time;
+    if (entry > 0) this.player.seek(entry);
+    this.mixer.hidden = false;
+    this.practice.hidden = false;
+    this.renderMixer();
+    this.renderPractice();
+  }
+
+  private setLevel(track: TrackName, value: number, remember: boolean) {
+    const next = Math.max(0, Math.min(1, value));
+    if (remember && next > 0.001) this.lastLevel[track] = next;
+    const mix: MixLevels = { ...this.mix, [track]: next, preset: '' };
+    mix.preset = presetFor(mix.vocals, mix.backing, mix.guide);
+    this.mix = mix;
+    this.player.setMix(mix.vocals, mix.backing, mix.guide);
+    this.renderMixer();
+  }
+
+  private toggleMute(track: TrackName) {
+    if (this.mix[track] > 0.001) this.setLevel(track, 0, false);
+    else this.setLevel(track, this.lastLevel[track] || 0.8, false);
+  }
+
+  private applyPreset(name: string) {
+    const levels = PRESETS[name];
+    if (!levels) return;
+    const [vocals, backing, guide] = levels;
+    if (vocals > 0) this.lastLevel.vocals = vocals;
+    if (backing > 0) this.lastLevel.backing = backing;
+    if (guide > 0) this.lastLevel.guide = guide;
+    this.mix = { vocals, backing, guide, preset: name };
+    this.player.setMix(vocals, backing, guide);
+    this.renderMixer();
+  }
+
+  private renderMixer() {
+    const rows: Array<[TrackName, HTMLInputElement, HTMLButtonElement]> = [
+      ['vocals', this.mixVocals, this.muteVocals],
+      ['backing', this.mixBacking, this.muteBacking],
+      ['guide', this.mixGuide, this.muteGuide],
+    ];
+    for (const [name, input, button] of rows) {
+      const level = this.mix[name];
+      input.value = String(Math.round(level * 100));
+      const muted = level <= 0.001;
+      button.textContent = muted ? '靜' : '開';
+      button.classList.toggle('is-muted', muted);
+      button.setAttribute('aria-pressed', String(muted));
+    }
+    this.root.querySelectorAll<HTMLButtonElement>('[data-preset]').forEach((button) => {
+      const on = button.dataset.preset === this.mix.preset;
+      button.classList.toggle('on', on);
+      button.setAttribute('aria-pressed', String(on));
+    });
+  }
+
+  private setLibStatus(text: string, phase: string) {
+    this.libStatus.textContent = text;
+    this.libStatus.dataset.state = phase;
+    this.libStatus.classList.toggle('error', phase === 'error');
+  }
+
+  private phraseNotes(phrase: SongPhrase): MelodyNote[] {
+    return this.displayNotes().filter((note) => note.start < phrase.end && note.start + note.duration > phrase.start);
+  }
+
+  private selectPhrase(index: number) {
+    const phrase = this.phrases[index];
+    if (!phrase) return;
+    this.phraseLoop = index;
+    this.player.pointA = phrase.start;
+    this.player.pointB = phrase.end;
+    this.player.setLoop(true);
+    this.player.seek(phrase.start);
+    this.renderLoop();
+    this.onFrame();
+  }
+
+  private togglePhraseLoop(index: number) {
+    if (this.phraseLoop === index && this.player.loop) {
+      this.player.setLoop(false);
+      this.renderLoop();
+      this.markPhrases();
+      return;
+    }
+    this.selectPhrase(index);
+  }
+
+  private renderPhrases() {
+    const library = this.screen === 'library' && this.phrases.length > 0;
+    this.phraseWrap.hidden = !library;
+    if (!library) return;
+    const spelling = this.spellingKey();
+    const version = `${this.song?.id ?? ''}|${this.transpose}|${spelling.tonic}|${spelling.mode}|${this.phrases.length}`;
+    if (version !== this.phraseVersion) {
+      this.phraseVersion = version;
+      this.shownPhrase = -1;
+      this.phrasesEl.replaceChildren();
+      this.phrases.forEach((phrase, index) => {
+        const row = document.createElement('div');
+        row.className = 'phrase';
+        row.dataset.index = String(index);
+        const jump = document.createElement('button');
+        jump.type = 'button';
+        jump.className = 'phrase-jump';
+        jump.dataset.start = String(phrase.start);
+        jump.dataset.end = String(phrase.end);
+        const meta = document.createElement('span');
+        meta.className = 'phrase-meta';
+        meta.textContent = `第 ${phrase.index} 句　${formatMark(phrase.start)}–${formatMark(phrase.end)}`;
+        const preview = document.createElement('span');
+        preview.className = 'preview';
+        preview.textContent = jianpuPreview(this.phraseNotes(phrase), spelling.tonic, spelling.mode);
+        jump.append(meta, preview);
+        jump.addEventListener('click', () => this.selectPhrase(index));
+        const loop = document.createElement('button');
+        loop.type = 'button';
+        loop.className = 'phrase-loop';
+        loop.setAttribute('aria-label', `循環第 ${phrase.index} 句`);
+        loop.addEventListener('click', () => this.togglePhraseLoop(index));
+        row.append(jump, loop);
+        this.phrasesEl.append(row);
+      });
+    }
+    this.markPhrases();
+  }
+
+  private markPhrases() {
+    if (this.phraseWrap.hidden) return;
+    const time = this.player.currentTime;
+    let here = -1;
+    this.phrases.forEach((phrase, index) => {
+      if (time >= phrase.start && time < phrase.end) here = index;
+    });
+    const rows = [...this.phrasesEl.querySelectorAll<HTMLElement>('.phrase')];
+    rows.forEach((row) => {
+      const index = Number(row.dataset.index);
+      const looping = this.phraseLoop === index && this.player.loop;
+      row.classList.toggle('here', index === here);
+      row.querySelector('.phrase-jump')?.classList.toggle('on', looping);
+      const loop = row.querySelector<HTMLButtonElement>('.phrase-loop');
+      if (!loop) return;
+      loop.classList.toggle('on', looping);
+      loop.setAttribute('aria-pressed', String(looping));
+      loop.textContent = looping ? '循環中' : '循環';
+    });
+    if (here !== this.shownPhrase) {
+      this.shownPhrase = here;
+      const row = rows[here];
+      if (row && this.player.playing) {
+        const top = row.offsetTop - (this.phrasesEl.clientHeight - row.offsetHeight) / 2;
+        this.phrasesEl.scrollTop = Math.max(0, top);
+      }
+    }
   }
 
   private async bootModel() {
@@ -407,11 +982,19 @@ export class App {
       this.player.setLoop(false);
       this.player.setTranspose(0);
       this.player.setNotes(this.melody);
-      this.player.load(encodeWav(buffer), buffer.duration);
+      this.player.setLibrary(false);
+      this.player.clearBacking();
+      this.phrases = [];
+      this.phraseLoop = null;
+      this.midiName = 'melody.mid';
+      const wav = encodeWav(buffer);
+      this.recordWav = wav;
+      this.recordPeaks = peaksFromBuffer(buffer);
+      this.player.load(wav, buffer.duration);
       this.pitchTrail = [];
       this.jianpuVersion = '';
       this.lastMidi = null;
-      paintWaveform(this.wave, peaksFromBuffer(buffer));
+      paintWaveform(this.wave, this.recordPeaks);
       this.practice.hidden = false;
       this.renderPractice();
       const count = this.melody.length;
@@ -462,7 +1045,17 @@ export class App {
       ? `主旋律 ${this.melody.length} 個音（已從 ${this.polyCount} 個候選音篩出）。`
       : `主旋律 ${this.melody.length} 個音。`;
     this.midiBtn.disabled = !this.melody.length;
+    const library = this.screen === 'library' && !!this.song;
+    this.modeSeg.hidden = library;
+    this.songMeta.hidden = !library;
+    if (library && this.song) {
+      this.songMeta.textContent = `${this.song.artist}〈${this.song.title}〉· ${this.song.bpm} BPM`;
+    }
+    this.speedHint.textContent = library
+      ? '降速不變調：原唱與伴奏維持音高，導唱只把節奏拉長。'
+      : '降速不變調：原錄音維持音高，導唱只把節奏拉長。';
     this.renderJianpu();
+    this.renderPhrases();
     this.renderLoop();
     this.draw();
     this.onFrame();
@@ -530,6 +1123,14 @@ export class App {
     const b = this.player.pointB;
     this.loopBtn.classList.toggle('on', this.player.loop);
     this.loopBtn.setAttribute('aria-pressed', String(this.player.loop));
+    if (this.phraseLoop != null) {
+      const phrase = this.phrases[this.phraseLoop];
+      if (phrase) {
+        const state = this.player.loop ? '，循環開' : '，循環關';
+        this.abLabel.textContent = `單句循環　第 ${phrase.index} 句　${formatMark(phrase.start)}–${formatMark(phrase.end)}${state}`;
+        return;
+      }
+    }
     if (a == null && b == null) {
       this.abLabel.textContent = '尚未設定循環區間。點琴卷可先跳到位置，再設 A、B。';
       return;
@@ -559,6 +1160,7 @@ export class App {
     this.playhead.textContent = `${formatClock(this.player.currentTime, true)} / ${formatClock(this.player.duration, true)}`;
     this.syncPlayButton();
     this.markJianpu();
+    this.markPhrases();
     this.draw();
   }
 
@@ -596,18 +1198,22 @@ export class App {
   }
 
   private setPoint(which: 'a' | 'b') {
+    this.phraseLoop = null;
     const time = this.player.currentTime;
     if (which === 'a') this.player.pointA = time;
     else this.player.pointB = time;
     this.renderLoop();
+    this.markPhrases();
     this.draw();
   }
 
   private clearPoints() {
+    this.phraseLoop = null;
     this.player.pointA = null;
     this.player.pointB = null;
     this.player.setLoop(false);
     this.renderLoop();
+    this.markPhrases();
     this.draw();
   }
 
@@ -650,7 +1256,7 @@ export class App {
     const url = URL.createObjectURL(new Blob([bytes], { type: 'audio/midi' }));
     const link = document.createElement('a');
     link.href = url;
-    link.download = 'melody.mid';
+    link.download = this.midiName;
     document.body.appendChild(link);
     link.click();
     link.remove();
@@ -929,6 +1535,23 @@ export class App {
       liveText: this.liveText,
       filter: this.filter,
       lastMidiBase64: this.lastMidi ? bytesToBase64(this.lastMidi) : null,
+      view: this.screen,
+      songTitle: this.song?.title ?? '',
+      songArtist: this.song?.artist ?? '',
+      phrases: this.phrases.map((phrase) => ({ index: phrase.index, start: phrase.start, end: phrase.end })),
+      phraseLoop: this.phraseLoop,
+      mixer: {
+        vocals: this.player.vocalsLevel,
+        backing: this.player.backingLevel,
+        guide: this.player.guideLevel,
+        preset: this.mix.preset,
+      },
+      mediaReady: this.player.mediaReady,
+      backingReady: this.player.backingReady,
+      backingTime: this.player.backingTime,
+      backingRate: this.player.backingRate,
+      backingPreservesPitch: this.player.backingPreservesPitch,
+      hasBacking: this.player.hasBacking,
     };
   }
 }

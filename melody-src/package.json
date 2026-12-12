@@ -9,6 +9,7 @@
     "prebuild": "node scripts/copy-model.mjs",
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
+    "song": "node scripts/build-song.mjs",
     "verify": "node e2e/verify.mjs"
   },
   "dependencies": {
