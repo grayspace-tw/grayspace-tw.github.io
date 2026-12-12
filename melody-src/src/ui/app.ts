@@ -12,7 +12,7 @@ import { encodeMidi } from '../melody/midi';
 import { extractMonophonic } from '../melody/monophonic';
 import type { MelodyNote } from '../melody/pitch';
 import { loadRecognizer, notesFromActivations, transcribe, type Activations } from '../melody/recognize';
-import { drawRoll, paintWaveform, timeAt, type PitchMark, type RollLyric, type RollView, type RollZoom } from '../practice/pianoroll';
+import { drawRoll, paintWaveform, pitchDeviation, timeAt, type PitchMark, type RollLyric, type RollView, type RollZoom } from '../practice/pianoroll';
 import type { RollTraceRow } from '../vite-env';
 import { PracticePlayer, type PlayMode } from '../practice/player';
 import { loadCatalog, loadSong, tonicOf, type LyricLine, type SongData, type SongPhrase, type SongSummary } from '../songs/catalog';
@@ -329,7 +329,7 @@ export class App {
     this.root.innerHTML = `
       <div class="wrap screen-library">
         <header>
-          <h1>旋律練唱</h1>
+          <h1>跟唱音準條</h1>
           <p class="sub">歌詞跟著音高走，也可以錄音或上傳。</p>
         </header>
         <div class="tabs" role="tablist" aria-label="練唱方式">
@@ -386,9 +386,13 @@ export class App {
             <button id="btn-jianpu" type="button" aria-expanded="false">簡譜</button>
           </div>
           <div id="jianpu" class="jianpu" aria-label="簡譜"></div>
-          <canvas id="roll" class="roll" width="360" height="252" aria-label="旋律琴卷"></canvas>
+          <div class="roll-stage">
+            <canvas id="roll" class="roll" width="360" height="252" aria-label="旋律琴卷"></canvas>
+            <p id="live-readout" class="live-readout" aria-live="polite">關閉</p>
+          </div>
           <div class="transport">
             <button id="btn-play" class="play primary" type="button">播放</button>
+            <button id="btn-live" type="button" aria-pressed="false" aria-label="跟唱音高">跟唱</button>
             <span class="clock" id="playhead">0:00.0 / 0:00.0</span>
           </div>
           <p id="roll-hint" class="hint">點琴卷可以跳到那個位置。</p>
@@ -404,6 +408,7 @@ export class App {
             <button type="button" data-speed="1" class="on" aria-pressed="true">1.0×</button>
           </div>
           <p id="speed-hint" class="hint">降速不變調：原錄音維持音高，導唱只把節奏拉長。</p>
+          <p class="hint">跟唱會把音準畫在琴卷上。請戴耳機，避免喇叭聲灌進去。</p>
           <details id="mixer" class="fold" hidden>
             <summary>三軌混音</summary>
             <div class="mix-row">
@@ -466,11 +471,6 @@ export class App {
             <p class="solfege" id="key-label">簡譜　1 = C　大調</p>
             <p class="concert" id="concert-key">導唱調：C 大調</p>
           </div>
-          <div class="live-row">
-            <button id="btn-live" type="button" aria-pressed="false">跟唱音高</button>
-            <span id="live-readout" class="live">關閉</span>
-          </div>
-          <p class="hint">開啟後，麥克風會把你的音高畫在琴卷上。建議戴耳機，避免喇叭聲灌進去。</p>
           <button id="btn-midi" type="button">下載 MIDI</button>
           <p id="note-count" class="hint"></p>
         </section>
@@ -1745,26 +1745,19 @@ export class App {
       this.renderLive();
       return;
     }
-    const styles = getComputedStyle(document.documentElement);
-    const pitchColor = styles.getPropertyValue('--ok').trim() || '#10B981';
     const name = this.pitchName(hit.midi);
-    if (target == null) {
+    const dev = pitchDeviation(hit.midi, target);
+    if (!dev.label) {
       this.liveText = name;
       this.liveClass = '';
+    } else if (dev.tone === 'ok') {
+      this.liveText = `${name} 準`;
+      this.liveClass = 'ok';
     } else {
-      const cents = Math.round((hit.midi - target) * 100);
-      if (Math.abs(cents) <= 30) {
-        this.liveText = `${name}　準`;
-        this.liveClass = 'ok';
-      } else if (cents > 0) {
-        this.liveText = `${name}　偏高 ${cents} 音分`;
-        this.liveClass = 'bad';
-      } else {
-        this.liveText = `${name}　偏低 ${-cents} 音分`;
-        this.liveClass = 'flat';
-      }
+      this.liveText = `${name} ${dev.label}`;
+      this.liveClass = dev.tone === 'near' ? 'near' : 'bad';
     }
-    this.pitchTrail.push({ time: this.player.visualTime, midi: hit.midi, color: pitchColor });
+    this.pitchTrail.push({ time: this.player.visualTime, midi: hit.midi, color: dev.color });
     const cutoff = this.player.visualTime - 4;
     this.pitchTrail = this.pitchTrail.filter((point) => point.time >= cutoff).slice(-80);
     this.renderLive();
@@ -1773,7 +1766,7 @@ export class App {
 
   private renderLive() {
     this.liveReadout.textContent = this.liveText;
-    this.liveReadout.className = `live ${this.liveClass}`.trim();
+    this.liveReadout.className = `live-readout ${this.liveClass}`.trim();
   }
 
   private targetMidi(time: number): number | null {
