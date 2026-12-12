@@ -2618,6 +2618,83 @@ cardsEl.addEventListener('click',function(e){
   else if(t.classList.contains('retryRec')) toggleRecord(idx,card);
 });
 (function(){var tt=document.getElementById('toTop');function upd(){tt.classList.toggle('show',window.scrollY>window.innerHeight*0.9);}window.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',upd);upd();tt.onclick=function(){window.scrollTo({top:0,behavior:'smooth'});};})();
+
+/* ---- next17: 播放語音時螢幕恆亮 (Screen Wake Lock)，背景自動啟用／停止，不改版面 ---- */
+(function(){
+'use strict';
+var WL={sent:null, pending:false};
+var media=[];
+var oStopAll=stopAll, oRunStart=runStart, oRunEnd=runEnd, oPauseAll=pauseAll, oResumeAll=resumeAll;
+function supported(){ try{ return 'wakeLock' in navigator && !!navigator.wakeLock && typeof navigator.wakeLock.request==='function'; }catch(e){ return false; } }
+function note(a){
+  if(!a || media.indexOf(a)>=0) return;
+  media.push(a);
+  ['play','playing','pause','ended','emptied'].forEach(function(ev){ try{ a.addEventListener(ev, sync); }catch(e){} });
+}
+try{
+  var proto=window.HTMLMediaElement && HTMLMediaElement.prototype;
+  if(proto && proto.play){
+    var origPlay=proto.play;
+    proto.play=function(){
+      var p;
+      try{ note(this); }catch(e){}
+      p=origPlay.apply(this, arguments);
+      try{ sync(); if(p && p.then) p.then(function(){ sync(); }, function(){ sync(); }); }catch(e){}
+      return p;
+    };
+  }
+}catch(e){}
+function mediaPlaying(){
+  var i, a;
+  for(i=0;i<media.length;i++){ a=media[i]; try{ if(a && !a.paused && !a.ended) return true; }catch(e){} }
+  try{ var els=document.querySelectorAll('audio,video'); for(i=0;i<els.length;i++){ if(!els[i].paused && !els[i].ended) return true; } }catch(e){}
+  return false;
+}
+// 播放中：RUN 代表一段播放（單句、整段唸、逐句跟唸、循環），句與句之間、跟唸 2.5 秒停頓、循環空檔都還在 RUN 裡；
+// 使用者暫停時 PZ.on 為真 → 釋放。字母／詞語／我的錄音等不經過 RUN 的播放，看是否有音檔正在播。
+function active(){
+  try{
+    if(PZ && PZ.on) return false;
+    if(RUN) return true;
+  }catch(e){}
+  return mediaPlaying();
+}
+function held(){ return !!(WL.sent && !WL.sent.released); }
+function acquire(){
+  if(!supported()) return;
+  if(document.visibilityState && document.visibilityState!=='visible') return;
+  if(held() || WL.pending) return;
+  WL.pending=true;
+  var p;
+  try{ p=navigator.wakeLock.request('screen'); }catch(e){ WL.pending=false; return; }
+  if(!p || !p.then){ WL.pending=false; return; }
+  p.then(function(s){
+    WL.pending=false;
+    if(!s) return;
+    if(!active() || (document.visibilityState && document.visibilityState!=='visible') || held()){
+      try{ var r=s.release(); if(r && r.catch) r.catch(function(){}); }catch(e){}
+      return;
+    }
+    WL.sent=s;
+    try{ s.addEventListener('release', function(){ if(WL.sent===s) WL.sent=null; }); }catch(e){}
+  }, function(){ WL.pending=false; });
+}
+function release(){
+  var s=WL.sent; WL.sent=null;
+  if(s && !s.released){ try{ var r=s.release(); if(r && r.catch) r.catch(function(){}); }catch(e){} }
+}
+function sync(){ try{ if(active()) acquire(); else release(); }catch(e){} }
+stopAll=function(){ var r=oStopAll.apply(this, arguments); sync(); return r; };
+runStart=function(){ var r=oRunStart.apply(this, arguments); sync(); return r; };
+runEnd=function(){ var r=oRunEnd.apply(this, arguments); sync(); return r; };
+pauseAll=function(){ var r=oPauseAll.apply(this, arguments); sync(); return r; };
+resumeAll=function(){ var r=oResumeAll.apply(this, arguments); sync(); return r; };
+document.addEventListener('visibilitychange', function(){
+  try{ if(document.visibilityState==='visible' && active()) acquire(); }catch(e){}
+});
+window.__wl={active:active, held:held, sync:sync};
+})();
+
 window.__APP_READY__=true;
 })();
 </script>
