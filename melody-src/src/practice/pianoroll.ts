@@ -214,7 +214,7 @@ function paintLyrics(
     const barTop = barY - noteH / 2;
     const barBot = barY + noteH / 2;
     const anchorX = glyph.x + 9;
-    ctx.strokeStyle = glyph.active ? color('--note-on', '#c9842a') : color('--note', '#0f6e6e');
+    ctx.strokeStyle = glyph.active ? color('--accent', '#2563EB') : color('--note-soft', '#93C5FD');
     ctx.globalAlpha = 0.72;
     ctx.beginPath();
     if (glyph.y + glyph.h <= barTop + 1) {
@@ -230,14 +230,23 @@ function paintLyrics(
   ctx.globalAlpha = 1;
   ctx.lineWidth = 1;
   for (const glyph of glyphs) {
+    ctx.save();
+    if (glyph.active) {
+      ctx.shadowColor = 'rgba(37, 99, 235, 0.25)';
+      ctx.shadowBlur = 10;
+    }
     ctx.beginPath();
     ctx.roundRect(glyph.x, glyph.y, glyph.w, glyph.h, 6);
-    ctx.fillStyle = glyph.active ? color('--note-on', '#c9842a') : 'rgba(24, 18, 12, 0.88)';
+    ctx.fillStyle = glyph.active ? color('--accent', '#2563EB') : color('--chip', '#1F2937');
     ctx.fill();
-    ctx.strokeStyle = glyph.active ? 'rgba(255, 244, 214, 0.92)' : 'rgba(255, 250, 243, 0.4)';
+    ctx.shadowColor = 'transparent';
+    ctx.shadowBlur = 0;
+    ctx.lineWidth = 1;
+    ctx.strokeStyle = glyph.active ? 'rgba(37, 99, 235, 0.25)' : 'rgba(255, 255, 255, 0.16)';
     ctx.stroke();
-    ctx.fillStyle = glyph.active ? '#1c140c' : '#fffaf3';
+    ctx.fillStyle = '#FFFFFF';
     ctx.fillText(glyph.text, glyph.x + 3, glyph.y + glyph.h / 2);
+    ctx.restore();
   }
   ctx.restore();
 }
@@ -247,9 +256,9 @@ export function paintWaveform(canvas: HTMLCanvasElement, peaks: ArrayLike<number
   if (!fitted) return;
   const { ctx, width, height } = fitted;
   ctx.clearRect(0, 0, width, height);
-  ctx.fillStyle = color('--plot', '#f7f1e6');
+  ctx.fillStyle = color('--plot', '#FFFFFF');
   ctx.fillRect(0, 0, width, height);
-  ctx.fillStyle = color('--note', '#0f6e6e');
+  ctx.fillStyle = color('--note', '#60A5FA');
   const mid = height / 2;
   const n = peaks.length;
   if (!n) return;
@@ -374,18 +383,19 @@ export function drawRoll(
     : Math.min(22, Math.max(12, (innerH / (maxMidi - minMidi)) * 0.92));
 
   ctx.clearRect(0, 0, width, height);
-  ctx.fillStyle = color('--plot', '#f7f1e6');
+  ctx.fillStyle = color('--plot', '#FFFFFF');
   ctx.fillRect(0, 0, width, height);
 
-  ctx.strokeStyle = color('--grid', '#e3d9cc');
-  ctx.fillStyle = color('--muted', '#6e655c');
+  ctx.fillStyle = color('--muted', '#6B7280');
   ctx.font = '11px "WenQuanYi Micro Hei", sans-serif';
   ctx.textAlign = 'right';
   ctx.textBaseline = 'middle';
   const step = !opts.zoom && maxMidi - minMidi > 18 ? 2 : 1;
   for (let midi = Math.ceil(minMidi); midi <= maxMidi; midi += step) {
     const y = yOf(midi);
-    ctx.globalAlpha = midi % 12 === 0 ? 0.9 : 0.35;
+    const octave = midi % 12 === 0;
+    ctx.strokeStyle = octave ? color('--grid-strong', '#D1D5DB') : color('--grid', '#E5E7EB');
+    ctx.globalAlpha = 1;
     ctx.beginPath();
     ctx.moveTo(padL, y);
     ctx.lineTo(width - 8, y);
@@ -401,7 +411,7 @@ export function drawRoll(
   if (opts.pointA != null && opts.pointB != null && opts.pointB > opts.pointA) {
     const x1 = xOf(opts.pointA);
     const x2 = xOf(opts.pointB);
-    ctx.fillStyle = color('--mark', '#1d4e89');
+    ctx.fillStyle = color('--mark', '#2563EB');
     ctx.globalAlpha = 0.12;
     ctx.fillRect(Math.min(x1, x2), padT, Math.abs(x2 - x1), Math.max(1, height - padT - padB));
     ctx.globalAlpha = 1;
@@ -413,11 +423,17 @@ export function drawRoll(
     const w = Math.max(3, xOf(note.start + note.duration) - x);
     const y = yOf(note.midi) - noteH / 2;
     const active = playhead >= note.start && playhead < note.start + note.duration;
-    ctx.fillStyle = active ? color('--note-on', '#c9842a') : color('--note', '#0f6e6e');
-    ctx.globalAlpha = active ? 1 : 0.88;
+    ctx.fillStyle = active ? color('--accent', '#2563EB') : color('--note', '#60A5FA');
+    ctx.globalAlpha = active ? 1 : 0.95;
+    if (active) {
+      ctx.shadowColor = 'rgba(37, 99, 235, 0.25)';
+      ctx.shadowBlur = 8;
+    }
     ctx.beginPath();
     ctx.roundRect(x, y, w, noteH, 4);
     ctx.fill();
+    ctx.shadowColor = 'transparent';
+    ctx.shadowBlur = 0;
   });
   ctx.globalAlpha = 1;
 
@@ -429,7 +445,7 @@ export function drawRoll(
 
   for (const mark of [opts.pointA, opts.pointB]) {
     if (mark == null) continue;
-    ctx.strokeStyle = color('--mark', '#1d4e89');
+    ctx.strokeStyle = color('--mark', '#2563EB');
     ctx.setLineDash([3, 3]);
     ctx.beginPath();
     ctx.moveTo(xOf(mark), padT);
@@ -448,12 +464,16 @@ export function drawRoll(
 
   if (playhead >= t0 - 0.02 && playhead <= t1 + 0.02) {
     const px = xOf(Math.min(t1, Math.max(t0, playhead)));
-    ctx.strokeStyle = color('--playhead', '#d4533b');
+    ctx.strokeStyle = color('--playhead', '#2563EB');
+    ctx.shadowColor = 'rgba(37, 99, 235, 0.25)';
+    ctx.shadowBlur = 6;
     ctx.lineWidth = 2;
     ctx.beginPath();
     ctx.moveTo(px, 4);
     ctx.lineTo(px, height - 4);
     ctx.stroke();
+    ctx.shadowColor = 'transparent';
+    ctx.shadowBlur = 0;
     ctx.lineWidth = 1;
   }
   return view;

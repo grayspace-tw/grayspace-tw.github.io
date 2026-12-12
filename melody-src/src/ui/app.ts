@@ -1651,9 +1651,8 @@ export class App {
       return;
     }
     const styles = getComputedStyle(document.documentElement);
-    const read = (token: string) => styles.getPropertyValue(token).trim();
+    const pitchColor = styles.getPropertyValue('--ok').trim() || '#10B981';
     const name = this.pitchName(hit.midi);
-    let colorName = read('--muted');
     if (target == null) {
       this.liveText = name;
       this.liveClass = '';
@@ -1662,18 +1661,15 @@ export class App {
       if (Math.abs(cents) <= 30) {
         this.liveText = `${name}　準`;
         this.liveClass = 'ok';
-        colorName = read('--ok');
       } else if (cents > 0) {
         this.liveText = `${name}　偏高 ${cents} 音分`;
         this.liveClass = 'bad';
-        colorName = read('--bad');
       } else {
         this.liveText = `${name}　偏低 ${-cents} 音分`;
         this.liveClass = 'flat';
-        colorName = read('--flat');
       }
     }
-    this.pitchTrail.push({ time: this.player.currentTime, midi: hit.midi, color: colorName });
+    this.pitchTrail.push({ time: this.player.currentTime, midi: hit.midi, color: pitchColor });
     const cutoff = this.player.currentTime - 4;
     this.pitchTrail = this.pitchTrail.filter((point) => point.time >= cutoff).slice(-80);
     this.renderLive();
