@@ -35,6 +35,23 @@ function formatLength(seconds: number): string {
   return `${Math.floor(total / 60)}:${String(total % 60).padStart(2, '0')}`;
 }
 
+const SYNC_KEY = 'melody-sync-ms';
+
+function readSyncMs(): number {
+  try {
+    const raw = Number(localStorage.getItem(SYNC_KEY));
+    if (!Number.isFinite(raw)) return 0;
+    return Math.max(-400, Math.min(400, Math.round(raw / 25) * 25));
+  } catch {
+    return 0;
+  }
+}
+
+function formatSync(ms: number): string {
+  if (ms > 0) return `+${ms} ms`;
+  return `${ms} ms`;
+}
+
 function formatMark(seconds: number): string {
   const safe = Number.isFinite(seconds) ? Math.max(0, seconds) : 0;
   const minutes = Math.floor(safe / 60);
@@ -195,6 +212,7 @@ export class App {
   private pitchFrame: { min: number; max: number } | null = null;
   private frameTime = 0;
   private lyricKey = '';
+  private syncMs = readSyncMs();
   private mix: MixLevels = defaultLibraryMemory().mix;
   private lastLevel: LevelMemory = defaultLibraryMemory().lastLevel;
   private lib: LibraryMemory = defaultLibraryMemory();
@@ -238,7 +256,12 @@ export class App {
   private tabRecord!: HTMLButtonElement;
   private viewLibrary!: HTMLElement;
   private viewRecord!: HTMLElement;
+  private shell!: HTMLElement;
+  private songBar!: HTMLElement;
   private songList!: HTMLElement;
+  private songSelect!: HTMLSelectElement;
+  private songTitle!: HTMLElement;
+  private songArtist!: HTMLElement;
   private libStatus!: HTMLParagraphElement;
   private mixer!: HTMLElement;
   private mixVocals!: HTMLInputElement;
@@ -247,8 +270,9 @@ export class App {
   private muteVocals!: HTMLButtonElement;
   private muteBacking!: HTMLButtonElement;
   private muteGuide!: HTMLButtonElement;
+  private syncInput!: HTMLInputElement;
+  private syncVal!: HTMLElement;
   private modeSeg!: HTMLElement;
-  private songMeta!: HTMLParagraphElement;
   private speedHint!: HTMLParagraphElement;
   private phraseWrap!: HTMLElement;
   private phrasesEl!: HTMLElement;
@@ -286,47 +310,25 @@ export class App {
 
   private mount() {
     this.root.innerHTML = `
-      <div class="wrap">
+      <div class="wrap screen-library">
         <header>
           <h1>旋律練唱</h1>
-          <p class="sub">選一首已分軌的歌，原唱、伴奏和鋼琴導唱可以分開調，歌詞會跟著旋律的高低起伏。也可以自己錄音或上傳，辨識只在這支裝置上進行。</p>
+          <p class="sub">歌詞跟著音高走，也可以錄音或上傳。</p>
         </header>
         <div class="tabs" role="tablist" aria-label="練唱方式">
           <button id="tab-library" type="button" role="tab" aria-selected="true" aria-controls="view-library" class="on">曲庫練唱</button>
           <button id="tab-record" type="button" role="tab" aria-selected="false" aria-controls="view-record">錄音／上傳</button>
         </div>
         <div id="view-library" class="view">
-          <section class="card">
-            <h2>分軌曲庫</h2>
-            <div id="song-list" class="song-list"></div>
-            <p id="lib-status" class="status" role="status" aria-live="polite">正在載入曲庫…</p>
-          </section>
-          <section class="card" id="mixer" hidden>
-            <h2>三軌混音</h2>
-            <div class="mix-row">
-              <label for="mix-vocals">原唱人聲</label>
-              <input id="mix-vocals" type="range" min="0" max="100" value="85" aria-label="原唱人聲音量">
-              <button id="mute-vocals" type="button" aria-pressed="false">開</button>
+          <div id="song-bar" class="song-bar">
+            <div class="song-id">
+              <strong id="song-title"></strong>
+              <span id="song-artist"></span>
             </div>
-            <div class="mix-row">
-              <label for="mix-backing">純伴奏</label>
-              <input id="mix-backing" type="range" min="0" max="100" value="85" aria-label="純伴奏音量">
-              <button id="mute-backing" type="button" aria-pressed="false">開</button>
-            </div>
-            <div class="mix-row">
-              <label for="mix-guide">鋼琴導唱</label>
-              <input id="mix-guide" type="range" min="0" max="100" value="0" aria-label="鋼琴導唱音量">
-              <button id="mute-guide" type="button" class="is-muted" aria-pressed="true">靜</button>
-            </div>
-            <div class="presets" role="group" aria-label="混音預設">
-              <button type="button" data-preset="song" class="on" aria-pressed="true">原曲</button>
-              <button type="button" data-preset="vocals" aria-pressed="false">純人聲</button>
-              <button type="button" data-preset="backing" aria-pressed="false">純伴奏</button>
-              <button type="button" data-preset="karaoke" aria-pressed="false">伴奏+導唱</button>
-              <button type="button" data-preset="guide" aria-pressed="false">純導唱</button>
-            </div>
-            <p class="hint">三軌用同一個播放時間，快轉、變速、循環都不會分開。</p>
-          </section>
+            <select id="song-select" class="song-select" hidden aria-label="選擇歌曲"></select>
+            <div id="song-list" class="song-list" aria-label="曲庫"></div>
+          </div>
+          <p id="lib-status" class="status" role="status" aria-live="polite">正在載入曲庫…</p>
         </div>
         <div id="view-record" class="view" hidden>
         <section class="card" id="input-card">
@@ -354,24 +356,7 @@ export class App {
           <p id="prep" class="hint" hidden></p>
         </section>
         </div>
-        <section class="card" id="practice" hidden>
-          <h2>練唱</h2>
-          <p id="song-meta" class="song-meta" hidden></p>
-          <div class="keyhead">
-            <label class="field">調性
-              <select id="key"></select>
-            </label>
-            <div class="tr">
-              <span>移調</span>
-              <button id="tr-down" type="button" aria-label="降半音">－</button>
-              <strong id="tr-val">0</strong>
-              <button id="tr-up" type="button" aria-label="升半音">＋</button>
-              <button id="tr-reset" type="button">還原</button>
-            </div>
-          </div>
-          <p class="solfege" id="key-label">簡譜　1 = C　大調</p>
-          <p class="concert" id="concert-key">導唱調：C 大調</p>
-          <div id="jianpu" class="jianpu" aria-label="簡譜"></div>
+        <section class="card" id="practice" hidden aria-label="練唱">
           <div id="lyric-bar" class="lyric-bar" hidden>
             <p id="lyric-now" class="lyric-now"></p>
             <p id="lyric-next" class="lyric-next"></p>
@@ -383,12 +368,13 @@ export class App {
             </div>
             <button id="btn-jianpu" type="button" aria-expanded="false">簡譜</button>
           </div>
+          <div id="jianpu" class="jianpu" aria-label="簡譜"></div>
           <canvas id="roll" class="roll" width="360" height="252" aria-label="旋律琴卷"></canvas>
-          <p id="roll-hint" class="hint">點琴卷可以跳到那個位置。</p>
           <div class="transport">
             <button id="btn-play" class="play primary" type="button">播放</button>
             <span class="clock" id="playhead">0:00.0 / 0:00.0</span>
           </div>
+          <p id="roll-hint" class="hint">點琴卷可以跳到那個位置。</p>
           <div id="mode-seg" class="seg" role="group" aria-label="播放模式">
             <button type="button" data-mode="original">原錄音</button>
             <button type="button" data-mode="guide">鋼琴導唱</button>
@@ -401,6 +387,37 @@ export class App {
             <button type="button" data-speed="1" class="on" aria-pressed="true">1.0×</button>
           </div>
           <p id="speed-hint" class="hint">降速不變調：原錄音維持音高，導唱只把節奏拉長。</p>
+          <details id="mixer" class="fold" hidden>
+            <summary>三軌混音</summary>
+            <div class="mix-row">
+              <label for="mix-vocals">原唱人聲</label>
+              <input id="mix-vocals" type="range" min="0" max="100" value="85" aria-label="原唱人聲音量">
+              <button id="mute-vocals" type="button" aria-pressed="false">開</button>
+            </div>
+            <div class="mix-row">
+              <label for="mix-backing">純伴奏</label>
+              <input id="mix-backing" type="range" min="0" max="100" value="85" aria-label="純伴奏音量">
+              <button id="mute-backing" type="button" aria-pressed="false">開</button>
+            </div>
+            <div class="mix-row">
+              <label for="mix-guide">鋼琴導唱</label>
+              <input id="mix-guide" type="range" min="0" max="100" value="0" aria-label="鋼琴導唱音量">
+              <button id="mute-guide" type="button" class="is-muted" aria-pressed="true">靜</button>
+            </div>
+            <div class="presets" role="group" aria-label="混音預設">
+              <button type="button" data-preset="song" class="on" aria-pressed="true">原曲</button>
+              <button type="button" data-preset="vocals" aria-pressed="false">純人聲</button>
+              <button type="button" data-preset="backing" aria-pressed="false">純伴奏</button>
+              <button type="button" data-preset="karaoke" aria-pressed="false">伴奏+導唱</button>
+              <button type="button" data-preset="guide" aria-pressed="false">純導唱</button>
+            </div>
+            <p class="hint">三軌用同一個播放時間，快轉、變速、循環都不會分開。</p>
+            <div class="sync-row">
+              <label class="lab" for="sync-offset">同步微調 <span id="sync-val">0 ms</span></label>
+              <input id="sync-offset" type="range" min="-400" max="400" step="25" value="0" aria-label="同步微調">
+              <p class="hint">畫面跑在聲音前面時往右調（藍牙耳機常見 +150～300 ms）。</p>
+            </div>
+          </details>
           <div id="phrase-wrap" class="phrase-wrap" hidden>
             <h3 id="phrase-title">樂句</h3>
             <p id="phrase-hint" class="hint">點一句會跳到那裡並打開單句循環。再按「循環」可以關掉。下面的 A–B 仍可自己設區間。</p>
@@ -413,6 +430,22 @@ export class App {
             <button id="btn-loop" type="button" aria-pressed="false">A–B 循環</button>
           </div>
           <p id="ab-label" class="hint">尚未設定循環區間。點琴卷可先跳到位置，再設 A、B。</p>
+          <div id="tune" class="tune">
+            <div class="keyhead">
+              <label class="field">調性
+                <select id="key"></select>
+              </label>
+              <div class="tr">
+                <span>移調</span>
+                <button id="tr-down" type="button" aria-label="降半音">－</button>
+                <strong id="tr-val">0</strong>
+                <button id="tr-up" type="button" aria-label="升半音">＋</button>
+                <button id="tr-reset" type="button">還原</button>
+              </div>
+            </div>
+            <p class="solfege" id="key-label">簡譜　1 = C　大調</p>
+            <p class="concert" id="concert-key">導唱調：C 大調</p>
+          </div>
           <div class="live-row">
             <button id="btn-live" type="button" aria-pressed="false">跟唱音高</button>
             <span id="live-readout" class="live">關閉</span>
@@ -464,7 +497,12 @@ export class App {
     this.tabRecord = q('tab-record');
     this.viewLibrary = q('view-library');
     this.viewRecord = q('view-record');
+    this.shell = this.root.querySelector('.wrap') as HTMLElement;
+    this.songBar = q('song-bar');
     this.songList = q('song-list');
+    this.songSelect = q('song-select');
+    this.songTitle = q('song-title');
+    this.songArtist = q('song-artist');
     this.libStatus = q('lib-status');
     this.mixer = q('mixer');
     this.mixVocals = q('mix-vocals');
@@ -473,8 +511,9 @@ export class App {
     this.muteVocals = q('mute-vocals');
     this.muteBacking = q('mute-backing');
     this.muteGuide = q('mute-guide');
+    this.syncInput = q('sync-offset');
+    this.syncVal = q('sync-val');
     this.modeSeg = q('mode-seg');
-    this.songMeta = q('song-meta');
     this.speedHint = q('speed-hint');
     this.phraseWrap = q('phrase-wrap');
     this.phrasesEl = q('phrases');
@@ -489,12 +528,17 @@ export class App {
 
     this.tabLibrary.addEventListener('click', () => this.showView('library'));
     this.tabRecord.addEventListener('click', () => this.showView('record'));
+    this.songSelect.addEventListener('change', () => void this.openSong(this.songSelect.value));
     this.mixVocals.addEventListener('input', () => this.setLevel('vocals', Number(this.mixVocals.value) / 100, true));
     this.mixBacking.addEventListener('input', () => this.setLevel('backing', Number(this.mixBacking.value) / 100, true));
     this.mixGuide.addEventListener('input', () => this.setLevel('guide', Number(this.mixGuide.value) / 100, true));
     this.muteVocals.addEventListener('click', () => this.toggleMute('vocals'));
     this.muteBacking.addEventListener('click', () => this.toggleMute('backing'));
     this.muteGuide.addEventListener('click', () => this.toggleMute('guide'));
+    this.syncInput.value = String(this.syncMs);
+    this.syncVal.textContent = formatSync(this.syncMs);
+    this.player.syncOffsetSec = this.syncMs / 1000;
+    this.syncInput.addEventListener('input', () => this.setSync(Number(this.syncInput.value)));
     this.root.querySelectorAll<HTMLButtonElement>('[data-preset]').forEach((button) => {
       button.addEventListener('click', () => this.applyPreset(button.dataset.preset ?? ''));
     });
@@ -580,6 +624,8 @@ export class App {
     this.screen = next;
     this.viewLibrary.hidden = next !== 'library';
     this.viewRecord.hidden = next !== 'record';
+    this.shell.classList.toggle('screen-library', next === 'library');
+    this.shell.classList.toggle('screen-record', next === 'record');
     this.tabLibrary.classList.toggle('on', next === 'library');
     this.tabRecord.classList.toggle('on', next === 'record');
     this.tabLibrary.setAttribute('aria-selected', String(next === 'library'));
@@ -640,6 +686,7 @@ export class App {
   private restoreRecord() {
     this.player.setLibrary(false);
     this.player.clearBacking();
+    this.mixer.hidden = true;
     this.ensureModel();
     this.phrases = [];
     this.lyrics = [];
@@ -730,22 +777,35 @@ export class App {
 
   private renderSongList() {
     this.songList.replaceChildren();
+    this.songSelect.replaceChildren();
+    const multi = this.catalog.length > 1;
+    this.songBar.classList.toggle('multi', multi);
+    this.songSelect.hidden = !multi;
     for (const song of this.catalog) {
+      const selected = song.id === this.selectedId;
       const button = document.createElement('button');
       button.type = 'button';
       button.className = 'song';
       button.dataset.song = song.id;
-      const selected = song.id === this.selectedId;
       button.classList.toggle('on', selected);
       button.setAttribute('aria-pressed', String(selected));
+      button.title = this.songBlurb(song);
       const title = document.createElement('b');
       title.textContent = song.title;
       const meta = document.createElement('small');
-      meta.textContent = this.songBlurb(song);
+      meta.textContent = song.artist;
       button.append(title, meta);
       button.addEventListener('click', () => void this.openSong(song.id));
       this.songList.append(button);
+      const option = document.createElement('option');
+      option.value = song.id;
+      option.textContent = `${song.title} · ${song.artist}`;
+      option.selected = selected;
+      this.songSelect.append(option);
     }
+    const current = this.catalog.find((song) => song.id === this.selectedId);
+    this.songTitle.textContent = current?.title ?? '';
+    this.songArtist.textContent = current?.artist ?? '';
   }
 
   private songBlurb(song: SongSummary): string {
@@ -811,10 +871,24 @@ export class App {
     this.player.setLoop(settings.loop);
     const entry = reset ? (this.phrases[0]?.start ?? 0) : settings.time;
     if (entry > 0) this.player.seek(entry);
-    this.mixer.hidden = false;
+    this.mixer.hidden = this.screen !== 'library';
     this.practice.hidden = false;
     this.renderMixer();
     this.renderPractice();
+  }
+
+  private setSync(ms: number) {
+    const snapped = Math.max(-400, Math.min(400, Math.round(ms / 25) * 25));
+    this.syncMs = snapped;
+    this.syncInput.value = String(snapped);
+    this.syncVal.textContent = formatSync(snapped);
+    this.player.syncOffsetSec = snapped / 1000;
+    try {
+      localStorage.setItem(SYNC_KEY, String(snapped));
+    } catch {
+      /* private mode can refuse storage; the slider still applies for this visit */
+    }
+    this.onFrame();
   }
 
   private setLevel(track: TrackName, value: number, remember: boolean) {
@@ -868,6 +942,7 @@ export class App {
   private setLibStatus(text: string, phase: string) {
     this.libStatus.textContent = text;
     this.libStatus.dataset.state = phase;
+    this.libStatus.hidden = phase === 'ready';
     this.libStatus.classList.toggle('error', phase === 'error');
   }
 
@@ -966,7 +1041,7 @@ export class App {
 
   private markPhrases() {
     if (this.phraseWrap.hidden) return;
-    const time = this.player.currentTime;
+    const time = this.player.visualTime;
     let here = -1;
     this.phrases.forEach((phrase, index) => {
       if (time >= phrase.start && time < phrase.end) here = index;
@@ -1149,15 +1224,11 @@ export class App {
     this.midiBtn.disabled = !this.melody.length;
     const library = this.screen === 'library' && !!this.song;
     this.modeSeg.hidden = library;
-    this.songMeta.hidden = !library;
-    if (library && this.song) {
-      this.songMeta.textContent = `${this.song.artist}〈${this.song.title}〉· ${this.song.bpm} BPM`;
-    }
     this.speedHint.textContent = library
       ? '降速不變調：原唱與伴奏維持音高，導唱只把節奏拉長。'
       : '降速不變調：原錄音維持音高，導唱只把節奏拉長。';
     this.rollHint.textContent = this.lyrics.length && this.screen === 'library'
-      ? '點琴卷可以跳到那個位置。字跟在音高上，一起升降。'
+      ? '點琴卷跳到那個位置，字會跟著音高升降。'
       : '點琴卷可以跳到那個位置。';
     this.syncLyricChrome();
     this.renderJianpu();
@@ -1209,7 +1280,7 @@ export class App {
   }
 
   private markJianpu() {
-    const time = this.player.currentTime;
+    const time = this.player.visualTime;
     const items = [...this.jianpu.querySelectorAll<HTMLElement>('.jp')];
     let current: HTMLElement | null = null;
     for (const item of items) {
@@ -1272,7 +1343,7 @@ export class App {
   private sectionLine(): LyricLine | null {
     const lines = this.lyrics;
     if (!lines.length) return null;
-    const time = this.player.currentTime;
+    const time = this.player.visualTime;
     const hit = lines.find((line) => time >= line.start && time < line.end);
     if (hit) return hit;
     const upcoming = lines.find((line) => line.start >= time - 0.05);
@@ -1284,7 +1355,7 @@ export class App {
   private sectionMidis(): number[] {
     const line = this.sectionLine();
     if (line?.chars.length) return line.chars.map((glyph) => glyph.midi);
-    const time = this.player.currentTime;
+    const time = this.player.visualTime;
     const near = this.melody.filter((note) => note.start < time + 2.2 && note.start + note.duration > time - 1.2);
     return (near.length ? near : this.melody).map((note) => note.midi);
   }
@@ -1292,7 +1363,7 @@ export class App {
   private draw() {
     if (this.practice.hidden) return;
     const lyric = this.screen === 'library' && this.lyrics.length > 0;
-    const time = this.player.currentTime;
+    const time = this.player.visualTime;
     const jumped = Math.abs(time - this.frameTime) > 0.45 || this.pitchFrame == null;
     const line = lyric ? this.sectionLine() : null;
     this.view = drawRoll(this.roll, {
@@ -1308,6 +1379,9 @@ export class App {
       sectionMidis: lyric ? this.sectionMidis() : undefined,
       line: line ? { start: line.start, end: line.end } : null,
       frame: lyric && !jumped ? this.pitchFrame : null,
+      cues: lyric
+        ? this.lyrics.map((item) => ({ text: item.display || item.text, start: item.start }))
+        : undefined,
     });
     this.frameTime = time;
     if (lyric && this.view) this.pitchFrame = { min: this.view.minMidi, max: this.view.maxMidi };
@@ -1315,7 +1389,7 @@ export class App {
   }
 
   private onFrame() {
-    this.playhead.textContent = `${formatClock(this.player.currentTime, true)} / ${formatClock(this.player.duration, true)}`;
+    this.playhead.textContent = `${formatClock(this.player.visualTime, true)} / ${formatClock(this.player.duration, true)}`;
     this.syncPlayButton();
     this.markJianpu();
     this.markPhrases();
@@ -1340,7 +1414,7 @@ export class App {
   private lyricCursor(): { current: LyricLine | null; next: LyricLine | null; live: boolean } {
     const lines = this.lyrics;
     if (!lines.length) return { current: null, next: null, live: false };
-    const time = this.player.currentTime;
+    const time = this.player.visualTime;
     const index = lines.findIndex((line) => time >= line.start && time < line.end);
     if (index >= 0) return { current: lines[index], next: lines[index + 1] ?? null, live: true };
     const upcoming = lines.findIndex((line) => line.start >= time - 0.05);
@@ -1368,7 +1442,7 @@ export class App {
 
   private renderLyricBar() {
     if (this.lyricBar.hidden) return;
-    const time = this.player.currentTime;
+    const time = this.player.visualTime;
     const { current, next, live } = this.lyricCursor();
     const key = `${current?.index ?? 'none'}|${live ? 'live' : 'wait'}`;
     if (key !== this.lyricKey) {
@@ -1643,7 +1717,7 @@ export class App {
     if (!this.liveAnalyser) return;
     this.liveAnalyser.getFloatTimeDomainData(this.liveBuf);
     const hit = detectPitch(this.liveBuf, getAudioContext().sampleRate);
-    const target = this.targetMidi(this.player.currentTime);
+    const target = this.targetMidi(this.player.visualTime);
     if (!hit || hit.confidence < 0.82) {
       this.liveText = '聆聽中…';
       this.liveClass = '';
@@ -1669,8 +1743,8 @@ export class App {
         this.liveClass = 'flat';
       }
     }
-    this.pitchTrail.push({ time: this.player.currentTime, midi: hit.midi, color: pitchColor });
-    const cutoff = this.player.currentTime - 4;
+    this.pitchTrail.push({ time: this.player.visualTime, midi: hit.midi, color: pitchColor });
+    const cutoff = this.player.visualTime - 4;
     this.pitchTrail = this.pitchTrail.filter((point) => point.time >= cutoff).slice(-80);
     this.renderLive();
     this.draw();
@@ -1740,6 +1814,8 @@ export class App {
       lowDropDb: this.lowDrop,
       highDropDb: this.highDrop,
       playTime: this.player.currentTime,
+      visualTime: this.player.visualTime,
+      syncMs: this.syncMs,
       duration: this.player.duration,
       playing: this.player.playing,
       speed: this.player.speed,
@@ -1782,6 +1858,7 @@ export class App {
           h: glyph.h,
           midi: glyph.midi,
         })),
+        emptyHint: this.view.emptyHint,
       } : null,
       mixer: {
         vocals: this.player.vocalsLevel,

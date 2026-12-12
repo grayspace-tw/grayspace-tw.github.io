@@ -3,6 +3,9 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { defineConfig, type Plugin } from 'vite';
 
+/** Changes on every build so GitHub Pages cannot reuse a stale song JSON. */
+const buildId = Date.now().toString(36);
+
 const root = path.dirname(fileURLToPath(import.meta.url));
 const songsDir = path.resolve(root, 'songs');
 
@@ -45,6 +48,9 @@ function melodySongs(): Plugin {
 
 export default defineConfig({
   base: './',
+  define: {
+    __MELODY_BUILD_ID__: JSON.stringify(buildId),
+  },
   plugins: [melodySongs()],
   build: {
     outDir: path.resolve(root, '../melody'),

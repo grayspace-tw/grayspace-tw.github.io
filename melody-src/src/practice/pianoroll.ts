@@ -35,6 +35,7 @@ export type RollView = {
   minMidi: number;
   maxMidi: number;
   glyphs: RollGlyph[];
+  emptyHint: string | null;
 };
 
 type Box = { x: number; y: number; w: number; h: number };
@@ -72,6 +73,86 @@ function bounds(values: number[]): { lo: number; hi: number } | null {
     if (value > hi) hi = value;
   }
   return { lo, hi };
+}
+
+function overlapsTime(start: number, end: number, t0: number, t1: number): boolean {
+  return start < t1 - 0.04 && end > t0 + 0.04;
+}
+
+function gapHint(
+  playhead: number,
+  notes: MelodyNote[],
+  lyrics: RollLyric[] | undefined,
+  cues: { text: string; start: number }[] | undefined,
+  t0: number,
+  t1: number,
+): string | null {
+  if (!cues?.length) return null;
+  const noteHit = notes.some((note) => overlapsTime(note.start, note.start + note.duration, t0, t1));
+  const lyricHit = (lyrics ?? []).some((glyph) => overlapsTime(glyph.start, glyph.end, t0, t1));
+  if (noteHit || lyricHit) return null;
+  const next = cues.find((cue) => cue.start >= t1 - 0.05)
+    ?? cues.find((cue) => cue.start >= playhead - 0.05);
+  if (!next) return '尾奏…';
+  const lead = next === cues[0] || playhead < cues[0].start ? '前奏…' : '間奏…';
+  return `${lead} 即將進入「${next.text}」`;
+}
+
+function wrapCue(ctx: CanvasRenderingContext2D, text: string, maxWidth: number): string[] {
+  if (ctx.measureText(text).width <= maxWidth) return [text];
+  const cut = text.indexOf('「');
+  if (cut > 0) {
+    const head = text.slice(0, cut).trim();
+    const tail = text.slice(cut);
+    if (ctx.measureText(head).width <= maxWidth && ctx.measureText(tail).width <= maxWidth) return [head, tail];
+  }
+  const lines: string[] = [];
+  let current = '';
+  for (const ch of text) {
+    const next = current + ch;
+    if (current && ctx.measureText(next).width > maxWidth) {
+      lines.push(current);
+      current = ch;
+    } else {
+      current = next;
+    }
+  }
+  if (current) lines.push(current);
+  return lines.length ? lines : [text];
+}
+
+function paintGapHint(
+  ctx: CanvasRenderingContext2D,
+  text: string,
+  cx: number,
+  cy: number,
+  maxWidth: number,
+) {
+  ctx.save();
+  ctx.font = '600 13px "WenQuanYi Micro Hei", "Droid Sans Fallback", "PingFang TC", sans-serif';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  const lines = wrapCue(ctx, text, maxWidth);
+  const lineH = 18;
+  const textW = Math.max(...lines.map((line) => ctx.measureText(line).width));
+  const boxW = Math.min(maxWidth, Math.ceil(textW) + 22);
+  const boxH = lines.length * lineH + 12;
+  const x = cx - boxW / 2;
+  const y = cy - boxH / 2;
+  ctx.beginPath();
+  ctx.roundRect(x, y, boxW, boxH, 999);
+  ctx.fillStyle = color('--plot', '#FFFFFF');
+  ctx.globalAlpha = 0.94;
+  ctx.fill();
+  ctx.globalAlpha = 1;
+  ctx.lineWidth = 1;
+  ctx.strokeStyle = color('--line', '#E5E7EB');
+  ctx.stroke();
+  ctx.fillStyle = color('--muted', '#6B7280');
+  lines.forEach((line, index) => {
+    ctx.fillText(line, cx, y + 6 + lineH / 2 + index * lineH);
+  });
+  ctx.restore();
 }
 
 function hits(a: Box, b: Box, gap = 4): boolean {
@@ -293,6 +374,7 @@ export function drawRoll(
     sectionMidis?: number[];
     line?: { start: number; end: number } | null;
     frame?: { min: number; max: number } | null;
+    cues?: { text: string; start: number }[];
   },
 ): RollView | null {
   const fitted = fitCanvas(canvas);
@@ -373,7 +455,10 @@ export function drawRoll(
   }
 
   const glyphs: RollGlyph[] = [];
-  const view: RollView = { t0, t1, padL, plot, width, height, minMidi, maxMidi, glyphs };
+  const emptyHint = opts.zoom
+    ? gapHint(opts.playhead, opts.notes, opts.lyrics, opts.cues, t0, t1)
+    : null;
+  const view: RollView = { t0, t1, padL, plot, width, height, minMidi, maxMidi, glyphs, emptyHint };
   const innerTop = padT + labelBand;
   const innerH = Math.max(48, height - innerTop - padB - bottomBand);
   const xOf = (time: number) => padL + ((time - t0) / (t1 - t0)) * plot;
@@ -476,5 +561,7 @@ export function drawRoll(
     ctx.shadowBlur = 0;
     ctx.lineWidth = 1;
   }
+
+  if (emptyHint) paintGapHint(ctx, emptyHint, padL + plot / 2, height / 2, Math.max(80, plot - 12));
   return view;
 }

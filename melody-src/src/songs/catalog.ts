@@ -66,8 +66,14 @@ export function tonicOf(key: string): number {
   return pc;
 }
 
+function withBuildVersion(url: string): string {
+  const id = __MELODY_BUILD_ID__;
+  if (!id) return url;
+  return `${url}${url.includes('?') ? '&' : '?'}v=${encodeURIComponent(id)}`;
+}
+
 async function fetchJson(url: string): Promise<unknown> {
-  const response = await fetch(url);
+  const response = await fetch(withBuildVersion(url));
   if (!response.ok) throw new Error(`載入失敗（${response.status}）`);
   return response.json();
 }
