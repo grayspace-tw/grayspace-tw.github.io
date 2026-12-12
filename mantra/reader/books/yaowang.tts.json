@@ -424,13 +424,6 @@
    "kind": "homophone2"
   },
   {
-   "from": "種",
-   "to": "腫",
-   "zy": "ㄓㄨㄥˇ",
-   "count": 10,
-   "kind": "homophone1"
-  },
-  {
    "from": "處",
    "to": "觸",
    "zy": "ㄔㄨˋ",
@@ -456,6 +449,13 @@
    "to": "變",
    "zy": "ㄅㄧㄢˋ",
    "count": 10,
+   "kind": "homophone1"
+  },
+  {
+   "from": "種",
+   "to": "腫",
+   "zy": "ㄓㄨㄥˇ",
+   "count": 9,
    "kind": "homophone1"
   },
   {
@@ -1096,6 +1096,13 @@
    "kind": "homophone1"
   },
   {
+   "from": "種",
+   "to": "眾",
+   "zy": "ㄓㄨㄥˋ",
+   "count": 2,
+   "kind": "homophone1"
+  },
+  {
    "from": "答",
    "to": "韃",
    "zy": "ㄉㄚˊ",
@@ -1535,13 +1542,6 @@
    "zy": "ㄇㄧㄥˊ",
    "count": 1,
    "kind": "homophone2"
-  },
-  {
-   "from": "種",
-   "to": "眾",
-   "zy": "ㄓㄨㄥˋ",
-   "count": 1,
-   "kind": "homophone1"
   },
   {
    "from": "結",

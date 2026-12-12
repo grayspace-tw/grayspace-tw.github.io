@@ -34,6 +34,31 @@ try{ var rg=localStorage.getItem(RKEY); if(rg==='TW'||rg==='CN'||rg==='HK') P.re
      var gg=localStorage.getItem(GKEY); if(gg==='F'||gg==='M') P.gender=gg; }catch(e){}
 function log(ev,i,x){ P.log.push({t:Math.round(performance.now()),ev:ev,i:i,gen:P.gen,x:x}); if(P.log.length>3000) P.log.shift(); }
 
+/* ---- 播放語音時螢幕恆亮 (Screen Wake Lock)：朗讀中自動啟用，暫停／停止／讀完自動釋放，不改版面 ---- */
+var WL={sent:null,pending:false};
+function wlSupported(){ try{ return 'wakeLock' in navigator && !!navigator.wakeLock && typeof navigator.wakeLock.request==='function'; }catch(e){ return false; } }
+function wlActive(){ return P.state==='playing'; }   // 句與句之間、自動換頁、等待後續內容載入時 state 仍是 playing → 保持不中斷
+function wlHeld(){ return !!(WL.sent && !WL.sent.released); }
+function wlAcquire(){
+  if(!wlSupported()) return;
+  if(D.visibilityState && D.visibilityState!=='visible') return;
+  if(wlHeld() || WL.pending) return;
+  WL.pending=true;
+  var p;
+  try{ p=navigator.wakeLock.request('screen'); }catch(e){ WL.pending=false; return; }
+  if(!p || !p.then){ WL.pending=false; return; }
+  p.then(function(s){
+    WL.pending=false;
+    if(!s) return;
+    if(!wlActive() || (D.visibilityState && D.visibilityState!=='visible') || wlHeld()){ try{ var r=s.release(); if(r&&r.catch) r.catch(function(){}); }catch(e){} return; }
+    WL.sent=s;
+    try{ s.addEventListener('release',function(){ if(WL.sent===s) WL.sent=null; }); }catch(e){}
+  }, function(){ WL.pending=false; });
+}
+function wlRelease(){ var s=WL.sent; WL.sent=null; if(s && !s.released){ try{ var r=s.release(); if(r&&r.catch) r.catch(function(){}); }catch(e){} } }
+function wlSync(){ try{ if(wlActive()) wlAcquire(); else wlRelease(); }catch(e){} }
+D.addEventListener('visibilitychange',function(){ try{ if(D.visibilityState==='visible' && wlActive()) wlAcquire(); }catch(e){} });
+window.__wl={active:wlActive,held:wlHeld,sync:wlSync};
 /* ---- UI ---- */
 var tp=$('tp'), pl=$('tpl'), pp=$('tpp'), ps=$('tps'), pr=$('tpr'), pv=$('tpv'), msgEl=$('tmsg');
 var VKEY='reader.ttsVoice';
@@ -47,6 +72,7 @@ function ui(){
   pr.textContent=P.rate+'×'; pr.setAttribute('aria-label','朗讀速度 '+P.rate+' 倍');
   D.documentElement.classList.toggle('tts-act',s!=='idle');
   voiceMenu();
+  wlSync();
 }
 
 /* ---- phrases from the book data ---- */

@@ -84,7 +84,7 @@
    "from": "種",
    "to": "腫",
    "zy": "ㄓㄨㄥˇ",
-   "count": 370,
+   "count": 367,
    "kind": "homophone1"
   },
   {
@@ -2216,6 +2216,13 @@
    "kind": "homophone1"
   },
   {
+   "from": "種",
+   "to": "眾",
+   "zy": "ㄓㄨㄥˋ",
+   "count": 5,
+   "kind": "homophone1"
+  },
+  {
    "from": "答",
    "to": "韃",
    "zy": "ㄉㄚˊ",
@@ -3080,13 +3087,6 @@
    "from": "矜",
    "to": "今",
    "zy": "ㄐㄧㄣ",
-   "count": 2,
-   "kind": "homophone1"
-  },
-  {
-   "from": "種",
-   "to": "眾",
-   "zy": "ㄓㄨㄥˋ",
    "count": 2,
    "kind": "homophone1"
   },

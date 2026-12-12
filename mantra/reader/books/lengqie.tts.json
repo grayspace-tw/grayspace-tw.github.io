@@ -42,7 +42,7 @@
    "from": "種",
    "to": "腫",
    "zy": "ㄓㄨㄥˇ",
-   "count": 527,
+   "count": 526,
    "kind": "homophone1"
   },
   {
@@ -1995,6 +1995,13 @@
    "from": "磨",
    "to": "魔",
    "zy": "ㄇㄛˊ",
+   "count": 1,
+   "kind": "homophone1"
+  },
+  {
+   "from": "種",
+   "to": "眾",
+   "zy": "ㄓㄨㄥˋ",
    "count": 1,
    "kind": "homophone1"
   },
