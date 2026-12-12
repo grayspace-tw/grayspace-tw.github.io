@@ -306,12 +306,50 @@ try {
   assert(songReady.tokens === songReady.tokens && songReady.tokens > 50 && songReady.degreesOk, 'jianpu did not render');
   assert(songReady.diff > 30, 'piano roll looks blank');
   assert(songReady.preset === 'song' && songReady.hasBacking, JSON.stringify(songReady));
+  const fold = await page.evaluate(() => {
+    window.scrollTo(0, 0);
+    const vh = window.innerHeight;
+    const box = (sel) => {
+      const node = document.querySelector(sel);
+      if (!node) return null;
+      const rect = node.getBoundingClientRect();
+      return { top: rect.top, bottom: rect.bottom };
+    };
+    const state = window.__melody.state();
+    return {
+      y: window.scrollY,
+      vh,
+      lyric: box('#lyric-bar'),
+      roll: box('#roll'),
+      play: box('#btn-play'),
+      song: box('#song-bar'),
+      mixer: box('#mixer'),
+      phrases: box('#phrase-wrap'),
+      glyphs: (state.roll?.glyphs ?? []).map((glyph) => glyph.text),
+      mixerOpen: document.querySelector('#mixer')?.open ?? null,
+      mixerTag: document.querySelector('#mixer')?.tagName ?? '',
+    };
+  });
+  assert(fold.y === 0, `scroll should stay at 0, got ${fold.y}`);
+  assert(fold.lyric && fold.lyric.top >= 0 && fold.lyric.bottom <= fold.vh, `lyric card offscreen ${JSON.stringify(fold.lyric)}`);
+  assert(fold.roll && fold.roll.top >= 0 && fold.roll.bottom <= fold.vh, `piano roll offscreen ${JSON.stringify(fold.roll)}`);
+  assert(fold.play && fold.play.top >= 0 && fold.play.bottom <= fold.vh, `play button offscreen ${JSON.stringify(fold.play)}`);
+  assert(fold.song && fold.lyric && fold.song.bottom <= fold.lyric.top + 1, 'song bar should sit above the lyric card');
+  for (const ch of ['還', '沒', '來', '得', '及', '習', '慣']) {
+    assert(fold.glyphs.includes(ch), `missing lyric chip ${ch} in ${fold.glyphs.join('')}`);
+  }
+  assert(fold.mixerTag === 'DETAILS' && fold.mixerOpen === false, 'mixer should be a collapsed details element');
+  assert(fold.mixer && fold.play && fold.mixer.top >= fold.play.bottom - 1, 'mixer should sit below playback');
+  assert(fold.phrases && fold.mixer && fold.phrases.top >= fold.mixer.top - 1, 'lyric list should sit below the mixer');
   const saw = (suffix) => responses.some((item) => item.url.includes(suffix) && item.status >= 200 && item.status < 400);
   assert(saw('/melody/songs/index.json'), 'songs/index.json was not loaded');
   assert(saw('/melody/songs/strangers/melody.json'), 'melody.json was not loaded');
   assert(saw('/melody/songs/strangers/vocals.mp3'), 'vocals.mp3 was not loaded');
   assert(saw('/melody/songs/strangers/backing.mp3'), 'backing.mp3 was not loaded');
+  assert(responses.some((item) => /\/songs\/index\.json\?v=[^&]+/.test(item.url) && item.status < 400), 'index.json was not cache-busted');
+  assert(responses.some((item) => /\/melody\.json\?v=[^&]+/.test(item.url) && item.status < 400), 'melody.json was not cache-busted');
 
+  await page.evaluate(() => { document.querySelector('#mixer').open = true; });
   await page.click('[data-preset="vocals"]');
   await page.click('[data-preset="backing"]');
   await page.click('[data-preset="karaoke"]');
@@ -401,6 +439,12 @@ try {
   assert(chorusHits.length === 0, `chorus lyric overlap: ${chorusHits.join(' | ')}`);
   await page.screenshot({ path: path.join(outDir, 'lyric-chorus-390.png') });
 
+  await page.evaluate(() => window.__melody.seek(1));
+  const introHint = await page.evaluate(() => window.__melody.state().roll?.emptyHint ?? '');
+  assert(introHint.includes('前奏') && introHint.includes('還沒來得及習慣'), introHint);
+  await page.evaluate(() => window.__melody.seek(96));
+  const breakHint = await page.evaluate(() => window.__melody.state().roll?.emptyHint ?? '');
+  assert(breakHint.startsWith('間奏'), breakHint);
   await page.evaluate(() => window.__melody.seek(18.5));
   const beforeLift = await page.evaluate(() => {
     const glyph = window.__melody.state().roll.glyphs.find((item) => item.text === '來');

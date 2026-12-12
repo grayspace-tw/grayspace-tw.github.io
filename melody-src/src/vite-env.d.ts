@@ -11,6 +11,7 @@ export type MelodyDebug = {
 };
 
 declare global {
+  const __MELODY_BUILD_ID__: string;
   interface Window {
     __melody?: MelodyDebug;
   }

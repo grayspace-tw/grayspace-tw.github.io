@@ -29,6 +29,8 @@ export class PracticePlayer {
   onTick: (() => void) | null = null;
   onEnded: (() => void) | null = null;
   onMediaError: ((which: 'vocals' | 'backing') => void) | null = null;
+  /** User trim in seconds. Positive delays the picture so it catches up with the speakers. */
+  syncOffsetSec = 0;
 
   private ctx: AudioContext | null = null;
   private mediaGain: GainNode | null = null;
@@ -40,6 +42,8 @@ export class PracticePlayer {
   private url: string | null = null;
   private raf = 0;
   private connected = false;
+  private holdTime: number | null = null;
+  private holding = false;
 
   constructor() {
     this.audio.preload = 'auto';
@@ -60,12 +64,19 @@ export class PracticePlayer {
         this.duration = this.audio.duration;
       }
       this.setSpeed(this.speed);
-      this.onTick?.();
+      if (this.holdTime == null) this.onTick?.();
+      else this.commitHold();
     });
     this.backing.addEventListener('loadedmetadata', () => {
       this.backing.playbackRate = this.speed;
       keepPitch(this.backing);
+      this.commitHold();
     });
+    for (const el of [this.audio, this.backing]) {
+      el.addEventListener('loadeddata', () => this.commitHold());
+      el.addEventListener('canplay', () => this.commitHold());
+      el.addEventListener('seeked', () => this.commitHold());
+    }
     this.audio.addEventListener('error', () => this.onMediaError?.('vocals'));
     this.backing.addEventListener('error', () => {
       if (this.hasBacking) this.onMediaError?.('backing');
@@ -86,6 +97,29 @@ export class PracticePlayer {
 
   get currentTime(): number {
     return this.audio.currentTime || 0;
+  }
+
+  /**
+   * Time the piano roll, lyric highlight, and playhead should show.
+   * While paused this is the media clock. While playing it lags by the
+   * Web Audio output delay plus the user's sync trim, because currentTime
+   * reports the decode position ahead of the speakers.
+   */
+  get visualTime(): number {
+    const media = this.currentTime;
+    if (!this.playing) return media;
+    const rate = this.audio.playbackRate || 1;
+    return Math.max(0, media - (this.autoLatency() + this.syncOffsetSec) * rate);
+  }
+
+  private autoLatency(): number {
+    const ctx = this.ctx;
+    if (!ctx) return 0;
+    const output = ctx.outputLatency || 0;
+    const base = ctx.baseLatency || 0;
+    const raw = output + base;
+    if (!Number.isFinite(raw)) return 0;
+    return Math.min(0.5, Math.max(0, raw));
   }
 
   get backingTime(): number {
@@ -178,18 +212,35 @@ export class PracticePlayer {
   }
 
   seek(time: number) {
-    const next = Math.min(this.duration || 0, Math.max(0, time));
-    const apply = () => {
-      this.place(this.audio, next);
-      if (this.hasBacking) this.place(this.backing, next);
+    const cap = this.duration > 0 ? this.duration : Math.max(0, time);
+    this.holdTime = Math.min(cap, Math.max(0, time));
+    this.commitHold();
+  }
+
+  private commitHold() {
+    if (this.holding || this.holdTime == null) return;
+    this.holding = true;
+    try {
+      const next = this.holdTime;
+      const write = (audio: HTMLAudioElement) => {
+        if (audio.readyState < 1) return;
+        if (Math.abs((audio.currentTime || 0) - next) <= 0.03) return;
+        try {
+          audio.currentTime = next;
+        } catch {
+          /* not seekable until the element has metadata */
+        }
+      };
+      write(this.audio);
+      if (this.hasBacking) write(this.backing);
+      const parked = this.audio.readyState >= 2
+        && Math.abs((this.audio.currentTime || 0) - next) <= 0.05;
+      if (parked) this.holdTime = null;
       this.stopOsc();
       this.onTick?.();
-    };
-    if (this.audio.readyState >= 1) {
-      apply();
-      return;
+    } finally {
+      this.holding = false;
     }
-    this.audio.addEventListener('loadedmetadata', apply, { once: true });
   }
 
   toggle() {
@@ -212,6 +263,7 @@ export class PracticePlayer {
       void this.backing.play().catch(() => undefined);
     }
     void this.audio.play().then(() => {
+      this.holdTime = null;
       this.tick();
     }).catch(() => {
       this.pause();
