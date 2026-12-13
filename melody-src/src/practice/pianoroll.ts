@@ -23,9 +23,19 @@ export type RollGlyph = {
   h: number;
   midi: number;
   start: number;
-  /** 0 above the bar, 1 below, then further stacked rows. Stable for a character. */
+  end: number;
+  /**
+   * Always 0. Chips stay above the note, so a character no longer flips
+   * between an above-lane and a below-lane.
+   */
   lane: number;
   active: boolean;
+  /** 1 while current or upcoming. Sung chips left of the playhead ease toward 0.15. */
+  alpha: number;
+  /** Top of this character's note bar. The chip bottom sits CHIP_GAP px above it. */
+  barTop: number;
+  /** Note-bar start x. The dashed stem ends here even when the chip is nudged right. */
+  noteX: number;
 };
 
 export type RollView = {
@@ -53,15 +63,21 @@ const PITCH_TAU = 0.75;
 /** Largest vertical move in one frame, so a new phrase cannot read as a page flip. */
 const PITCH_MAX_STEP = 0.45;
 const CHIP_H = 29;
-const CHIP_PAD_X = 4;
+/** Horizontal inset of the character inside the chip. Kept tight so fast syllables collide less. */
+const CHIP_PAD_X = 2;
 const CHIP_RADIUS = 8;
-const LANE_COUNT = 6;
+/** Fixed air between the note-bar top and the chip bottom. Chips never drop below the bar. */
+const CHIP_GAP = 26;
+/** Minimum horizontal air when a later chip is nudged right to clear its neighbor. */
+const CHIP_CLEAR = 4;
+/** Sung chips ease from 1 to this floor. They stay faintly visible instead of popping off. */
+const SUNG_FADE_SEC = 0.9;
+const SUNG_FADE_FLOOR = 0.15;
+const STEM_COLOR = 'rgba(100, 116, 139, 0.55)';
+const chipWidths = new Map<string, number>();
 const IN_TUNE = '#10B981';
 const NEAR_TUNE = '#F59E0B';
 const OFF_TUNE = '#EF4444';
-
-type LaneCache = { id: string; lanes: Map<string, number> };
-let laneCache: LaneCache | null = null;
 
 export type PitchTone = '' | 'ok' | 'near' | 'bad';
 
@@ -209,7 +225,7 @@ function paintGapHint(
   ctx.restore();
 }
 
-function hits(a: Box, b: Box, gap = 4): boolean {
+function boxesCrowd(a: Box, b: Box, gap: number): boolean {
   return a.x < b.x + b.w + gap
     && a.x + a.w + gap > b.x
     && a.y < b.y + b.h + gap
@@ -279,138 +295,111 @@ function pitchTarget(
   return { min: mid - range / 2 + tilt, max: mid + range / 2 + tilt };
 }
 
-function laneShift(lane: number, noteH: number): number {
-  const step = CHIP_H + 3;
-  const level = Math.floor(lane / 2);
-  if (lane % 2 === 0) return -(noteH / 2 + CHIP_H + 2) - level * step;
-  return noteH / 2 + 2 + level * step;
+function noteThickness(innerH: number, range: number): number {
+  return Math.min(14, Math.max(8, (innerH / Math.max(1, range)) * 0.55));
 }
 
-function layoutId(lyrics: RollLyric[], plot: number, span: number, height: number): string {
-  let hash = lyrics.length * 131 + Math.round(plot * 10) * 17 + Math.round(span * 1000) + height * 13;
-  for (const glyph of lyrics) {
-    hash = (Math.imul(hash, 33) + Math.round(glyph.start * 1000) + Math.round(glyph.midi * 20) + glyph.text.charCodeAt(0)) | 0;
-  }
-  return String(hash);
-}
-
-function keyedLyrics(lyrics: RollLyric[]): { glyph: RollLyric; key: string }[] {
-  const items = lyrics.map((glyph, index) => ({ glyph, index }));
-  items.sort((a, b) => a.glyph.start - b.glyph.start || a.glyph.midi - b.glyph.midi || a.index - b.index);
-  const seen = new Map<string, number>();
-  return items.map(({ glyph }) => {
-    const base = `${glyph.start.toFixed(3)}|${glyph.text}|${glyph.midi.toFixed(2)}`;
-    const n = seen.get(base) ?? 0;
-    seen.set(base, n + 1);
-    return { glyph, key: n ? `${base}|${n}` : base };
-  });
-}
-
-function assignLanes(
-  ctx: CanvasRenderingContext2D,
-  items: { glyph: RollLyric; key: string }[],
-  xOf: (time: number) => number,
-  yOf: (midi: number) => number,
-  noteH: number,
+/** Shift the window so a high note's chip stays on canvas. Scale is kept when the bottom has room. */
+function fitChipHeadroom(
+  minMidi: number,
+  maxMidi: number,
+  lo: number,
+  hi: number,
+  innerTop: number,
+  innerH: number,
   height: number,
-): Map<string, number> {
-  const padX = CHIP_PAD_X;
-  const placed: Box[] = [];
-  const lanes = new Map<string, number>();
-  ctx.font = LYRIC_FONT;
-  for (const item of items) {
-    const w = Math.ceil(ctx.measureText(item.glyph.text).width) + padX * 2;
-    const x = xOf(item.glyph.start);
-    const barY = yOf(item.glyph.midi);
-    const fitting: number[] = [];
-    for (let lane = 0; lane < LANE_COUNT; lane++) {
-      const y = barY + laneShift(lane, noteH);
-      if (y >= 2 && y + CHIP_H <= height - 2) fitting.push(lane);
+): { min: number; max: number } {
+  let min = minMidi;
+  let max = maxMidi;
+  for (let pass = 0; pass < 4; pass++) {
+    const range = Math.max(1, max - min);
+    const noteH = noteThickness(innerH, range);
+    const yHi = innerTop + ((max - hi) / range) * innerH;
+    const chipTop = yHi - noteH / 2 - CHIP_GAP - CHIP_H;
+    if (chipTop >= 2) return { min, max };
+    const deficit = 2 - chipTop;
+    const px = innerH / range;
+    const yLo = innerTop + ((max - lo) / range) * innerH;
+    const slack = height - 4 - (yLo + noteH / 2);
+    if (slack >= deficit) {
+      const semis = deficit / px;
+      return { min: min + semis, max: max + semis };
     }
-    const order = fitting.length ? fitting : [0, 1, 2, 3, 4, 5];
-    let chosen = order[0];
-    let found = false;
-    for (const lane of order) {
-      const box = { x, y: barY + laneShift(lane, noteH), w, h: CHIP_H };
-      if (!placed.some((prev) => hits(box, prev))) {
-        chosen = lane;
-        found = true;
-        placed.push(box);
-        break;
-      }
-    }
-    if (!found) {
-      let bestScore = Number.POSITIVE_INFINITY;
-      let bestLane = order[0];
-      for (const lane of order) {
-        const box = { x, y: barY + laneShift(lane, noteH), w, h: CHIP_H };
-        let score = 0;
-        for (const prev of placed) {
-          if (!hits(box, prev, 0)) continue;
-          const overlapW = Math.min(box.x + box.w, prev.x + prev.w) - Math.max(box.x, prev.x);
-          const overlapH = Math.min(box.y + box.h, prev.y + prev.h) - Math.max(box.y, prev.y);
-          score += Math.max(0, overlapW) * Math.max(0, overlapH);
-        }
-        if (score < bestScore) {
-          bestScore = score;
-          bestLane = lane;
-        }
-      }
-      chosen = bestLane;
-      placed.push({ x, y: barY + laneShift(chosen, noteH), w, h: CHIP_H });
-    }
-    lanes.set(item.key, chosen);
+    max += Math.max(0.4, deficit / px);
   }
-  return lanes;
+  return { min, max };
+}
+
+/** Full opacity until the character ends and its chip has cleared the playhead, then a 0.9s ease to 0.15. */
+function sungAlpha(visualTime: number, end: number, chipRight: number, playheadX: number): number {
+  if (!(visualTime > end) || chipRight >= playheadX - 0.5) return 1;
+  const age = visualTime - end;
+  if (age >= SUNG_FADE_SEC) return SUNG_FADE_FLOOR;
+  const t = age / SUNG_FADE_SEC;
+  const eased = t * t * (3 - 2 * t);
+  return 1 - (1 - SUNG_FADE_FLOOR) * eased;
 }
 
 function placeLyrics(
   ctx: CanvasRenderingContext2D,
   lyrics: RollLyric[],
   playhead: number,
+  playheadX: number,
   xOf: (time: number) => number,
   yOf: (midi: number) => number,
   noteH: number,
-  t0: number,
-  t1: number,
   padL: number,
-  plot: number,
   width: number,
   height: number,
-  lockLanes: boolean,
 ): RollGlyph[] {
-  const items = keyedLyrics(lyrics);
-  const id = layoutId(lyrics, plot, t1 - t0, height);
-  // Solve against every character, not the ones inside the plot, so a chip
-  // cannot flip when a neighbor scrolls across the edge. While playback
-  // glides the pitch window, keep that solution instead of re-picking.
-  let lanes: Map<string, number>;
-  if (lockLanes && laneCache?.id === id) {
-    lanes = laneCache.lanes;
-  } else {
-    lanes = assignLanes(ctx, items, xOf, yOf, noteH, height);
-    laneCache = { id, lanes };
-  }
-  const padX = CHIP_PAD_X;
+  const ordered = lyrics
+    .map((glyph, index) => ({ glyph, index }))
+    .sort((a, b) => a.glyph.start - b.glyph.start || a.glyph.midi - b.glyph.midi || a.index - b.index);
   ctx.font = LYRIC_FONT;
+  const placed: Box[] = [];
   const drawn: RollGlyph[] = [];
-  for (const item of items) {
+  // Chips more than a few seconds away cannot still be shoving a visible neighbor.
+  const nearStart = playhead - 4;
+  const nearEnd = playhead + 6;
+  for (const item of ordered) {
     const glyph = item.glyph;
-    if (glyph.start >= t1 + 0.08 || glyph.end <= t0 - 0.45) continue;
-    const lane = lanes.get(item.key) ?? 0;
-    const w = Math.ceil(ctx.measureText(glyph.text).width) + padX * 2;
-    const x = xOf(glyph.start);
-    if (x + w < padL || x > width - 4) continue;
+    if (glyph.end < nearStart || glyph.start > nearEnd) continue;
+    let w = chipWidths.get(glyph.text);
+    if (w == null) {
+      w = Math.ceil(ctx.measureText(glyph.text).width) + CHIP_PAD_X * 2;
+      chipWidths.set(glyph.text, w);
+    }
+    const noteX = xOf(glyph.start);
+    const barTop = yOf(glyph.midi) - noteH / 2;
+    const y = barTop - CHIP_GAP - CHIP_H;
+    let x = noteX;
+    // Only the later chip moves, and only sideways, so pitch stays readable.
+    for (let pass = 0; pass < placed.length + 1; pass++) {
+      let next = x;
+      for (const prev of placed) {
+        if (!boxesCrowd({ x: next, y, w, h: CHIP_H }, prev, CHIP_CLEAR)) continue;
+        next = Math.max(next, prev.x + prev.w + CHIP_CLEAR);
+      }
+      if (next === x) break;
+      x = next;
+    }
+    placed.push({ x, y, w, h: CHIP_H });
+    if (x + w < padL - 2 || x > width - 2) continue;
+    if (y + CHIP_H < -2 || y > height + 2) continue;
     drawn.push({
       text: glyph.text,
       x,
-      y: yOf(glyph.midi) + laneShift(lane, noteH),
+      y,
       w,
       h: CHIP_H,
       midi: glyph.midi,
       start: glyph.start,
-      lane,
+      end: glyph.end,
+      lane: 0,
       active: playhead >= glyph.start && playhead < glyph.end,
+      alpha: sungAlpha(playhead, glyph.end, x + w, playheadX),
+      barTop,
+      noteX,
     });
   }
   return drawn;
@@ -419,8 +408,6 @@ function placeLyrics(
 function paintLyrics(
   ctx: CanvasRenderingContext2D,
   glyphs: RollGlyph[],
-  yOf: (midi: number) => number,
-  noteH: number,
   padL: number,
   width: number,
   height: number,
@@ -429,32 +416,27 @@ function paintLyrics(
   ctx.beginPath();
   ctx.rect(padL - 1, 1, Math.max(1, width - padL - 2), Math.max(1, height - 2));
   ctx.clip();
-  ctx.lineWidth = 1.5;
   ctx.font = LYRIC_FONT;
   ctx.textAlign = 'left';
   ctx.textBaseline = 'middle';
+  ctx.lineCap = 'butt';
   for (const glyph of glyphs) {
-    const barY = yOf(glyph.midi);
-    const barTop = barY - noteH / 2;
-    const barBot = barY + noteH / 2;
-    const anchorX = glyph.x + 9;
-    ctx.strokeStyle = glyph.active ? color('--accent', '#2563EB') : color('--note-soft', '#93C5FD');
-    ctx.globalAlpha = 0.72;
+    if (glyph.noteX < padL) continue;
+    ctx.save();
+    ctx.globalAlpha = glyph.alpha;
+    ctx.strokeStyle = STEM_COLOR;
+    ctx.lineWidth = 1.2;
+    ctx.setLineDash([3, 2.5]);
     ctx.beginPath();
-    if (glyph.y + glyph.h <= barTop + 1) {
-      ctx.moveTo(anchorX, glyph.y + glyph.h);
-      ctx.lineTo(anchorX, barTop);
-      ctx.stroke();
-    } else if (glyph.y >= barBot - 1) {
-      ctx.moveTo(anchorX, glyph.y);
-      ctx.lineTo(anchorX, barBot);
-      ctx.stroke();
-    }
+    ctx.moveTo(glyph.x + glyph.w / 2, glyph.y + glyph.h);
+    ctx.lineTo(glyph.noteX, glyph.barTop);
+    ctx.stroke();
+    ctx.restore();
   }
-  ctx.globalAlpha = 1;
-  ctx.lineWidth = 1;
+  ctx.setLineDash([]);
   for (const glyph of glyphs) {
     ctx.save();
+    ctx.globalAlpha = glyph.alpha;
     if (glyph.active) {
       ctx.shadowColor = 'rgba(37, 99, 235, 0.25)';
       ctx.shadowBlur = 10;
@@ -466,6 +448,7 @@ function paintLyrics(
     ctx.shadowColor = 'transparent';
     ctx.shadowBlur = 0;
     ctx.lineWidth = 1;
+    ctx.setLineDash([]);
     ctx.strokeStyle = glyph.active ? 'rgba(37, 99, 235, 0.25)' : 'rgba(255, 255, 255, 0.16)';
     ctx.stroke();
     ctx.fillStyle = '#FFFFFF';
@@ -689,8 +672,8 @@ export function drawRoll(
     frame?: { min: number; max: number } | null;
     /** Seconds since the previous painted frame. Used to ease the pitch window. */
     frameDt?: number;
-    /** Keep each character's stagger while the pitch window is gliding. */
-    lockLanes?: boolean;
+    /** Draw character chips and their stems. Off skips the extra chip headroom too. */
+    showLyrics?: boolean;
     cues?: { text: string; start: number }[];
     /** Original-vocal pitch curve. Drawn only when `showContour` is set. */
     showContour?: boolean;
@@ -725,6 +708,7 @@ export function drawRoll(
 
   let minMidi = 58;
   let maxMidi = 74;
+  const showChips = !!(opts.zoom && opts.showLyrics !== false && opts.lyrics?.length);
   if (opts.zoom) {
     const shift = opts.transpose ?? 0;
     const samples = lookaheadMidis(opts.notes, opts.lyrics, opts.playhead, shift);
@@ -732,14 +716,19 @@ export function drawRoll(
     let targetMax: number;
     if (samples.length) {
       const range = bounds(samples) ?? { lo: 60, hi: 72 };
-      // Primary lane plus a small margin. Two extra stacked lanes would
-      // claim ~0.42 of the roll and stretch a 29px chip out to ~36 semitones.
-      const reach = 14 / 2 + 2 + CHIP_H + 8;
-      const abovePx = Math.max(0, reach - innerTop);
-      const belowPx = Math.max(0, reach - (height - innerTop - innerH));
+      // Chips need 26px plus their own height above the bar. Below the bar,
+      // only the note itself needs air, so the scale is not squeezed from both ends.
+      // Hidden roll lyrics drop that chip reserve and let the bars fill the roll.
+      const aboveReach = showChips ? 14 / 2 + CHIP_GAP + CHIP_H + 4 : 14 / 2 + 8;
+      const belowReach = 14 / 2 + 6;
+      const abovePx = Math.max(0, aboveReach - innerTop);
+      const belowPx = Math.max(0, belowReach - (height - innerTop - innerH));
       const target = pitchTarget(range.lo, range.hi, innerH, abovePx, belowPx);
-      targetMin = target.min;
-      targetMax = target.max;
+      const fitted = showChips
+        ? fitChipHeadroom(target.min, target.max, range.lo, range.hi, innerTop, innerH, height)
+        : target;
+      targetMin = fitted.min;
+      targetMax = fitted.max;
     } else if (opts.frame) {
       targetMin = opts.frame.min;
       targetMax = opts.frame.max;
@@ -859,24 +848,21 @@ export function drawRoll(
     );
   }
 
-  if (opts.zoom && opts.lyrics?.length) {
+  if (showChips && opts.lyrics) {
     const placed = placeLyrics(
       ctx,
       opts.lyrics,
       playhead,
+      playheadX,
       xOf,
       yOf,
       noteH,
-      t0,
-      t1,
       padL,
-      plot,
       width,
       height,
-      !!opts.lockLanes,
     );
     glyphs.push(...placed);
-    paintLyrics(ctx, placed, yOf, noteH, padL, width, height);
+    paintLyrics(ctx, placed, padL, width, height);
   }
 
   for (const mark of [opts.pointA, opts.pointB]) {
