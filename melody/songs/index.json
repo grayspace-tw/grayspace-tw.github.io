@@ -20,6 +20,16 @@
       "key": "D#",
       "mode": "major",
       "path": "red-scarf"
+    },
+    {
+      "id": "your-name",
+      "title": "刻在我心底的名字 Your Name Engraved Herein",
+      "artist": "盧廣仲",
+      "duration": 314.54,
+      "bpm": 68,
+      "key": "F",
+      "mode": "major",
+      "path": "your-name"
     }
   ]
 }
