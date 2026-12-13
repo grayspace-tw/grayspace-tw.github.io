@@ -233,6 +233,7 @@ try {
     const state = window.__melody.state();
     return {
       syncMs: state.syncMs,
+      offset: state.syncOffsetSec,
       min: input.min,
       max: input.max,
       step: input.step,
@@ -240,13 +241,28 @@ try {
       label: document.querySelector('#sync-val')?.textContent ?? '',
       zero: document.querySelector('#sync-zero')?.textContent ?? '',
       zeroDisabled: document.querySelector('#sync-zero')?.disabled ?? null,
+      stored: localStorage.getItem('melody-sync-ms'),
     };
   });
-  assert(loadedSync.syncMs === 2000 && loadedSync.value === '2000', `stored 2500 ms was not clamped to 2000: ${JSON.stringify(loadedSync)}`);
+  assert(loadedSync.syncMs === 0 && loadedSync.value === '0' && loadedSync.offset === 0, `stale sync offset should be ignored: ${JSON.stringify(loadedSync)}`);
   assert(loadedSync.min === '-2000' && loadedSync.max === '2000' && loadedSync.step === '25', JSON.stringify(loadedSync));
-  assert(loadedSync.label === '+2000 ms', loadedSync.label);
-  assert(loadedSync.zero === '歸零' && loadedSync.zeroDisabled === false, JSON.stringify(loadedSync));
+  assert(loadedSync.label === '0 ms', loadedSync.label);
+  assert(loadedSync.zero === '歸零' && loadedSync.zeroDisabled === true, JSON.stringify(loadedSync));
+  assert(loadedSync.stored == null, `stale melody-sync-ms should be removed, got ${loadedSync.stored}`);
   await page.evaluate(() => { document.querySelector('#mixer').open = true; });
+  await page.evaluate(() => {
+    const input = document.querySelector('#sync-offset');
+    input.value = '2000';
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+  });
+  const armedSync = await page.evaluate(() => ({
+    syncMs: window.__melody.state().syncMs,
+    offset: window.__melody.state().syncOffsetSec,
+    label: document.querySelector('#sync-val')?.textContent ?? '',
+    stored: localStorage.getItem('melody-sync-ms'),
+  }));
+  assert(armedSync.syncMs === 2000 && armedSync.offset === 2 && armedSync.label === '+2000 ms', JSON.stringify(armedSync));
+  assert(armedSync.stored == null, `sync offset was written to localStorage: ${armedSync.stored}`);
   const syncBox = await page.evaluate(() => {
     const box = (sel) => {
       const rect = document.querySelector(sel).getBoundingClientRect();
@@ -270,7 +286,7 @@ try {
     zeroDisabled: document.querySelector('#sync-zero')?.disabled ?? null,
   }));
   assert(clearedSync.syncMs === 0 && clearedSync.value === '0' && clearedSync.label === '0 ms', JSON.stringify(clearedSync));
-  assert(clearedSync.stored === '0' && clearedSync.zeroDisabled === true, JSON.stringify(clearedSync));
+  assert(clearedSync.stored == null && clearedSync.zeroDisabled === true, JSON.stringify(clearedSync));
   await page.evaluate(() => { document.querySelector('#mixer').open = false; });
   await layout('library');
 
@@ -657,7 +673,7 @@ try {
   await page.evaluate(() => window.__melody.seek(25.2));
   await setSyncSlider(2500);
   const pinned = await readSync();
-  assert(pinned.sync === 2000 && pinned.stored === '2000', `slider did not accept +2000 ms: ${JSON.stringify(pinned)}`);
+  assert(pinned.sync === 2000 && pinned.stored == null, `slider did not accept +2000 ms, or it was stored: ${JSON.stringify(pinned)}`);
   await page.click('#btn-play');
   await page.waitForFunction(() => window.__melody.state().playing && window.__melody.state().playTime > 25.45, { timeout: 8000 });
   const lagging = await readSync();
@@ -674,7 +690,7 @@ try {
   }, { timeout: 4000 });
   const leading = await readSync();
   const lead = leading.visual - leading.play;
-  assert(leading.sync === -2000 && leading.stored === '-2000', `slider did not accept -2000 ms: ${JSON.stringify(leading)}`);
+  assert(leading.sync === -2000 && leading.stored == null, `slider did not accept -2000 ms, or it was stored: ${JSON.stringify(leading)}`);
   assert(leading.playing && lead > 1.45 && lead < 2.08, `-2000 ms did not advance the picture: ${JSON.stringify(leading)}`);
   assert(leading.visual >= leading.t0 - 0.08 && leading.visual <= leading.t1 + 0.08, `piano roll missed the leading playhead ${JSON.stringify(leading)}`);
   assert(Math.abs(clockSeconds(leading.clock) - leading.visual) < 0.2, `playhead clock ${leading.clock} is not visual time ${leading.visual}`);
@@ -699,7 +715,7 @@ try {
   });
   await page.click('#sync-zero');
   const zeroed = await readSync();
-  assert(zeroed.sync === 0 && zeroed.stored === '0', JSON.stringify(zeroed));
+  assert(zeroed.sync === 0 && zeroed.stored == null, JSON.stringify(zeroed));
   assert(Math.abs(zeroed.play - zeroed.visual) < 0.6, `歸零 left a picture offset: ${JSON.stringify(zeroed)}`);
   if (zeroed.playing) await page.click('#btn-play');
 
@@ -1065,6 +1081,221 @@ try {
   assert(summary.view === 'library' && summary.notes > 50, JSON.stringify(summary));
   assert(errors.length === 0, `console errors:\n${errors.join('\n')}`);
   assert(failed.length === 0, `failed requests:\n${failed.join('\n')}`);
+
+  const mixPage = await browser.newPage();
+  const mixErrors = [];
+  const mixFailed = [];
+  await mixPage.setViewport({ width: 390, height: 844, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
+  mixPage.setDefaultTimeout(120000);
+  mixPage.on('pageerror', (error) => mixErrors.push(String(error)));
+  mixPage.on('console', (msg) => {
+    if (msg.type() === 'error') mixErrors.push(msg.text());
+  });
+  mixPage.on('requestfailed', (request) => {
+    const reason = request.failure()?.errorText ?? '';
+    if (reason.includes('ERR_ABORTED')) return;
+    mixFailed.push(`${request.url()} ${reason}`);
+  });
+  mixPage.on('response', (response) => {
+    if (response.status() >= 400) mixFailed.push(`${response.status()} ${response.url()}`);
+  });
+  const readMixer = () => mixPage.evaluate(() => {
+    const state = window.__melody.state();
+    const text = (sel) => (document.querySelector(sel)?.textContent ?? '').trim();
+    const mute = (sel) => {
+      const btn = document.querySelector(sel);
+      return {
+        text: (btn?.textContent ?? '').trim(),
+        pressed: btn?.getAttribute('aria-pressed') ?? '',
+        muted: btn?.classList.contains('is-muted') ?? false,
+      };
+    };
+    return {
+      songId: state.songId,
+      songTitle: state.songTitle,
+      songArtist: state.songArtist,
+      select: document.querySelector('#song-select')?.value ?? '',
+      mixer: state.mixer,
+      syncMs: state.syncMs,
+      syncOffsetSec: state.syncOffsetSec,
+      syncValue: document.querySelector('#sync-offset')?.value ?? '',
+      syncLabel: text('#sync-val'),
+      syncZeroDisabled: document.querySelector('#sync-zero')?.disabled ?? null,
+      sliders: {
+        vocals: document.querySelector('#mix-vocals')?.value ?? '',
+        backing: document.querySelector('#mix-backing')?.value ?? '',
+        guide: document.querySelector('#mix-guide')?.value ?? '',
+      },
+      pct: {
+        vocals: text('#mix-vocals-pct'),
+        backing: text('#mix-backing-pct'),
+        guide: text('#mix-guide-pct'),
+      },
+      aria: {
+        vocals: document.querySelector('#mix-vocals')?.getAttribute('aria-valuetext') ?? '',
+        backing: document.querySelector('#mix-backing')?.getAttribute('aria-valuetext') ?? '',
+        guide: document.querySelector('#mix-guide')?.getAttribute('aria-valuetext') ?? '',
+      },
+      mutes: {
+        vocals: mute('#mute-vocals'),
+        backing: mute('#mute-backing'),
+        guide: mute('#mute-guide'),
+      },
+      presets: [...document.querySelectorAll('[data-preset]')].map((btn) => ({
+        name: btn.dataset.preset,
+        on: btn.classList.contains('on'),
+        pressed: btn.getAttribute('aria-pressed'),
+      })),
+      storedSync: localStorage.getItem('melody-sync-ms'),
+      storedMix: localStorage.getItem('melody-mix'),
+      syncKeys: Object.keys(localStorage).filter((key) => /sync/i.test(key)),
+    };
+  });
+  const assertMixUi = (ui, expected, label) => {
+    const near = (actual, want, name) => {
+      assert(Math.abs(actual - want) < 0.001, `${label} ${name} level ${actual} !== ${want}`);
+    };
+    near(ui.mixer.vocals, expected.vocals, 'vocals');
+    near(ui.mixer.backing, expected.backing, 'backing');
+    near(ui.mixer.guide, expected.guide, 'guide');
+    assert(ui.mixer.preset === expected.preset, `${label} preset ${JSON.stringify(ui.mixer)}`);
+    assert(
+      ui.sliders.vocals === expected.vocalsPct
+      && ui.sliders.backing === expected.backingPct
+      && ui.sliders.guide === expected.guidePct,
+      `${label} sliders ${JSON.stringify(ui.sliders)}`,
+    );
+    assert(
+      ui.pct.vocals === `${expected.vocalsPct}%`
+      && ui.pct.backing === `${expected.backingPct}%`
+      && ui.pct.guide === `${expected.guidePct}%`,
+      `${label} percentages ${JSON.stringify(ui.pct)}`,
+    );
+    assert(
+      ui.aria.vocals === `${expected.vocalsPct}%`
+      && ui.aria.backing === `${expected.backingPct}%`
+      && ui.aria.guide === `${expected.guidePct}%`,
+      `${label} aria percentages ${JSON.stringify(ui.aria)}`,
+    );
+    const muted = {
+      vocals: expected.vocalsMuted,
+      backing: expected.backingMuted,
+      guide: expected.guideMuted,
+    };
+    for (const name of ['vocals', 'backing', 'guide']) {
+      const want = muted[name] ? '靜' : '開';
+      assert(ui.mutes[name].text === want, `${label} ${name} toggle ${JSON.stringify(ui.mutes[name])}`);
+      assert(ui.mutes[name].pressed === String(muted[name]), `${label} ${name} pressed ${JSON.stringify(ui.mutes[name])}`);
+      assert(ui.mutes[name].muted === muted[name], `${label} ${name} muted class ${JSON.stringify(ui.mutes[name])}`);
+    }
+    assert(ui.presets.length === 5, `${label} preset pills ${JSON.stringify(ui.presets)}`);
+    for (const pill of ui.presets) {
+      const on = pill.name === expected.preset;
+      assert(pill.on === on && pill.pressed === String(on), `${label} pill ${pill.name} ${JSON.stringify(ui.presets)}`);
+    }
+  };
+  const assertSyncCleared = (ui, label) => {
+    assert(ui.syncMs === 0 && ui.syncOffsetSec === 0, `${label} playback offset lingered ${JSON.stringify(ui)}`);
+    assert(ui.syncValue === '0' && ui.syncLabel === '0 ms' && ui.syncZeroDisabled === true, `${label} sync UI ${JSON.stringify(ui)}`);
+    assert(ui.storedSync == null && ui.syncKeys.length === 0, `${label} sync key lingered ${JSON.stringify({ stored: ui.storedSync, keys: ui.syncKeys })}`);
+  };
+  const waitForSong = (songId) => mixPage.waitForFunction((id) => {
+    const state = window.__melody?.state();
+    return !!state && state.songId === id && state.mediaReady && state.backingReady;
+  }, { timeout: 30000 }, songId);
+  const setSyncMs = (ms) => mixPage.evaluate((next) => {
+    const input = document.querySelector('#sync-offset');
+    input.value = String(next);
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+  }, ms);
+  const defaults = {
+    vocals: 0.85,
+    backing: 0.85,
+    guide: 0,
+    preset: 'song',
+    vocalsPct: '85',
+    backingPct: '85',
+    guidePct: '0',
+    vocalsMuted: false,
+    backingMuted: false,
+    guideMuted: true,
+  };
+  const karaoke = {
+    vocals: 0,
+    backing: 0.85,
+    guide: 1,
+    preset: 'karaoke',
+    vocalsPct: '0',
+    backingPct: '85',
+    guidePct: '100',
+    vocalsMuted: true,
+    backingMuted: false,
+    guideMuted: false,
+  };
+
+  await mixPage.goto(`${origin}/melody/`, { waitUntil: 'domcontentloaded', timeout: 60000 });
+  await mixPage.evaluate(() => {
+    localStorage.setItem('melody-sync-ms', '800');
+    localStorage.setItem('melody-mix', '{"vocals":"nope","backing":1,"guide":1,"preset":"karaoke"}');
+  });
+  await mixPage.reload({ waitUntil: 'load', timeout: 60000 });
+  await waitForSong('strangers');
+  const ignored = await readMixer();
+  assert(ignored.songId === 'strangers' && ignored.select === 'strangers' && ignored.songTitle.includes('甲乙丙丁'), JSON.stringify(ignored));
+  assertMixUi(ignored, defaults, 'malformed mix');
+  assertSyncCleared(ignored, 'malformed load');
+  const songs = await mixPage.$$eval('#song-select option', (els) => els.map((el) => el.value));
+  assert(songs.includes('strangers') && songs.includes('red-scarf'), `song switch needs both songs, got ${songs.join(',')}`);
+
+  await mixPage.evaluate(() => { document.querySelector('#mixer').open = true; });
+  await mixPage.evaluate(() => {
+    const input = document.querySelector('#mix-vocals');
+    input.value = '30';
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+  });
+  const afterSlider = JSON.parse(await mixPage.evaluate(() => localStorage.getItem('melody-mix')));
+  assert(Math.abs(afterSlider.vocals - 0.3) < 0.001 && afterSlider.preset === '', `slider did not save mixer ${JSON.stringify(afterSlider)}`);
+  await mixPage.click('#mute-backing');
+  const afterMute = JSON.parse(await mixPage.evaluate(() => localStorage.getItem('melody-mix')));
+  assert(afterMute.backing === 0 && Math.abs(afterMute.lastLevel.vocals - 0.3) < 0.001, `mute did not save mixer ${JSON.stringify(afterMute)}`);
+  await mixPage.click('[data-preset="karaoke"]');
+  const afterPreset = JSON.parse(await mixPage.evaluate(() => localStorage.getItem('melody-mix')));
+  assert(afterPreset.preset === 'karaoke' && afterPreset.vocals === 0 && Math.abs(afterPreset.backing - 0.85) < 0.001 && afterPreset.guide === 1, JSON.stringify(afterPreset));
+  assert(Math.abs(afterPreset.lastLevel.vocals - 0.3) < 0.001, `mute memory was dropped ${JSON.stringify(afterPreset.lastLevel)}`);
+  await setSyncMs(450);
+  const beforeSwitch = await readMixer();
+  assertMixUi(beforeSwitch, karaoke, 'before switch');
+  assert(beforeSwitch.syncMs === 450 && Math.abs(beforeSwitch.syncOffsetSec - 0.45) < 0.0001, `sync was not applied ${JSON.stringify(beforeSwitch)}`);
+  assert(beforeSwitch.storedSync == null && beforeSwitch.syncKeys.length === 0, `sync was written before switch ${JSON.stringify(beforeSwitch.syncKeys)}`);
+
+  await mixPage.select('#song-select', 'red-scarf');
+  await waitForSong('red-scarf');
+  const switched = await readMixer();
+  assert(switched.songId === 'red-scarf' && switched.select === 'red-scarf' && switched.songTitle.includes('如果可以') && switched.songArtist.includes('韋禮安'), JSON.stringify({ songId: switched.songId, select: switched.select, title: switched.songTitle, artist: switched.songArtist }));
+  assertMixUi(switched, karaoke, 'song switch');
+  assertSyncCleared(switched, 'song switch');
+
+  await setSyncMs(275);
+  const beforeReload = await readMixer();
+  assert(beforeReload.syncMs === 275 && Math.abs(beforeReload.syncOffsetSec - 0.275) < 0.0001 && beforeReload.storedSync == null, JSON.stringify(beforeReload));
+  await mixPage.reload({ waitUntil: 'load', timeout: 60000 });
+  await waitForSong('strangers');
+  const reloaded = await readMixer();
+  assert(reloaded.songId === 'strangers' && reloaded.select === 'strangers' && reloaded.songTitle.includes('甲乙丙丁'), JSON.stringify({ songId: reloaded.songId, select: reloaded.select, title: reloaded.songTitle }));
+  assertMixUi(reloaded, karaoke, 'reload');
+  assertSyncCleared(reloaded, 'reload');
+  const stored = JSON.parse(reloaded.storedMix);
+  assert(stored.preset === 'karaoke' && stored.vocals === 0 && Math.abs(stored.guide - 1) < 0.001, JSON.stringify(stored));
+
+  await mixPage.evaluate(() => { document.querySelector('#mixer').open = true; });
+  await mixPage.click('#mute-vocals');
+  const unmuted = await readMixer();
+  assert(unmuted.sliders.vocals === '30' && unmuted.pct.vocals === '30%' && unmuted.mutes.vocals.text === '開', `unmute did not restore 30% ${JSON.stringify(unmuted)}`);
+  assert(Math.abs(unmuted.mixer.vocals - 0.3) < 0.001 && unmuted.mixer.preset === '', JSON.stringify(unmuted.mixer));
+  assert(unmuted.syncMs === 0 && unmuted.storedSync == null, JSON.stringify(unmuted));
+  assert(mixErrors.length === 0, `mixer persistence console errors:\n${mixErrors.join('\n')}`);
+  assert(mixFailed.length === 0, `mixer persistence failed requests:\n${mixFailed.join('\n')}`);
+
   console.log(JSON.stringify({
     ok: true,
     title: summary.title,

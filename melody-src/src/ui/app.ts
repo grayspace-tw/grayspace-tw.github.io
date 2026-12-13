@@ -47,6 +47,7 @@ function formatLength(seconds: number): string {
 }
 
 const SYNC_KEY = 'melody-sync-ms';
+const MIX_KEY = 'melody-mix';
 const SYNC_LIMIT_MS = 2000;
 const SYNC_STEP_MS = 25;
 
@@ -56,11 +57,12 @@ function clampSyncMs(ms: number): number {
   return Math.max(-SYNC_LIMIT_MS, Math.min(SYNC_LIMIT_MS, snapped));
 }
 
-function readSyncMs(): number {
+/** Drop a sync offset saved by older builds so it cannot come back on the next visit. */
+function forgetStoredSync(): void {
   try {
-    return clampSyncMs(Number(localStorage.getItem(SYNC_KEY)));
+    localStorage.removeItem(SYNC_KEY);
   } catch {
-    return 0;
+    /* private mode can refuse storage; the offset still starts at 0 */
   }
 }
 
@@ -126,6 +128,55 @@ function defaultLibraryMemory(): LibraryMemory {
   };
 }
 
+function readUnit(value: unknown): number | null {
+  if (typeof value !== 'number' || !Number.isFinite(value)) return null;
+  if (value < -0.0001 || value > 1.0001) return null;
+  return Math.min(1, Math.max(0, value));
+}
+
+function readLastUnit(value: unknown): number | null {
+  const unit = readUnit(value);
+  if (unit == null || unit <= 0.001) return null;
+  return unit;
+}
+
+function readStoredMix(): { mix: MixLevels; lastLevel: LevelMemory } {
+  const fallback = defaultLibraryMemory();
+  const fresh = () => ({ mix: { ...fallback.mix }, lastLevel: { ...fallback.lastLevel } });
+  try {
+    const raw = localStorage.getItem(MIX_KEY);
+    if (!raw) return fresh();
+    const data: unknown = JSON.parse(raw);
+    if (!data || typeof data !== 'object' || Array.isArray(data)) return fresh();
+    const rec = data as Record<string, unknown>;
+    const vocals = readUnit(rec.vocals);
+    const backing = readUnit(rec.backing);
+    const guide = readUnit(rec.guide);
+    if (vocals == null || backing == null || guide == null) return fresh();
+    const levels: LevelMemory = { vocals, backing, guide };
+    const lastRaw = rec.lastLevel;
+    const lastRec = lastRaw && typeof lastRaw === 'object' && !Array.isArray(lastRaw)
+      ? lastRaw as Record<string, unknown>
+      : null;
+    const pickLast = (name: TrackName): number => {
+      const stored = lastRec ? readLastUnit(lastRec[name]) : null;
+      if (stored != null) return stored;
+      if (levels[name] > 0.001) return levels[name];
+      return fallback.lastLevel[name];
+    };
+    return {
+      mix: { ...levels, preset: presetFor(vocals, backing, guide) },
+      lastLevel: {
+        vocals: pickLast('vocals'),
+        backing: pickLast('backing'),
+        guide: pickLast('guide'),
+      },
+    };
+  } catch {
+    return fresh();
+  }
+}
+
 export class App {
   private readonly player = new PracticePlayer();
   private melody: MelodyNote[] = [];
@@ -160,7 +211,7 @@ export class App {
   private frameStamp = 0;
   private rollTrace: RollTraceRow[] | null = null;
   private lyricKey = '';
-  private syncMs = readSyncMs();
+  private syncMs = 0;
   private mix: MixLevels = defaultLibraryMemory().mix;
   private lastLevel: LevelMemory = defaultLibraryMemory().lastLevel;
   private lib: LibraryMemory = defaultLibraryMemory();
@@ -211,7 +262,17 @@ export class App {
   private rollLyricsBtn!: HTMLButtonElement;
   private rollHint!: HTMLParagraphElement;
 
-  constructor(private readonly root: HTMLElement) {}
+  constructor(private readonly root: HTMLElement) {
+    const stored = readStoredMix();
+    this.mix = stored.mix;
+    this.lastLevel = stored.lastLevel;
+    this.lib = {
+      ...this.lib,
+      mix: { ...stored.mix },
+      lastLevel: { ...stored.lastLevel },
+    };
+    forgetStoredSync();
+  }
 
   start() {
     this.mount();
@@ -291,18 +352,18 @@ export class App {
           <details id="mixer" class="fold" hidden>
             <summary>三軌混音</summary>
             <div class="mix-row">
-              <label for="mix-vocals">原唱人聲</label>
-              <input id="mix-vocals" type="range" min="0" max="100" value="85" aria-label="原唱人聲音量">
+              <label for="mix-vocals">原唱人聲 <output id="mix-vocals-pct" for="mix-vocals">85%</output></label>
+              <input id="mix-vocals" type="range" min="0" max="100" value="85" aria-label="原唱人聲音量" aria-valuetext="85%">
               <button id="mute-vocals" type="button" aria-pressed="false">開</button>
             </div>
             <div class="mix-row">
-              <label for="mix-backing">純伴奏</label>
-              <input id="mix-backing" type="range" min="0" max="100" value="85" aria-label="純伴奏音量">
+              <label for="mix-backing">純伴奏 <output id="mix-backing-pct" for="mix-backing">85%</output></label>
+              <input id="mix-backing" type="range" min="0" max="100" value="85" aria-label="純伴奏音量" aria-valuetext="85%">
               <button id="mute-backing" type="button" aria-pressed="false">開</button>
             </div>
             <div class="mix-row">
-              <label for="mix-guide">鋼琴導唱</label>
-              <input id="mix-guide" type="range" min="0" max="100" value="0" aria-label="鋼琴導唱音量">
+              <label for="mix-guide">鋼琴導唱 <output id="mix-guide-pct" for="mix-guide">0%</output></label>
+              <input id="mix-guide" type="range" min="0" max="100" value="0" aria-label="鋼琴導唱音量" aria-valuetext="0%">
               <button id="mute-guide" type="button" class="is-muted" aria-pressed="true">靜</button>
             </div>
             <div class="presets" role="group" aria-label="混音預設">
@@ -462,6 +523,7 @@ export class App {
       this.markPhrases();
     });
     this.liveBtn.addEventListener('click', () => void this.toggleLive());
+    this.renderMixer();
     this.roll.addEventListener('pointerdown', (event) => {
       if (!this.view) return;
       const rect = this.roll.getBoundingClientRect();
@@ -562,12 +624,14 @@ export class App {
     this.transpose = settings.transpose;
     this.keyChoice = settings.keyChoice;
     this.phraseLoop = settings.phraseIndex;
-    this.mix = { ...settings.mix };
-    this.lastLevel = { ...settings.lastLevel };
+    if (!reset) {
+      this.mix = { ...settings.mix };
+      this.lastLevel = { ...settings.lastLevel };
+    }
     this.lib = {
       ...settings,
-      mix: { ...settings.mix },
-      lastLevel: { ...settings.lastLevel },
+      mix: { ...this.mix },
+      lastLevel: { ...this.lastLevel },
     };
     this.melody = song.notes;
     this.lyrics = song.lyrics;
@@ -608,25 +672,40 @@ export class App {
     this.player.setLoop(settings.loop);
     const entry = reset ? (this.phrases[0]?.start ?? 0) : settings.time;
     if (entry > 0) this.player.seek(entry);
+    if (reset) this.setSync(0, false);
+    this.renderMixer();
     this.mixer.hidden = false;
     this.practice.hidden = false;
-    this.renderMixer();
     this.renderPractice();
   }
 
-  private setSync(ms: number) {
+  private setSync(ms: number, paint = true) {
     const snapped = clampSyncMs(ms);
     this.syncMs = snapped;
     this.syncInput.value = String(snapped);
     this.syncVal.textContent = formatSync(snapped);
     this.syncZero.disabled = snapped === 0;
     this.player.syncOffsetSec = snapped / 1000;
+    if (paint) this.onFrame();
+  }
+
+  private rememberMix() {
+    this.lib = {
+      ...this.lib,
+      mix: { ...this.mix },
+      lastLevel: { ...this.lastLevel },
+    };
     try {
-      localStorage.setItem(SYNC_KEY, String(snapped));
+      localStorage.setItem(MIX_KEY, JSON.stringify({
+        vocals: this.mix.vocals,
+        backing: this.mix.backing,
+        guide: this.mix.guide,
+        preset: this.mix.preset,
+        lastLevel: this.lastLevel,
+      }));
     } catch {
-      /* private mode can refuse storage; the slider still applies for this visit */
+      /* private mode can refuse storage; the mixer still applies for this visit */
     }
-    this.onFrame();
   }
 
   private setLevel(track: TrackName, value: number, remember: boolean) {
@@ -637,6 +716,7 @@ export class App {
     this.mix = mix;
     this.player.setMix(mix.vocals, mix.backing, mix.guide);
     this.renderMixer();
+    this.rememberMix();
   }
 
   private toggleMute(track: TrackName) {
@@ -654,6 +734,7 @@ export class App {
     this.mix = { vocals, backing, guide, preset: name };
     this.player.setMix(vocals, backing, guide);
     this.renderMixer();
+    this.rememberMix();
   }
 
   private renderMixer() {
@@ -664,7 +745,11 @@ export class App {
     ];
     for (const [name, input, button] of rows) {
       const level = this.mix[name];
-      input.value = String(Math.round(level * 100));
+      const percent = Math.round(level * 100);
+      input.value = String(percent);
+      input.setAttribute('aria-valuetext', `${percent}%`);
+      const pct = this.root.querySelector<HTMLOutputElement>(`#mix-${name}-pct`);
+      if (pct) pct.textContent = `${percent}%`;
       const muted = level <= 0.001;
       button.textContent = muted ? '靜' : '開';
       button.classList.toggle('is-muted', muted);
@@ -1279,6 +1364,8 @@ export class App {
       playTime: this.player.currentTime,
       visualTime: this.player.visualTime,
       syncMs: this.syncMs,
+      syncOffsetSec: this.player.syncOffsetSec,
+      songId: this.song?.id ?? '',
       pitchTimes: this.pitchTrail.map((point) => point.time),
       duration: this.player.duration,
       playing: this.player.playing,
