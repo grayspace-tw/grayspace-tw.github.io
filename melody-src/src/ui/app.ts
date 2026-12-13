@@ -10,6 +10,16 @@ import type { RollTraceRow } from '../vite-env';
 import { PracticePlayer } from '../practice/player';
 import { loadCatalog, loadSong, tonicOf, type LyricLine, type SongData, type SongPhrase, type SongSummary } from '../songs/catalog';
 
+const CONTOUR_KEY = 'melody-contour';
+
+function readContourPref(): boolean {
+  try {
+    return localStorage.getItem(CONTOUR_KEY) === '1';
+  } catch {
+    return false;
+  }
+}
+
 function formatClock(seconds: number, tenths = false): string {
   const safe = Number.isFinite(seconds) ? Math.max(0, seconds) : 0;
   const minutes = Math.floor(safe / 60);
@@ -133,6 +143,8 @@ export class App {
   private phraseVersion = '';
   private shownPhrase = -1;
   private rollZoom: RollZoom = 'roomy';
+  private showContour = readContourPref();
+  private melisma: { start: number; end: number }[] = [];
   private jianpuOpen = false;
   private pitchFrame: { min: number; max: number } | null = null;
   private frameStamp = 0;
@@ -185,6 +197,7 @@ export class App {
   private lyricNext!: HTMLParagraphElement;
   private rollTools!: HTMLElement;
   private jianpuBtn!: HTMLButtonElement;
+  private contourBtn!: HTMLButtonElement;
   private rollHint!: HTMLParagraphElement;
 
   constructor(private readonly root: HTMLElement) {}
@@ -239,6 +252,7 @@ export class App {
               <button type="button" data-zoom="roomy" class="on" aria-pressed="true">寬鬆</button>
               <button type="button" data-zoom="standard" aria-pressed="false">標準</button>
             </div>
+            <button id="btn-contour" type="button" hidden aria-pressed="false">原唱曲線</button>
             <button id="btn-jianpu" type="button" aria-expanded="false">簡譜</button>
           </div>
           <div id="jianpu" class="jianpu" aria-label="簡譜"></div>
@@ -374,6 +388,7 @@ export class App {
     this.lyricNext = q('lyric-next');
     this.rollTools = q('roll-tools');
     this.jianpuBtn = q('btn-jianpu');
+    this.contourBtn = q('btn-contour');
     this.rollHint = q('roll-hint');
 
     this.songSelect.addEventListener('change', () => void this.openSong(this.songSelect.value));
@@ -406,6 +421,7 @@ export class App {
       this.syncLyricChrome();
       this.markJianpu();
     });
+    this.contourBtn.addEventListener('click', () => this.toggleContour());
     this.keySelect.addEventListener('change', () => {
       this.keyChoice = this.keySelect.value;
       this.jianpuVersion = '';
@@ -539,6 +555,12 @@ export class App {
     };
     this.melody = song.notes;
     this.lyrics = song.lyrics;
+    this.melisma = [];
+    for (const line of song.lyrics) {
+      for (const glyph of line.chars) {
+        if (glyph.midis && glyph.midis.length >= 2) this.melisma.push({ start: glyph.start, end: glyph.end });
+      }
+    }
     this.phrases = song.lyrics.length
       ? song.lyrics.map((line) => ({
         index: line.index,
@@ -921,6 +943,9 @@ export class App {
       cues: lyric
         ? this.lyrics.map((item) => ({ text: item.display || item.text, start: item.start }))
         : undefined,
+      showContour: this.showContour,
+      contour: this.song?.contour ?? null,
+      melisma: this.melisma,
     });
     if (lyric && this.view) this.pitchFrame = { min: this.view.minMidi, max: this.view.maxMidi };
     else this.pitchFrame = null;
@@ -962,6 +987,31 @@ export class App {
       button.classList.toggle('on', on);
       button.setAttribute('aria-pressed', String(on));
     });
+    this.syncContourToggle();
+  }
+
+  private hasContour(): boolean {
+    return (this.song?.contour?.segments.length ?? 0) > 0;
+  }
+
+  private syncContourToggle() {
+    const available = this.hasContour();
+    this.contourBtn.hidden = !available;
+    const on = available && this.showContour;
+    this.contourBtn.classList.toggle('on', on);
+    this.contourBtn.setAttribute('aria-pressed', String(on));
+  }
+
+  private toggleContour() {
+    if (!this.hasContour()) return;
+    this.showContour = !this.showContour;
+    try {
+      localStorage.setItem(CONTOUR_KEY, this.showContour ? '1' : '0');
+    } catch {
+      /* private mode can refuse storage; the button still applies for this visit */
+    }
+    this.syncContourToggle();
+    this.draw();
   }
 
   private lyricCursor(): { current: LyricLine | null; next: LyricLine | null; live: boolean } {
@@ -1221,6 +1271,8 @@ export class App {
       lyricCount: this.lyrics.length,
       lyricChars: this.lyrics.reduce((sum, line) => sum + line.chars.length, 0),
       rollZoom: this.rollZoom,
+      showContour: this.showContour && this.hasContour(),
+      hasContour: this.hasContour(),
       roll: this.view ? {
         t0: this.view.t0,
         t1: this.view.t1,

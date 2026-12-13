@@ -24,6 +24,8 @@ export type LyricChar = {
   start: number;
   end: number;
   midi: number;
+  /** Same-character pitch turns (轉音). Present when the glyph covers two or more notes. */
+  midis?: number[];
 };
 
 export type LyricLine = {
@@ -33,6 +35,12 @@ export type LyricLine = {
   text: string;
   display: string;
   chars: LyricChar[];
+};
+
+/** 20ms voiced pitch contour. Each segment is [t0, midi(t0), midi(t0+hop), ...]. */
+export type VocalContour = {
+  hop: number;
+  segments: number[][];
 };
 
 export type SongData = {
@@ -48,6 +56,7 @@ export type SongData = {
   notes: MelodyNote[];
   phrases: SongPhrase[];
   lyrics: LyricLine[];
+  contour?: VocalContour;
 };
 
 const PITCH_CLASS: Record<string, number> = {
@@ -113,7 +122,14 @@ function readLyrics(raw: unknown): LyricLine[] {
         const midi = Number(glyph.midi);
         const label = String(glyph.text ?? '');
         if (!label || !Number.isFinite(charStart) || !Number.isFinite(charEnd) || charEnd <= charStart || !Number.isFinite(midi)) continue;
-        chars.push({ text: label, start: charStart, end: charEnd, midi });
+        const turns = readMidis(glyph.midis);
+        chars.push({
+          text: label,
+          start: charStart,
+          end: charEnd,
+          midi,
+          ...(turns ? { midis: turns } : {}),
+        });
       }
     }
     const display = String(rec.display ?? text).trim() || text;
@@ -127,6 +143,40 @@ function readLyrics(raw: unknown): LyricLine[] {
     });
   }
   return lines;
+}
+
+function readMidis(raw: unknown): number[] | undefined {
+  if (!Array.isArray(raw) || raw.length < 2) return undefined;
+  const midis: number[] = [];
+  for (const value of raw) {
+    const midi = Number(value);
+    if (!Number.isFinite(midi)) return undefined;
+    midis.push(midi);
+  }
+  return midis.length >= 2 ? midis : undefined;
+}
+
+function readContour(raw: unknown): VocalContour | undefined {
+  if (!raw || typeof raw !== 'object') return undefined;
+  const rec = raw as Record<string, unknown>;
+  const hop = Number(rec.hop);
+  if (!Number.isFinite(hop) || hop <= 0 || hop > 0.5 || !Array.isArray(rec.segments)) return undefined;
+  const segments: number[][] = [];
+  for (const item of rec.segments) {
+    if (!Array.isArray(item) || item.length < 2) continue;
+    const row: number[] = [];
+    let ok = true;
+    for (const value of item) {
+      const n = Number(value);
+      if (!Number.isFinite(n)) {
+        ok = false;
+        break;
+      }
+      row.push(n);
+    }
+    if (ok) segments.push(row);
+  }
+  return segments.length ? { hop, segments } : undefined;
 }
 
 export async function loadSong(summary: SongSummary): Promise<SongData> {
@@ -160,6 +210,7 @@ export async function loadSong(summary: SongSummary): Promise<SongData> {
   }
   const lyrics = readLyrics(data.lyrics);
   const mode = data.mode === 'minor' ? 'minor' : summary.mode;
+  const contour = readContour(data.contour);
   return {
     id: summary.id,
     title: data.title ? String(data.title) : summary.title,
@@ -173,5 +224,6 @@ export async function loadSong(summary: SongSummary): Promise<SongData> {
     notes,
     phrases,
     lyrics,
+    ...(contour ? { contour } : {}),
   };
 }

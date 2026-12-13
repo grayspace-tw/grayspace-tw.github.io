@@ -475,6 +475,91 @@ function paintLyrics(
   ctx.restore();
 }
 
+const CURVE_SOLID = '#4F46E5';
+const CURVE_TURN = '#7C3AED';
+
+type CurvePoint = { x: number; y: number; turn: boolean };
+
+function inMelisma(spans: { start: number; end: number }[], time: number): boolean {
+  for (const span of spans) {
+    if (time < span.start) return false;
+    if (time < span.end) return true;
+  }
+  return false;
+}
+
+function strokeCurve(ctx: CanvasRenderingContext2D, points: CurvePoint[], from: number, to: number, turn: boolean) {
+  if (to - from < 1) return;
+  ctx.beginPath();
+  ctx.moveTo(points[from].x, points[from].y);
+  for (let i = from + 1; i <= to; i++) ctx.lineTo(points[i].x, points[i].y);
+  if (turn) {
+    ctx.strokeStyle = CURVE_TURN;
+    ctx.lineWidth = 2.8;
+    ctx.setLineDash([4, 2.5]);
+    ctx.lineCap = 'butt';
+    ctx.lineJoin = 'bevel';
+  } else {
+    ctx.strokeStyle = CURVE_SOLID;
+    ctx.lineWidth = 2.5;
+    ctx.setLineDash([]);
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+  }
+  ctx.stroke();
+}
+
+/** Continuous original-vocal pitch. Multi-note characters are the dashed turns. */
+function paintVocalCurve(
+  ctx: CanvasRenderingContext2D,
+  contour: { hop: number; segments: number[][] },
+  transpose: number,
+  melisma: { start: number; end: number }[],
+  xOf: (time: number) => number,
+  yOf: (midi: number) => number,
+  t0: number,
+  t1: number,
+  padL: number,
+  width: number,
+  height: number,
+) {
+  const hop = contour.hop;
+  if (!(hop > 0) || !(t1 > t0)) return;
+  const spans = melisma
+    .filter((span) => span.end > t0 && span.start < t1)
+    .sort((a, b) => a.start - b.start || a.end - b.end);
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(padL, 0, Math.max(1, width - padL), height);
+  ctx.clip();
+  ctx.globalAlpha = 1;
+  for (const segment of contour.segments) {
+    if (segment.length < 3) continue;
+    const start = segment[0];
+    const last = start + (segment.length - 2) * hop;
+    if (last < t0 || start > t1) continue;
+    const points: CurvePoint[] = [];
+    for (let i = 1; i < segment.length; i++) {
+      const time = start + (i - 1) * hop;
+      if (time < t0 - hop || time > t1 + hop) continue;
+      points.push({
+        x: xOf(time),
+        y: yOf(segment[i] + transpose),
+        turn: inMelisma(spans, time),
+      });
+    }
+    let from = 0;
+    while (from < points.length - 1) {
+      const turn = points[from].turn;
+      let to = from + 1;
+      while (to < points.length - 1 && points[to].turn === turn) to += 1;
+      strokeCurve(ctx, points, from, to, turn);
+      from = to;
+    }
+  }
+  ctx.restore();
+}
+
 function paintPitchDots(
   ctx: CanvasRenderingContext2D,
   pitches: PitchMark[],
@@ -607,6 +692,11 @@ export function drawRoll(
     /** Keep each character's stagger while the pitch window is gliding. */
     lockLanes?: boolean;
     cues?: { text: string; start: number }[];
+    /** Original-vocal pitch curve. Drawn only when `showContour` is set. */
+    showContour?: boolean;
+    contour?: { hop: number; segments: number[][] } | null;
+    /** Lyric characters whose `midis` cover two or more notes (轉音). */
+    melisma?: { start: number; end: number }[];
   },
 ): RollView | null {
   const fitted = fitCanvas(canvas);
@@ -725,24 +815,49 @@ export function drawRoll(
   }
 
   const playhead = opts.playhead;
+  const curveOn = !!(opts.showContour && opts.contour && opts.contour.segments.length);
   opts.notes.forEach((note) => {
     const x = xOf(note.start);
     const w = Math.max(3, xOf(note.start + note.duration) - x);
     const y = yOf(note.midi) - noteH / 2;
     const active = playhead >= note.start && playhead < note.start + note.duration;
+    ctx.beginPath();
+    ctx.roundRect(x, y, w, noteH, 4);
+    if (curveOn) {
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = 'rgba(96, 165, 250, 0.35)';
+      ctx.fill();
+      ctx.lineWidth = 1;
+      ctx.strokeStyle = '#60A5FA';
+      ctx.stroke();
+      return;
+    }
     ctx.fillStyle = active ? color('--accent', '#2563EB') : color('--note', '#60A5FA');
     ctx.globalAlpha = active ? 1 : 0.95;
     if (active) {
       ctx.shadowColor = 'rgba(37, 99, 235, 0.25)';
       ctx.shadowBlur = 8;
     }
-    ctx.beginPath();
-    ctx.roundRect(x, y, w, noteH, 4);
     ctx.fill();
     ctx.shadowColor = 'transparent';
     ctx.shadowBlur = 0;
   });
   ctx.globalAlpha = 1;
+  if (curveOn && opts.contour) {
+    paintVocalCurve(
+      ctx,
+      opts.contour,
+      opts.transpose ?? 0,
+      opts.melisma ?? [],
+      xOf,
+      yOf,
+      t0,
+      t1,
+      padL,
+      width,
+      height,
+    );
+  }
 
   if (opts.zoom && opts.lyrics?.length) {
     const placed = placeLyrics(
