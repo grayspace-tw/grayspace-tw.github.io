@@ -336,7 +336,25 @@ button.song.on small { color: var(--muted); opacity: 1; }
   align-items: center;
   margin-top: 8px;
 }
-.mix-row label { font-weight: 700; font-size: 0.95rem; }
+.mix-row label {
+  font-weight: 700;
+  font-size: 0.95rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  line-height: 1.15;
+}
+.mix-row output {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-size: 0.8rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
 .mix-row input[type="range"] { margin: 0; min-width: 0; width: 100%; }
 .mix-row button { padding-left: 0; padding-right: 0; }
 button.is-muted {
