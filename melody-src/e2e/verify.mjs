@@ -357,7 +357,7 @@ try {
   assert(fold.roll && fold.roll.top >= 0 && fold.roll.bottom <= fold.vh, `piano roll offscreen ${JSON.stringify(fold.roll)}`);
   assert(fold.play && fold.play.top >= 0 && fold.play.bottom <= fold.vh, `play button offscreen ${JSON.stringify(fold.play)}`);
   assert(fold.song && fold.lyric && fold.song.bottom <= fold.lyric.top + 1, 'song bar should sit above the lyric card');
-  for (const ch of ['還', '沒', '來', '得', '及', '習', '慣']) {
+  for (const ch of ['還', '沒', '來', '得', '及']) {
     assert(fold.glyphs.includes(ch), `missing lyric chip ${ch} in ${fold.glyphs.join('')}`);
   }
   assert(fold.mixerTag === 'DETAILS' && fold.mixerOpen === false, 'mixer should be a collapsed details element');
@@ -517,6 +517,9 @@ try {
   assert(verse.next.includes('獨自入睡的不安'), verse.next);
   assert(verse.zoom === 'roomy' && verse.span >= 2.5 && verse.span <= 3.55, JSON.stringify({ span: verse.span, zoom: verse.zoom }));
   assert(verse.glyphs.some((glyph) => glyph.text === '來'), 'verse glyphs missing 來');
+  for (const ch of ['還', '沒', '來', '得', '及', '習', '慣']) {
+    assert(verse.glyphs.some((glyph) => glyph.text === ch), `verse glyphs missing ${ch}`);
+  }
   const verseHits = glyphCrowded(verse.glyphs);
   assert(verseHits.length === 0, `verse lyric overlap: ${verseHits.join(' | ')}`);
   await page.screenshot({ path: path.join(outDir, 'lyric-verse-390.png') });
@@ -610,6 +613,27 @@ try {
   assert(chorus.glyphs.filter((glyph) => glyph.text === '怎').length >= 1, 'chorus glyphs missing 怎');
   const chorusHits = glyphCrowded(chorus.glyphs);
   assert(chorusHits.length === 0, `chorus lyric overlap: ${chorusHits.join(' | ')}`);
+  const lyricFade = await page.evaluate(() => {
+    const roll = window.__melody.state().roll;
+    return {
+      padL: roll.padL,
+      plot: roll.plot,
+      playheadX: roll.playheadX,
+      glyphs: roll.glyphs.map((glyph) => ({ text: glyph.text, x: glyph.x, alpha: glyph.alpha })),
+    };
+  });
+  const relOf = (glyph) => (glyph.x - lyricFade.padL) / lyricFade.plot;
+  const playRel = (lyricFade.playheadX - lyricFade.padL) / lyricFade.plot;
+  assert(Math.abs(playRel - 0.45) < 0.02, `chorus playhead is ${playRel.toFixed(4)} of the plot`);
+  const incoming = lyricFade.glyphs.filter((glyph) => relOf(glyph) > 0.86);
+  const sungLeft = lyricFade.glyphs.filter((glyph) => relOf(glyph) < 0.14);
+  const atHead = lyricFade.glyphs.filter((glyph) => Math.abs(relOf(glyph) - playRel) < 0.08);
+  assert(incoming.length > 0, `no lyric chips near the right edge: ${JSON.stringify(lyricFade.glyphs)}`);
+  assert(sungLeft.length > 0, `no sung lyric chips on the left edge: ${JSON.stringify(lyricFade.glyphs)}`);
+  assert(atHead.length > 0, `no lyric chips near the playhead: ${JSON.stringify(lyricFade.glyphs)}`);
+  assert(incoming.every((glyph) => glyph.alpha < 1 && glyph.alpha > 0.05), `incoming chips should fade in: ${JSON.stringify(incoming)}`);
+  assert(sungLeft.every((glyph) => glyph.alpha < 1 && glyph.alpha > 0.05), `sung chips on the left should fade out: ${JSON.stringify(sungLeft)}`);
+  assert(atHead.every((glyph) => glyph.alpha === 1), `chips near the playhead should stay opaque: ${JSON.stringify(atHead)}`);
   await page.screenshot({ path: path.join(outDir, 'lyric-chorus-390.png') });
 
   const parkedRoll = async (time) => {
@@ -625,6 +649,8 @@ try {
         t0: roll.t0,
         span: roll.span,
         playheadX: roll.playheadX,
+        padL: roll.padL,
+        plot: roll.plot,
         width: roll.width,
       };
     });
@@ -635,7 +661,9 @@ try {
   const atEnd = await parkedRoll(200);
   for (const [label, row] of [['t=0', atStart], ['t=20', atVerse], ['t=200', atEnd]]) {
     const lead = leadOf(row);
-    assert(Math.abs(lead - 0.28) < 0.015, `${label} playhead lead ${lead.toFixed(4)} t0=${row.t0.toFixed(3)} span=${row.span.toFixed(3)}`);
+    const plotFrac = (row.playheadX - row.padL) / row.plot;
+    assert(Math.abs(lead - 0.45) < 0.015, `${label} playhead lead ${lead.toFixed(4)} t0=${row.t0.toFixed(3)} span=${row.span.toFixed(3)}`);
+    assert(Math.abs(plotFrac - 0.45) < 0.015, `${label} playhead is ${plotFrac.toFixed(4)} of the plot`);
   }
   assert(atStart.t0 < -0.4, `t0 at the downbeat should stay negative, got ${atStart.t0}`);
   assert(atEnd.t0 > 200 - atEnd.span, `t0 at the end was clamped to ${atEnd.t0}`);
@@ -664,7 +692,7 @@ try {
     for (let i = 0; i < rows.length; i++) {
       const cur = rows[i];
       const lead = (cur.t - cur.t0) / cur.span;
-      assert(Math.abs(lead - 0.28) < 0.02, `${label} lead ${lead.toFixed(4)} at t=${cur.t.toFixed(3)}`);
+      assert(Math.abs(lead - 0.45) < 0.02, `${label} lead ${lead.toFixed(4)} at t=${cur.t.toFixed(3)}`);
       for (const glyph of cur.glyphs) {
         const key = `${glyph.start.toFixed(3)}|${glyph.text}`;
         const prevLane = lanes.get(key);

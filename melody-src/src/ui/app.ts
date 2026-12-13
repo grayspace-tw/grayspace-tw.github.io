@@ -5,7 +5,7 @@ import { keyName, type KeyEstimate, type Mode } from '../melody/key';
 import { referenceTonicMidi, toJianpu } from '../melody/jianpu';
 import { jianpuPreview } from '../melody/phrases';
 import type { MelodyNote } from '../melody/pitch';
-import { drawRoll, pitchDeviation, timeAt, type PitchMark, type RollLyric, type RollView, type RollZoom } from '../practice/pianoroll';
+import { drawRoll, pitchDeviation, PITCH_TRAIL_SEC, timeAt, type PitchMark, type RollLyric, type RollView, type RollZoom } from '../practice/pianoroll';
 import type { RollTraceRow } from '../vite-env';
 import { PracticePlayer } from '../practice/player';
 import { loadCatalog, loadSong, tonicOf, type LyricLine, type SongData, type SongPhrase, type SongSummary } from '../songs/catalog';
@@ -1212,8 +1212,11 @@ export class App {
       this.liveClass = dev.tone === 'near' ? 'near' : 'bad';
     }
     this.pitchTrail.push({ time: this.player.visualTime, midi: hit.midi, color: dev.color });
-    const cutoff = this.player.visualTime - 4;
-    this.pitchTrail = this.pitchTrail.filter((point) => point.time >= cutoff).slice(-80);
+    const cutoff = this.player.visualTime - PITCH_TRAIL_SEC;
+    // Slowest transport is 0.6× and the mic is polled every 80ms, so each
+    // sample covers ~0.048s of the song. Keep enough points to fill the left side.
+    const cap = Math.ceil(PITCH_TRAIL_SEC / (0.08 * 0.6)) + 24;
+    this.pitchTrail = this.pitchTrail.filter((point) => point.time >= cutoff).slice(-cap);
     this.renderLive();
     this.draw();
   }
@@ -1277,6 +1280,8 @@ export class App {
         t0: this.view.t0,
         t1: this.view.t1,
         span: this.view.t1 - this.view.t0,
+        padL: this.view.padL,
+        plot: this.view.plot,
         minMidi: this.view.minMidi,
         maxMidi: this.view.maxMidi,
         playheadX: this.view.playheadX,
@@ -1291,6 +1296,7 @@ export class App {
           midi: glyph.midi,
           start: glyph.start,
           lane: glyph.lane,
+          alpha: glyph.alpha,
         })),
         emptyHint: this.view.emptyHint,
       } : null,

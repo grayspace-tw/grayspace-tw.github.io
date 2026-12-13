@@ -25,6 +25,8 @@ export type RollGlyph = {
   start: number;
   /** 0 above the bar, 1 below, then further stacked rows. Stable for a character. */
   lane: number;
+  /** 1 at the playhead. Fades in from the right edge and out toward the left edge. */
+  alpha: number;
   active: boolean;
 };
 
@@ -46,8 +48,19 @@ export type RollView = {
 type Box = { x: number; y: number; w: number; h: number };
 
 const LYRIC_FONT = '700 22px "WenQuanYi Micro Hei", "Droid Sans Fallback", sans-serif';
-/** Fraction of the window that sits behind the playhead, so the head stays near 28% of the plot. */
-const PLAYHEAD_LEAD = 0.28;
+/** Fraction of the window behind the playhead, so the head stays at 45% of the plot. */
+const PLAYHEAD_LEAD = 0.45;
+/** Longest scroll span (the non-lyric overview). Its left edge is the trail the mic must fill. */
+const OVERVIEW_SPAN = 12;
+/**
+ * Seconds of live pitch kept behind the playhead. Covers the left side of the
+ * widest roll, plus a short pad so the oldest dot is clipped by the edge.
+ */
+export const PITCH_TRAIL_SEC = OVERVIEW_SPAN * PLAYHEAD_LEAD + 0.6;
+/** Opacity of a lyric chip as it meets either horizontal edge of the plot. */
+const LYRIC_EDGE_ALPHA = 0.08;
+/** Share of the plot width used to fade chips in on the right and out on the left. */
+const LYRIC_EDGE_FADE = 0.19;
 /** Seconds of exponential smoothing for the vertical pitch window. */
 const PITCH_TAU = 0.75;
 /** Largest vertical move in one frame, so a new phrase cannot read as a page flip. */
@@ -247,8 +260,9 @@ function lookaheadMidis(
   lyrics: RollLyric[] | undefined,
   playhead: number,
   shift: number,
+  span: number,
 ): number[] {
-  const a = playhead - 1;
+  const a = playhead - Math.max(1, span * PLAYHEAD_LEAD);
   const b = playhead + 4;
   const values: number[] = [];
   for (const note of notes) {
@@ -364,6 +378,27 @@ function assignLanes(
   return lanes;
 }
 
+/** Smoothstep from the edge alpha up to 1 across one fade band. */
+function fadeBand(t: number): number {
+  const u = Math.min(1, Math.max(0, t));
+  const s = u * u * (3 - 2 * u);
+  return LYRIC_EDGE_ALPHA + (1 - LYRIC_EDGE_ALPHA) * s;
+}
+
+/**
+ * Lyric chips stay fully opaque around the playhead. Upcoming chips ramp in
+ * across the rightmost band of the plot, and sung chips ramp out across the
+ * matching band on the left. The character under the playhead stays at 1.
+ */
+function lyricEdgeAlpha(x: number, padL: number, plot: number, active: boolean): number {
+  if (active) return 1;
+  const rel = plot > 0 ? (x - padL) / plot : 0.5;
+  if (rel <= 0 || rel >= 1) return LYRIC_EDGE_ALPHA;
+  if (rel < LYRIC_EDGE_FADE) return fadeBand(rel / LYRIC_EDGE_FADE);
+  if (rel > 1 - LYRIC_EDGE_FADE) return fadeBand((1 - rel) / LYRIC_EDGE_FADE);
+  return 1;
+}
+
 function placeLyrics(
   ctx: CanvasRenderingContext2D,
   lyrics: RollLyric[],
@@ -401,6 +436,7 @@ function placeLyrics(
     const w = Math.ceil(ctx.measureText(glyph.text).width) + padX * 2;
     const x = xOf(glyph.start);
     if (x + w < padL || x > width - 4) continue;
+    const active = playhead >= glyph.start && playhead < glyph.end;
     drawn.push({
       text: glyph.text,
       x,
@@ -410,7 +446,8 @@ function placeLyrics(
       midi: glyph.midi,
       start: glyph.start,
       lane,
-      active: playhead >= glyph.start && playhead < glyph.end,
+      alpha: lyricEdgeAlpha(x, padL, plot, active),
+      active,
     });
   }
   return drawn;
@@ -439,7 +476,7 @@ function paintLyrics(
     const barBot = barY + noteH / 2;
     const anchorX = glyph.x + 9;
     ctx.strokeStyle = glyph.active ? color('--accent', '#2563EB') : color('--note-soft', '#93C5FD');
-    ctx.globalAlpha = 0.72;
+    ctx.globalAlpha = 0.72 * glyph.alpha;
     ctx.beginPath();
     if (glyph.y + glyph.h <= barTop + 1) {
       ctx.moveTo(anchorX, glyph.y + glyph.h);
@@ -455,6 +492,7 @@ function paintLyrics(
   ctx.lineWidth = 1;
   for (const glyph of glyphs) {
     ctx.save();
+    ctx.globalAlpha = glyph.alpha;
     if (glyph.active) {
       ctx.shadowColor = 'rgba(37, 99, 235, 0.25)';
       ctx.shadowBlur = 10;
@@ -727,7 +765,7 @@ export function drawRoll(
   let maxMidi = 74;
   if (opts.zoom) {
     const shift = opts.transpose ?? 0;
-    const samples = lookaheadMidis(opts.notes, opts.lyrics, opts.playhead, shift);
+    const samples = lookaheadMidis(opts.notes, opts.lyrics, opts.playhead, shift, t1 - t0);
     let targetMin: number;
     let targetMax: number;
     if (samples.length) {
