@@ -768,6 +768,171 @@ try {
   await layout('after controls');
   await page.screenshot({ path: path.join(outDir, 'after.png'), fullPage: true });
 
+  const catalog = JSON.parse(fs.readFileSync(path.join(repoRoot, 'melody/songs/index.json'), 'utf8'));
+  assert(catalog.songs?.length === 2, `song index should keep strangers and add red-scarf: ${JSON.stringify(catalog.songs?.map((song) => song.id))}`);
+  assert(catalog.songs[0].id === 'strangers' && catalog.songs[0].title === '甲乙丙丁 Strangers' && catalog.songs[0].artist === '李佳薇' && catalog.songs[0].path === 'strangers', JSON.stringify(catalog.songs[0]));
+  const redEntry = catalog.songs[1];
+  assert(redEntry.id === 'red-scarf' && redEntry.title === '如果可以 Red Scarf' && redEntry.artist === '韋禮安', JSON.stringify(redEntry));
+  assert(redEntry.duration === 274.83 && redEntry.bpm === 76 && redEntry.key === 'D#' && redEntry.mode === 'major' && redEntry.path === 'red-scarf', JSON.stringify(redEntry));
+  const redBook = JSON.parse(fs.readFileSync(path.join(repoRoot, 'melody/songs/red-scarf/melody.json'), 'utf8'));
+  const redChars = redBook.lyrics.reduce((sum, line) => sum + line.chars.length, 0);
+  const redFrames = redBook.contour.segments.reduce((sum, segment) => sum + (segment.length - 1), 0);
+  assert(redBook.id === 'red-scarf' && redBook.notes.length === 643, JSON.stringify({ id: redBook.id, notes: redBook.notes.length }));
+  assert(redBook.phrases.length === 52 && redBook.lyrics.length === 52 && redChars === 435, JSON.stringify({ phrases: redBook.phrases.length, lyrics: redBook.lyrics.length, redChars }));
+  assert(redBook.contour.hop === 0.02 && redBook.contour.segments.length === 290 && redFrames === 8331, JSON.stringify({ hop: redBook.contour.hop, segments: redBook.contour.segments.length, redFrames }));
+  for (const name of ['vocals.mp3', 'backing.mp3']) {
+    const size = fs.statSync(path.join(repoRoot, 'melody/songs/red-scarf', name)).size;
+    assert(size > 4_000_000, `${name} is ${size} bytes`);
+  }
+
+  if (await page.evaluate(() => window.__melody.state().playing)) await page.click('#btn-play');
+  const errorsBeforeRed = errors.length;
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await page.select('#song-select', 'red-scarf');
+  await page.waitForFunction(() => {
+    const state = window.__melody?.state();
+    const now = document.querySelector('#lyric-now')?.textContent ?? '';
+    return !!state
+      && state.songTitle.includes('如果可以')
+      && state.songArtist.includes('韋禮安')
+      && state.notes.length === 643
+      && state.lyricCount === 52
+      && state.lyricChars === 435
+      && state.phrases.length === 52
+      && state.mediaReady
+      && state.backingReady
+      && state.hasContour === true
+      && now.includes('妳的聲音');
+  }, { timeout: 30000 });
+  await page.evaluate(() => window.__melody.seek(14.72));
+  await page.waitForFunction(() => {
+    const state = window.__melody.state();
+    const active = document.querySelector('#lyric-now .ch.on')?.textContent ?? '';
+    const glyphs = (state.roll?.glyphs ?? []).map((glyph) => glyph.text);
+    return Math.abs(state.visualTime - 14.72) < 0.2
+      && active === '音'
+      && glyphs.includes('聲')
+      && glyphs.includes('音');
+  }, { timeout: 8000 });
+  assert(errors.length === errorsBeforeRed, `console errors while loading red-scarf:\n${errors.slice(errorsBeforeRed).join('\n')}`);
+  assert(saw('/melody/songs/red-scarf/melody.json'), 'red-scarf melody.json was not loaded');
+  assert(saw('/melody/songs/red-scarf/vocals.mp3'), 'red-scarf vocals.mp3 was not loaded');
+  assert(saw('/melody/songs/red-scarf/backing.mp3'), 'red-scarf backing.mp3 was not loaded');
+
+  const redShown = await page.evaluate(() => {
+    window.scrollTo(0, 0);
+    const state = window.__melody.state();
+    const canvas = document.querySelector('#roll');
+    const ctx = canvas.getContext('2d');
+    const pixels = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+    let diff = 0;
+    const first = `${pixels[0]},${pixels[1]},${pixels[2]}`;
+    for (let i = 0; i < pixels.length; i += 64) {
+      if (`${pixels[i]},${pixels[i + 1]},${pixels[i + 2]}` !== first) diff += 1;
+    }
+    const vh = window.innerHeight;
+    const box = (sel) => {
+      const node = document.querySelector(sel);
+      if (!node) return null;
+      const rect = node.getBoundingClientRect();
+      return {
+        top: rect.top,
+        bottom: rect.bottom,
+        height: rect.height,
+        onScreen: rect.height > 20 && rect.top >= -1 && rect.bottom <= vh + 1,
+      };
+    };
+    return {
+      title: state.songTitle,
+      artist: state.songArtist,
+      select: document.querySelector('#song-select')?.value ?? '',
+      label: document.querySelector('#key-label')?.textContent ?? '',
+      lyricNow: document.querySelector('#lyric-now')?.textContent ?? '',
+      lyricNext: document.querySelector('#lyric-next')?.textContent ?? '',
+      active: document.querySelector('#lyric-now .ch.on')?.textContent ?? '',
+      noteCount: document.querySelector('#note-count')?.textContent ?? '',
+      notes: state.notes.length,
+      phrases: state.phrases.length,
+      lyricCount: state.lyricCount,
+      lyricChars: state.lyricChars,
+      hasContour: state.hasContour,
+      showContour: state.showContour,
+      contourText: (document.querySelector('#btn-contour')?.textContent || '').trim(),
+      contourHidden: document.querySelector('#btn-contour')?.hidden ?? null,
+      contourPressed: document.querySelector('#btn-contour')?.getAttribute('aria-pressed'),
+      diff,
+      glyphs: (state.roll?.glyphs ?? []).map((glyph) => glyph.text),
+      width: window.innerWidth,
+      vh,
+      song: box('#song-bar'),
+      lyric: box('#lyric-bar'),
+      roll: box('#roll'),
+      play: box('#btn-play'),
+      contour: box('#btn-contour'),
+    };
+  });
+  assert(redShown.width === 390 && redShown.vh === 844, `viewport ${redShown.width}×${redShown.vh}`);
+  assert(redShown.select === 'red-scarf' && redShown.title.includes('如果可以') && redShown.artist.includes('韋禮安'), JSON.stringify(redShown));
+  assert(redShown.label.includes('E♭') && redShown.label.includes('大調'), redShown.label);
+  assert(redShown.lyricNow.includes('妳的聲音') && redShown.lyricNow.includes('謎語'), redShown.lyricNow);
+  assert(redShown.lyricNext.includes('落下一萬年的約定'), redShown.lyricNext);
+  assert(redShown.active === '音', `active char at 14.72s should be 音, got ${redShown.active}`);
+  assert(redShown.notes === 643 && redShown.noteCount.includes('643'), JSON.stringify({ notes: redShown.notes, noteCount: redShown.noteCount }));
+  assert(redShown.lyricCount === 52 && redShown.lyricChars === 435 && redShown.phrases === 52, JSON.stringify(redShown));
+  assert(redShown.diff > 30, 'red-scarf piano roll looks blank');
+  for (const ch of ['聲', '音']) {
+    assert(redShown.glyphs.includes(ch), `missing lyric chip ${ch} in ${redShown.glyphs.join('')}`);
+  }
+  assert(redShown.hasContour === true && redShown.contourHidden === false && redShown.contourText === '原唱曲線', JSON.stringify(redShown));
+  assert(redShown.contourPressed === 'false' && redShown.showContour === false, JSON.stringify(redShown));
+  for (const [name, box] of [['song', redShown.song], ['lyric', redShown.lyric], ['roll', redShown.roll], ['play', redShown.play], ['contour', redShown.contour]]) {
+    assert(box?.onScreen, `${name} is below the 390×844 fold ${JSON.stringify(box)}`);
+  }
+  await layout('red-scarf');
+  await page.screenshot({ path: path.join(outDir, 'red-scarf-390.png') });
+
+  const redCurveOff = await curvePixels();
+  await page.click('#btn-contour');
+  await page.evaluate(() => window.__melody.seek(13.9));
+  await page.waitForFunction(() => Math.abs(window.__melody.state().visualTime - 13.9) < 0.25, { timeout: 8000 });
+  const redContourOn = await page.evaluate(() => {
+    window.scrollTo(0, 0);
+    const btn = document.querySelector('#btn-contour');
+    const vh = window.innerHeight;
+    const onScreen = (sel) => {
+      const rect = document.querySelector(sel).getBoundingClientRect();
+      return rect.height > 20 && rect.top >= -1 && rect.bottom <= vh + 1;
+    };
+    return {
+      pressed: btn.getAttribute('aria-pressed'),
+      show: window.__melody.state().showContour,
+      has: window.__melody.state().hasContour,
+      stored: localStorage.getItem('melody-contour'),
+      lyric: document.querySelector('#lyric-now')?.textContent ?? '',
+      above: onScreen('#btn-contour') && onScreen('#lyric-bar') && onScreen('#roll') && onScreen('#btn-play'),
+      width: window.innerWidth,
+      vh,
+    };
+  });
+  const redCurveOn = await curvePixels();
+  await page.screenshot({ path: path.join(outDir, 'red-scarf-contour-390.png') });
+  assert(redContourOn.has === true && redContourOn.pressed === 'true' && redContourOn.show === true, JSON.stringify(redContourOn));
+  assert(redContourOn.stored === '1', JSON.stringify(redContourOn));
+  assert(redContourOn.width === 390 && redContourOn.vh === 844 && redContourOn.above, '原唱曲線 pushed red-scarf below the 390×844 fold');
+  assert(redContourOn.lyric.includes('妳的聲音'), redContourOn.lyric);
+  assert(redCurveOn.indigo > redCurveOff.indigo + 40, `red-scarf vocal curve missing: ${JSON.stringify({ off: redCurveOff, on: redCurveOn })}`);
+  assert(redCurveOn.purple > redCurveOff.purple + 20, `red-scarf melisma curve missing: ${JSON.stringify({ off: redCurveOff, on: redCurveOn })}`);
+  assert(errors.length === errorsBeforeRed, `console errors after red-scarf 原唱曲線:\n${errors.slice(errorsBeforeRed).join('\n')}`);
+  await page.click('#btn-contour');
+  const redContourOff = await page.evaluate(() => ({
+    pressed: document.querySelector('#btn-contour').getAttribute('aria-pressed'),
+    show: window.__melody.state().showContour,
+    has: window.__melody.state().hasContour,
+    stored: localStorage.getItem('melody-contour'),
+  }));
+  assert(redContourOff.has === true && redContourOff.pressed === 'false' && redContourOff.show === false && redContourOff.stored === '0', JSON.stringify(redContourOff));
+  await layout('red-scarf contour');
+
   const summary = await page.evaluate(() => {
     const state = window.__melody.state();
     return {
