@@ -916,7 +916,7 @@ try {
   await page.screenshot({ path: path.join(outDir, 'after.png'), fullPage: true });
 
   const catalog = JSON.parse(fs.readFileSync(path.join(repoRoot, 'melody/songs/index.json'), 'utf8'));
-  assert(catalog.songs?.length === 2, `song index should keep strangers and add red-scarf: ${JSON.stringify(catalog.songs?.map((song) => song.id))}`);
+  assert(catalog.songs?.length === 3, `song index should list strangers, red-scarf, and your-name: ${JSON.stringify(catalog.songs?.map((song) => song.id))}`);
   assert(catalog.songs[0].id === 'strangers' && catalog.songs[0].title === '甲乙丙丁 Strangers' && catalog.songs[0].artist === '李佳薇' && catalog.songs[0].path === 'strangers', JSON.stringify(catalog.songs[0]));
   const redEntry = catalog.songs[1];
   assert(redEntry.id === 'red-scarf' && redEntry.title === '如果可以 Red Scarf' && redEntry.artist === '韋禮安', JSON.stringify(redEntry));
@@ -930,6 +930,23 @@ try {
   for (const name of ['vocals.mp3', 'backing.mp3']) {
     const size = fs.statSync(path.join(repoRoot, 'melody/songs/red-scarf', name)).size;
     assert(size > 4_000_000, `${name} is ${size} bytes`);
+  }
+  const nameEntry = catalog.songs[2];
+  assert(nameEntry.id === 'your-name' && nameEntry.title === '刻在我心底的名字 Your Name Engraved Herein' && nameEntry.artist === '盧廣仲', JSON.stringify(nameEntry));
+  assert(nameEntry.duration === 314.54 && nameEntry.bpm === 68 && nameEntry.key === 'F' && nameEntry.mode === 'major' && nameEntry.path === 'your-name', JSON.stringify(nameEntry));
+  const nameBook = JSON.parse(fs.readFileSync(path.join(repoRoot, 'melody/songs/your-name/melody.json'), 'utf8'));
+  const nameChars = nameBook.lyrics.reduce((sum, line) => sum + line.chars.length, 0);
+  const nameMelisma = nameBook.lyrics.reduce((sum, line) => sum + line.chars.filter((glyph) => Array.isArray(glyph.midis) && glyph.midis.length >= 2).length, 0);
+  const nameFrames = nameBook.contour.segments.reduce((sum, segment) => sum + (segment.length - 1), 0);
+  const nameMidis = nameBook.notes.map((note) => note.midi);
+  assert(nameBook.id === 'your-name' && nameBook.notes.length === 589 && nameBook.duration === 314.54, JSON.stringify({ id: nameBook.id, notes: nameBook.notes.length, duration: nameBook.duration }));
+  assert(nameBook.phrases.length === 42 && nameBook.lyrics.length === 42 && nameChars === 374, JSON.stringify({ phrases: nameBook.phrases.length, lyrics: nameBook.lyrics.length, nameChars }));
+  assert(nameMelisma === 161, `melisma chars ${nameMelisma}`);
+  assert(nameBook.contour.hop === 0.02 && nameBook.contour.segments.length === 283 && nameFrames === 8951, JSON.stringify({ hop: nameBook.contour.hop, segments: nameBook.contour.segments.length, nameFrames }));
+  assert(Math.min(...nameMidis) === 50 && Math.max(...nameMidis) === 69, `midi range ${Math.min(...nameMidis)}–${Math.max(...nameMidis)}`);
+  for (const name of ['vocals.mp3', 'backing.mp3']) {
+    const size = fs.statSync(path.join(repoRoot, 'melody/songs/your-name', name)).size;
+    assert(size > 4_000_000, `your-name ${name} is ${size} bytes`);
   }
 
   if (await page.evaluate(() => window.__melody.state().playing)) await page.click('#btn-play');
@@ -1087,6 +1104,232 @@ try {
     await page.waitForFunction((t) => Math.abs(window.__melody.state().visualTime - t) < 0.25, { timeout: 8000 }, time);
     await assertLyricPlacement(await readLyricLayout(), label);
   }
+
+  if (await page.evaluate(() => window.__melody.state().playing)) await page.click('#btn-play');
+  const errorsBeforeName = errors.length;
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await page.select('#song-select', 'your-name');
+  await page.waitForFunction(() => {
+    const state = window.__melody?.state();
+    const now = document.querySelector('#lyric-now')?.textContent ?? '';
+    return !!state
+      && state.songTitle.includes('刻在我心底的名字')
+      && state.songArtist.includes('盧廣仲')
+      && state.notes.length === 589
+      && state.lyricCount === 42
+      && state.lyricChars === 374
+      && state.phrases.length === 42
+      && state.mediaReady
+      && state.backingReady
+      && state.hasContour === true
+      && now.includes('Oublie-le');
+  }, { timeout: 30000 });
+  assert(errors.length === errorsBeforeName, `console errors while loading your-name:\n${errors.slice(errorsBeforeName).join('\n')}`);
+  assert(saw('/melody/songs/your-name/melody.json'), 'your-name melody.json was not loaded');
+  assert(saw('/melody/songs/your-name/vocals.mp3'), 'your-name vocals.mp3 was not loaded');
+  assert(saw('/melody/songs/your-name/backing.mp3'), 'your-name backing.mp3 was not loaded');
+
+  const readNameLyric = () => page.evaluate(() => {
+    const chips = [...document.querySelectorAll('#lyric-now .ch')].map((el) => ({
+      text: el.textContent ?? '',
+      on: el.classList.contains('on'),
+    }));
+    const punct = [...document.querySelectorAll('#lyric-now .punct')].map((el) => el.textContent ?? '');
+    return {
+      now: document.querySelector('#lyric-now')?.textContent ?? '',
+      next: document.querySelector('#lyric-next')?.textContent ?? '',
+      active: document.querySelector('#lyric-now .ch.on')?.textContent ?? '',
+      chips,
+      punct,
+      glyphs: (window.__melody.state().roll?.glyphs ?? []).map((glyph) => glyph.text),
+    };
+  });
+  const parkName = async (time) => {
+    if (await page.evaluate(() => window.__melody.state().playing)) await page.click('#btn-play');
+    await page.evaluate((t) => window.__melody.seek(t), time);
+    await page.waitForFunction((t) => Math.abs(window.__melody.state().visualTime - t) < 0.06, { timeout: 8000 }, time);
+    await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => resolve())));
+  };
+
+  const nameChrome = await page.evaluate(() => {
+    window.scrollTo(0, 0);
+    const vh = window.innerHeight;
+    const onScreen = (sel) => {
+      const rect = document.querySelector(sel).getBoundingClientRect();
+      return rect.height > 20 && rect.top >= -1 && rect.bottom <= vh + 1;
+    };
+    return {
+      select: document.querySelector('#song-select')?.value ?? '',
+      title: window.__melody.state().songTitle,
+      artist: window.__melody.state().songArtist,
+      label: document.querySelector('#key-label')?.textContent ?? '',
+      notes: window.__melody.state().notes.length,
+      noteCount: document.querySelector('#note-count')?.textContent ?? '',
+      lyricCount: window.__melody.state().lyricCount,
+      lyricChars: window.__melody.state().lyricChars,
+      rollLyrics: (document.querySelector('#btn-roll-lyrics')?.textContent || '').trim(),
+      rollPressed: document.querySelector('#btn-roll-lyrics')?.getAttribute('aria-pressed'),
+      showRollLyrics: window.__melody.state().showRollLyrics,
+      contour: (document.querySelector('#btn-contour')?.textContent || '').trim(),
+      contourHidden: document.querySelector('#btn-contour')?.hidden ?? null,
+      contourPressed: document.querySelector('#btn-contour')?.getAttribute('aria-pressed'),
+      showContour: window.__melody.state().showContour,
+      hasContour: window.__melody.state().hasContour,
+      width: window.innerWidth,
+      vh,
+      above: onScreen('#btn-roll-lyrics') && onScreen('#btn-contour') && onScreen('#lyric-bar') && onScreen('#roll') && onScreen('#btn-play'),
+    };
+  });
+  assert(nameChrome.width === 390 && nameChrome.vh === 844, `viewport ${nameChrome.width}×${nameChrome.vh}`);
+  assert(nameChrome.select === 'your-name' && nameChrome.title.includes('刻在我心底的名字') && nameChrome.artist.includes('盧廣仲'), JSON.stringify(nameChrome));
+  assert(nameChrome.label.includes('F') && nameChrome.label.includes('大調'), nameChrome.label);
+  assert(nameChrome.notes === 589 && nameChrome.noteCount.includes('589'), JSON.stringify({ notes: nameChrome.notes, noteCount: nameChrome.noteCount }));
+  assert(nameChrome.lyricCount === 42 && nameChrome.lyricChars === 374, JSON.stringify(nameChrome));
+  assert(nameChrome.rollLyrics === '琴卷歌詞' && nameChrome.rollPressed === 'true' && nameChrome.showRollLyrics === true, JSON.stringify(nameChrome));
+  assert(nameChrome.contour === '原唱曲線' && nameChrome.contourHidden === false && nameChrome.hasContour === true, JSON.stringify(nameChrome));
+  assert(nameChrome.contourPressed === 'false' && nameChrome.showContour === false, JSON.stringify(nameChrome));
+  assert(nameChrome.above, 'your-name 原唱曲線 or 琴卷歌詞 fell below the 390×844 fold');
+
+  await parkName(33.6);
+  const oublieOff = await readNameLyric();
+  assert(oublieOff.now === 'Oublie-le', oublieOff.now);
+  assert(oublieOff.chips.map((chip) => chip.text).join('/') === 'Ou/blie/le', JSON.stringify(oublieOff.chips));
+  assert(oublieOff.active === 'Ou', `active syllable at 33.6s should be Ou, got ${oublieOff.active}`);
+  assert(oublieOff.chips.filter((chip) => chip.on).map((chip) => chip.text).join('/') === 'Ou', JSON.stringify(oublieOff.chips));
+  assert(oublieOff.punct.join('') === '-', `hyphen should stay punctuation, got ${JSON.stringify(oublieOff.punct)}`);
+  assert(oublieOff.next.includes('好幾次我告訴我自己'), oublieOff.next);
+  for (const token of ['Ou', 'blie']) {
+    assert(oublieOff.glyphs.includes(token), `Oublie-le roll missing ${token} in ${oublieOff.glyphs.join(' ')}`);
+  }
+  const nameCurveOff = await curvePixels();
+  await page.click('#btn-contour');
+  await parkName(33.6);
+  const oublieOn = await page.evaluate(() => {
+    window.scrollTo(0, 0);
+    const vh = window.innerHeight;
+    const onScreen = (sel) => {
+      const rect = document.querySelector(sel).getBoundingClientRect();
+      return rect.height > 20 && rect.top >= -1 && rect.bottom <= vh + 1;
+    };
+    return {
+      pressed: document.querySelector('#btn-contour')?.getAttribute('aria-pressed'),
+      show: window.__melody.state().showContour,
+      stored: localStorage.getItem('melody-contour'),
+      active: document.querySelector('#lyric-now .ch.on')?.textContent ?? '',
+      now: document.querySelector('#lyric-now')?.textContent ?? '',
+      width: window.innerWidth,
+      vh,
+      above: onScreen('#btn-contour') && onScreen('#btn-roll-lyrics') && onScreen('#lyric-bar') && onScreen('#roll') && onScreen('#btn-play'),
+    };
+  });
+  const nameCurveOn = await curvePixels();
+  await page.screenshot({ path: path.join(outDir, 'your-name-oublie-390.png') });
+  assert(oublieOn.pressed === 'true' && oublieOn.show === true && oublieOn.stored === '1', JSON.stringify(oublieOn));
+  assert(oublieOn.now === 'Oublie-le' && oublieOn.active === 'Ou', JSON.stringify(oublieOn));
+  assert(oublieOn.width === 390 && oublieOn.vh === 844 && oublieOn.above, '原唱曲線 pushed your-name below the 390×844 fold');
+  // Ou and blie are pitch turns, so the curve in this frame is the rose melisma line.
+  assert(nameCurveOn.rose > nameCurveOff.rose + 40, `your-name solid rose melisma curve missing: ${JSON.stringify({ off: nameCurveOff, on: nameCurveOn })}`);
+  await layout('your-name Oublie-le');
+
+  await parkName(35.0);
+  const blie = await readNameLyric();
+  assert(blie.now === 'Oublie-le' && blie.active === 'blie', JSON.stringify({ now: blie.now, active: blie.active, chips: blie.chips }));
+  assert(blie.chips.map((chip) => chip.text).join('/') === 'Ou/blie/le', JSON.stringify(blie.chips));
+  await parkName(35.6);
+  const le = await readNameLyric();
+  assert(le.now === 'Oublie-le' && le.active === 'le', JSON.stringify({ now: le.now, active: le.active, chips: le.chips }));
+  assert(le.glyphs.includes('le'), `le is not on the roll at 35.6s: ${le.glyphs.join(' ')}`);
+  await parkName(46.2);
+  await page.click('#btn-contour');
+  const plainOff = await curvePixels();
+  await page.click('#btn-contour');
+  await parkName(46.2);
+  const plainOn = await curvePixels();
+  const plainContour = await page.evaluate(() => ({
+    pressed: document.querySelector('#btn-contour')?.getAttribute('aria-pressed'),
+    show: window.__melody.state().showContour,
+    now: document.querySelector('#lyric-now')?.textContent ?? '',
+    active: document.querySelector('#lyric-now .ch.on')?.textContent ?? '',
+  }));
+  assert(plainContour.pressed === 'true' && plainContour.show === true, JSON.stringify(plainContour));
+  assert(plainContour.now === '越想努力趕上光的影' && plainContour.active === '努', JSON.stringify(plainContour));
+  assert(plainOn.indigo > plainOff.indigo + 40, `your-name steady vocal curve missing: ${JSON.stringify({ off: plainOff, on: plainOn })}`);
+
+  await parkName(62.5);
+  const je = await readNameLyric();
+  assert(je.now === "Je t'aimais", je.now);
+  assert(je.chips.map((chip) => chip.text).join('/') === "Je/t'ai/mais", JSON.stringify(je.chips));
+  assert(je.active === 'Je', `active syllable at 62.5s should be Je, got ${je.active}`);
+  assert(je.punct.join('') === ' ', `space in Je t'aimais should stay punctuation, got ${JSON.stringify(je.punct)}`);
+  assert(je.next.includes('刻骨銘心只有我自己'), je.next);
+  for (const token of ['Je', "t'ai", 'mais']) {
+    assert(je.glyphs.includes(token), `Je t'aimais roll missing ${token} in ${je.glyphs.join(' ')}`);
+  }
+  await parkName(63.4);
+  const tai = await readNameLyric();
+  assert(tai.now === "Je t'aimais" && tai.active === "t'ai", JSON.stringify({ now: tai.now, active: tai.active, chips: tai.chips }));
+  await parkName(64.2);
+  const mais = await readNameLyric();
+  assert(mais.now === "Je t'aimais" && mais.active === 'mais', JSON.stringify({ now: mais.now, active: mais.active, chips: mais.chips }));
+  await assertLyricPlacement(await readLyricLayout(), "your-name Je t'aimais");
+
+  await parkName(114.1);
+  const spaced = await readNameLyric();
+  assert(spaced.now === '如果有下次 我會再愛一次', spaced.now);
+  assert(spaced.active === '會', `active char at 114.1s should be 會, got ${spaced.active}`);
+  assert(spaced.chips.map((chip) => chip.text).join('') === '如果有下次我會再愛一次', JSON.stringify(spaced.chips));
+  assert(spaced.punct.join('') === ' ', `display space should stay punctuation, got ${JSON.stringify(spaced.punct)}`);
+
+  await parkName(90.9);
+  const chorusName = await readNameLyric();
+  assert(chorusName.now === '刻在我心底的名字', chorusName.now);
+  assert(chorusName.active === '心', `active char at 90.9s should be 心, got ${chorusName.active}`);
+  assert(chorusName.chips.map((chip) => chip.text).join('') === '刻在我心底的名字', JSON.stringify(chorusName.chips));
+  assert(chorusName.chips.every((chip) => [...chip.text].length === 1), `chorus syllables should stay one character ${JSON.stringify(chorusName.chips)}`);
+  assert(chorusName.next.includes('忘記了時間這回事'), chorusName.next);
+  for (const ch of ['在', '我', '心', '底', '的', '名', '字']) {
+    assert(chorusName.glyphs.includes(ch), `chorus roll missing ${ch} in ${chorusName.glyphs.join('')}`);
+  }
+  await assertLyricPlacement(await readLyricLayout(), 'your-name chorus');
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await page.screenshot({ path: path.join(outDir, 'your-name-chorus-390.png') });
+  await layout('your-name chorus');
+
+  await page.evaluate(() => window.__melody.seek(89.41));
+  await page.click('#btn-play');
+  await page.waitForFunction(() => {
+    const state = window.__melody.state();
+    return state.playing && state.playTime > 90.15 && state.backingReady;
+  }, { timeout: 8000 });
+  const nameSynced = await page.evaluate(() => {
+    const state = window.__melody.state();
+    const canvas = document.querySelector('#roll');
+    const ctx = canvas.getContext('2d');
+    const pixels = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+    let diff = 0;
+    const first = `${pixels[0]},${pixels[1]},${pixels[2]}`;
+    for (let i = 0; i < pixels.length; i += 64) {
+      if (`${pixels[i]},${pixels[i + 1]},${pixels[i + 2]}` !== first) diff += 1;
+    }
+    return {
+      t: state.playTime,
+      b: state.backingTime,
+      rate: state.playbackRate,
+      backingRate: state.backingRate,
+      diff,
+    };
+  });
+  assert(Math.abs(nameSynced.t - nameSynced.b) < 0.2, `your-name vocals and backing drifted: ${JSON.stringify(nameSynced)}`);
+  assert(nameSynced.diff > 30, 'your-name piano roll looks blank');
+  if (await page.evaluate(() => window.__melody.state().playing)) await page.click('#btn-play');
+  await page.click('#btn-contour');
+  const nameContourOff = await page.evaluate(() => ({
+    pressed: document.querySelector('#btn-contour').getAttribute('aria-pressed'),
+    show: window.__melody.state().showContour,
+    stored: localStorage.getItem('melody-contour'),
+  }));
+  assert(nameContourOff.pressed === 'false' && nameContourOff.show === false && nameContourOff.stored === '0', JSON.stringify(nameContourOff));
+  assert(errors.length === errorsBeforeName, `console errors after your-name:\n${errors.slice(errorsBeforeName).join('\n')}`);
 
   const summary = await page.evaluate(() => {
     const state = window.__melody.state();
@@ -1265,7 +1508,7 @@ try {
   assertMixUi(ignored, defaults, 'malformed mix');
   assertSyncCleared(ignored, 'malformed load');
   const songs = await mixPage.$$eval('#song-select option', (els) => els.map((el) => el.value));
-  assert(songs.includes('strangers') && songs.includes('red-scarf'), `song switch needs both songs, got ${songs.join(',')}`);
+  assert(songs.includes('strangers') && songs.includes('red-scarf') && songs.includes('your-name'), `song list should include your-name, got ${songs.join(',')}`);
 
   await mixPage.evaluate(() => { document.querySelector('#mixer').open = true; });
   await mixPage.evaluate(() => {

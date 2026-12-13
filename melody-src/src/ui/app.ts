@@ -37,6 +37,18 @@ function formatClock(seconds: number, tenths = false): string {
   return `${minutes}:${rest.toFixed(1).padStart(4, '0')}`;
 }
 
+/** True when display[index…] is this sung token, including a case-only difference. */
+function displayMatchesToken(display: string, index: number, token: string): boolean {
+  if (!token || index + token.length > display.length) return false;
+  const slice = display.slice(index, index + token.length);
+  return slice === token || slice.toLowerCase() === token.toLowerCase();
+}
+
+function displayCharAt(display: string, index: number): string {
+  const code = display.codePointAt(index);
+  return code == null ? display[index] ?? '' : String.fromCodePoint(code);
+}
+
 function formatSigned(value: number): string {
   return value > 0 ? `+${value}` : String(value);
 }
@@ -1147,17 +1159,27 @@ export class App {
     host.replaceChildren();
     if (!line) return;
     const display = line.display || line.text;
-    let cursor = 0;
-    for (const char of display) {
-      const span = document.createElement('span');
-      if (cursor < line.chars.length && char === line.chars[cursor].text) {
+    let i = 0;
+    let a = 0;
+    while (i < display.length) {
+      const token = a < line.chars.length ? line.chars[a].text : '';
+      // Whole syllables (Ou, blie, t'ai) are one highlight. Spaces and
+      // punctuation that are not part of the next token stay separate.
+      if (token && displayMatchesToken(display, i, token)) {
+        const span = document.createElement('span');
         span.className = 'ch';
-        cursor += 1;
-      } else {
-        span.className = 'punct';
+        span.textContent = display.slice(i, i + token.length);
+        host.append(span);
+        i += token.length;
+        a += 1;
+        continue;
       }
+      const span = document.createElement('span');
+      span.className = 'punct';
+      const char = displayCharAt(display, i);
       span.textContent = char;
       host.append(span);
+      i += char.length;
     }
   }
 
