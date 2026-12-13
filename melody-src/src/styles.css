@@ -283,8 +283,9 @@ button.jp.on {
   white-space: nowrap;
 }
 .song-select {
-  width: auto;
-  max-width: 46%;
+  width: 46%;
+  min-width: 0;
+  flex: 0 1 auto;
   min-height: 36px;
   border: none;
   background: transparent;
