@@ -364,6 +364,114 @@ try {
   assert(fold.mixer && fold.play && fold.mixer.top >= fold.play.bottom - 1, 'mixer should sit below playback');
   assert(fold.phrases && fold.mixer && fold.phrases.top >= fold.mixer.top - 1, 'lyric list should sit below the mixer');
 
+  const readLyricLayout = () => page.evaluate(() => {
+    const state = window.__melody.state();
+    const roll = state.roll;
+    return {
+      visual: state.visualTime,
+      showRollLyrics: state.showRollLyrics,
+      showContour: state.showContour,
+      playheadX: roll?.playheadX ?? 0,
+      width: roll?.width ?? 0,
+      height: roll?.height ?? 0,
+      glyphs: roll?.glyphs ?? [],
+      lyricNow: document.querySelector('#lyric-now')?.textContent ?? '',
+      lyricHidden: document.querySelector('#lyric-bar')?.hidden ?? null,
+    };
+  });
+  const assertLyricPlacement = (layout, label) => {
+    const glyphs = layout.glyphs;
+    assert(glyphs.length > 0, `${label} drew no lyric chips`);
+    const visible = glyphs.filter((glyph) => glyph.x + glyph.w > 0 && glyph.x < layout.width && glyph.y + glyph.h > 0 && glyph.y < layout.height);
+    assert(visible.length > 0, `${label} has no visible lyric chips`);
+    for (const glyph of visible) {
+      assert(glyph.y >= 1, `${label} chip「${glyph.text}」clipped at y=${glyph.y.toFixed(1)}`);
+      const gap = glyph.barTop - (glyph.y + glyph.h);
+      assert(gap > 24.5 && gap < 27.5, `${label} chip「${glyph.text}」gap ${gap.toFixed(2)} is not 26px above the bar`);
+      assert(glyph.y + glyph.h < glyph.barTop - 1, `${label} chip「${glyph.text}」flipped below its note`);
+      assert(glyph.lane === 0, `${label} chip「${glyph.text}」lane ${glyph.lane}`);
+      assert(glyph.noteX <= glyph.x + 0.51, `${label} chip「${glyph.text}」nudged left of its note`);
+    }
+    const aligned = new Map();
+    for (const glyph of visible) {
+      const key = Number(glyph.midi).toFixed(2);
+      const prev = aligned.get(key);
+      if (prev != null) assert(Math.abs(prev - glyph.y) < 0.75, `${label} equal-pitch「${glyph.text}」y ${glyph.y.toFixed(1)} vs ${prev.toFixed(1)}`);
+      else aligned.set(key, glyph.y);
+    }
+    const sung = visible.filter((glyph) => glyph.end < layout.visual - 0.08 && glyph.x + glyph.w < layout.playheadX - 2);
+    assert(sung.length > 0, `${label} expected sung chips left of the playhead to fade`);
+    for (const glyph of sung) {
+      assert(glyph.alpha < 1, `${label} sung「${glyph.text}」alpha ${glyph.alpha} should fade`);
+      assert(glyph.alpha >= 0.14, `${label} sung「${glyph.text}」alpha ${glyph.alpha} dropped out`);
+    }
+    const full = visible.filter((glyph) => !(glyph.end < layout.visual && glyph.x + glyph.w < layout.playheadX));
+    for (const glyph of full) assert(glyph.alpha === 1, `${label} live「${glyph.text}」alpha ${glyph.alpha}`);
+  };
+
+  const errorsBeforeLyrics = errors.length;
+  await page.evaluate(() => window.scrollTo(0, 0));
+  const rollLyricsOn = await page.evaluate(() => {
+    const btn = document.querySelector('#btn-roll-lyrics');
+    const vh = window.innerHeight;
+    const onScreen = (sel) => {
+      const rect = document.querySelector(sel).getBoundingClientRect();
+      return rect.height > 20 && rect.top >= -1 && rect.bottom <= vh + 1;
+    };
+    return {
+      text: (btn.textContent || '').trim(),
+      pressed: btn.getAttribute('aria-pressed'),
+      show: window.__melody.state().showRollLyrics,
+      stored: localStorage.getItem('melody-roll-lyrics'),
+      glyphs: (window.__melody.state().roll?.glyphs ?? []).length,
+      width: window.innerWidth,
+      vh,
+      above: onScreen('#btn-roll-lyrics') && onScreen('#btn-contour') && onScreen('#lyric-bar') && onScreen('#roll') && onScreen('#btn-play'),
+    };
+  });
+  assert(rollLyricsOn.text === '琴卷歌詞', rollLyricsOn.text);
+  assert(rollLyricsOn.pressed === 'true' && rollLyricsOn.show === true, JSON.stringify(rollLyricsOn));
+  assert(rollLyricsOn.stored == null, `roll lyric pref should start unset, got ${rollLyricsOn.stored}`);
+  assert(rollLyricsOn.glyphs > 0, 'roll lyrics should be on by default');
+  assert(rollLyricsOn.width === 390 && rollLyricsOn.vh === 844 && rollLyricsOn.above, '琴卷歌詞 or the first screen fell below the fold');
+  await page.click('#btn-roll-lyrics');
+  const rollLyricsOff = await readLyricLayout();
+  const offChrome = await page.evaluate(() => {
+    window.scrollTo(0, 0);
+    const btn = document.querySelector('#btn-roll-lyrics');
+    const vh = window.innerHeight;
+    const onScreen = (sel) => {
+      const rect = document.querySelector(sel).getBoundingClientRect();
+      return rect.height > 20 && rect.top >= -1 && rect.bottom <= vh + 1;
+    };
+    return {
+      pressed: btn.getAttribute('aria-pressed'),
+      stored: localStorage.getItem('melody-roll-lyrics'),
+      width: window.innerWidth,
+      vh,
+      above: onScreen('#btn-roll-lyrics') && onScreen('#btn-contour') && onScreen('#lyric-bar') && onScreen('#roll') && onScreen('#btn-play'),
+    };
+  });
+  assert(rollLyricsOff.showRollLyrics === false && offChrome.pressed === 'false' && offChrome.stored === '0', JSON.stringify({ show: rollLyricsOff.showRollLyrics, offChrome }));
+  assert(rollLyricsOff.glyphs.length === 0, `roll chips still drawn while 琴卷歌詞 is off: ${rollLyricsOff.glyphs.length}`);
+  assert(rollLyricsOff.lyricHidden === false && rollLyricsOff.lyricNow.includes('還沒'), rollLyricsOff.lyricNow);
+  assert(offChrome.width === 390 && offChrome.vh === 844 && offChrome.above, 'hiding roll lyrics pushed the first screen below the fold');
+  await layout('roll lyrics off');
+  await page.click('#btn-roll-lyrics');
+  const rollLyricsBack = await readLyricLayout();
+  const backChrome = await page.evaluate(() => ({
+    pressed: document.querySelector('#btn-roll-lyrics').getAttribute('aria-pressed'),
+    stored: localStorage.getItem('melody-roll-lyrics'),
+  }));
+  assert(rollLyricsBack.showRollLyrics === true && backChrome.pressed === 'true' && backChrome.stored === '1', JSON.stringify(backChrome));
+  assert(rollLyricsBack.glyphs.length > 0, 'turning 琴卷歌詞 back on did not restore chips');
+  for (const ch of ['還', '沒', '來', '得', '及', '習', '慣']) {
+    assert(rollLyricsBack.glyphs.some((glyph) => glyph.text === ch), `restored chips missing ${ch}`);
+  }
+  await layout('roll lyrics on');
+  await page.evaluate(() => window.scrollTo(0, 0));
+  assert(errors.length === errorsBeforeLyrics, `console errors while toggling 琴卷歌詞:\n${errors.slice(errorsBeforeLyrics).join('\n')}`);
+
   const curvePixels = () => page.evaluate(() => {
     const canvas = document.querySelector('#roll');
     const ctx = canvas.getContext('2d');
@@ -398,7 +506,7 @@ try {
       show: window.__melody.state().showContour,
       has: window.__melody.state().hasContour,
       stored: localStorage.getItem('melody-contour'),
-      above: rect.height > 20 && rect.top >= 0 && rect.bottom <= vh && box('#lyric-bar') && box('#roll') && box('#btn-play'),
+      above: rect.height > 20 && rect.top >= 0 && rect.bottom <= vh && box('#btn-roll-lyrics') && box('#lyric-bar') && box('#roll') && box('#btn-play'),
     };
   });
   assert(contourOff.text === '原唱曲線', contourOff.text);
@@ -422,7 +530,7 @@ try {
       pressed: btn.getAttribute('aria-pressed'),
       show: window.__melody.state().showContour,
       stored: localStorage.getItem('melody-contour'),
-      above: box('#btn-contour') && box('#lyric-bar') && box('#roll') && box('#btn-play'),
+      above: box('#btn-contour') && box('#btn-roll-lyrics') && box('#lyric-bar') && box('#roll') && box('#btn-play'),
     };
   });
   const curveOnPixels = await curvePixels();
@@ -430,6 +538,7 @@ try {
   assert(contourOn.pressed === 'true' && contourOn.show === true, JSON.stringify(contourOn));
   assert(contourOn.stored === '1', JSON.stringify(contourOn));
   assert(contourOn.above, 'turning 原唱曲線 on pushed the first screen below the fold');
+  await assertLyricPlacement(await readLyricLayout(), 'strangers 原唱曲線 on');
   assert(curveOnPixels.indigo > curveOffPixels.indigo + 40, `solid vocal curve missing: ${JSON.stringify({ off: curveOffPixels, on: curveOnPixels })}`);
   assert(curveOnPixels.purple > curveOffPixels.purple + 20, `dashed melisma curve missing: ${JSON.stringify({ off: curveOffPixels, on: curveOnPixels })}`);
   assert(errors.length === 0, `console errors after 原唱曲線:\n${errors.join('\n')}`);
@@ -519,6 +628,7 @@ try {
   assert(verse.glyphs.some((glyph) => glyph.text === '來'), 'verse glyphs missing 來');
   const verseHits = glyphCrowded(verse.glyphs);
   assert(verseHits.length === 0, `verse lyric overlap: ${verseHits.join(' | ')}`);
+  await assertLyricPlacement(await readLyricLayout(), 'verse');
   await page.screenshot({ path: path.join(outDir, 'lyric-verse-390.png') });
 
   const lyricBook = JSON.parse(fs.readFileSync(path.join(repoRoot, 'melody/songs/strangers/melody.json'), 'utf8')).lyrics;
@@ -610,6 +720,7 @@ try {
   assert(chorus.glyphs.filter((glyph) => glyph.text === '怎').length >= 1, 'chorus glyphs missing 怎');
   const chorusHits = glyphCrowded(chorus.glyphs);
   assert(chorusHits.length === 0, `chorus lyric overlap: ${chorusHits.join(' | ')}`);
+  await assertLyricPlacement(await readLyricLayout(), 'chorus');
   await page.screenshot({ path: path.join(outDir, 'lyric-chorus-390.png') });
 
   const parkedRoll = async (time) => {
@@ -869,6 +980,7 @@ try {
       roll: box('#roll'),
       play: box('#btn-play'),
       contour: box('#btn-contour'),
+      rollLyrics: box('#btn-roll-lyrics'),
     };
   });
   assert(redShown.width === 390 && redShown.vh === 844, `viewport ${redShown.width}×${redShown.vh}`);
@@ -885,9 +997,10 @@ try {
   }
   assert(redShown.hasContour === true && redShown.contourHidden === false && redShown.contourText === '原唱曲線', JSON.stringify(redShown));
   assert(redShown.contourPressed === 'false' && redShown.showContour === false, JSON.stringify(redShown));
-  for (const [name, box] of [['song', redShown.song], ['lyric', redShown.lyric], ['roll', redShown.roll], ['play', redShown.play], ['contour', redShown.contour]]) {
+  for (const [name, box] of [['song', redShown.song], ['lyric', redShown.lyric], ['roll', redShown.roll], ['play', redShown.play], ['contour', redShown.contour], ['roll lyrics', redShown.rollLyrics]]) {
     assert(box?.onScreen, `${name} is below the 390×844 fold ${JSON.stringify(box)}`);
   }
+  await assertLyricPlacement(await readLyricLayout(), 'red-scarf');
   await layout('red-scarf');
   await page.screenshot({ path: path.join(outDir, 'red-scarf-390.png') });
 
@@ -909,7 +1022,7 @@ try {
       has: window.__melody.state().hasContour,
       stored: localStorage.getItem('melody-contour'),
       lyric: document.querySelector('#lyric-now')?.textContent ?? '',
-      above: onScreen('#btn-contour') && onScreen('#lyric-bar') && onScreen('#roll') && onScreen('#btn-play'),
+      above: onScreen('#btn-contour') && onScreen('#btn-roll-lyrics') && onScreen('#lyric-bar') && onScreen('#roll') && onScreen('#btn-play'),
       width: window.innerWidth,
       vh,
     };
@@ -920,6 +1033,7 @@ try {
   assert(redContourOn.stored === '1', JSON.stringify(redContourOn));
   assert(redContourOn.width === 390 && redContourOn.vh === 844 && redContourOn.above, '原唱曲線 pushed red-scarf below the 390×844 fold');
   assert(redContourOn.lyric.includes('妳的聲音'), redContourOn.lyric);
+  await assertLyricPlacement(await readLyricLayout(), 'red-scarf 原唱曲線 on');
   assert(redCurveOn.indigo > redCurveOff.indigo + 40, `red-scarf vocal curve missing: ${JSON.stringify({ off: redCurveOff, on: redCurveOn })}`);
   assert(redCurveOn.purple > redCurveOff.purple + 20, `red-scarf melisma curve missing: ${JSON.stringify({ off: redCurveOff, on: redCurveOn })}`);
   assert(errors.length === errorsBeforeRed, `console errors after red-scarf 原唱曲線:\n${errors.slice(errorsBeforeRed).join('\n')}`);
@@ -932,6 +1046,11 @@ try {
   }));
   assert(redContourOff.has === true && redContourOff.pressed === 'false' && redContourOff.show === false && redContourOff.stored === '0', JSON.stringify(redContourOff));
   await layout('red-scarf contour');
+  for (const [time, label] of [[27.2, 'red-scarf 27.2'], [52.5, 'red-scarf 52.5']]) {
+    await page.evaluate((t) => window.__melody.seek(t), time);
+    await page.waitForFunction((t) => Math.abs(window.__melody.state().visualTime - t) < 0.25, { timeout: 8000 }, time);
+    await assertLyricPlacement(await readLyricLayout(), label);
+  }
 
   const summary = await page.evaluate(() => {
     const state = window.__melody.state();

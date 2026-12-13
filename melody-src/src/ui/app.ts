@@ -11,12 +11,21 @@ import { PracticePlayer } from '../practice/player';
 import { loadCatalog, loadSong, tonicOf, type LyricLine, type SongData, type SongPhrase, type SongSummary } from '../songs/catalog';
 
 const CONTOUR_KEY = 'melody-contour';
+const ROLL_LYRICS_KEY = 'melody-roll-lyrics';
 
 function readContourPref(): boolean {
   try {
     return localStorage.getItem(CONTOUR_KEY) === '1';
   } catch {
     return false;
+  }
+}
+
+function readRollLyricsPref(): boolean {
+  try {
+    return localStorage.getItem(ROLL_LYRICS_KEY) !== '0';
+  } catch {
+    return true;
   }
 }
 
@@ -144,6 +153,7 @@ export class App {
   private shownPhrase = -1;
   private rollZoom: RollZoom = 'roomy';
   private showContour = readContourPref();
+  private showRollLyrics = readRollLyricsPref();
   private melisma: { start: number; end: number }[] = [];
   private jianpuOpen = false;
   private pitchFrame: { min: number; max: number } | null = null;
@@ -198,6 +208,7 @@ export class App {
   private rollTools!: HTMLElement;
   private jianpuBtn!: HTMLButtonElement;
   private contourBtn!: HTMLButtonElement;
+  private rollLyricsBtn!: HTMLButtonElement;
   private rollHint!: HTMLParagraphElement;
 
   constructor(private readonly root: HTMLElement) {}
@@ -252,8 +263,11 @@ export class App {
               <button type="button" data-zoom="roomy" class="on" aria-pressed="true">寬鬆</button>
               <button type="button" data-zoom="standard" aria-pressed="false">標準</button>
             </div>
-            <button id="btn-contour" type="button" hidden aria-pressed="false">原唱曲線</button>
-            <button id="btn-jianpu" type="button" aria-expanded="false">簡譜</button>
+            <div class="roll-pills">
+              <button id="btn-contour" type="button" hidden aria-pressed="false">原唱曲線</button>
+              <button id="btn-roll-lyrics" type="button" class="on" aria-pressed="true">琴卷歌詞</button>
+              <button id="btn-jianpu" type="button" aria-expanded="false">簡譜</button>
+            </div>
           </div>
           <div id="jianpu" class="jianpu" aria-label="簡譜"></div>
           <div class="roll-stage">
@@ -389,6 +403,7 @@ export class App {
     this.rollTools = q('roll-tools');
     this.jianpuBtn = q('btn-jianpu');
     this.contourBtn = q('btn-contour');
+    this.rollLyricsBtn = q('btn-roll-lyrics');
     this.rollHint = q('roll-hint');
 
     this.songSelect.addEventListener('change', () => void this.openSong(this.songSelect.value));
@@ -422,6 +437,7 @@ export class App {
       this.markJianpu();
     });
     this.contourBtn.addEventListener('click', () => this.toggleContour());
+    this.rollLyricsBtn.addEventListener('click', () => this.toggleRollLyrics());
     this.keySelect.addEventListener('change', () => {
       this.keyChoice = this.keySelect.value;
       this.jianpuVersion = '';
@@ -925,7 +941,6 @@ export class App {
     const dt = this.frameStamp > 0 ? Math.max(0, (now - this.frameStamp) / 1000) : 0;
     this.frameStamp = now;
     const time = this.player.visualTime;
-    const playing = this.player.playing;
     const snap = this.pitchFrame == null || this.player.consumePitchSnap();
     this.view = drawRoll(this.roll, {
       notes: this.displayNotes(),
@@ -939,7 +954,7 @@ export class App {
       transpose: this.transpose,
       frame: lyric && !snap ? this.pitchFrame : null,
       frameDt: dt,
-      lockLanes: lyric && playing,
+      showLyrics: this.showRollLyrics,
       cues: lyric
         ? this.lyrics.map((item) => ({ text: item.display || item.text, start: item.start }))
         : undefined,
@@ -988,6 +1003,7 @@ export class App {
       button.setAttribute('aria-pressed', String(on));
     });
     this.syncContourToggle();
+    this.syncRollLyricsToggle();
   }
 
   private hasContour(): boolean {
@@ -1011,6 +1027,23 @@ export class App {
       /* private mode can refuse storage; the button still applies for this visit */
     }
     this.syncContourToggle();
+    this.draw();
+  }
+
+  private syncRollLyricsToggle() {
+    this.rollLyricsBtn.classList.toggle('on', this.showRollLyrics);
+    this.rollLyricsBtn.setAttribute('aria-pressed', String(this.showRollLyrics));
+  }
+
+  private toggleRollLyrics() {
+    this.showRollLyrics = !this.showRollLyrics;
+    try {
+      localStorage.setItem(ROLL_LYRICS_KEY, this.showRollLyrics ? '1' : '0');
+    } catch {
+      /* private mode can refuse storage; the button still applies for this visit */
+    }
+    this.pitchFrame = null;
+    this.syncRollLyricsToggle();
     this.draw();
   }
 
@@ -1273,6 +1306,7 @@ export class App {
       rollZoom: this.rollZoom,
       showContour: this.showContour && this.hasContour(),
       hasContour: this.hasContour(),
+      showRollLyrics: this.showRollLyrics,
       roll: this.view ? {
         t0: this.view.t0,
         t1: this.view.t1,
@@ -1290,7 +1324,11 @@ export class App {
           h: glyph.h,
           midi: glyph.midi,
           start: glyph.start,
+          end: glyph.end,
           lane: glyph.lane,
+          alpha: glyph.alpha,
+          barTop: glyph.barTop,
+          noteX: glyph.noteX,
         })),
         emptyHint: this.view.emptyHint,
       } : null,

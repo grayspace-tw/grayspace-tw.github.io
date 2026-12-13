@@ -157,20 +157,28 @@ canvas.roll {
   align-items: center;
   justify-content: space-between;
   flex-wrap: nowrap;
-  gap: 8px;
+  gap: 6px;
   margin: 0 0 6px;
   min-width: 0;
 }
-.zoom { display: flex; gap: 6px; min-width: 0; flex: 0 0 auto; }
-.zoom button, #btn-jianpu, #btn-contour {
+.zoom { display: flex; gap: 4px; min-width: 0; flex: 0 0 auto; }
+.roll-pills {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+.zoom button, #btn-jianpu, #btn-contour, #btn-roll-lyrics {
   min-height: 40px;
-  padding: 4px 12px;
+  padding: 4px 9px;
   border-radius: 999px;
   font-size: 0.88rem;
   white-space: nowrap;
   flex: 0 0 auto;
 }
-#btn-contour { padding: 4px 10px; }
+#btn-contour, #btn-roll-lyrics { padding: 4px 8px; }
 #btn-contour[hidden] { display: none !important; }
 .lab { display: flex; justify-content: space-between; gap: 8px; font-weight: 700; }
 input[type="range"] { width: 100%; max-width: 100%; height: 36px; accent-color: var(--accent); }
