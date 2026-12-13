@@ -373,7 +373,7 @@ try {
   assert(fold.roll && fold.roll.top >= 0 && fold.roll.bottom <= fold.vh, `piano roll offscreen ${JSON.stringify(fold.roll)}`);
   assert(fold.play && fold.play.top >= 0 && fold.play.bottom <= fold.vh, `play button offscreen ${JSON.stringify(fold.play)}`);
   assert(fold.song && fold.lyric && fold.song.bottom <= fold.lyric.top + 1, 'song bar should sit above the lyric card');
-  for (const ch of ['還', '沒', '來', '得', '及', '習', '慣']) {
+  for (const ch of ['還', '沒', '來', '得', '及']) {
     assert(fold.glyphs.includes(ch), `missing lyric chip ${ch} in ${fold.glyphs.join('')}`);
   }
   assert(fold.mixerTag === 'DETAILS' && fold.mixerOpen === false, 'mixer should be a collapsed details element');
@@ -388,6 +388,8 @@ try {
       showRollLyrics: state.showRollLyrics,
       showContour: state.showContour,
       playheadX: roll?.playheadX ?? 0,
+      padL: roll?.padL ?? 0,
+      plot: roll?.plot ?? 1,
       width: roll?.width ?? 0,
       height: roll?.height ?? 0,
       glyphs: roll?.glyphs ?? [],
@@ -415,14 +417,28 @@ try {
       if (prev != null) assert(Math.abs(prev - glyph.y) < 0.75, `${label} equal-pitch「${glyph.text}」y ${glyph.y.toFixed(1)} vs ${prev.toFixed(1)}`);
       else aligned.set(key, glyph.y);
     }
+    const relOf = (glyph) => (glyph.x + glyph.w / 2 - layout.padL) / layout.plot;
     const sung = visible.filter((glyph) => glyph.end < layout.visual - 0.08 && glyph.x + glyph.w < layout.playheadX - 2);
     assert(sung.length > 0, `${label} expected sung chips left of the playhead to fade`);
     for (const glyph of sung) {
       assert(glyph.alpha < 1, `${label} sung「${glyph.text}」alpha ${glyph.alpha} should fade`);
       assert(glyph.alpha >= 0.14, `${label} sung「${glyph.text}」alpha ${glyph.alpha} dropped out`);
     }
-    const full = visible.filter((glyph) => !(glyph.end < layout.visual && glyph.x + glyph.w < layout.playheadX));
+    const incoming = visible.filter((glyph) => relOf(glyph) > 0.86);
+    for (const glyph of incoming) {
+      assert(glyph.alpha < 1, `${label} incoming「${glyph.text}」alpha ${glyph.alpha} should fade in`);
+      assert(glyph.alpha >= 0.07, `${label} incoming「${glyph.text}」alpha ${glyph.alpha} dropped out`);
+    }
+    const full = visible.filter((glyph) => !(glyph.end < layout.visual && glyph.x + glyph.w < layout.playheadX) && relOf(glyph) <= 0.81);
     for (const glyph of full) assert(glyph.alpha === 1, `${label} live「${glyph.text}」alpha ${glyph.alpha}`);
+    if (label === 'chorus') {
+      const playRel = (layout.playheadX - layout.padL) / layout.plot;
+      const near = visible.filter((glyph) => Math.abs(relOf(glyph) - playRel) < 0.08);
+      assert(Math.abs(playRel - 0.45) < 0.02, `${label} playhead is ${playRel.toFixed(4)} of the plot`);
+      assert(incoming.length > 0, `${label} has no chips near the right edge`);
+      assert(near.length > 0, `${label} has no chips near the playhead`);
+      assert(near.every((glyph) => glyph.alpha === 1), `${label} chips near the playhead should stay opaque`);
+    }
   };
 
   const errorsBeforeLyrics = errors.length;
@@ -481,7 +497,7 @@ try {
   }));
   assert(rollLyricsBack.showRollLyrics === true && backChrome.pressed === 'true' && backChrome.stored === '1', JSON.stringify(backChrome));
   assert(rollLyricsBack.glyphs.length > 0, 'turning 琴卷歌詞 back on did not restore chips');
-  for (const ch of ['還', '沒', '來', '得', '及', '習', '慣']) {
+  for (const ch of ['還', '沒', '來', '得', '及']) {
     assert(rollLyricsBack.glyphs.some((glyph) => glyph.text === ch), `restored chips missing ${ch}`);
   }
   await layout('roll lyrics on');
@@ -641,7 +657,9 @@ try {
   assert(verse.active === '來', `active char at 18.7s should be 來, got ${verse.active}`);
   assert(verse.next.includes('獨自入睡的不安'), verse.next);
   assert(verse.zoom === 'roomy' && verse.span >= 2.5 && verse.span <= 3.55, JSON.stringify({ span: verse.span, zoom: verse.zoom }));
-  assert(verse.glyphs.some((glyph) => glyph.text === '來'), 'verse glyphs missing 來');
+  for (const ch of ['還', '沒', '來', '得', '及', '習', '慣']) {
+    assert(verse.glyphs.some((glyph) => glyph.text === ch), `verse glyphs missing ${ch}`);
+  }
   const verseHits = glyphCrowded(verse.glyphs);
   assert(verseHits.length === 0, `verse lyric overlap: ${verseHits.join(' | ')}`);
   await assertLyricPlacement(await readLyricLayout(), 'verse');
@@ -752,6 +770,8 @@ try {
         t0: roll.t0,
         span: roll.span,
         playheadX: roll.playheadX,
+        padL: roll.padL,
+        plot: roll.plot,
         width: roll.width,
       };
     });
@@ -762,7 +782,9 @@ try {
   const atEnd = await parkedRoll(200);
   for (const [label, row] of [['t=0', atStart], ['t=20', atVerse], ['t=200', atEnd]]) {
     const lead = leadOf(row);
-    assert(Math.abs(lead - 0.28) < 0.015, `${label} playhead lead ${lead.toFixed(4)} t0=${row.t0.toFixed(3)} span=${row.span.toFixed(3)}`);
+    const plotFrac = (row.playheadX - row.padL) / row.plot;
+    assert(Math.abs(lead - 0.45) < 0.015, `${label} playhead lead ${lead.toFixed(4)} t0=${row.t0.toFixed(3)} span=${row.span.toFixed(3)}`);
+    assert(Math.abs(plotFrac - 0.45) < 0.015, `${label} playhead is ${plotFrac.toFixed(4)} of the plot`);
   }
   assert(atStart.t0 < -0.4, `t0 at the downbeat should stay negative, got ${atStart.t0}`);
   assert(atEnd.t0 > 200 - atEnd.span, `t0 at the end was clamped to ${atEnd.t0}`);
@@ -791,7 +813,7 @@ try {
     for (let i = 0; i < rows.length; i++) {
       const cur = rows[i];
       const lead = (cur.t - cur.t0) / cur.span;
-      assert(Math.abs(lead - 0.28) < 0.02, `${label} lead ${lead.toFixed(4)} at t=${cur.t.toFixed(3)}`);
+      assert(Math.abs(lead - 0.45) < 0.02, `${label} lead ${lead.toFixed(4)} at t=${cur.t.toFixed(3)}`);
       for (const glyph of cur.glyphs) {
         const key = `${glyph.start.toFixed(3)}|${glyph.text}`;
         const prevLane = lanes.get(key);

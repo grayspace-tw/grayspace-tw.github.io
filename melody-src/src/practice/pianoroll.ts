@@ -30,7 +30,7 @@ export type RollGlyph = {
    */
   lane: number;
   active: boolean;
-  /** 1 while current or upcoming. Sung chips left of the playhead ease toward 0.15. */
+  /** 1 near the playhead. Sung chips ease toward 0.15; chips entering from the right ease up from 0.08. */
   alpha: number;
   /** Top of this character's note bar. The chip bottom sits CHIP_GAP px above it. */
   barTop: number;
@@ -56,8 +56,19 @@ export type RollView = {
 type Box = { x: number; y: number; w: number; h: number };
 
 const LYRIC_FONT = '700 22px "WenQuanYi Micro Hei", "Droid Sans Fallback", sans-serif';
-/** Fraction of the window that sits behind the playhead, so the head stays near 28% of the plot. */
-const PLAYHEAD_LEAD = 0.28;
+/** Fraction of the window behind the playhead, so the head stays at 45% of the plot. */
+const PLAYHEAD_LEAD = 0.45;
+/** Longest scroll span (the non-lyric overview). Its left edge is the trail the mic must fill. */
+const OVERVIEW_SPAN = 12;
+/**
+ * Seconds of live pitch kept behind the playhead. Covers the left side of the
+ * widest roll, plus a short pad so the oldest dot is clipped by the edge.
+ */
+export const PITCH_TRAIL_SEC = OVERVIEW_SPAN * PLAYHEAD_LEAD + 0.6;
+/** Opacity of a lyric chip as its center meets the right edge of the plot. */
+const INCOMING_EDGE_ALPHA = 0.08;
+/** Rightmost share of the plot over which upcoming chips fade in to 1. */
+const INCOMING_FADE = 0.19;
 /** Seconds of exponential smoothing for the vertical pitch window. */
 const PITCH_TAU = 0.75;
 /** Largest vertical move in one frame, so a new phrase cannot read as a page flip. */
@@ -263,8 +274,9 @@ function lookaheadMidis(
   lyrics: RollLyric[] | undefined,
   playhead: number,
   shift: number,
+  span: number,
 ): number[] {
-  const a = playhead - 1;
+  const a = playhead - Math.max(1, span * PLAYHEAD_LEAD);
   const b = playhead + 4;
   const values: number[] = [];
   for (const note of notes) {
@@ -340,6 +352,16 @@ function sungAlpha(visualTime: number, end: number, chipRight: number, playheadX
   return 1 - (1 - SUNG_FADE_FLOOR) * eased;
 }
 
+/** Upcoming chips ramp from 0.08 at the right edge to 1 across the rightmost band of the plot. */
+function incomingAlpha(centerX: number, padL: number, plot: number): number {
+  const rel = plot > 0 ? (centerX - padL) / plot : 0.5;
+  if (rel <= 1 - INCOMING_FADE) return 1;
+  if (rel >= 1) return INCOMING_EDGE_ALPHA;
+  const t = (1 - rel) / INCOMING_FADE;
+  const s = t * t * (3 - 2 * t);
+  return INCOMING_EDGE_ALPHA + (1 - INCOMING_EDGE_ALPHA) * s;
+}
+
 function placeLyrics(
   ctx: CanvasRenderingContext2D,
   lyrics: RollLyric[],
@@ -349,6 +371,7 @@ function placeLyrics(
   yOf: (midi: number) => number,
   noteH: number,
   padL: number,
+  plot: number,
   width: number,
   height: number,
 ): RollGlyph[] {
@@ -397,7 +420,10 @@ function placeLyrics(
       end: glyph.end,
       lane: 0,
       active: playhead >= glyph.start && playhead < glyph.end,
-      alpha: sungAlpha(playhead, glyph.end, x + w, playheadX),
+      alpha: Math.min(
+        sungAlpha(playhead, glyph.end, x + w, playheadX),
+        incomingAlpha(x + w / 2, padL, plot),
+      ),
       barTop,
       noteX,
     });
@@ -711,7 +737,7 @@ export function drawRoll(
   const showChips = !!(opts.zoom && opts.showLyrics !== false && opts.lyrics?.length);
   if (opts.zoom) {
     const shift = opts.transpose ?? 0;
-    const samples = lookaheadMidis(opts.notes, opts.lyrics, opts.playhead, shift);
+    const samples = lookaheadMidis(opts.notes, opts.lyrics, opts.playhead, shift, t1 - t0);
     let targetMin: number;
     let targetMax: number;
     if (samples.length) {
@@ -858,6 +884,7 @@ export function drawRoll(
       yOf,
       noteH,
       padL,
+      plot,
       width,
       height,
     );
