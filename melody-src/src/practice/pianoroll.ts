@@ -478,7 +478,7 @@ function paintLyrics(
 }
 
 const CURVE_SOLID = '#4F46E5';
-const CURVE_TURN = '#7C3AED';
+const CURVE_TURN = '#DB2777';
 
 type CurvePoint = { x: number; y: number; turn: boolean };
 
@@ -498,9 +498,9 @@ function strokeCurve(ctx: CanvasRenderingContext2D, points: CurvePoint[], from: 
   if (turn) {
     ctx.strokeStyle = CURVE_TURN;
     ctx.lineWidth = 2.8;
-    ctx.setLineDash([4, 2.5]);
-    ctx.lineCap = 'butt';
-    ctx.lineJoin = 'bevel';
+    ctx.setLineDash([]);
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
   } else {
     ctx.strokeStyle = CURVE_SOLID;
     ctx.lineWidth = 2.5;
@@ -511,7 +511,7 @@ function strokeCurve(ctx: CanvasRenderingContext2D, points: CurvePoint[], from: 
   ctx.stroke();
 }
 
-/** Continuous original-vocal pitch. Multi-note characters are the dashed turns. */
+/** Continuous original-vocal pitch. Multi-note characters are solid rose turns (玫紅實線). */
 function paintVocalCurve(
   ctx: CanvasRenderingContext2D,
   contour: { hop: number; segments: number[][] },
