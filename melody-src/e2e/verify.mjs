@@ -373,8 +373,8 @@ try {
   assert(fold.roll && fold.roll.top >= 0 && fold.roll.bottom <= fold.vh, `piano roll offscreen ${JSON.stringify(fold.roll)}`);
   assert(fold.play && fold.play.top >= 0 && fold.play.bottom <= fold.vh, `play button offscreen ${JSON.stringify(fold.play)}`);
   assert(fold.song && fold.lyric && fold.song.bottom <= fold.lyric.top + 1, 'song bar should sit above the lyric card');
-  for (const ch of ['還', '沒', '來', '得', '及']) {
-    assert(fold.glyphs.includes(ch), `missing lyric chip ${ch} in ${fold.glyphs.join('')}`);
+  for (const ch of ['還', '沒', '來', '得']) {
+    assert(fold.glyphs.includes(ch), `missing lyric character ${ch} in ${fold.glyphs.join('')}`);
   }
   assert(fold.mixerTag === 'DETAILS' && fold.mixerOpen === false, 'mixer should be a collapsed details element');
   assert(fold.mixer && fold.play && fold.mixer.top >= fold.play.bottom - 1, 'mixer should sit below playback');
@@ -399,16 +399,21 @@ try {
   });
   const assertLyricPlacement = (layout, label) => {
     const glyphs = layout.glyphs;
-    assert(glyphs.length > 0, `${label} drew no lyric chips`);
-    const visible = glyphs.filter((glyph) => glyph.x + glyph.w > 0 && glyph.x < layout.width && glyph.y + glyph.h > 0 && glyph.y < layout.height);
-    assert(visible.length > 0, `${label} has no visible lyric chips`);
+    assert(glyphs.length > 0, `${label} drew no lyric characters`);
+    const visible = glyphs.filter((glyph) => {
+      const top = glyph.y - glyph.h;
+      return glyph.x + glyph.w > 0 && glyph.x < layout.width && glyph.y > 0 && top < layout.height;
+    });
+    assert(visible.length > 0, `${label} has no visible lyric characters`);
     for (const glyph of visible) {
-      assert(glyph.y >= 1, `${label} chip「${glyph.text}」clipped at y=${glyph.y.toFixed(1)}`);
-      const gap = glyph.barTop - (glyph.y + glyph.h);
-      assert(gap > 24.5 && gap < 27.5, `${label} chip「${glyph.text}」gap ${gap.toFixed(2)} is not 26px above the bar`);
-      assert(glyph.y + glyph.h < glyph.barTop - 1, `${label} chip「${glyph.text}」flipped below its note`);
-      assert(glyph.lane === 0, `${label} chip「${glyph.text}」lane ${glyph.lane}`);
-      assert(glyph.noteX <= glyph.x + 0.51, `${label} chip「${glyph.text}」nudged left of its note`);
+      const top = glyph.y - glyph.h;
+      assert(top >= 1, `${label}「${glyph.text}」clipped at y=${top.toFixed(1)}`);
+      const baseline = glyph.barTop - 7;
+      assert(Math.abs(glyph.y - baseline) < 0.75, `${label}「${glyph.text}」baseline ${glyph.y.toFixed(2)} is not 7px above the bar ${glyph.barTop.toFixed(2)}`);
+      assert(glyph.y < glyph.barTop - 1, `${label}「${glyph.text}」sits on or below its note`);
+      assert(glyph.lane === 0, `${label}「${glyph.text}」lane ${glyph.lane}`);
+      assert(Math.abs(glyph.x - glyph.noteX) < 0.51, `${label}「${glyph.text}」x ${glyph.x.toFixed(1)} is not locked to the note start ${glyph.noteX.toFixed(1)}`);
+      assert(glyph.h >= 13 && glyph.h <= 20, `${label}「${glyph.text}」font ${glyph.h}`);
     }
     const aligned = new Map();
     for (const glyph of visible) {
@@ -497,8 +502,8 @@ try {
   }));
   assert(rollLyricsBack.showRollLyrics === true && backChrome.pressed === 'true' && backChrome.stored === '1', JSON.stringify(backChrome));
   assert(rollLyricsBack.glyphs.length > 0, 'turning 琴卷歌詞 back on did not restore chips');
-  for (const ch of ['還', '沒', '來', '得', '及']) {
-    assert(rollLyricsBack.glyphs.some((glyph) => glyph.text === ch), `restored chips missing ${ch}`);
+  for (const ch of ['還', '沒', '來', '得']) {
+    assert(rollLyricsBack.glyphs.some((glyph) => glyph.text === ch), `restored characters missing ${ch}`);
   }
   await layout('roll lyrics on');
   await page.evaluate(() => window.scrollTo(0, 0));
@@ -625,19 +630,13 @@ try {
   await page.screenshot({ path: path.join(outDir, 'library-practice.png') });
   await layout('phrase');
 
-  const glyphCrowded = (glyphs) => {
-    const gap = 3;
-    const hits = [];
-    for (let i = 0; i < glyphs.length; i++) {
-      for (let j = i + 1; j < glyphs.length; j++) {
-        const a = glyphs[i];
-        const b = glyphs[j];
-        const overlap = a.x < b.x + b.w + gap && a.x + a.w + gap > b.x
-          && a.y < b.y + b.h + gap && a.y + a.h + gap > b.y;
-        if (overlap) hits.push(`${a.text}@${a.x.toFixed(0)} ∩ ${b.text}@${b.x.toFixed(0)}`);
-      }
+  const assertAnchored = (glyphs, label) => {
+    for (const glyph of glyphs) {
+      assert(Math.abs(glyph.x - glyph.noteX) < 0.51, `${label}「${glyph.text}」x ${glyph.x.toFixed(1)} left the note start ${glyph.noteX.toFixed(1)}`);
+      assert(Math.abs(glyph.y - (glyph.barTop - 7)) < 0.75, `${label}「${glyph.text}」baseline ${glyph.y.toFixed(2)} left the note row`);
+      assert(glyph.y < glyph.barTop, `${label}「${glyph.text}」dropped onto its note`);
+      assert(glyph.lane === 0, `${label}「${glyph.text}」lane ${glyph.lane}`);
     }
-    return hits;
   };
   await page.click('#btn-ab-clear');
   await page.evaluate(() => window.__melody.seek(18.7));
@@ -656,12 +655,11 @@ try {
   assert(verse.now.includes('還沒來得及習慣'), verse.now);
   assert(verse.active === '來', `active char at 18.7s should be 來, got ${verse.active}`);
   assert(verse.next.includes('獨自入睡的不安'), verse.next);
-  assert(verse.zoom === 'roomy' && verse.span >= 2.5 && verse.span <= 3.55, JSON.stringify({ span: verse.span, zoom: verse.zoom }));
+  assert(verse.zoom === 'roomy' && verse.span >= 2.5 && verse.span <= 2.55, JSON.stringify({ span: verse.span, zoom: verse.zoom }));
   for (const ch of ['還', '沒', '來', '得', '及', '習', '慣']) {
     assert(verse.glyphs.some((glyph) => glyph.text === ch), `verse glyphs missing ${ch}`);
   }
-  const verseHits = glyphCrowded(verse.glyphs);
-  assert(verseHits.length === 0, `verse lyric overlap: ${verseHits.join(' | ')}`);
+  assertAnchored(verse.glyphs, 'verse');
   await assertLyricPlacement(await readLyricLayout(), 'verse');
   await page.screenshot({ path: path.join(outDir, 'lyric-verse-390.png') });
 
@@ -752,8 +750,7 @@ try {
   assert(chorus.active === '兩', `active char at 61.5s should be 兩, got ${chorus.active}`);
   assert(chorus.next.includes('怎麼做回甲乙丙丁'), chorus.next);
   assert(chorus.glyphs.filter((glyph) => glyph.text === '怎').length >= 1, 'chorus glyphs missing 怎');
-  const chorusHits = glyphCrowded(chorus.glyphs);
-  assert(chorusHits.length === 0, `chorus lyric overlap: ${chorusHits.join(' | ')}`);
+  assertAnchored(chorus.glyphs, 'chorus');
   await assertLyricPlacement(await readLyricLayout(), 'chorus');
   await page.screenshot({ path: path.join(outDir, 'lyric-chorus-390.png') });
 

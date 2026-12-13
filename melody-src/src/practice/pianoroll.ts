@@ -17,24 +17,27 @@ export type RollZoom = 'roomy' | 'standard';
 
 export type RollGlyph = {
   text: string;
+  /** Left edge, locked to the note-bar start. */
   x: number;
+  /** Text baseline. */
   y: number;
+  /** Advance width at the font size in `h`. */
   w: number;
+  /** Font size in px. Shrinks toward 13 only when the next character starts closer than the base size. */
   h: number;
   midi: number;
   start: number;
   end: number;
   /**
-   * Always 0. Chips stay above the note, so a character no longer flips
-   * between an above-lane and a below-lane.
+   * Always 0. Characters stay above their own note: no stagger lane and no flip below the bar.
    */
   lane: number;
   active: boolean;
-  /** 1 near the playhead. Sung chips ease toward 0.15; chips entering from the right ease up from 0.08. */
+  /** 1 near the playhead. Sung characters ease toward 0.15; characters entering from the right ease up from 0.08. */
   alpha: number;
-  /** Top of this character's note bar. The chip bottom sits CHIP_GAP px above it. */
+  /** Top of this character's note bar. The text baseline sits 7px above it. */
   barTop: number;
-  /** Note-bar start x. The dashed stem ends here even when the chip is nudged right. */
+  /** Note-bar start x. The character's left edge is locked to this. */
   noteX: number;
 };
 
@@ -53,9 +56,6 @@ export type RollView = {
   emptyHint: string | null;
 };
 
-type Box = { x: number; y: number; w: number; h: number };
-
-const LYRIC_FONT = '700 22px "WenQuanYi Micro Hei", "Droid Sans Fallback", sans-serif';
 /** Fraction of the window behind the playhead, so the head stays at 45% of the plot. */
 const PLAYHEAD_LEAD = 0.45;
 /** Longest scroll span (the non-lyric overview). Its left edge is the trail the mic must fill. */
@@ -65,27 +65,25 @@ const OVERVIEW_SPAN = 12;
  * widest roll, plus a short pad so the oldest dot is clipped by the edge.
  */
 export const PITCH_TRAIL_SEC = OVERVIEW_SPAN * PLAYHEAD_LEAD + 0.6;
-/** Opacity of a lyric chip as its center meets the right edge of the plot. */
+/** Opacity of a lyric character as its center meets the right edge of the plot. */
 const INCOMING_EDGE_ALPHA = 0.08;
-/** Rightmost share of the plot over which upcoming chips fade in to 1. */
+/** Rightmost share of the plot over which upcoming characters fade in to 1. */
 const INCOMING_FADE = 0.19;
 /** Seconds of exponential smoothing for the vertical pitch window. */
 const PITCH_TAU = 0.75;
 /** Largest vertical move in one frame, so a new phrase cannot read as a page flip. */
 const PITCH_MAX_STEP = 0.45;
-const CHIP_H = 29;
-/** Horizontal inset of the character inside the chip. Kept tight so fast syllables collide less. */
-const CHIP_PAD_X = 2;
-const CHIP_RADIUS = 8;
-/** Fixed air between the note-bar top and the chip bottom. Chips never drop below the bar. */
-const CHIP_GAP = 26;
-/** Minimum horizontal air when a later chip is nudged right to clear its neighbor. */
-const CHIP_CLEAR = 4;
-/** Sung chips ease from 1 to this floor. They stay faintly visible instead of popping off. */
+const LYRIC_FAMILY = '"Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif';
+/** Text baseline, in pixels above the note-bar top. Characters never drop below the bar. */
+const LYRIC_ABOVE = 7;
+const LYRIC_ROOMY_PX = 20;
+const LYRIC_STANDARD_PX = 18;
+const LYRIC_MIN_PX = 13;
+/** Half of the active sticker stroke, so the outline stays inside the top of the plot. */
+const LYRIC_HALO = 2.7;
+/** Sung characters ease from 1 to this floor. They stay faintly visible instead of popping off. */
 const SUNG_FADE_SEC = 0.9;
 const SUNG_FADE_FLOOR = 0.15;
-const STEM_COLOR = 'rgba(100, 116, 139, 0.55)';
-const chipWidths = new Map<string, number>();
 const IN_TUNE = '#10B981';
 const NEAR_TUNE = '#F59E0B';
 const OFF_TUNE = '#EF4444';
@@ -236,19 +234,32 @@ function paintGapHint(
   ctx.restore();
 }
 
-function boxesCrowd(a: Box, b: Box, gap: number): boolean {
-  return a.x < b.x + b.w + gap
-    && a.x + a.w + gap > b.x
-    && a.y < b.y + b.h + gap
-    && a.y + a.h + gap > b.y;
+function lyricFontPx(zoom: RollZoom): number {
+  return zoom === 'roomy' ? LYRIC_ROOMY_PX : LYRIC_STANDARD_PX;
+}
+
+function lyricFont(px: number): string {
+  return `700 ${px}px ${LYRIC_FAMILY}`;
+}
+
+/**
+ * Baseline 7px above the bar. If that would leave the face outside the plot,
+ * move it down only far enough to clear the top edge, and never onto the bar.
+ */
+function lyricBaseline(barTop: number, basePx: number): number {
+  const ideal = barTop - LYRIC_ABOVE;
+  const minBaseline = 2 + basePx + LYRIC_HALO;
+  if (ideal >= minBaseline) return ideal;
+  return Math.min(barTop - 1, minBaseline);
 }
 
 function rollSpan(zoom: RollZoom, plot: number, duration: number): number {
   const roomy = zoom === 'roomy';
-  const density = roomy ? 118 : 74;
+  // 332px of plot (a 390px phone) is exactly 2.50s, about 35% wider than the old 3.38s window.
+  const density = roomy ? 332 / 2.5 : 74;
   let windowSec = plot / Math.max(1, density);
   windowSec = roomy
-    ? Math.min(3.45, Math.max(3.38, windowSec))
+    ? Math.min(2.55, Math.max(2.50, windowSec))
     : Math.min(6.2, Math.max(4.25, windowSec));
   return Math.min(windowSec, Math.max(0.5, duration));
 }
@@ -311,7 +322,7 @@ function noteThickness(innerH: number, range: number): number {
   return Math.min(14, Math.max(8, (innerH / Math.max(1, range)) * 0.55));
 }
 
-/** Shift the window so a high note's chip stays on canvas. Scale is kept when the bottom has room. */
+/** Shift the window so a high note's lyric stays on canvas. Scale is kept when the bottom has room. */
 function fitChipHeadroom(
   minMidi: number,
   maxMidi: number,
@@ -327,9 +338,9 @@ function fitChipHeadroom(
     const range = Math.max(1, max - min);
     const noteH = noteThickness(innerH, range);
     const yHi = innerTop + ((max - hi) / range) * innerH;
-    const chipTop = yHi - noteH / 2 - CHIP_GAP - CHIP_H;
-    if (chipTop >= 2) return { min, max };
-    const deficit = 2 - chipTop;
+    const textTop = yHi - noteH / 2 - LYRIC_ABOVE - LYRIC_ROOMY_PX - LYRIC_HALO;
+    if (textTop >= 2) return { min, max };
+    const deficit = 2 - textTop;
     const px = innerH / range;
     const yLo = innerTop + ((max - lo) / range) * innerH;
     const slack = height - 4 - (yLo + noteH / 2);
@@ -342,9 +353,9 @@ function fitChipHeadroom(
   return { min, max };
 }
 
-/** Full opacity until the character ends and its chip has cleared the playhead, then a 0.9s ease to 0.15. */
-function sungAlpha(visualTime: number, end: number, chipRight: number, playheadX: number): number {
-  if (!(visualTime > end) || chipRight >= playheadX - 0.5) return 1;
+/** Full opacity until the character ends and its ink has cleared the playhead, then a 0.9s ease to 0.15. */
+function sungAlpha(visualTime: number, end: number, rightEdge: number, playheadX: number): number {
+  if (!(visualTime > end) || rightEdge >= playheadX - 0.5) return 1;
   const age = visualTime - end;
   if (age >= SUNG_FADE_SEC) return SUNG_FADE_FLOOR;
   const t = age / SUNG_FADE_SEC;
@@ -352,7 +363,7 @@ function sungAlpha(visualTime: number, end: number, chipRight: number, playheadX
   return 1 - (1 - SUNG_FADE_FLOOR) * eased;
 }
 
-/** Upcoming chips ramp from 0.08 at the right edge to 1 across the rightmost band of the plot. */
+/** Upcoming characters ramp from 0.08 at the right edge to 1 across the rightmost band of the plot. */
 function incomingAlpha(centerX: number, padL: number, plot: number): number {
   const rel = plot > 0 ? (centerX - padL) / plot : 0.5;
   if (rel <= 1 - INCOMING_FADE) return 1;
@@ -365,6 +376,7 @@ function incomingAlpha(centerX: number, padL: number, plot: number): number {
 function placeLyrics(
   ctx: CanvasRenderingContext2D,
   lyrics: RollLyric[],
+  zoom: RollZoom,
   playhead: number,
   playheadX: number,
   xOf: (time: number) => number,
@@ -378,43 +390,29 @@ function placeLyrics(
   const ordered = lyrics
     .map((glyph, index) => ({ glyph, index }))
     .sort((a, b) => a.glyph.start - b.glyph.start || a.glyph.midi - b.glyph.midi || a.index - b.index);
-  ctx.font = LYRIC_FONT;
-  const placed: Box[] = [];
-  const drawn: RollGlyph[] = [];
-  // Chips more than a few seconds away cannot still be shoving a visible neighbor.
+  const basePx = lyricFontPx(zoom);
   const nearStart = playhead - 4;
   const nearEnd = playhead + 6;
-  for (const item of ordered) {
-    const glyph = item.glyph;
-    if (glyph.end < nearStart || glyph.start > nearEnd) continue;
-    let w = chipWidths.get(glyph.text);
-    if (w == null) {
-      w = Math.ceil(ctx.measureText(glyph.text).width) + CHIP_PAD_X * 2;
-      chipWidths.set(glyph.text, w);
-    }
-    const noteX = xOf(glyph.start);
+  const near = ordered.filter((item) => item.glyph.end >= nearStart && item.glyph.start <= nearEnd);
+  const starts = near.map((item) => xOf(item.glyph.start));
+  const drawn: RollGlyph[] = [];
+  for (let i = 0; i < near.length; i++) {
+    const glyph = near[i].glyph;
+    const x = starts[i];
+    const gapPx = i + 1 < starts.length ? starts[i + 1] - x : Number.POSITIVE_INFINITY;
+    const fontPx = gapPx < basePx ? Math.max(LYRIC_MIN_PX, Math.floor(gapPx - 1)) : basePx;
+    ctx.font = lyricFont(fontPx);
+    const w = Math.ceil(ctx.measureText(glyph.text).width);
     const barTop = yOf(glyph.midi) - noteH / 2;
-    const y = barTop - CHIP_GAP - CHIP_H;
-    let x = noteX;
-    // Only the later chip moves, and only sideways, so pitch stays readable.
-    for (let pass = 0; pass < placed.length + 1; pass++) {
-      let next = x;
-      for (const prev of placed) {
-        if (!boxesCrowd({ x: next, y, w, h: CHIP_H }, prev, CHIP_CLEAR)) continue;
-        next = Math.max(next, prev.x + prev.w + CHIP_CLEAR);
-      }
-      if (next === x) break;
-      x = next;
-    }
-    placed.push({ x, y, w, h: CHIP_H });
+    const y = lyricBaseline(barTop, basePx);
     if (x + w < padL - 2 || x > width - 2) continue;
-    if (y + CHIP_H < -2 || y > height + 2) continue;
+    if (y < -2 || y - fontPx > height + 2) continue;
     drawn.push({
       text: glyph.text,
       x,
       y,
       w,
-      h: CHIP_H,
+      h: fontPx,
       midi: glyph.midi,
       start: glyph.start,
       end: glyph.end,
@@ -425,10 +423,33 @@ function placeLyrics(
         incomingAlpha(x + w / 2, padL, plot),
       ),
       barTop,
-      noteX,
+      noteX: x,
     });
   }
   return drawn;
+}
+
+function paintLyricGlyph(ctx: CanvasRenderingContext2D, glyph: RollGlyph) {
+  ctx.save();
+  ctx.globalAlpha = glyph.alpha;
+  ctx.font = lyricFont(glyph.h);
+  if (glyph.active) {
+    ctx.strokeStyle = '#111827';
+    ctx.lineWidth = 5.4;
+    ctx.strokeText(glyph.text, glyph.x, glyph.y);
+    ctx.strokeStyle = '#FFFFFF';
+    ctx.lineWidth = 3.6;
+    ctx.strokeText(glyph.text, glyph.x, glyph.y);
+    ctx.fillStyle = '#2563EB';
+    ctx.fillText(glyph.text, glyph.x, glyph.y);
+  } else {
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.95)';
+    ctx.lineWidth = 4;
+    ctx.strokeText(glyph.text, glyph.x, glyph.y);
+    ctx.fillStyle = '#111827';
+    ctx.fillText(glyph.text, glyph.x, glyph.y);
+  }
+  ctx.restore();
 }
 
 function paintLyrics(
@@ -442,44 +463,16 @@ function paintLyrics(
   ctx.beginPath();
   ctx.rect(padL - 1, 1, Math.max(1, width - padL - 2), Math.max(1, height - 2));
   ctx.clip();
-  ctx.font = LYRIC_FONT;
   ctx.textAlign = 'left';
-  ctx.textBaseline = 'middle';
-  ctx.lineCap = 'butt';
-  for (const glyph of glyphs) {
-    if (glyph.noteX < padL) continue;
-    ctx.save();
-    ctx.globalAlpha = glyph.alpha;
-    ctx.strokeStyle = STEM_COLOR;
-    ctx.lineWidth = 1.2;
-    ctx.setLineDash([3, 2.5]);
-    ctx.beginPath();
-    ctx.moveTo(glyph.x + glyph.w / 2, glyph.y + glyph.h);
-    ctx.lineTo(glyph.noteX, glyph.barTop);
-    ctx.stroke();
-    ctx.restore();
-  }
+  ctx.textBaseline = 'bottom';
+  ctx.lineJoin = 'round';
+  ctx.miterLimit = 2;
   ctx.setLineDash([]);
   for (const glyph of glyphs) {
-    ctx.save();
-    ctx.globalAlpha = glyph.alpha;
-    if (glyph.active) {
-      ctx.shadowColor = 'rgba(37, 99, 235, 0.25)';
-      ctx.shadowBlur = 10;
-    }
-    ctx.beginPath();
-    ctx.roundRect(glyph.x, glyph.y, glyph.w, glyph.h, CHIP_RADIUS);
-    ctx.fillStyle = glyph.active ? color('--accent', '#2563EB') : color('--chip', '#1F2937');
-    ctx.fill();
-    ctx.shadowColor = 'transparent';
-    ctx.shadowBlur = 0;
-    ctx.lineWidth = 1;
-    ctx.setLineDash([]);
-    ctx.strokeStyle = glyph.active ? 'rgba(37, 99, 235, 0.25)' : 'rgba(255, 255, 255, 0.16)';
-    ctx.stroke();
-    ctx.fillStyle = '#FFFFFF';
-    ctx.fillText(glyph.text, glyph.x + CHIP_PAD_X, glyph.y + glyph.h / 2);
-    ctx.restore();
+    if (!glyph.active) paintLyricGlyph(ctx, glyph);
+  }
+  for (const glyph of glyphs) {
+    if (glyph.active) paintLyricGlyph(ctx, glyph);
   }
   ctx.restore();
 }
@@ -698,7 +691,7 @@ export function drawRoll(
     frame?: { min: number; max: number } | null;
     /** Seconds since the previous painted frame. Used to ease the pitch window. */
     frameDt?: number;
-    /** Draw character chips and their stems. Off skips the extra chip headroom too. */
+    /** Draw lyric characters above the notes. Off skips the extra headroom too. */
     showLyrics?: boolean;
     cues?: { text: string; start: number }[];
     /** Original-vocal pitch curve. Drawn only when `showContour` is set. */
@@ -742,10 +735,10 @@ export function drawRoll(
     let targetMax: number;
     if (samples.length) {
       const range = bounds(samples) ?? { lo: 60, hi: 72 };
-      // Chips need 26px plus their own height above the bar. Below the bar,
+      // A 20px face sits 7px above the bar, plus the sticker stroke. Below the bar,
       // only the note itself needs air, so the scale is not squeezed from both ends.
-      // Hidden roll lyrics drop that chip reserve and let the bars fill the roll.
-      const aboveReach = showChips ? 14 / 2 + CHIP_GAP + CHIP_H + 4 : 14 / 2 + 8;
+      // Hidden roll lyrics drop that reserve and let the bars fill the roll.
+      const aboveReach = showChips ? 14 / 2 + LYRIC_ABOVE + LYRIC_ROOMY_PX + LYRIC_HALO + 2 : 14 / 2 + 8;
       const belowReach = 14 / 2 + 6;
       const abovePx = Math.max(0, aboveReach - innerTop);
       const belowPx = Math.max(0, belowReach - (height - innerTop - innerH));
@@ -878,6 +871,7 @@ export function drawRoll(
     const placed = placeLyrics(
       ctx,
       opts.lyrics,
+      opts.zoom ?? 'roomy',
       playhead,
       playheadX,
       xOf,
