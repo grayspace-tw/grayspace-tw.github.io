@@ -233,6 +233,7 @@ try {
     const state = window.__melody.state();
     return {
       syncMs: state.syncMs,
+      offset: state.syncOffsetSec,
       min: input.min,
       max: input.max,
       step: input.step,
@@ -240,13 +241,28 @@ try {
       label: document.querySelector('#sync-val')?.textContent ?? '',
       zero: document.querySelector('#sync-zero')?.textContent ?? '',
       zeroDisabled: document.querySelector('#sync-zero')?.disabled ?? null,
+      stored: localStorage.getItem('melody-sync-ms'),
     };
   });
-  assert(loadedSync.syncMs === 2000 && loadedSync.value === '2000', `stored 2500 ms was not clamped to 2000: ${JSON.stringify(loadedSync)}`);
+  assert(loadedSync.syncMs === 0 && loadedSync.value === '0' && loadedSync.offset === 0, `stale sync offset should be ignored: ${JSON.stringify(loadedSync)}`);
   assert(loadedSync.min === '-2000' && loadedSync.max === '2000' && loadedSync.step === '25', JSON.stringify(loadedSync));
-  assert(loadedSync.label === '+2000 ms', loadedSync.label);
-  assert(loadedSync.zero === '歸零' && loadedSync.zeroDisabled === false, JSON.stringify(loadedSync));
+  assert(loadedSync.label === '0 ms', loadedSync.label);
+  assert(loadedSync.zero === '歸零' && loadedSync.zeroDisabled === true, JSON.stringify(loadedSync));
+  assert(loadedSync.stored == null, `stale melody-sync-ms should be removed, got ${loadedSync.stored}`);
   await page.evaluate(() => { document.querySelector('#mixer').open = true; });
+  await page.evaluate(() => {
+    const input = document.querySelector('#sync-offset');
+    input.value = '2000';
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+  });
+  const armedSync = await page.evaluate(() => ({
+    syncMs: window.__melody.state().syncMs,
+    offset: window.__melody.state().syncOffsetSec,
+    label: document.querySelector('#sync-val')?.textContent ?? '',
+    stored: localStorage.getItem('melody-sync-ms'),
+  }));
+  assert(armedSync.syncMs === 2000 && armedSync.offset === 2 && armedSync.label === '+2000 ms', JSON.stringify(armedSync));
+  assert(armedSync.stored == null, `sync offset was written to localStorage: ${armedSync.stored}`);
   const syncBox = await page.evaluate(() => {
     const box = (sel) => {
       const rect = document.querySelector(sel).getBoundingClientRect();
@@ -270,7 +286,7 @@ try {
     zeroDisabled: document.querySelector('#sync-zero')?.disabled ?? null,
   }));
   assert(clearedSync.syncMs === 0 && clearedSync.value === '0' && clearedSync.label === '0 ms', JSON.stringify(clearedSync));
-  assert(clearedSync.stored === '0' && clearedSync.zeroDisabled === true, JSON.stringify(clearedSync));
+  assert(clearedSync.stored == null && clearedSync.zeroDisabled === true, JSON.stringify(clearedSync));
   await page.evaluate(() => { document.querySelector('#mixer').open = false; });
   await layout('library');
 
@@ -364,6 +380,130 @@ try {
   assert(fold.mixer && fold.play && fold.mixer.top >= fold.play.bottom - 1, 'mixer should sit below playback');
   assert(fold.phrases && fold.mixer && fold.phrases.top >= fold.mixer.top - 1, 'lyric list should sit below the mixer');
 
+  const readLyricLayout = () => page.evaluate(() => {
+    const state = window.__melody.state();
+    const roll = state.roll;
+    return {
+      visual: state.visualTime,
+      showRollLyrics: state.showRollLyrics,
+      showContour: state.showContour,
+      playheadX: roll?.playheadX ?? 0,
+      padL: roll?.padL ?? 0,
+      plot: roll?.plot ?? 1,
+      width: roll?.width ?? 0,
+      height: roll?.height ?? 0,
+      glyphs: roll?.glyphs ?? [],
+      lyricNow: document.querySelector('#lyric-now')?.textContent ?? '',
+      lyricHidden: document.querySelector('#lyric-bar')?.hidden ?? null,
+    };
+  });
+  const assertLyricPlacement = (layout, label) => {
+    const glyphs = layout.glyphs;
+    assert(glyphs.length > 0, `${label} drew no lyric chips`);
+    const visible = glyphs.filter((glyph) => glyph.x + glyph.w > 0 && glyph.x < layout.width && glyph.y + glyph.h > 0 && glyph.y < layout.height);
+    assert(visible.length > 0, `${label} has no visible lyric chips`);
+    for (const glyph of visible) {
+      assert(glyph.y >= 1, `${label} chip「${glyph.text}」clipped at y=${glyph.y.toFixed(1)}`);
+      const gap = glyph.barTop - (glyph.y + glyph.h);
+      assert(gap > 24.5 && gap < 27.5, `${label} chip「${glyph.text}」gap ${gap.toFixed(2)} is not 26px above the bar`);
+      assert(glyph.y + glyph.h < glyph.barTop - 1, `${label} chip「${glyph.text}」flipped below its note`);
+      assert(glyph.lane === 0, `${label} chip「${glyph.text}」lane ${glyph.lane}`);
+      assert(glyph.noteX <= glyph.x + 0.51, `${label} chip「${glyph.text}」nudged left of its note`);
+    }
+    const aligned = new Map();
+    for (const glyph of visible) {
+      const key = Number(glyph.midi).toFixed(2);
+      const prev = aligned.get(key);
+      if (prev != null) assert(Math.abs(prev - glyph.y) < 0.75, `${label} equal-pitch「${glyph.text}」y ${glyph.y.toFixed(1)} vs ${prev.toFixed(1)}`);
+      else aligned.set(key, glyph.y);
+    }
+    const relOf = (glyph) => (glyph.x + glyph.w / 2 - layout.padL) / layout.plot;
+    const sung = visible.filter((glyph) => glyph.end < layout.visual - 0.08 && glyph.x + glyph.w < layout.playheadX - 2);
+    assert(sung.length > 0, `${label} expected sung chips left of the playhead to fade`);
+    for (const glyph of sung) {
+      assert(glyph.alpha < 1, `${label} sung「${glyph.text}」alpha ${glyph.alpha} should fade`);
+      assert(glyph.alpha >= 0.14, `${label} sung「${glyph.text}」alpha ${glyph.alpha} dropped out`);
+    }
+    const incoming = visible.filter((glyph) => relOf(glyph) > 0.86);
+    for (const glyph of incoming) {
+      assert(glyph.alpha < 1, `${label} incoming「${glyph.text}」alpha ${glyph.alpha} should fade in`);
+      assert(glyph.alpha >= 0.07, `${label} incoming「${glyph.text}」alpha ${glyph.alpha} dropped out`);
+    }
+    const full = visible.filter((glyph) => !(glyph.end < layout.visual && glyph.x + glyph.w < layout.playheadX) && relOf(glyph) <= 0.81);
+    for (const glyph of full) assert(glyph.alpha === 1, `${label} live「${glyph.text}」alpha ${glyph.alpha}`);
+    if (label === 'chorus') {
+      const playRel = (layout.playheadX - layout.padL) / layout.plot;
+      const near = visible.filter((glyph) => Math.abs(relOf(glyph) - playRel) < 0.08);
+      assert(Math.abs(playRel - 0.45) < 0.02, `${label} playhead is ${playRel.toFixed(4)} of the plot`);
+      assert(incoming.length > 0, `${label} has no chips near the right edge`);
+      assert(near.length > 0, `${label} has no chips near the playhead`);
+      assert(near.every((glyph) => glyph.alpha === 1), `${label} chips near the playhead should stay opaque`);
+    }
+  };
+
+  const errorsBeforeLyrics = errors.length;
+  await page.evaluate(() => window.scrollTo(0, 0));
+  const rollLyricsOn = await page.evaluate(() => {
+    const btn = document.querySelector('#btn-roll-lyrics');
+    const vh = window.innerHeight;
+    const onScreen = (sel) => {
+      const rect = document.querySelector(sel).getBoundingClientRect();
+      return rect.height > 20 && rect.top >= -1 && rect.bottom <= vh + 1;
+    };
+    return {
+      text: (btn.textContent || '').trim(),
+      pressed: btn.getAttribute('aria-pressed'),
+      show: window.__melody.state().showRollLyrics,
+      stored: localStorage.getItem('melody-roll-lyrics'),
+      glyphs: (window.__melody.state().roll?.glyphs ?? []).length,
+      width: window.innerWidth,
+      vh,
+      above: onScreen('#btn-roll-lyrics') && onScreen('#btn-contour') && onScreen('#lyric-bar') && onScreen('#roll') && onScreen('#btn-play'),
+    };
+  });
+  assert(rollLyricsOn.text === '琴卷歌詞', rollLyricsOn.text);
+  assert(rollLyricsOn.pressed === 'true' && rollLyricsOn.show === true, JSON.stringify(rollLyricsOn));
+  assert(rollLyricsOn.stored == null, `roll lyric pref should start unset, got ${rollLyricsOn.stored}`);
+  assert(rollLyricsOn.glyphs > 0, 'roll lyrics should be on by default');
+  assert(rollLyricsOn.width === 390 && rollLyricsOn.vh === 844 && rollLyricsOn.above, '琴卷歌詞 or the first screen fell below the fold');
+  await page.click('#btn-roll-lyrics');
+  const rollLyricsOff = await readLyricLayout();
+  const offChrome = await page.evaluate(() => {
+    window.scrollTo(0, 0);
+    const btn = document.querySelector('#btn-roll-lyrics');
+    const vh = window.innerHeight;
+    const onScreen = (sel) => {
+      const rect = document.querySelector(sel).getBoundingClientRect();
+      return rect.height > 20 && rect.top >= -1 && rect.bottom <= vh + 1;
+    };
+    return {
+      pressed: btn.getAttribute('aria-pressed'),
+      stored: localStorage.getItem('melody-roll-lyrics'),
+      width: window.innerWidth,
+      vh,
+      above: onScreen('#btn-roll-lyrics') && onScreen('#btn-contour') && onScreen('#lyric-bar') && onScreen('#roll') && onScreen('#btn-play'),
+    };
+  });
+  assert(rollLyricsOff.showRollLyrics === false && offChrome.pressed === 'false' && offChrome.stored === '0', JSON.stringify({ show: rollLyricsOff.showRollLyrics, offChrome }));
+  assert(rollLyricsOff.glyphs.length === 0, `roll chips still drawn while 琴卷歌詞 is off: ${rollLyricsOff.glyphs.length}`);
+  assert(rollLyricsOff.lyricHidden === false && rollLyricsOff.lyricNow.includes('還沒'), rollLyricsOff.lyricNow);
+  assert(offChrome.width === 390 && offChrome.vh === 844 && offChrome.above, 'hiding roll lyrics pushed the first screen below the fold');
+  await layout('roll lyrics off');
+  await page.click('#btn-roll-lyrics');
+  const rollLyricsBack = await readLyricLayout();
+  const backChrome = await page.evaluate(() => ({
+    pressed: document.querySelector('#btn-roll-lyrics').getAttribute('aria-pressed'),
+    stored: localStorage.getItem('melody-roll-lyrics'),
+  }));
+  assert(rollLyricsBack.showRollLyrics === true && backChrome.pressed === 'true' && backChrome.stored === '1', JSON.stringify(backChrome));
+  assert(rollLyricsBack.glyphs.length > 0, 'turning 琴卷歌詞 back on did not restore chips');
+  for (const ch of ['還', '沒', '來', '得', '及']) {
+    assert(rollLyricsBack.glyphs.some((glyph) => glyph.text === ch), `restored chips missing ${ch}`);
+  }
+  await layout('roll lyrics on');
+  await page.evaluate(() => window.scrollTo(0, 0));
+  assert(errors.length === errorsBeforeLyrics, `console errors while toggling 琴卷歌詞:\n${errors.slice(errorsBeforeLyrics).join('\n')}`);
+
   const curvePixels = () => page.evaluate(() => {
     const canvas = document.querySelector('#roll');
     const ctx = canvas.getContext('2d');
@@ -398,7 +538,7 @@ try {
       show: window.__melody.state().showContour,
       has: window.__melody.state().hasContour,
       stored: localStorage.getItem('melody-contour'),
-      above: rect.height > 20 && rect.top >= 0 && rect.bottom <= vh && box('#lyric-bar') && box('#roll') && box('#btn-play'),
+      above: rect.height > 20 && rect.top >= 0 && rect.bottom <= vh && box('#btn-roll-lyrics') && box('#lyric-bar') && box('#roll') && box('#btn-play'),
     };
   });
   assert(contourOff.text === '原唱曲線', contourOff.text);
@@ -422,7 +562,7 @@ try {
       pressed: btn.getAttribute('aria-pressed'),
       show: window.__melody.state().showContour,
       stored: localStorage.getItem('melody-contour'),
-      above: box('#btn-contour') && box('#lyric-bar') && box('#roll') && box('#btn-play'),
+      above: box('#btn-contour') && box('#btn-roll-lyrics') && box('#lyric-bar') && box('#roll') && box('#btn-play'),
     };
   });
   const curveOnPixels = await curvePixels();
@@ -430,6 +570,7 @@ try {
   assert(contourOn.pressed === 'true' && contourOn.show === true, JSON.stringify(contourOn));
   assert(contourOn.stored === '1', JSON.stringify(contourOn));
   assert(contourOn.above, 'turning 原唱曲線 on pushed the first screen below the fold');
+  await assertLyricPlacement(await readLyricLayout(), 'strangers 原唱曲線 on');
   assert(curveOnPixels.indigo > curveOffPixels.indigo + 40, `solid vocal curve missing: ${JSON.stringify({ off: curveOffPixels, on: curveOnPixels })}`);
   assert(curveOnPixels.purple > curveOffPixels.purple + 20, `dashed melisma curve missing: ${JSON.stringify({ off: curveOffPixels, on: curveOnPixels })}`);
   assert(errors.length === 0, `console errors after 原唱曲線:\n${errors.join('\n')}`);
@@ -516,12 +657,12 @@ try {
   assert(verse.active === '來', `active char at 18.7s should be 來, got ${verse.active}`);
   assert(verse.next.includes('獨自入睡的不安'), verse.next);
   assert(verse.zoom === 'roomy' && verse.span >= 2.5 && verse.span <= 3.55, JSON.stringify({ span: verse.span, zoom: verse.zoom }));
-  assert(verse.glyphs.some((glyph) => glyph.text === '來'), 'verse glyphs missing 來');
   for (const ch of ['還', '沒', '來', '得', '及', '習', '慣']) {
     assert(verse.glyphs.some((glyph) => glyph.text === ch), `verse glyphs missing ${ch}`);
   }
   const verseHits = glyphCrowded(verse.glyphs);
   assert(verseHits.length === 0, `verse lyric overlap: ${verseHits.join(' | ')}`);
+  await assertLyricPlacement(await readLyricLayout(), 'verse');
   await page.screenshot({ path: path.join(outDir, 'lyric-verse-390.png') });
 
   const lyricBook = JSON.parse(fs.readFileSync(path.join(repoRoot, 'melody/songs/strangers/melody.json'), 'utf8')).lyrics;
@@ -550,7 +691,7 @@ try {
   await page.evaluate(() => window.__melody.seek(25.2));
   await setSyncSlider(2500);
   const pinned = await readSync();
-  assert(pinned.sync === 2000 && pinned.stored === '2000', `slider did not accept +2000 ms: ${JSON.stringify(pinned)}`);
+  assert(pinned.sync === 2000 && pinned.stored == null, `slider did not accept +2000 ms, or it was stored: ${JSON.stringify(pinned)}`);
   await page.click('#btn-play');
   await page.waitForFunction(() => window.__melody.state().playing && window.__melody.state().playTime > 25.45, { timeout: 8000 });
   const lagging = await readSync();
@@ -567,7 +708,7 @@ try {
   }, { timeout: 4000 });
   const leading = await readSync();
   const lead = leading.visual - leading.play;
-  assert(leading.sync === -2000 && leading.stored === '-2000', `slider did not accept -2000 ms: ${JSON.stringify(leading)}`);
+  assert(leading.sync === -2000 && leading.stored == null, `slider did not accept -2000 ms, or it was stored: ${JSON.stringify(leading)}`);
   assert(leading.playing && lead > 1.45 && lead < 2.08, `-2000 ms did not advance the picture: ${JSON.stringify(leading)}`);
   assert(leading.visual >= leading.t0 - 0.08 && leading.visual <= leading.t1 + 0.08, `piano roll missed the leading playhead ${JSON.stringify(leading)}`);
   assert(Math.abs(clockSeconds(leading.clock) - leading.visual) < 0.2, `playhead clock ${leading.clock} is not visual time ${leading.visual}`);
@@ -592,7 +733,7 @@ try {
   });
   await page.click('#sync-zero');
   const zeroed = await readSync();
-  assert(zeroed.sync === 0 && zeroed.stored === '0', JSON.stringify(zeroed));
+  assert(zeroed.sync === 0 && zeroed.stored == null, JSON.stringify(zeroed));
   assert(Math.abs(zeroed.play - zeroed.visual) < 0.6, `歸零 left a picture offset: ${JSON.stringify(zeroed)}`);
   if (zeroed.playing) await page.click('#btn-play');
 
@@ -613,27 +754,7 @@ try {
   assert(chorus.glyphs.filter((glyph) => glyph.text === '怎').length >= 1, 'chorus glyphs missing 怎');
   const chorusHits = glyphCrowded(chorus.glyphs);
   assert(chorusHits.length === 0, `chorus lyric overlap: ${chorusHits.join(' | ')}`);
-  const lyricFade = await page.evaluate(() => {
-    const roll = window.__melody.state().roll;
-    return {
-      padL: roll.padL,
-      plot: roll.plot,
-      playheadX: roll.playheadX,
-      glyphs: roll.glyphs.map((glyph) => ({ text: glyph.text, x: glyph.x, alpha: glyph.alpha })),
-    };
-  });
-  const relOf = (glyph) => (glyph.x - lyricFade.padL) / lyricFade.plot;
-  const playRel = (lyricFade.playheadX - lyricFade.padL) / lyricFade.plot;
-  assert(Math.abs(playRel - 0.45) < 0.02, `chorus playhead is ${playRel.toFixed(4)} of the plot`);
-  const incoming = lyricFade.glyphs.filter((glyph) => relOf(glyph) > 0.86);
-  const sungLeft = lyricFade.glyphs.filter((glyph) => relOf(glyph) < 0.14);
-  const atHead = lyricFade.glyphs.filter((glyph) => Math.abs(relOf(glyph) - playRel) < 0.08);
-  assert(incoming.length > 0, `no lyric chips near the right edge: ${JSON.stringify(lyricFade.glyphs)}`);
-  assert(sungLeft.length > 0, `no sung lyric chips on the left edge: ${JSON.stringify(lyricFade.glyphs)}`);
-  assert(atHead.length > 0, `no lyric chips near the playhead: ${JSON.stringify(lyricFade.glyphs)}`);
-  assert(incoming.every((glyph) => glyph.alpha < 1 && glyph.alpha > 0.05), `incoming chips should fade in: ${JSON.stringify(incoming)}`);
-  assert(sungLeft.every((glyph) => glyph.alpha < 1 && glyph.alpha > 0.05), `sung chips on the left should fade out: ${JSON.stringify(sungLeft)}`);
-  assert(atHead.every((glyph) => glyph.alpha === 1), `chips near the playhead should stay opaque: ${JSON.stringify(atHead)}`);
+  await assertLyricPlacement(await readLyricLayout(), 'chorus');
   await page.screenshot({ path: path.join(outDir, 'lyric-chorus-390.png') });
 
   const parkedRoll = async (time) => {
@@ -796,6 +917,179 @@ try {
   await layout('after controls');
   await page.screenshot({ path: path.join(outDir, 'after.png'), fullPage: true });
 
+  const catalog = JSON.parse(fs.readFileSync(path.join(repoRoot, 'melody/songs/index.json'), 'utf8'));
+  assert(catalog.songs?.length === 2, `song index should keep strangers and add red-scarf: ${JSON.stringify(catalog.songs?.map((song) => song.id))}`);
+  assert(catalog.songs[0].id === 'strangers' && catalog.songs[0].title === '甲乙丙丁 Strangers' && catalog.songs[0].artist === '李佳薇' && catalog.songs[0].path === 'strangers', JSON.stringify(catalog.songs[0]));
+  const redEntry = catalog.songs[1];
+  assert(redEntry.id === 'red-scarf' && redEntry.title === '如果可以 Red Scarf' && redEntry.artist === '韋禮安', JSON.stringify(redEntry));
+  assert(redEntry.duration === 274.83 && redEntry.bpm === 76 && redEntry.key === 'D#' && redEntry.mode === 'major' && redEntry.path === 'red-scarf', JSON.stringify(redEntry));
+  const redBook = JSON.parse(fs.readFileSync(path.join(repoRoot, 'melody/songs/red-scarf/melody.json'), 'utf8'));
+  const redChars = redBook.lyrics.reduce((sum, line) => sum + line.chars.length, 0);
+  const redFrames = redBook.contour.segments.reduce((sum, segment) => sum + (segment.length - 1), 0);
+  assert(redBook.id === 'red-scarf' && redBook.notes.length === 643, JSON.stringify({ id: redBook.id, notes: redBook.notes.length }));
+  assert(redBook.phrases.length === 52 && redBook.lyrics.length === 52 && redChars === 435, JSON.stringify({ phrases: redBook.phrases.length, lyrics: redBook.lyrics.length, redChars }));
+  assert(redBook.contour.hop === 0.02 && redBook.contour.segments.length === 290 && redFrames === 8331, JSON.stringify({ hop: redBook.contour.hop, segments: redBook.contour.segments.length, redFrames }));
+  for (const name of ['vocals.mp3', 'backing.mp3']) {
+    const size = fs.statSync(path.join(repoRoot, 'melody/songs/red-scarf', name)).size;
+    assert(size > 4_000_000, `${name} is ${size} bytes`);
+  }
+
+  if (await page.evaluate(() => window.__melody.state().playing)) await page.click('#btn-play');
+  const errorsBeforeRed = errors.length;
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await page.select('#song-select', 'red-scarf');
+  await page.waitForFunction(() => {
+    const state = window.__melody?.state();
+    const now = document.querySelector('#lyric-now')?.textContent ?? '';
+    return !!state
+      && state.songTitle.includes('如果可以')
+      && state.songArtist.includes('韋禮安')
+      && state.notes.length === 643
+      && state.lyricCount === 52
+      && state.lyricChars === 435
+      && state.phrases.length === 52
+      && state.mediaReady
+      && state.backingReady
+      && state.hasContour === true
+      && now.includes('妳的聲音');
+  }, { timeout: 30000 });
+  await page.evaluate(() => window.__melody.seek(14.72));
+  await page.waitForFunction(() => {
+    const state = window.__melody.state();
+    const active = document.querySelector('#lyric-now .ch.on')?.textContent ?? '';
+    const glyphs = (state.roll?.glyphs ?? []).map((glyph) => glyph.text);
+    return Math.abs(state.visualTime - 14.72) < 0.2
+      && active === '音'
+      && glyphs.includes('聲')
+      && glyphs.includes('音');
+  }, { timeout: 8000 });
+  assert(errors.length === errorsBeforeRed, `console errors while loading red-scarf:\n${errors.slice(errorsBeforeRed).join('\n')}`);
+  assert(saw('/melody/songs/red-scarf/melody.json'), 'red-scarf melody.json was not loaded');
+  assert(saw('/melody/songs/red-scarf/vocals.mp3'), 'red-scarf vocals.mp3 was not loaded');
+  assert(saw('/melody/songs/red-scarf/backing.mp3'), 'red-scarf backing.mp3 was not loaded');
+
+  const redShown = await page.evaluate(() => {
+    window.scrollTo(0, 0);
+    const state = window.__melody.state();
+    const canvas = document.querySelector('#roll');
+    const ctx = canvas.getContext('2d');
+    const pixels = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+    let diff = 0;
+    const first = `${pixels[0]},${pixels[1]},${pixels[2]}`;
+    for (let i = 0; i < pixels.length; i += 64) {
+      if (`${pixels[i]},${pixels[i + 1]},${pixels[i + 2]}` !== first) diff += 1;
+    }
+    const vh = window.innerHeight;
+    const box = (sel) => {
+      const node = document.querySelector(sel);
+      if (!node) return null;
+      const rect = node.getBoundingClientRect();
+      return {
+        top: rect.top,
+        bottom: rect.bottom,
+        height: rect.height,
+        onScreen: rect.height > 20 && rect.top >= -1 && rect.bottom <= vh + 1,
+      };
+    };
+    return {
+      title: state.songTitle,
+      artist: state.songArtist,
+      select: document.querySelector('#song-select')?.value ?? '',
+      label: document.querySelector('#key-label')?.textContent ?? '',
+      lyricNow: document.querySelector('#lyric-now')?.textContent ?? '',
+      lyricNext: document.querySelector('#lyric-next')?.textContent ?? '',
+      active: document.querySelector('#lyric-now .ch.on')?.textContent ?? '',
+      noteCount: document.querySelector('#note-count')?.textContent ?? '',
+      notes: state.notes.length,
+      phrases: state.phrases.length,
+      lyricCount: state.lyricCount,
+      lyricChars: state.lyricChars,
+      hasContour: state.hasContour,
+      showContour: state.showContour,
+      contourText: (document.querySelector('#btn-contour')?.textContent || '').trim(),
+      contourHidden: document.querySelector('#btn-contour')?.hidden ?? null,
+      contourPressed: document.querySelector('#btn-contour')?.getAttribute('aria-pressed'),
+      diff,
+      glyphs: (state.roll?.glyphs ?? []).map((glyph) => glyph.text),
+      width: window.innerWidth,
+      vh,
+      song: box('#song-bar'),
+      lyric: box('#lyric-bar'),
+      roll: box('#roll'),
+      play: box('#btn-play'),
+      contour: box('#btn-contour'),
+      rollLyrics: box('#btn-roll-lyrics'),
+    };
+  });
+  assert(redShown.width === 390 && redShown.vh === 844, `viewport ${redShown.width}×${redShown.vh}`);
+  assert(redShown.select === 'red-scarf' && redShown.title.includes('如果可以') && redShown.artist.includes('韋禮安'), JSON.stringify(redShown));
+  assert(redShown.label.includes('E♭') && redShown.label.includes('大調'), redShown.label);
+  assert(redShown.lyricNow.includes('妳的聲音') && redShown.lyricNow.includes('謎語'), redShown.lyricNow);
+  assert(redShown.lyricNext.includes('落下一萬年的約定'), redShown.lyricNext);
+  assert(redShown.active === '音', `active char at 14.72s should be 音, got ${redShown.active}`);
+  assert(redShown.notes === 643 && redShown.noteCount.includes('643'), JSON.stringify({ notes: redShown.notes, noteCount: redShown.noteCount }));
+  assert(redShown.lyricCount === 52 && redShown.lyricChars === 435 && redShown.phrases === 52, JSON.stringify(redShown));
+  assert(redShown.diff > 30, 'red-scarf piano roll looks blank');
+  for (const ch of ['聲', '音']) {
+    assert(redShown.glyphs.includes(ch), `missing lyric chip ${ch} in ${redShown.glyphs.join('')}`);
+  }
+  assert(redShown.hasContour === true && redShown.contourHidden === false && redShown.contourText === '原唱曲線', JSON.stringify(redShown));
+  assert(redShown.contourPressed === 'false' && redShown.showContour === false, JSON.stringify(redShown));
+  for (const [name, box] of [['song', redShown.song], ['lyric', redShown.lyric], ['roll', redShown.roll], ['play', redShown.play], ['contour', redShown.contour], ['roll lyrics', redShown.rollLyrics]]) {
+    assert(box?.onScreen, `${name} is below the 390×844 fold ${JSON.stringify(box)}`);
+  }
+  await assertLyricPlacement(await readLyricLayout(), 'red-scarf');
+  await layout('red-scarf');
+  await page.screenshot({ path: path.join(outDir, 'red-scarf-390.png') });
+
+  const redCurveOff = await curvePixels();
+  await page.click('#btn-contour');
+  await page.evaluate(() => window.__melody.seek(13.9));
+  await page.waitForFunction(() => Math.abs(window.__melody.state().visualTime - 13.9) < 0.25, { timeout: 8000 });
+  const redContourOn = await page.evaluate(() => {
+    window.scrollTo(0, 0);
+    const btn = document.querySelector('#btn-contour');
+    const vh = window.innerHeight;
+    const onScreen = (sel) => {
+      const rect = document.querySelector(sel).getBoundingClientRect();
+      return rect.height > 20 && rect.top >= -1 && rect.bottom <= vh + 1;
+    };
+    return {
+      pressed: btn.getAttribute('aria-pressed'),
+      show: window.__melody.state().showContour,
+      has: window.__melody.state().hasContour,
+      stored: localStorage.getItem('melody-contour'),
+      lyric: document.querySelector('#lyric-now')?.textContent ?? '',
+      above: onScreen('#btn-contour') && onScreen('#btn-roll-lyrics') && onScreen('#lyric-bar') && onScreen('#roll') && onScreen('#btn-play'),
+      width: window.innerWidth,
+      vh,
+    };
+  });
+  const redCurveOn = await curvePixels();
+  await page.screenshot({ path: path.join(outDir, 'red-scarf-contour-390.png') });
+  assert(redContourOn.has === true && redContourOn.pressed === 'true' && redContourOn.show === true, JSON.stringify(redContourOn));
+  assert(redContourOn.stored === '1', JSON.stringify(redContourOn));
+  assert(redContourOn.width === 390 && redContourOn.vh === 844 && redContourOn.above, '原唱曲線 pushed red-scarf below the 390×844 fold');
+  assert(redContourOn.lyric.includes('妳的聲音'), redContourOn.lyric);
+  await assertLyricPlacement(await readLyricLayout(), 'red-scarf 原唱曲線 on');
+  assert(redCurveOn.indigo > redCurveOff.indigo + 40, `red-scarf vocal curve missing: ${JSON.stringify({ off: redCurveOff, on: redCurveOn })}`);
+  assert(redCurveOn.purple > redCurveOff.purple + 20, `red-scarf melisma curve missing: ${JSON.stringify({ off: redCurveOff, on: redCurveOn })}`);
+  assert(errors.length === errorsBeforeRed, `console errors after red-scarf 原唱曲線:\n${errors.slice(errorsBeforeRed).join('\n')}`);
+  await page.click('#btn-contour');
+  const redContourOff = await page.evaluate(() => ({
+    pressed: document.querySelector('#btn-contour').getAttribute('aria-pressed'),
+    show: window.__melody.state().showContour,
+    has: window.__melody.state().hasContour,
+    stored: localStorage.getItem('melody-contour'),
+  }));
+  assert(redContourOff.has === true && redContourOff.pressed === 'false' && redContourOff.show === false && redContourOff.stored === '0', JSON.stringify(redContourOff));
+  await layout('red-scarf contour');
+  for (const [time, label] of [[27.2, 'red-scarf 27.2'], [52.5, 'red-scarf 52.5']]) {
+    await page.evaluate((t) => window.__melody.seek(t), time);
+    await page.waitForFunction((t) => Math.abs(window.__melody.state().visualTime - t) < 0.25, { timeout: 8000 }, time);
+    await assertLyricPlacement(await readLyricLayout(), label);
+  }
+
   const summary = await page.evaluate(() => {
     const state = window.__melody.state();
     return {
@@ -809,6 +1103,221 @@ try {
   assert(summary.view === 'library' && summary.notes > 50, JSON.stringify(summary));
   assert(errors.length === 0, `console errors:\n${errors.join('\n')}`);
   assert(failed.length === 0, `failed requests:\n${failed.join('\n')}`);
+
+  const mixPage = await browser.newPage();
+  const mixErrors = [];
+  const mixFailed = [];
+  await mixPage.setViewport({ width: 390, height: 844, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
+  mixPage.setDefaultTimeout(120000);
+  mixPage.on('pageerror', (error) => mixErrors.push(String(error)));
+  mixPage.on('console', (msg) => {
+    if (msg.type() === 'error') mixErrors.push(msg.text());
+  });
+  mixPage.on('requestfailed', (request) => {
+    const reason = request.failure()?.errorText ?? '';
+    if (reason.includes('ERR_ABORTED')) return;
+    mixFailed.push(`${request.url()} ${reason}`);
+  });
+  mixPage.on('response', (response) => {
+    if (response.status() >= 400) mixFailed.push(`${response.status()} ${response.url()}`);
+  });
+  const readMixer = () => mixPage.evaluate(() => {
+    const state = window.__melody.state();
+    const text = (sel) => (document.querySelector(sel)?.textContent ?? '').trim();
+    const mute = (sel) => {
+      const btn = document.querySelector(sel);
+      return {
+        text: (btn?.textContent ?? '').trim(),
+        pressed: btn?.getAttribute('aria-pressed') ?? '',
+        muted: btn?.classList.contains('is-muted') ?? false,
+      };
+    };
+    return {
+      songId: state.songId,
+      songTitle: state.songTitle,
+      songArtist: state.songArtist,
+      select: document.querySelector('#song-select')?.value ?? '',
+      mixer: state.mixer,
+      syncMs: state.syncMs,
+      syncOffsetSec: state.syncOffsetSec,
+      syncValue: document.querySelector('#sync-offset')?.value ?? '',
+      syncLabel: text('#sync-val'),
+      syncZeroDisabled: document.querySelector('#sync-zero')?.disabled ?? null,
+      sliders: {
+        vocals: document.querySelector('#mix-vocals')?.value ?? '',
+        backing: document.querySelector('#mix-backing')?.value ?? '',
+        guide: document.querySelector('#mix-guide')?.value ?? '',
+      },
+      pct: {
+        vocals: text('#mix-vocals-pct'),
+        backing: text('#mix-backing-pct'),
+        guide: text('#mix-guide-pct'),
+      },
+      aria: {
+        vocals: document.querySelector('#mix-vocals')?.getAttribute('aria-valuetext') ?? '',
+        backing: document.querySelector('#mix-backing')?.getAttribute('aria-valuetext') ?? '',
+        guide: document.querySelector('#mix-guide')?.getAttribute('aria-valuetext') ?? '',
+      },
+      mutes: {
+        vocals: mute('#mute-vocals'),
+        backing: mute('#mute-backing'),
+        guide: mute('#mute-guide'),
+      },
+      presets: [...document.querySelectorAll('[data-preset]')].map((btn) => ({
+        name: btn.dataset.preset,
+        on: btn.classList.contains('on'),
+        pressed: btn.getAttribute('aria-pressed'),
+      })),
+      storedSync: localStorage.getItem('melody-sync-ms'),
+      storedMix: localStorage.getItem('melody-mix'),
+      syncKeys: Object.keys(localStorage).filter((key) => /sync/i.test(key)),
+    };
+  });
+  const assertMixUi = (ui, expected, label) => {
+    const near = (actual, want, name) => {
+      assert(Math.abs(actual - want) < 0.001, `${label} ${name} level ${actual} !== ${want}`);
+    };
+    near(ui.mixer.vocals, expected.vocals, 'vocals');
+    near(ui.mixer.backing, expected.backing, 'backing');
+    near(ui.mixer.guide, expected.guide, 'guide');
+    assert(ui.mixer.preset === expected.preset, `${label} preset ${JSON.stringify(ui.mixer)}`);
+    assert(
+      ui.sliders.vocals === expected.vocalsPct
+      && ui.sliders.backing === expected.backingPct
+      && ui.sliders.guide === expected.guidePct,
+      `${label} sliders ${JSON.stringify(ui.sliders)}`,
+    );
+    assert(
+      ui.pct.vocals === `${expected.vocalsPct}%`
+      && ui.pct.backing === `${expected.backingPct}%`
+      && ui.pct.guide === `${expected.guidePct}%`,
+      `${label} percentages ${JSON.stringify(ui.pct)}`,
+    );
+    assert(
+      ui.aria.vocals === `${expected.vocalsPct}%`
+      && ui.aria.backing === `${expected.backingPct}%`
+      && ui.aria.guide === `${expected.guidePct}%`,
+      `${label} aria percentages ${JSON.stringify(ui.aria)}`,
+    );
+    const muted = {
+      vocals: expected.vocalsMuted,
+      backing: expected.backingMuted,
+      guide: expected.guideMuted,
+    };
+    for (const name of ['vocals', 'backing', 'guide']) {
+      const want = muted[name] ? '靜' : '開';
+      assert(ui.mutes[name].text === want, `${label} ${name} toggle ${JSON.stringify(ui.mutes[name])}`);
+      assert(ui.mutes[name].pressed === String(muted[name]), `${label} ${name} pressed ${JSON.stringify(ui.mutes[name])}`);
+      assert(ui.mutes[name].muted === muted[name], `${label} ${name} muted class ${JSON.stringify(ui.mutes[name])}`);
+    }
+    assert(ui.presets.length === 5, `${label} preset pills ${JSON.stringify(ui.presets)}`);
+    for (const pill of ui.presets) {
+      const on = pill.name === expected.preset;
+      assert(pill.on === on && pill.pressed === String(on), `${label} pill ${pill.name} ${JSON.stringify(ui.presets)}`);
+    }
+  };
+  const assertSyncCleared = (ui, label) => {
+    assert(ui.syncMs === 0 && ui.syncOffsetSec === 0, `${label} playback offset lingered ${JSON.stringify(ui)}`);
+    assert(ui.syncValue === '0' && ui.syncLabel === '0 ms' && ui.syncZeroDisabled === true, `${label} sync UI ${JSON.stringify(ui)}`);
+    assert(ui.storedSync == null && ui.syncKeys.length === 0, `${label} sync key lingered ${JSON.stringify({ stored: ui.storedSync, keys: ui.syncKeys })}`);
+  };
+  const waitForSong = (songId) => mixPage.waitForFunction((id) => {
+    const state = window.__melody?.state();
+    return !!state && state.songId === id && state.mediaReady && state.backingReady;
+  }, { timeout: 30000 }, songId);
+  const setSyncMs = (ms) => mixPage.evaluate((next) => {
+    const input = document.querySelector('#sync-offset');
+    input.value = String(next);
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+  }, ms);
+  const defaults = {
+    vocals: 0.85,
+    backing: 0.85,
+    guide: 0,
+    preset: 'song',
+    vocalsPct: '85',
+    backingPct: '85',
+    guidePct: '0',
+    vocalsMuted: false,
+    backingMuted: false,
+    guideMuted: true,
+  };
+  const karaoke = {
+    vocals: 0,
+    backing: 0.85,
+    guide: 1,
+    preset: 'karaoke',
+    vocalsPct: '0',
+    backingPct: '85',
+    guidePct: '100',
+    vocalsMuted: true,
+    backingMuted: false,
+    guideMuted: false,
+  };
+
+  await mixPage.goto(`${origin}/melody/`, { waitUntil: 'domcontentloaded', timeout: 60000 });
+  await mixPage.evaluate(() => {
+    localStorage.setItem('melody-sync-ms', '800');
+    localStorage.setItem('melody-mix', '{"vocals":"nope","backing":1,"guide":1,"preset":"karaoke"}');
+  });
+  await mixPage.reload({ waitUntil: 'load', timeout: 60000 });
+  await waitForSong('strangers');
+  const ignored = await readMixer();
+  assert(ignored.songId === 'strangers' && ignored.select === 'strangers' && ignored.songTitle.includes('甲乙丙丁'), JSON.stringify(ignored));
+  assertMixUi(ignored, defaults, 'malformed mix');
+  assertSyncCleared(ignored, 'malformed load');
+  const songs = await mixPage.$$eval('#song-select option', (els) => els.map((el) => el.value));
+  assert(songs.includes('strangers') && songs.includes('red-scarf'), `song switch needs both songs, got ${songs.join(',')}`);
+
+  await mixPage.evaluate(() => { document.querySelector('#mixer').open = true; });
+  await mixPage.evaluate(() => {
+    const input = document.querySelector('#mix-vocals');
+    input.value = '30';
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+  });
+  const afterSlider = JSON.parse(await mixPage.evaluate(() => localStorage.getItem('melody-mix')));
+  assert(Math.abs(afterSlider.vocals - 0.3) < 0.001 && afterSlider.preset === '', `slider did not save mixer ${JSON.stringify(afterSlider)}`);
+  await mixPage.click('#mute-backing');
+  const afterMute = JSON.parse(await mixPage.evaluate(() => localStorage.getItem('melody-mix')));
+  assert(afterMute.backing === 0 && Math.abs(afterMute.lastLevel.vocals - 0.3) < 0.001, `mute did not save mixer ${JSON.stringify(afterMute)}`);
+  await mixPage.click('[data-preset="karaoke"]');
+  const afterPreset = JSON.parse(await mixPage.evaluate(() => localStorage.getItem('melody-mix')));
+  assert(afterPreset.preset === 'karaoke' && afterPreset.vocals === 0 && Math.abs(afterPreset.backing - 0.85) < 0.001 && afterPreset.guide === 1, JSON.stringify(afterPreset));
+  assert(Math.abs(afterPreset.lastLevel.vocals - 0.3) < 0.001, `mute memory was dropped ${JSON.stringify(afterPreset.lastLevel)}`);
+  await setSyncMs(450);
+  const beforeSwitch = await readMixer();
+  assertMixUi(beforeSwitch, karaoke, 'before switch');
+  assert(beforeSwitch.syncMs === 450 && Math.abs(beforeSwitch.syncOffsetSec - 0.45) < 0.0001, `sync was not applied ${JSON.stringify(beforeSwitch)}`);
+  assert(beforeSwitch.storedSync == null && beforeSwitch.syncKeys.length === 0, `sync was written before switch ${JSON.stringify(beforeSwitch.syncKeys)}`);
+
+  await mixPage.select('#song-select', 'red-scarf');
+  await waitForSong('red-scarf');
+  const switched = await readMixer();
+  assert(switched.songId === 'red-scarf' && switched.select === 'red-scarf' && switched.songTitle.includes('如果可以') && switched.songArtist.includes('韋禮安'), JSON.stringify({ songId: switched.songId, select: switched.select, title: switched.songTitle, artist: switched.songArtist }));
+  assertMixUi(switched, karaoke, 'song switch');
+  assertSyncCleared(switched, 'song switch');
+
+  await setSyncMs(275);
+  const beforeReload = await readMixer();
+  assert(beforeReload.syncMs === 275 && Math.abs(beforeReload.syncOffsetSec - 0.275) < 0.0001 && beforeReload.storedSync == null, JSON.stringify(beforeReload));
+  await mixPage.reload({ waitUntil: 'load', timeout: 60000 });
+  await waitForSong('strangers');
+  const reloaded = await readMixer();
+  assert(reloaded.songId === 'strangers' && reloaded.select === 'strangers' && reloaded.songTitle.includes('甲乙丙丁'), JSON.stringify({ songId: reloaded.songId, select: reloaded.select, title: reloaded.songTitle }));
+  assertMixUi(reloaded, karaoke, 'reload');
+  assertSyncCleared(reloaded, 'reload');
+  const stored = JSON.parse(reloaded.storedMix);
+  assert(stored.preset === 'karaoke' && stored.vocals === 0 && Math.abs(stored.guide - 1) < 0.001, JSON.stringify(stored));
+
+  await mixPage.evaluate(() => { document.querySelector('#mixer').open = true; });
+  await mixPage.click('#mute-vocals');
+  const unmuted = await readMixer();
+  assert(unmuted.sliders.vocals === '30' && unmuted.pct.vocals === '30%' && unmuted.mutes.vocals.text === '開', `unmute did not restore 30% ${JSON.stringify(unmuted)}`);
+  assert(Math.abs(unmuted.mixer.vocals - 0.3) < 0.001 && unmuted.mixer.preset === '', JSON.stringify(unmuted.mixer));
+  assert(unmuted.syncMs === 0 && unmuted.storedSync == null, JSON.stringify(unmuted));
+  assert(mixErrors.length === 0, `mixer persistence console errors:\n${mixErrors.join('\n')}`);
+  assert(mixFailed.length === 0, `mixer persistence failed requests:\n${mixFailed.join('\n')}`);
+
   console.log(JSON.stringify({
     ok: true,
     title: summary.title,

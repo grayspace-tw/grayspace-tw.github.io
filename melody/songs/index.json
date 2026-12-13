@@ -10,6 +10,16 @@
       "key": "F",
       "mode": "major",
       "path": "strangers"
+    },
+    {
+      "id": "red-scarf",
+      "title": "如果可以 Red Scarf",
+      "artist": "韋禮安",
+      "duration": 274.83,
+      "bpm": 76,
+      "key": "D#",
+      "mode": "major",
+      "path": "red-scarf"
     }
   ]
 }
