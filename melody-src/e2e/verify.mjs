@@ -514,7 +514,7 @@ try {
     const ctx = canvas.getContext('2d');
     const pixels = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
     let indigo = 0;
-    let purple = 0;
+    let rose = 0;
     for (let i = 0; i < pixels.length; i += 4) {
       const r = pixels[i];
       const g = pixels[i + 1];
@@ -522,9 +522,10 @@ try {
       const a = pixels[i + 3];
       if (a < 140) continue;
       if (r > 45 && r < 145 && g < 125 && b > 165 && b > r + 40 && b > g + 40) indigo += 1;
-      if (r > 85 && r < 190 && g < 115 && b > 165 && r > g + 20 && b > r) purple += 1;
+      // #DB2777 solid rose/magenta (玫紅實線), including light antialiasing on white.
+      if (r > 185 && g < 120 && b > 70 && b < 175 && r > b + 40 && b > g + 25) rose += 1;
     }
-    return { indigo, purple };
+    return { indigo, rose };
   });
   const contourOff = await page.evaluate(() => {
     window.scrollTo(0, 0);
@@ -577,7 +578,7 @@ try {
   assert(contourOn.above, 'turning 原唱曲線 on pushed the first screen below the fold');
   await assertLyricPlacement(await readLyricLayout(), 'strangers 原唱曲線 on');
   assert(curveOnPixels.indigo > curveOffPixels.indigo + 40, `solid vocal curve missing: ${JSON.stringify({ off: curveOffPixels, on: curveOnPixels })}`);
-  assert(curveOnPixels.purple > curveOffPixels.purple + 20, `dashed melisma curve missing: ${JSON.stringify({ off: curveOffPixels, on: curveOnPixels })}`);
+  assert(curveOnPixels.rose > curveOffPixels.rose + 20, `solid rose melisma curve (玫紅實線) missing: ${JSON.stringify({ off: curveOffPixels, on: curveOnPixels })}`);
   assert(errors.length === 0, `console errors after 原唱曲線:\n${errors.join('\n')}`);
   await page.click('#btn-contour');
   const contourClosed = await page.evaluate(() => ({
@@ -1070,7 +1071,7 @@ try {
   assert(redContourOn.lyric.includes('妳的聲音'), redContourOn.lyric);
   await assertLyricPlacement(await readLyricLayout(), 'red-scarf 原唱曲線 on');
   assert(redCurveOn.indigo > redCurveOff.indigo + 40, `red-scarf vocal curve missing: ${JSON.stringify({ off: redCurveOff, on: redCurveOn })}`);
-  assert(redCurveOn.purple > redCurveOff.purple + 20, `red-scarf melisma curve missing: ${JSON.stringify({ off: redCurveOff, on: redCurveOn })}`);
+  assert(redCurveOn.rose > redCurveOff.rose + 20, `red-scarf solid rose melisma curve (玫紅實線) missing: ${JSON.stringify({ off: redCurveOff, on: redCurveOn })}`);
   assert(errors.length === errorsBeforeRed, `console errors after red-scarf 原唱曲線:\n${errors.slice(errorsBeforeRed).join('\n')}`);
   await page.click('#btn-contour');
   const redContourOff = await page.evaluate(() => ({
