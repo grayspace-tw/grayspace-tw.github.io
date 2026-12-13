@@ -363,6 +363,85 @@ try {
   assert(fold.mixerTag === 'DETAILS' && fold.mixerOpen === false, 'mixer should be a collapsed details element');
   assert(fold.mixer && fold.play && fold.mixer.top >= fold.play.bottom - 1, 'mixer should sit below playback');
   assert(fold.phrases && fold.mixer && fold.phrases.top >= fold.mixer.top - 1, 'lyric list should sit below the mixer');
+
+  const curvePixels = () => page.evaluate(() => {
+    const canvas = document.querySelector('#roll');
+    const ctx = canvas.getContext('2d');
+    const pixels = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+    let indigo = 0;
+    let purple = 0;
+    for (let i = 0; i < pixels.length; i += 4) {
+      const r = pixels[i];
+      const g = pixels[i + 1];
+      const b = pixels[i + 2];
+      const a = pixels[i + 3];
+      if (a < 140) continue;
+      if (r > 45 && r < 145 && g < 125 && b > 165 && b > r + 40 && b > g + 40) indigo += 1;
+      if (r > 85 && r < 190 && g < 115 && b > 165 && r > g + 20 && b > r) purple += 1;
+    }
+    return { indigo, purple };
+  });
+  const contourOff = await page.evaluate(() => {
+    window.scrollTo(0, 0);
+    const btn = document.querySelector('#btn-contour');
+    const rect = btn.getBoundingClientRect();
+    const vh = window.innerHeight;
+    const box = (sel) => {
+      const node = document.querySelector(sel);
+      const r = node.getBoundingClientRect();
+      return r.top >= 0 && r.bottom <= vh;
+    };
+    return {
+      text: (btn.textContent || '').trim(),
+      hidden: btn.hidden,
+      pressed: btn.getAttribute('aria-pressed'),
+      show: window.__melody.state().showContour,
+      has: window.__melody.state().hasContour,
+      stored: localStorage.getItem('melody-contour'),
+      above: rect.height > 20 && rect.top >= 0 && rect.bottom <= vh && box('#lyric-bar') && box('#roll') && box('#btn-play'),
+    };
+  });
+  assert(contourOff.text === '原唱曲線', contourOff.text);
+  assert(contourOff.hidden === false && contourOff.has === true, JSON.stringify(contourOff));
+  assert(contourOff.pressed === 'false' && contourOff.show === false, JSON.stringify(contourOff));
+  assert(contourOff.stored == null, `contour pref should start unset, got ${contourOff.stored}`);
+  assert(contourOff.above, '原唱曲線 toggle or the first screen fell below the fold');
+  const curveOffPixels = await curvePixels();
+  await page.click('#btn-contour');
+  await page.evaluate(() => window.__melody.seek(36.2));
+  await page.waitForFunction(() => Math.abs(window.__melody.state().visualTime - 36.2) < 0.25, { timeout: 8000 });
+  const contourOn = await page.evaluate(() => {
+    window.scrollTo(0, 0);
+    const btn = document.querySelector('#btn-contour');
+    const vh = window.innerHeight;
+    const box = (sel) => {
+      const r = document.querySelector(sel).getBoundingClientRect();
+      return r.top >= -1 && r.bottom <= vh + 1;
+    };
+    return {
+      pressed: btn.getAttribute('aria-pressed'),
+      show: window.__melody.state().showContour,
+      stored: localStorage.getItem('melody-contour'),
+      above: box('#btn-contour') && box('#lyric-bar') && box('#roll') && box('#btn-play'),
+    };
+  });
+  const curveOnPixels = await curvePixels();
+  await page.screenshot({ path: path.join(outDir, 'contour-on-390.png') });
+  assert(contourOn.pressed === 'true' && contourOn.show === true, JSON.stringify(contourOn));
+  assert(contourOn.stored === '1', JSON.stringify(contourOn));
+  assert(contourOn.above, 'turning 原唱曲線 on pushed the first screen below the fold');
+  assert(curveOnPixels.indigo > curveOffPixels.indigo + 40, `solid vocal curve missing: ${JSON.stringify({ off: curveOffPixels, on: curveOnPixels })}`);
+  assert(curveOnPixels.purple > curveOffPixels.purple + 20, `dashed melisma curve missing: ${JSON.stringify({ off: curveOffPixels, on: curveOnPixels })}`);
+  assert(errors.length === 0, `console errors after 原唱曲線:\n${errors.join('\n')}`);
+  await page.click('#btn-contour');
+  const contourClosed = await page.evaluate(() => ({
+    pressed: document.querySelector('#btn-contour').getAttribute('aria-pressed'),
+    show: window.__melody.state().showContour,
+    stored: localStorage.getItem('melody-contour'),
+  }));
+  assert(contourClosed.pressed === 'false' && contourClosed.show === false && contourClosed.stored === '0', JSON.stringify(contourClosed));
+  await page.evaluate(() => window.__melody.seek(17.6));
+
   const saw = (suffix) => responses.some((item) => item.url.includes(suffix) && item.status >= 200 && item.status < 400);
   assert(saw('/melody/songs/index.json'), 'songs/index.json was not loaded');
   assert(saw('/melody/songs/strangers/melody.json'), 'melody.json was not loaded');

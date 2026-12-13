@@ -156,17 +156,22 @@ canvas.roll {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: nowrap;
   gap: 8px;
   margin: 0 0 6px;
   min-width: 0;
 }
-.zoom { display: flex; gap: 6px; min-width: 0; }
-.zoom button, #btn-jianpu {
+.zoom { display: flex; gap: 6px; min-width: 0; flex: 0 0 auto; }
+.zoom button, #btn-jianpu, #btn-contour {
   min-height: 40px;
   padding: 4px 12px;
   border-radius: 999px;
   font-size: 0.88rem;
+  white-space: nowrap;
+  flex: 0 0 auto;
 }
+#btn-contour { padding: 4px 10px; }
+#btn-contour[hidden] { display: none !important; }
 .lab { display: flex; justify-content: space-between; gap: 8px; font-weight: 700; }
 input[type="range"] { width: 100%; max-width: 100%; height: 36px; accent-color: var(--accent); }
 .field { display: flex; flex-direction: column; gap: 6px; min-width: 0; font-weight: 700; }
