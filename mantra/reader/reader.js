@@ -180,12 +180,51 @@ function renderScaffold(nS, H, per, known){
     sc.appendChild(sheet); st.sheets.push(sheet);
   }
 }
+/* 側邊卷品標示 (River 2026-12-15)：每頁外側頁邊（經名與頁碼之間）直排標出目前所在的卷／品／會。
+   取該頁最後一個字之前（含）最近的卷、品、會、咒標題；沿用切卷選單的 tocEntries() 分類。沒有卷／品／會／咒標題的經不顯示。 */
+function sideMarksFor(pi){
+  var ents=tocEntries().filter(function(e){ return e.kind!=='nav'; });
+  if(!ents.length) return null;
+  function lastUnit(p){ var P=st.pages[p], m=null; if(!P) return null;
+    (P.cols||[]).forEach(function(cl){ (cl.uid||[]).concat(cl.ui||[]).forEach(function(u){ if(u!=null&&u!==''&&isFinite(+u)&&+u>=0&&(m==null||+u>m)) m=+u; }); });
+    return m; }
+  var m=lastUnit(pi), q=pi;
+  while(m==null&&q>0){ q--; m=lastUnit(q); }
+  if(m==null) return null;
+  var juan=null, sub=null, subKind=null;
+  ents.forEach(function(e){ if(e.u>m) return;
+    if(e.kind==='juan'){ juan=e.title; sub=null; subKind=null; }
+    else { sub=e.title; subKind=e.kind; } });
+  var out=[];
+  if(juan) out.push(juan);
+  if(sub){ var t=sub;
+    if(subKind==='hui'){ var mh=/^第[一二三四五六七八九十百]+會/.exec(t); if(mh) t=mh[0]; }
+    if(subKind==='pin'){ var bt=String((st.book&&st.book.title)||''); if(bt&&t.indexOf(bt)===0&&t.length>bt.length) t=t.slice(bt.length); }
+    out.push(t); }
+  return out.length?out:null;
+}
+function addSideMark(leaf, pi){
+  var parts=sideMarksFor(pi); if(!parts) return;
+  var side=leaf.querySelector('.side'); if(!side) return;
+  var btn=D.createElement('button'); btn.type='button'; btn.className='sidemark';
+  btn.setAttribute('aria-label','目前位置：'+parts.join('・')+'（開啟卷品選單）'); btn.title='開啟卷品選單';
+  btn.innerHTML=parts.map(function(t,i){ return (i?'<span class="sm-sep">・</span>':'')+'<span class="sm-t">'+esc(t)+'</span>'; }).join('');
+  side.appendChild(btn);
+}
+/* 太長或頁面太矮（如手機橫放）時逐級縮小，避免擠成兩排或被截掉 */
+function fitSideMark(btn){
+  btn.style.fontSize=''; btn.style.letterSpacing='';
+  var fs=parseFloat(getComputedStyle(btn).fontSize)||11, n=0;
+  function over(){ return btn.scrollWidth>btn.clientWidth+0.5 || btn.scrollHeight>btn.clientHeight+0.5; }
+  while(over() && fs>6 && n<20){ fs-=0.5; n++; btn.style.fontSize=fs+'px'; if(fs<9) btn.style.letterSpacing='.02em'; }
+}
 function fillLeaf(pi, sideCls){
   var L=st.layout, b=st.book, P=st.pages[pi], leaf=leafSkeleton(sideCls);
   leaf.style.width=L.LW+'px';
   if(!P){ leaf.classList.add('blank'); return leaf; }
   leaf.dataset.p=pi;
   leaf.querySelector('.sn').textContent=b.short||b.title; leaf.querySelector('.pg').textContent=L.known?String(pi+1):'';
+  addSideMark(leaf, pi);
   var bd=leaf.querySelector('.bd'); bd.style.cssText='top:'+L.padV+'px;bottom:'+L.padV+'px;right:'+L.padH+'px;left:'+L.padH+'px';
   var h='', cw=L.cw, cellH=L.cellH, rows=L.rows, topPad=L.topPad, s=L.s;
   if(P.title){ var tfs=Math.min(s*1.3,rows*cellH*.94/(Array.from(b.title).length*1.18),cw*1.25*.8);
@@ -205,6 +244,7 @@ function mountSheet(si){
     frag.appendChild(fillLeaf(si*per+j, per===2?(j===0?'r':''):''));
   }
   sheet.innerHTML=''; sheet.appendChild(frag); sheet.dataset.full='1';
+  for(var q=sheet.querySelectorAll('.sidemark'), z=0; z<q.length; z++) fitSideMark(q[z]);   // 側邊卷品標示：掛上畫面後才量得到大小
 }
 function unmountSheet(si){
   var sheet=st.sheets[si]; if(!sheet||sheet.dataset.full!=='1') return;
@@ -318,6 +358,7 @@ $('pv').onclick=function(){step(-1);}; $('nx').onclick=function(){step(1);};
 if($('home')) $('home').onclick=function(){ goHome(); };
 if($('jbtn')) $('jbtn').onclick=function(e){ e.preventDefault(); e.stopPropagation(); openJump(); };
 if($('jmenu')) $('jmenu').onclick=onJumpMenuClick;
+sc.addEventListener('click',function(e){ var b=e.target.closest&&e.target.closest('.sidemark'); if(!b) return; e.preventDefault(); e.stopPropagation(); var m=$('jmenu'); openJump(m&&!m.hidden?false:true); });
 if($('rtoast-from')) $('rtoast-from').onclick=function(){ goHome(); };
 D.addEventListener('click',function(e){ var j=$('jump'); if(j&&!j.contains(e.target)) closeJump(); });
 D.addEventListener('keydown',function(e){ if(e.key==='Escape'||e.key==='Esc') closeJump(); });
