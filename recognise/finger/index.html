@@ -1,0 +1,1239 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <!-- 讓手機以裝置寬度顯示，避免被縮小 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>細微手指移動偵測</title>
+  <style>
+    /* ===== 基本樣式 ===== */
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --ok: #4ade80;
+      --warn: #fbbf24;
+      --err: #f87171;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 12px;
+      padding-bottom: calc(12px + env(safe-area-inset-bottom));
+    }
+    h1 { font-size: 1.4rem; margin: 4px 0 12px; text-align: center; }
+
+    /* 版面：手機直向時上下排列；寬螢幕（筆電）時左右排列 */
+    .layout {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    @media (min-width: 900px) {
+      .layout { flex-direction: row; align-items: flex-start; }
+      .side { width: 400px; flex-shrink: 0; }
+    }
+
+    /* ===== 影像區 ===== */
+    .stage {
+      position: relative;
+      flex: 1;
+      background: #000;
+      border-radius: 16px;
+      overflow: hidden;
+      /* 預設 16:9，影像載入後會依實際比例調整 */
+      aspect-ratio: 16 / 9;
+      max-height: 70vh;
+      margin: 0 auto;
+      width: 100%;
+    }
+    .stage video, .stage canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      /* 讓畫面與標記點完整顯示、不裁切 */
+      object-fit: contain;
+    }
+    /* 鏡像：前鏡頭時像照鏡子一樣，使用者比較直覺 */
+    .stage.mirror video, .stage.mirror canvas { transform: scaleX(-1); }
+
+    /* 左上角的狀態與 FPS */
+    .badge {
+      position: absolute;
+      top: 8px; left: 8px;
+      background: rgba(0, 0, 0, 0.55);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      z-index: 2;
+    }
+    .badge.right { left: auto; right: 8px; }
+    .badge.bottom { top: auto; bottom: 8px; }
+
+    /* 尚未開啟鏡頭時的提示 */
+    .placeholder {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 16px;
+      color: var(--muted);
+      font-size: 1rem;
+      z-index: 1;
+    }
+
+    /* ===== 側邊資訊區 ===== */
+    .side { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+
+    .controls { display: flex; gap: 8px; flex-wrap: wrap; }
+    button {
+      flex: 1 1 auto;
+      font-size: 1.05rem;
+      font-weight: 600;
+      padding: 14px 16px;
+      border: none;
+      border-radius: 12px;
+      background: var(--accent);
+      color: #082f49;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    button.secondary { background: #334155; color: var(--text); }
+    button.small { font-size: 0.9rem; padding: 10px 12px; }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .status { font-size: 0.9rem; color: var(--muted); min-height: 1.3em; }
+    .status.error { color: var(--err); white-space: pre-line; }
+
+    /* ===== 「動了哪些手指」大標籤 ===== */
+    .mover {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 12px 10px;
+      text-align: center;
+      border: 3px solid transparent;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .mover.on { border-color: var(--ok); background: #14352a; }
+    .mover .title { font-size: 0.85rem; color: var(--muted); }
+    .mover .names {
+      font-size: 2rem;
+      font-weight: 800;
+      line-height: 1.3;
+      min-height: 2.6rem;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--muted);
+    }
+    .mover.on .names { color: var(--ok); }
+    .mover.held .names { color: #64748b; }
+    .mover .sub { font-size: 0.8rem; color: var(--muted); min-height: 1.2em; }
+
+    /* ===== 每根手指一列 ===== */
+    .fingers { display: flex; flex-direction: column; gap: 6px; }
+    .finger-row {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 6px 10px 6px;
+      border: 2px solid transparent;
+      transition: border-color 0.1s, background 0.1s;
+    }
+    .finger-row.moving { background: #2a2f45; }
+    .f-head { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+    .f-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; flex-shrink: 0; align-self: center; }
+    .f-name { font-weight: 700; min-width: 3.2em; }
+    .f-disp { font-size: 1.4rem; font-weight: 800; font-variant-numeric: tabular-nums; min-width: 2.7em; text-align: right; }
+    .f-unit { font-size: 0.8rem; color: var(--muted); }
+    .f-ang { font-size: 0.8rem; color: var(--muted); margin-left: auto; font-variant-numeric: tabular-nums; }
+    .f-cnt { font-size: 0.9rem; font-weight: 700; color: var(--accent); min-width: 3.5em; text-align: right; font-variant-numeric: tabular-nums; }
+    canvas.trace { width: 100%; height: 48px; display: block; margin-top: 2px; background: #0f172a; border-radius: 6px; }
+
+    /* ===== 設定區 ===== */
+    .panel {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .panel h2 { font-size: 0.95rem; margin: 0; color: var(--muted); font-weight: 600; }
+    .field { display: flex; flex-direction: column; gap: 2px; font-size: 0.9rem; }
+    .field .row { display: flex; justify-content: space-between; gap: 8px; }
+    .field .val { color: var(--accent); font-weight: 700; font-variant-numeric: tabular-nums; }
+    .field input[type="range"] { width: 100%; height: 28px; accent-color: var(--accent); }
+    .field input[type="number"] {
+      width: 100%; font-size: 1rem; padding: 8px 10px; border-radius: 8px;
+      border: 1px solid #475569; background: #0f172a; color: var(--text);
+    }
+    .check { display: flex; align-items: flex-start; gap: 8px; font-size: 0.9rem; line-height: 1.4; }
+    .check input { width: 20px; height: 20px; margin-top: 1px; flex-shrink: 0; accent-color: var(--accent); }
+    .check small { display: block; color: var(--muted); font-size: 0.78rem; }
+    .btn-row { display: flex; gap: 8px; }
+
+    /* 雜訊底 */
+    .noise .nums { display: flex; gap: 16px; flex-wrap: wrap; font-size: 0.9rem; }
+    .noise .nums b { font-size: 1.15rem; font-variant-numeric: tabular-nums; }
+    .noise .verdict { font-size: 0.88rem; line-height: 1.55; }
+    .noise .verdict.ok { color: var(--ok); }
+    .noise .verdict.warn { color: var(--warn); }
+    .noise .verdict.bad { color: var(--err); }
+
+    /* 事件紀錄 */
+    .log-head { display: flex; justify-content: space-between; align-items: center; }
+    ol.log { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; font-size: 0.88rem; }
+    ol.log li { display: flex; gap: 8px; flex-wrap: wrap; border-top: 1px solid #334155; padding-top: 4px; }
+    ol.log li:first-child { border-top: none; padding-top: 0; }
+    ol.log .t { color: var(--muted); font-variant-numeric: tabular-nums; }
+    ol.log .n { font-weight: 700; }
+    ol.log .c { color: var(--muted); font-variant-numeric: tabular-nums; }
+    ol.log .empty { color: var(--muted); }
+
+    .note { font-size: 0.8rem; color: var(--muted); line-height: 1.6; }
+    .note code { color: var(--accent); }
+
+    /* ===== 頁面切換列（手勢／嘴型／眼球／手指微動） ===== */
+    .nav {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      max-width: 1100px;
+      margin: 0 auto 12px;
+    }
+    .nav a {
+      flex: 1;
+      max-width: 140px;
+      text-align: center;
+      text-decoration: none;
+      padding: 8px 4px;
+      white-space: nowrap; /* 四個按鈕在窄螢幕也不換行 */
+      border-radius: 999px;
+      background: #334155;
+      color: var(--text);
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+    .nav a[aria-current="page"] { background: var(--accent); color: #082f49; }
+  </style>
+</head>
+<body>
+  <h1>🔬 細微手指移動偵測</h1>
+
+  <!-- 四個辨識頁之間的切換 -->
+  <nav class="nav" aria-label="辨識頁面切換">
+    <a href="../">手勢</a>
+    <a href="../lip/">嘴型</a>
+    <a href="../eye/">眼球</a>
+    <a href="./" aria-current="page">手指微動</a>
+  </nav>
+
+  <div class="layout">
+    <!-- 影像 + 骨架疊加 -->
+    <div class="stage" id="stage">
+      <!-- playsinline：iPhone 不會強制全螢幕播放；muted：行動瀏覽器才允許自動播放 -->
+      <video id="video" playsinline muted autoplay></video>
+      <canvas id="canvas"></canvas>
+      <div class="placeholder" id="placeholder">請按「開啟鏡頭」開始<br />（手掌離鏡頭約 30–50 公分、光線充足效果最好）</div>
+      <div class="badge" id="modelStatus">模型載入中…</div>
+      <div class="badge right" id="fps">FPS --</div>
+      <div class="badge bottom" id="resolution">解析度 --</div>
+    </div>
+
+    <div class="side">
+      <!-- 最重要的結果：動了哪些手指 -->
+      <div class="mover" id="mover" aria-live="polite">
+        <div class="title">動了哪些手指</div>
+        <div class="names" id="moverNames">—</div>
+        <div class="sub" id="moverSub">請先開啟鏡頭</div>
+      </div>
+
+      <div class="controls">
+        <button id="startBtn" disabled>開啟鏡頭</button>
+        <button id="switchBtn" class="secondary" disabled>🔄 切換前後鏡頭</button>
+      </div>
+      <div class="status" id="status">正在載入辨識模型，請稍候…</div>
+
+      <!-- 五根手指：位移數字、彎曲角度變化、次數、5 秒軌跡 -->
+      <div class="fingers" id="fingers"></div>
+
+      <!-- 事件紀錄 -->
+      <div class="panel">
+        <div class="log-head">
+          <h2>最近動作紀錄</h2>
+          <button class="secondary small" id="clearLogBtn">清除</button>
+        </div>
+        <ol class="log" id="log"><li class="empty">還沒有偵測到動作</li></ol>
+      </div>
+
+      <!-- 雜訊底 -->
+      <div class="panel noise">
+        <h2>雜訊底（手保持不動時的抖動）</h2>
+        <div class="nums">
+          <span>目前 <b id="noiseNow">--</b> 公分</span>
+          <span>最近 10 秒最低 <b id="noiseMin">--</b> 公分</span>
+        </div>
+        <div class="verdict" id="noiseVerdict">開啟鏡頭並讓手靜止幾秒後，這裡會告訴你 0.5 公分在你的環境裡能不能偵測。</div>
+      </div>
+
+      <!-- 設定 -->
+      <div class="panel">
+        <h2>設定</h2>
+
+        <label class="field">
+          <span class="row"><span>靈敏度門檻（公分）</span><span class="val" id="thrVal">0.50</span></span>
+          <input type="range" id="thr" min="0.2" max="2" step="0.05" value="0.5" />
+        </label>
+
+        <label class="field">
+          <span class="row"><span>平滑程度（越高越穩，但反應越慢）</span><span class="val" id="smoothVal">40</span></span>
+          <input type="range" id="smooth" min="0" max="100" step="1" value="40" />
+        </label>
+
+        <label class="field">
+          <span class="row"><span>歸屬比例（至少要達到最大動作的幾 %）</span><span class="val" id="ratioVal">50%</span></span>
+          <input type="range" id="ratio" min="20" max="90" step="5" value="50" />
+        </label>
+
+        <label class="field">
+          <span>手掌寬度（公分）— 用來換算成公分，量一下自己的手掌最準</span>
+          <input type="number" id="palmCm" min="5" max="12" step="0.1" value="8" inputmode="decimal" />
+        </label>
+
+        <label class="check">
+          <input type="checkbox" id="relative" checked />
+          <span>只量「相對手掌」的移動（建議）
+            <small>整隻手晃動、旋轉、前後移動都不算，只算手指自己動。取消勾選＝量絕對位移。</small></span>
+        </label>
+
+        <label class="check">
+          <input type="checkbox" id="useDepth" />
+          <span>納入深度方向（實驗）
+            <small>用 3D 世界座標補上「手指朝鏡頭／遠離鏡頭」的移動，但深度估計比較吵。</small></span>
+        </label>
+
+        <label class="check">
+          <input type="checkbox" id="useAngle" />
+          <span>用關節彎曲角度輔助（實驗）
+            <small>把手指彎曲角度的變化換算成指尖位移一起比，對朝鏡頭彎的動作較敏感。每列右側的「彎曲 Δ」就是角度變化。</small></span>
+        </label>
+
+        <div class="btn-row">
+          <button class="secondary small" id="baseBtn" disabled>📍 設定基準點</button>
+          <button class="secondary small" id="autoBtn" disabled>自動基準</button>
+        </div>
+        <div class="note" id="baseNote">基準：自動（以 1～3 秒前的位置為準，慢慢漂移不會算動作）。按「設定基準點」可把目前姿勢固定為基準。</div>
+      </div>
+
+      <div class="note">
+        原理：用 MediaPipe 手部關節點，經 One Euro 濾波去抖動，再以手掌寬度換算成公分。
+        鏡頭需要在 <code>https://</code> 或 <code>localhost</code> 的網址下才能使用。
+        若手機直接開啟本機檔案（file://）會無法使用鏡頭，建議放到 GitHub Pages。
+      </div>
+    </div>
+  </div>
+
+  <!--
+    以 ES 模組方式從 CDN（jsDelivr）載入 MediaPipe Tasks Vision。
+    版本固定為 1.4.0，避免日後 CDN 更新造成行為改變。
+  -->
+  <script type="module">
+    import {
+      HandLandmarker,
+      FilesetResolver,
+      DrawingUtils,
+    } from "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@1.4.0/vision_bundle.mjs";
+
+    // ===== 設定 =====
+    const WASM_PATH = "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@1.4.0/wasm";
+    const MODEL_PATH =
+      "https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task";
+
+    // 五根手指：名稱、顏色、關節鏈（手腕 → 指根 → … → 指尖，用來算彎曲角度）、
+    // 以及手指長度相對於「手掌寬度」的大約比例（用來把角度變化換算成指尖位移）
+    const FINGERS = [
+      { name: "拇指",   color: "#f59e0b", tip: 4,  chain: [0, 1, 2, 3, 4],     len: 0.75 },
+      { name: "食指",   color: "#38bdf8", tip: 8,  chain: [0, 5, 6, 7, 8],     len: 0.95 },
+      { name: "中指",   color: "#4ade80", tip: 12, chain: [0, 9, 10, 11, 12],  len: 1.05 },
+      { name: "無名指", color: "#f472b6", tip: 16, chain: [0, 13, 14, 15, 16], len: 0.97 },
+      { name: "小指",   color: "#a78bfa", tip: 20, chain: [0, 17, 18, 19, 20], len: 0.75 },
+    ];
+    const NF = FINGERS.length;
+
+    // ===== One Euro 濾波器 =====
+    // 自適應低通濾波：手靜止時截止頻率很低（強力去抖動），
+    // 手指快速移動時截止頻率自動升高（減少延遲）。
+    class OneEuro {
+      constructor() { this.reset(); }
+      reset() { this.x = null; this.dx = 0; this.t = null; }
+      filter(v, t, minCutoff, beta, dCutoff = 1.0) {
+        if (this.x === null) { this.x = v; this.t = t; this.dx = 0; return v; }
+        const dt = Math.max(t - this.t, 1e-3);
+        const alpha = (fc) => 1 / (1 + 1 / (2 * Math.PI * fc) / dt);
+        // 先平滑速度，再依速度決定截止頻率
+        const dxRaw = (v - this.x) / dt;
+        this.dx += alpha(dCutoff) * (dxRaw - this.dx);
+        const fc = minCutoff + beta * Math.abs(this.dx);
+        this.x += alpha(fc) * (v - this.x);
+        this.t = t;
+        return this.x;
+      }
+    }
+
+    // ===== 手指微動追蹤器（純運算，不碰畫面，方便測試） =====
+    //
+    // 量測方式的選擇（為什麼用「影像座標 + 手掌座標系」而不是 worldLandmarks）：
+    //  - worldLandmarks 的公制尺度是模型「猜」的，z（深度）方向的誤差特別大，
+    //    用來量 0.5 公分的 x/y 位移會比影像座標更吵。
+    //  - 影像座標（normalized × 影片像素）的 x/y 解析度較好，再用手掌寬度換算成公分。
+    //  - 為了排除整隻手的移動／旋轉：以手掌（手腕 + 四個指根）建立座標系，
+    //    原點＝手掌中心，e1 軸＝手腕指向指根中心，e2 軸＝垂直於 e1。
+    //    指尖座標投影到 (e1, e2) 後，整隻手平移、旋轉都不會改變數值。
+    //  - 深度（z）與彎曲角度只用 worldLandmarks，而且是「選用」的實驗功能。
+    class FingerTracker {
+      constructor() {
+        this.cfg = {
+          smooth: 0.4,     // 0~1
+          palmCm: 8,       // 手掌寬度（公分）
+          thr: 0.5,        // 門檻（公分）
+          ratio: 0.5,      // 歸屬比例
+          relative: true,  // 相對手掌
+          useDepth: false,
+          useAngle: false,
+        };
+        this.counts = new Array(NF).fill(0);
+        this.onEvent = null;        // 事件結束時呼叫
+        this.BASE_FROM = 1.0;       // 自動基準：取「1 秒前～3 秒前」這段時間的平均位置
+        this.BASE_TO = 3.0;
+        this.WARMUP = 1.0;          // 手剛出現後先不偵測的最短秒數（濾波器需要時間收斂）
+        this.ON_DELAY = 0.05;       // 超過門檻要持續多久才算（去彈跳）
+        this.OFF_DELAY = 0.12;      // 低於門檻要持續多久才算停止
+        this.EVENT_GAP = 0.25;      // 事件結束後的容忍間隔
+        this.NOISE_WIN = 2.0;       // 雜訊視窗（秒）
+        this.resetHand();
+      }
+
+      resetHand() {
+        this.px = Array.from({ length: 21 }, () => [new OneEuro(), new OneEuro()]);
+        this.wd = Array.from({ length: 21 }, () => [new OneEuro(), new OneEuro(), new OneEuro()]);
+        this.base = null;
+        this.angBase = null;
+        this.bh = [];               // 位置歷史，用來算自動基準
+        this.mode = "auto";
+        this.scale = null;
+        this.t0 = null;
+        this.lastT = null;
+        this.nFrames = 0;
+        this.lostSince = null;
+        this.win = FINGERS.map(() => []);
+        this.noiseHist = [];
+        this.act = new Array(NF).fill(false);
+        this.onSince = new Array(NF).fill(null);
+        this.offSince = new Array(NF).fill(null);
+        this.cur = null;
+        this.ang = null;
+        this.curEvent = null;
+      }
+
+      // 重新以目前位置當基準（改設定、改量測方式時呼叫，避免誤判）
+      rebase() { this.base = null; this.angBase = null; this.bh = []; this.mode = "auto"; this.t0 = this.lastT; this.nFrames = 0; }
+
+      // 把目前姿勢固定為基準
+      setFixedBaseline() {
+        if (!this.cur) return false;
+        this.base = this.cur.map((v) => v.slice());
+        this.angBase = this.ang ? this.ang.slice() : null;
+        this.mode = "fixed";
+        return true;
+      }
+      setAutoBaseline() { this.mode = "auto"; }
+
+      closeEvent(t) {
+        const e = this.curEvent;
+        if (!e) return;
+        this.curEvent = null;
+        const fingers = [];
+        for (let i = 0; i < NF; i++) if (e.set[i]) fingers.push(i);
+        if (this.onEvent && fingers.length) this.onEvent({ wall: e.wall, fingers, peaks: e.peak });
+      }
+
+      // 輸入：t 秒、lm = 影像關節點（normalized）、wl = 世界關節點（公尺）、影片寬高
+      update(t, lm, wl, vw, vh) {
+        const c = this.cfg;
+        if (!lm) {
+          if (this.lostSince == null) this.lostSince = t;
+          if (t - this.lostSince > 0.3) {
+            this.closeEvent(t);
+            if (this.lastT != null) this.resetHand();
+          }
+          return { present: false, counts: this.counts.slice(), active: this.act.slice() };
+        }
+        this.lostSince = null;
+        const dt = this.lastT == null ? 0.033 : Math.max(1e-3, t - this.lastT);
+        this.lastT = t;
+        if (this.t0 == null) this.t0 = t;
+        this.nFrames++;
+
+        // --- 1. One Euro 濾波每個座標 ---
+        // 平滑程度 0~1 → 靜止截止頻率 4 Hz（輕）~ 0.12 Hz（重）
+        const fc = 4 * Math.pow(0.03, c.smooth);
+        const betaPx = (0.01 * 1280) / Math.max(vw, 1); // 像素速度隨解析度縮放
+        const P = lm.map((p, i) => [
+          this.px[i][0].filter(p.x * vw, t, fc, betaPx),
+          this.px[i][1].filter(p.y * vh, t, fc, betaPx),
+        ]);
+        const W = wl
+          ? wl.map((p, i) => [
+              this.wd[i][0].filter(p.x * 100, t, fc, 0.3),
+              this.wd[i][1].filter(p.y * 100, t, fc, 0.3),
+              this.wd[i][2].filter(p.z * 100, t, fc, 0.3),
+            ])
+          : null;
+
+        // --- 2. 手掌座標系與比例尺 ---
+        const mean2 = (idx) => [
+          idx.reduce((s, k) => s + P[k][0], 0) / idx.length,
+          idx.reduce((s, k) => s + P[k][1], 0) / idx.length,
+        ];
+        const mcpC = mean2([5, 9, 13, 17]);
+        const o = mean2([0, 5, 9, 13, 17]);
+        let e1 = [mcpC[0] - P[0][0], mcpC[1] - P[0][1]];
+        const n1 = Math.hypot(e1[0], e1[1]) || 1;
+        e1 = [e1[0] / n1, e1[1] / n1];
+        const e2 = [-e1[1], e1[0]];
+        // 比例尺：手掌寬度（食指根→小指根）與手掌長度（手腕→中指根，約為寬度的 1.25 倍）
+        // 取較大者，手掌斜向鏡頭時其中一個會縮短，取大的比較不受影響
+        const w1 = Math.hypot(P[5][0] - P[17][0], P[5][1] - P[17][1]);
+        const w2 = Math.hypot(P[0][0] - P[9][0], P[0][1] - P[9][1]) / 1.25;
+        const sp = Math.max(w1, w2, 1);
+        const raw = c.palmCm / sp; // 公分 / 像素
+        this.scale = this.scale == null ? raw : this.scale + (raw - this.scale) * (1 - Math.exp(-dt / 0.4));
+        const s = this.scale;
+
+        let wc = null; // 世界座標的手掌中心
+        if (W) {
+          wc = [0, 0, 0];
+          for (const k of [0, 5, 9, 13, 17]) { wc[0] += W[k][0] / 5; wc[1] += W[k][1] / 5; wc[2] += W[k][2] / 5; }
+        }
+
+        // --- 3. 每根指尖的座標（公分） ---
+        const cur = FINGERS.map((f) => {
+          const p = P[f.tip];
+          if (c.relative) {
+            const dx = p[0] - o[0], dy = p[1] - o[1];
+            const z = c.useDepth && W ? W[f.tip][2] - wc[2] : 0;
+            return [(dx * e1[0] + dy * e1[1]) * s, (dx * e2[0] + dy * e2[1]) * s, z];
+          }
+          return [p[0] * s, p[1] * s, 0];
+        });
+
+        // --- 4. 各手指的總彎曲角度（度），用 3D 世界座標，與比例尺無關 ---
+        let ang = null;
+        if (W) {
+          ang = FINGERS.map((f) => {
+            let sum = 0;
+            for (let k = 1; k < f.chain.length - 1; k++) {
+              const a = W[f.chain[k - 1]], b = W[f.chain[k]], d = W[f.chain[k + 1]];
+              const v1 = [b[0] - a[0], b[1] - a[1], b[2] - a[2]];
+              const v2 = [d[0] - b[0], d[1] - b[1], d[2] - b[2]];
+              const dot = v1[0] * v2[0] + v1[1] * v2[1] + v1[2] * v2[2];
+              const m = Math.hypot(...v1) * Math.hypot(...v2) || 1;
+              sum += Math.acos(Math.max(-1, Math.min(1, dot / m)));
+            }
+            return (sum * 180) / Math.PI;
+          });
+        }
+        this.cur = cur;
+        this.ang = ang;
+
+        // 手剛出現（或剛重設基準）時，濾波器還在收斂、會有假的「位移」，所以先暖機：
+        // 至少 1 秒且至少 6 格；平滑程度越高、收斂越慢，暖機最多拉長到 3 秒。
+        const warmSec = Math.min(3, Math.max(this.WARMUP, 3 / (2 * Math.PI * fc)));
+        const warm = t - this.t0 < warmSec || this.nFrames < 6;
+
+        // --- 5. 基準 ---
+        // 自動基準 = 「1～3 秒前」的平均位置，而不是一直追著目前位置跑的滑動平均：
+        //   · 手指突然動了 0.5 公分，之後約 1 秒內位移會維持完整大小（不會被基準吃掉）
+        //   · 慢慢漂移（例如手微微下沉）只會造成「速度 × 約 2 秒」的小偏差，不會一直觸發
+        if (!warm) this.bh.push({ t, v: cur, a: ang }); // 暖機期間的資料不進歷史
+        while (this.bh.length > 1 && t - this.bh[0].t > this.BASE_TO + 0.2) this.bh.shift();
+        if (this.mode === "auto" || !this.base) {
+          let sel = this.bh.filter((q) => t - q.t >= this.BASE_FROM && t - q.t <= this.BASE_TO);
+          if (!sel.length) sel = [this.bh.length ? this.bh[0] : { v: cur, a: ang }]; // 暖機剛結束、還沒有 1 秒前的資料：用最早的一筆
+          this.base = cur.map((_, i) => {
+            const r = [0, 0, 0];
+            for (const q of sel) { r[0] += q.v[i][0]; r[1] += q.v[i][1]; r[2] += q.v[i][2]; }
+            return r.map((x) => x / sel.length);
+          });
+          this.angBase = ang ? ang.map((_, i) => sel.reduce((sum, q) => sum + (q.a ? q.a[i] : ang[i]), 0) / sel.length) : null;
+        }
+        const disp = cur.map((v, i) => Math.hypot(v[0] - this.base[i][0], v[1] - this.base[i][1], v[2] - this.base[i][2]));
+        const dAng = ang && this.angBase ? ang.map((v, i) => v - this.angBase[i]) : FINGERS.map(() => 0);
+        // 角度換算成指尖位移：弧長 ≈ 角度 × 手指長度 × 0.6（0.6 是保守係數，因為彎曲分散在多個關節）
+        const arc = dAng.map((a, i) => Math.abs((a * Math.PI) / 180) * FINGERS[i].len * c.palmCm * 0.6);
+        const m = disp.map((d, i) => (c.useAngle && ang ? Math.max(d, arc[i]) : d));
+
+        // --- 6. 雜訊底：最近 1.5 秒的位置標準差 ---
+        const noise = [];
+        for (let i = 0; i < NF; i++) {
+          const w = this.win[i];
+          w.push({ t, x: cur[i][0], y: cur[i][1], z: cur[i][2] });
+          while (w.length && t - w[0].t > this.NOISE_WIN) w.shift();
+          if (w.length >= 5) {
+            const n = w.length;
+            let mx = 0, my = 0, mz = 0;
+            for (const q of w) { mx += q.x; my += q.y; mz += q.z; }
+            mx /= n; my /= n; mz /= n;
+            let v = 0;
+            for (const q of w) v += (q.x - mx) ** 2 + (q.y - my) ** 2 + (q.z - mz) ** 2;
+            noise.push(Math.sqrt(v / n));
+          }
+        }
+        let noiseNow = null, noiseMin = null;
+        if (noise.length === NF) {
+          noise.sort((a, b) => a - b);
+          noiseNow = noise[2]; // 中位數，避免單一手指被誤判拖累
+          this.noiseHist.push({ t, v: noiseNow });
+        }
+        while (this.noiseHist.length && t - this.noiseHist[0].t > 10) this.noiseHist.shift();
+        if (this.noiseHist.length) noiseMin = Math.min(...this.noiseHist.map((q) => q.v));
+
+        // --- 7. 偵測：門檻 + 遲滯 + 去彈跳 + 歸屬比例 ---
+        const maxM = Math.max(...m);
+        for (let i = 0; i < NF; i++) {
+          let raw1;
+          if (warm) raw1 = false;
+          else if (this.act[i]) {
+            // 已在動作中：放寬到 60% 門檻、歸屬比例也放寬 20%，避免在門檻邊緣閃爍
+            raw1 = m[i] >= c.thr * 0.6 && m[i] >= c.ratio * 0.8 * maxM;
+          } else {
+            raw1 = m[i] >= c.thr && m[i] >= c.ratio * maxM;
+          }
+          if (raw1) {
+            this.offSince[i] = null;
+            if (!this.act[i]) {
+              if (this.onSince[i] == null) this.onSince[i] = t;
+              if (t - this.onSince[i] >= this.ON_DELAY) {
+                this.act[i] = true;
+                this.onSince[i] = null;
+                this.counts[i]++;
+                if (!this.curEvent) {
+                  this.curEvent = { wall: Date.now(), set: new Array(NF).fill(false), peak: new Array(NF).fill(0), lastActive: t };
+                }
+                this.curEvent.set[i] = true;
+              }
+            }
+          } else {
+            this.onSince[i] = null;
+            if (this.act[i]) {
+              if (this.offSince[i] == null) this.offSince[i] = t;
+              if (t - this.offSince[i] >= this.OFF_DELAY) { this.act[i] = false; this.offSince[i] = null; }
+            }
+          }
+        }
+        if (this.curEvent) {
+          if (this.act.some(Boolean)) {
+            this.curEvent.lastActive = t;
+            for (let i = 0; i < NF; i++) if (this.act[i]) this.curEvent.peak[i] = Math.max(this.curEvent.peak[i], m[i]);
+          } else if (t - this.curEvent.lastActive > this.EVENT_GAP) {
+            this.closeEvent(t);
+          }
+        }
+
+        // --- 8. 回傳畫面需要的資料（含濾波後的座標，用來畫骨架） ---
+        const toPx = (b) => c.relative
+          ? [o[0] + (e1[0] * b[0] + e2[0] * b[1]) / s, o[1] + (e1[1] * b[0] + e2[1] * b[1]) / s]
+          : [b[0] / s, b[1] / s];
+        return {
+          present: true,
+          warm,
+          t,
+          disp, m, dAng, arc,
+          active: this.act.slice(),
+          counts: this.counts.slice(),
+          noiseNow, noiseMin,
+          mode: this.mode,
+          cmPerPx: s,
+          palmPx: sp,
+          filtered: P.map((p) => ({ x: p[0] / vw, y: p[1] / vh })),
+          tipPx: FINGERS.map((f) => P[f.tip]),
+          basePx: this.base.map(toPx),
+        };
+      }
+    }
+
+    // ===== 取得頁面元素 =====
+    const video = document.getElementById("video");
+    const canvas = document.getElementById("canvas");
+    const ctx = canvas.getContext("2d");
+    const stage = document.getElementById("stage");
+    const placeholder = document.getElementById("placeholder");
+    const startBtn = document.getElementById("startBtn");
+    const switchBtn = document.getElementById("switchBtn");
+    const statusEl = document.getElementById("status");
+    const modelStatusEl = document.getElementById("modelStatus");
+    const fpsEl = document.getElementById("fps");
+    const resEl = document.getElementById("resolution");
+    const moverEl = document.getElementById("mover");
+    const moverNames = document.getElementById("moverNames");
+    const moverSub = document.getElementById("moverSub");
+    const fingersEl = document.getElementById("fingers");
+    const logEl = document.getElementById("log");
+    const clearLogBtn = document.getElementById("clearLogBtn");
+    const noiseNowEl = document.getElementById("noiseNow");
+    const noiseMinEl = document.getElementById("noiseMin");
+    const noiseVerdict = document.getElementById("noiseVerdict");
+    const baseBtn = document.getElementById("baseBtn");
+    const autoBtn = document.getElementById("autoBtn");
+    const baseNote = document.getElementById("baseNote");
+    const ui = {
+      thr: document.getElementById("thr"), thrVal: document.getElementById("thrVal"),
+      smooth: document.getElementById("smooth"), smoothVal: document.getElementById("smoothVal"),
+      ratio: document.getElementById("ratio"), ratioVal: document.getElementById("ratioVal"),
+      palmCm: document.getElementById("palmCm"),
+      relative: document.getElementById("relative"),
+      useDepth: document.getElementById("useDepth"),
+      useAngle: document.getElementById("useAngle"),
+    };
+
+    // ===== 狀態變數 =====
+    let landmarker = null;      // 手部關節點偵測器
+    let stream = null;          // 目前的鏡頭串流
+    let facingMode = "user";    // "user" = 前鏡頭，"environment" = 後鏡頭
+    let running = false;        // 是否正在辨識
+    let lastVideoTime = -1;     // 用來判斷影像是否有新的一格
+    let lastTimestamp = -1;     // 確保送進模型的時間戳記遞增
+    let rafId = null;
+    let delegateUsed = "";      // 實際使用 GPU 或 CPU
+    let lastState = null;       // 最近一次的追蹤結果
+
+    // FPS 計算用
+    let frameCount = 0;
+    let fpsTimer = performance.now();
+
+    const drawingUtils = new DrawingUtils(ctx);
+    const tracker = new FingerTracker();
+    const TRACE_SECONDS = 5;
+    const traces = FINGERS.map(() => []); // 每根手指最近 5 秒的 {t, m, a}
+
+    // ===== 小工具 =====
+    function setStatus(msg, isError = false) {
+      statusEl.textContent = msg;
+      statusEl.classList.toggle("error", isError);
+    }
+    // 判斷目前是否為「鏡像顯示」：只有前鏡頭才鏡像
+    function isMirrored() { return facingMode === "user"; }
+    const fmt = (v, d = 2) => (v == null || !isFinite(v) ? "--" : v.toFixed(d));
+
+    // ===== 建立五根手指的列 =====
+    const rows = FINGERS.map((f) => {
+      const row = document.createElement("div");
+      row.className = "finger-row";
+      row.innerHTML =
+        '<div class="f-head">' +
+        '<span class="f-dot" style="background:' + f.color + '"></span>' +
+        '<span class="f-name">' + f.name + '</span>' +
+        '<span class="f-disp">0.00</span><span class="f-unit">公分</span>' +
+        '<span class="f-ang">彎曲 Δ 0°</span>' +
+        '<span class="f-cnt">0 次</span>' +
+        '</div><canvas class="trace"></canvas>';
+      fingersEl.appendChild(row);
+      return {
+        row,
+        disp: row.querySelector(".f-disp"),
+        ang: row.querySelector(".f-ang"),
+        cnt: row.querySelector(".f-cnt"),
+        cv: row.querySelector("canvas.trace"),
+      };
+    });
+
+    // ===== 設定面板 =====
+    function readSettings() {
+      const c = tracker.cfg;
+      c.thr = parseFloat(ui.thr.value);
+      c.smooth = parseInt(ui.smooth.value, 10) / 100;
+      c.ratio = parseInt(ui.ratio.value, 10) / 100;
+      const p = parseFloat(ui.palmCm.value);
+      c.palmCm = isFinite(p) && p >= 3 && p <= 20 ? p : 8;
+      c.relative = ui.relative.checked;
+      c.useDepth = ui.useDepth.checked;
+      c.useAngle = ui.useAngle.checked;
+      ui.thrVal.textContent = c.thr.toFixed(2);
+      ui.smoothVal.textContent = ui.smooth.value;
+      ui.ratioVal.textContent = ui.ratio.value + "%";
+      ui.useDepth.disabled = !c.relative;
+    }
+    try {
+      const saved = parseFloat(localStorage.getItem("finger.palmCm"));
+      if (saved >= 5 && saved <= 12) ui.palmCm.value = saved;
+    } catch (e) { /* 無痕模式可能不能用 localStorage，忽略 */ }
+    readSettings();
+
+    ["thr", "smooth", "ratio"].forEach((k) => ui[k].addEventListener("input", readSettings));
+    // 改變比例尺／量測方式時，舊基準的單位不一致，所以要重設基準
+    ["palmCm", "relative", "useDepth", "useAngle"].forEach((k) =>
+      ui[k].addEventListener("change", () => {
+        readSettings();
+        tracker.rebase();
+        try { localStorage.setItem("finger.palmCm", String(tracker.cfg.palmCm)); } catch (e) { /* 忽略 */ }
+      })
+    );
+    baseBtn.addEventListener("click", () => {
+      if (tracker.setFixedBaseline()) refreshBaseUi();
+    });
+    autoBtn.addEventListener("click", () => { tracker.setAutoBaseline(); refreshBaseUi(); });
+    function refreshBaseUi() {
+      const fixed = tracker.mode === "fixed";
+      autoBtn.style.opacity = fixed ? "1" : "0.5";
+      baseNote.textContent = fixed
+        ? "基準：已固定（以按下按鈕當下的姿勢為準，位移會一直從那個姿勢算起）。按「自動基準」可改回滑動平均。"
+        : "基準：自動（以 1～3 秒前的位置為準，慢慢漂移不會算動作）。按「設定基準點」可把目前姿勢固定為基準。";
+    }
+    refreshBaseUi();
+
+    // ===== 事件紀錄 =====
+    const logItems = [];
+    tracker.onEvent = (e) => {
+      logItems.unshift({
+        time: new Date(e.wall).toLocaleTimeString("zh-TW", { hour12: false }),
+        names: e.fingers.map((i) => FINGERS[i].name).join("、"),
+        cms: e.fingers.map((i) => e.peaks[i].toFixed(2)).join("／"),
+      });
+      if (logItems.length > 8) logItems.pop();
+      renderLog();
+    };
+    function renderLog() {
+      logEl.innerHTML = "";
+      if (!logItems.length) {
+        const li = document.createElement("li");
+        li.className = "empty";
+        li.textContent = "還沒有偵測到動作";
+        logEl.appendChild(li);
+        return;
+      }
+      for (const it of logItems) {
+        const li = document.createElement("li");
+        li.innerHTML = '<span class="t"></span><span class="n"></span><span class="c"></span>';
+        li.children[0].textContent = it.time;
+        li.children[1].textContent = it.names;
+        li.children[2].textContent = "（" + it.cms + " 公分）";
+        logEl.appendChild(li);
+      }
+    }
+    clearLogBtn.addEventListener("click", () => {
+      logItems.length = 0;
+      tracker.counts.fill(0);
+      renderLog();
+      if (lastState) updatePanel(lastState);
+    });
+
+    // ===== 1. 載入模型 =====
+    async function loadModel() {
+      try {
+        // 載入 WebAssembly 執行環境
+        const vision = await FilesetResolver.forVisionTasks(WASM_PATH);
+
+        const options = (delegate) => ({
+          baseOptions: { modelAssetPath: MODEL_PATH, delegate },
+          runningMode: "VIDEO", // 逐格處理影片
+          numHands: 1,          // 只追蹤一隻手（精度優先、也比較快）
+        });
+
+        // 先嘗試 GPU（較快），失敗再改用 CPU
+        try {
+          landmarker = await HandLandmarker.createFromOptions(vision, options("GPU"));
+          delegateUsed = "GPU";
+        } catch (gpuErr) {
+          console.warn("GPU 模式失敗，改用 CPU：", gpuErr);
+          landmarker = await HandLandmarker.createFromOptions(vision, options("CPU"));
+          delegateUsed = "CPU";
+        }
+
+        modelStatusEl.textContent = "模型就緒（" + delegateUsed + "）";
+        startBtn.disabled = false;
+
+        // 先檢查環境是否允許使用鏡頭，提早給提示
+        const envError = checkEnvironment();
+        if (envError) {
+          setStatus(envError, true);
+          startBtn.disabled = true;
+        } else {
+          setStatus("模型已就緒，請按「開啟鏡頭」。");
+          moverSub.textContent = "按「開啟鏡頭」開始";
+        }
+      } catch (err) {
+        console.error(err);
+        modelStatusEl.textContent = "模型載入失敗";
+        setStatus("模型載入失敗，請確認網路連線後重新整理頁面。\n" + (err && err.message ? err.message : err), true);
+      }
+    }
+
+    // ===== 2. 檢查環境（HTTPS / 瀏覽器支援） =====
+    function checkEnvironment() {
+      // 瀏覽器只在「安全來源」開放鏡頭：https 或 localhost
+      if (!window.isSecureContext) {
+        return "⚠️ 此頁面不是安全連線（HTTPS），瀏覽器不允許使用鏡頭。\n請改用 https:// 開頭的網址（例如 GitHub Pages），或在電腦上用 localhost 開啟。";
+      }
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        return "⚠️ 這個瀏覽器不支援開啟鏡頭，請改用較新的 Chrome、Safari 或 Edge。";
+      }
+      return null;
+    }
+
+    // ===== 3. 開啟鏡頭 =====
+    async function startCamera() {
+      const envError = checkEnvironment();
+      if (envError) { setStatus(envError, true); return; }
+
+      startBtn.disabled = true;
+      switchBtn.disabled = true;
+      setStatus("正在開啟鏡頭…");
+
+      // 先關閉舊的串流（切換鏡頭時需要）
+      stopStream();
+
+      try {
+        // 精度很重要，所以要求較高解析度（裝置不支援時瀏覽器會自動降到最接近的）
+        stream = await navigator.mediaDevices.getUserMedia({
+          audio: false,
+          video: {
+            facingMode: { ideal: facingMode },
+            width: { ideal: 1920 },
+            height: { ideal: 1080 },
+            frameRate: { ideal: 30 },
+          },
+        });
+      } catch (err) {
+        console.error(err);
+        setStatus(describeCameraError(err), true);
+        startBtn.disabled = false;
+        startBtn.textContent = "開啟鏡頭";
+        return;
+      }
+
+      video.srcObject = stream;
+      // 等待影像的尺寸資訊準備好
+      await new Promise((resolve) => {
+        if (video.readyState >= 1) resolve();
+        else video.onloadedmetadata = () => resolve();
+      });
+      try { await video.play(); } catch (e) { /* 某些瀏覽器會忽略 */ }
+
+      // 依影像實際比例調整顯示區，並設定畫布大小等於影像解析度
+      const vw = video.videoWidth || 640;
+      const vh = video.videoHeight || 480;
+      canvas.width = vw;
+      canvas.height = vh;
+      stage.style.aspectRatio = vw + " / " + vh;
+      resEl.textContent = "解析度 " + vw + "×" + vh;
+      if (vw < 1000) resEl.textContent += "（偏低）";
+
+      // 前鏡頭鏡像，後鏡頭不鏡像
+      stage.classList.toggle("mirror", isMirrored());
+
+      placeholder.style.display = "none";
+      startBtn.textContent = "關閉鏡頭";
+      startBtn.disabled = false;
+      switchBtn.disabled = false;
+      baseBtn.disabled = false;
+      autoBtn.disabled = false;
+      setStatus("偵測中：手掌正對鏡頭、離鏡頭約 30–50 公分，然後動動手指 👋");
+
+      tracker.resetHand(); // 換鏡頭時，舊的濾波器與基準都作廢
+      lastVideoTime = -1;
+      if (!running) {
+        running = true;
+        rafId = requestAnimationFrame(loop);
+      }
+    }
+
+    // 把鏡頭錯誤轉成看得懂的中文說明
+    function describeCameraError(err) {
+      const name = err && err.name;
+      if (name === "NotAllowedError" || name === "PermissionDeniedError" || name === "SecurityError") {
+        return "⚠️ 鏡頭權限被拒絕。\n請在瀏覽器的網站設定中允許使用相機，然後重新整理頁面再試一次。";
+      }
+      if (name === "NotFoundError" || name === "DevicesNotFoundError") {
+        return "⚠️ 找不到鏡頭，請確認裝置有可用的相機。";
+      }
+      if (name === "NotReadableError" || name === "TrackStartError") {
+        return "⚠️ 鏡頭無法啟動，可能正被其他程式或分頁使用中。";
+      }
+      if (name === "OverconstrainedError") {
+        return "⚠️ 找不到符合條件的鏡頭。";
+      }
+      return "⚠️ 開啟鏡頭時發生錯誤：" + (err && err.message ? err.message : err);
+    }
+
+    function stopStream() {
+      if (stream) {
+        stream.getTracks().forEach((t) => t.stop());
+        stream = null;
+      }
+      video.srcObject = null;
+    }
+
+    function stopCamera() {
+      running = false;
+      if (rafId) cancelAnimationFrame(rafId);
+      rafId = null;
+      stopStream();
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      placeholder.style.display = "flex";
+      placeholder.textContent = "鏡頭已關閉，請按「開啟鏡頭」";
+      startBtn.textContent = "開啟鏡頭";
+      switchBtn.disabled = true;
+      baseBtn.disabled = true;
+      autoBtn.disabled = true;
+      fpsEl.textContent = "FPS --";
+      resEl.textContent = "解析度 --";
+      tracker.update(performance.now() / 1000 + 10, null, null, 1, 1); // 讓追蹤器收尾目前事件
+      tracker.resetHand();
+      lastState = null;
+      traces.forEach((t) => (t.length = 0));
+      showMover(null);
+      setStatus("鏡頭已關閉。");
+    }
+
+    // ===== 4. 每一格畫面的偵測迴圈 =====
+    function loop() {
+      if (!running) return;
+
+      // 只有在影像出現新的一格時才處理，避免重複計算同一格
+      if (landmarker && video.readyState >= 2 && video.currentTime !== lastVideoTime) {
+        lastVideoTime = video.currentTime;
+
+        // 時間戳記必須遞增
+        let ts = performance.now();
+        if (ts <= lastTimestamp) ts = lastTimestamp + 1;
+        lastTimestamp = ts;
+
+        try {
+          const result = landmarker.detectForVideo(video, ts);
+          const lm = result.landmarks && result.landmarks[0];
+          const wl = result.worldLandmarks && result.worldLandmarks[0];
+          const st = tracker.update(ts / 1000, lm || null, wl || null, video.videoWidth, video.videoHeight);
+          lastState = st;
+          if (window.__finger) window.__finger.lastResult = result;
+          pushTraces(st);
+          drawResult(st);
+          updatePanel(st);
+          drawTraces(st);
+          countFps();
+        } catch (err) {
+          console.error("偵測時發生錯誤：", err);
+        }
+      }
+      rafId = requestAnimationFrame(loop);
+    }
+
+    // ===== 5. 在影像上畫出骨架、指尖、基準點 =====
+    function drawResult(st) {
+      ctx.save();
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      if (st.present) {
+        const w = canvas.width;
+        const lw = Math.max(2, w / 400);
+        drawingUtils.drawConnectors(st.filtered, HandLandmarker.HAND_CONNECTIONS, { color: "rgba(148,163,184,0.8)", lineWidth: lw });
+        drawingUtils.drawLandmarks(st.filtered, { color: "#ffffff", fillColor: "#64748b", lineWidth: 1, radius: Math.max(2, w / 400) });
+        const now = performance.now();
+        FINGERS.forEach((f, i) => {
+          const tp = st.tipPx[i], bp = st.basePx[i];
+          // 基準點（空心圈）到目前指尖的連線，看得出偏移了多少
+          ctx.strokeStyle = f.color;
+          ctx.lineWidth = lw;
+          ctx.beginPath(); ctx.arc(bp[0], bp[1], w / 140, 0, Math.PI * 2); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(bp[0], bp[1]); ctx.lineTo(tp[0], tp[1]); ctx.stroke();
+          // 指尖實心圓
+          ctx.fillStyle = f.color;
+          ctx.beginPath(); ctx.arc(tp[0], tp[1], w / (st.active[i] ? 70 : 110), 0, Math.PI * 2); ctx.fill();
+          // 動作中：外圈閃爍
+          if (st.active[i]) {
+            const pulse = 0.5 + 0.5 * Math.sin(now / 80);
+            ctx.strokeStyle = "rgba(255,255,255," + (0.5 + 0.5 * pulse) + ")";
+            ctx.lineWidth = lw * 1.6;
+            ctx.beginPath(); ctx.arc(tp[0], tp[1], w / 45 + pulse * w / 200, 0, Math.PI * 2); ctx.stroke();
+          }
+        });
+      }
+      ctx.restore();
+    }
+
+    // ===== 6. 更新文字面板 =====
+    let heldNames = "", heldAt = 0;
+    function showMover(st) {
+      const now = performance.now();
+      if (!st || !st.present) {
+        moverEl.className = "mover";
+        moverNames.textContent = "—";
+        moverSub.textContent = running ? "未偵測到手，請把手放進畫面" : "請先開啟鏡頭";
+        return;
+      }
+      const names = FINGERS.filter((f, i) => st.active[i]).map((f) => f.name).join("、");
+      if (names) {
+        heldNames = names; heldAt = now;
+        moverEl.className = "mover on";
+        moverNames.textContent = names;
+        moverSub.textContent = "超過 " + tracker.cfg.thr.toFixed(2) + " 公分的手指";
+      } else if (heldNames && now - heldAt < 600) {
+        moverEl.className = "mover held";
+        moverNames.textContent = heldNames;
+        moverSub.textContent = "剛剛動的";
+      } else {
+        moverEl.className = "mover";
+        moverNames.textContent = "—";
+        moverSub.textContent = st.warm ? "手剛進入畫面，校準中…" : "目前沒有手指在動";
+      }
+    }
+
+    function updatePanel(st) {
+      showMover(st);
+      FINGERS.forEach((f, i) => {
+        const r = rows[i];
+        if (!st.present) {
+          r.disp.textContent = "--";
+          r.ang.textContent = "彎曲 Δ --";
+          r.row.classList.remove("moving");
+          r.row.style.borderColor = "";
+          r.cnt.textContent = st.counts[i] + " 次";
+          return;
+        }
+        r.disp.textContent = st.m[i].toFixed(2);
+        const a = st.dAng[i];
+        r.ang.textContent = "彎曲 Δ " + (a >= 0 ? "+" : "") + a.toFixed(1) + "°";
+        r.cnt.textContent = st.counts[i] + " 次";
+        r.row.classList.toggle("moving", st.active[i]);
+        r.row.style.borderColor = st.active[i] ? f.color : "";
+        r.disp.style.color = st.active[i] ? f.color : "";
+      });
+      if (st.present) {
+        noiseNowEl.textContent = fmt(st.noiseNow);
+        noiseMinEl.textContent = fmt(st.noiseMin);
+        updateNoiseVerdict(st.noiseMin);
+        if (st.mode !== tracker.mode || true) refreshBaseUi();
+      }
+    }
+
+    // 雜訊底 vs 門檻：偵測要穩定，門檻最好 ≥ 3 倍雜訊標準差
+    function updateNoiseVerdict(sigma) {
+      const thr = tracker.cfg.thr;
+      let cls = "verdict", msg;
+      if (sigma == null) {
+        msg = "量測中…請讓手靜止幾秒。";
+      } else if (sigma * 3 <= thr) {
+        cls += " ok";
+        msg = "✅ 雜訊（" + sigma.toFixed(2) + " 公分）遠小於門檻，" + thr.toFixed(2) + " 公分的動作應該偵測得到。";
+      } else if (sigma <= thr) {
+        cls += " warn";
+        msg = "⚠️ 雜訊（" + sigma.toFixed(2) + " 公分）接近門檻，偶爾會誤判。建議門檻調到 " + (sigma * 3).toFixed(1) +
+          " 公分以上，或：靠近鏡頭、光線充足、手保持在畫面中央，也可調高「平滑程度」。";
+      } else {
+        cls += " bad";
+        msg = "❌ 雜訊（" + sigma.toFixed(2) + " 公分）已經大於門檻，目前設定下 " + thr.toFixed(2) +
+          " 公分偵測不可靠。請：靠近鏡頭（約 30–50 公分）、光線充足、手保持在畫面中央、背景單純，並調高「平滑程度」或把門檻調高。";
+      }
+      noiseVerdict.className = cls;
+      noiseVerdict.textContent = msg;
+    }
+
+    // ===== 7. 每根手指最近 5 秒的軌跡圖 =====
+    function pushTraces(st) {
+      if (!st.present) return;
+      for (let i = 0; i < NF; i++) {
+        const tr = traces[i];
+        tr.push({ t: st.t, m: st.m[i], a: st.active[i] });
+        while (tr.length && st.t - tr[0].t > TRACE_SECONDS + 0.2) tr.shift();
+      }
+    }
+    function drawTraces(st) {
+      const thr = tracker.cfg.thr;
+      const ymax = Math.max(thr * 2.5, 1.2);
+      const dpr = window.devicePixelRatio || 1;
+      FINGERS.forEach((f, i) => {
+        const cv = rows[i].cv;
+        const w = Math.round(cv.clientWidth * dpr), h = Math.round(cv.clientHeight * dpr);
+        if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+        const g = cv.getContext("2d");
+        g.clearRect(0, 0, w, h);
+        const yOf = (v) => h - Math.min(v / ymax, 1) * (h - 4) - 2;
+        // 門檻線
+        g.setLineDash([4 * dpr, 4 * dpr]);
+        g.strokeStyle = "#f87171";
+        g.lineWidth = dpr;
+        g.beginPath(); g.moveTo(0, yOf(thr)); g.lineTo(w, yOf(thr)); g.stroke();
+        g.setLineDash([]);
+        // 曲線：時間軸最右邊是「現在」
+        const tr = traces[i];
+        if (tr.length < 2) return;
+        const tNow = tr[tr.length - 1].t;
+        const xOf = (t) => w - ((tNow - t) / TRACE_SECONDS) * w;
+        g.lineWidth = 1.6 * dpr;
+        g.lineJoin = "round";
+        for (let k = 1; k < tr.length; k++) {
+          g.strokeStyle = tr[k].a ? f.color : "rgba(148,163,184,0.75)";
+          g.beginPath();
+          g.moveTo(xOf(tr[k - 1].t), yOf(tr[k - 1].m));
+          g.lineTo(xOf(tr[k].t), yOf(tr[k].m));
+          g.stroke();
+        }
+        g.fillStyle = "#64748b";
+        g.font = (10 * dpr) + "px sans-serif";
+        g.fillText(ymax.toFixed(1) + " cm", 3 * dpr, 11 * dpr);
+      });
+    }
+
+    // ===== 8. FPS =====
+    function countFps() {
+      frameCount++;
+      const now = performance.now();
+      const elapsed = now - fpsTimer;
+      if (elapsed >= 1000) {
+        fpsEl.textContent = "FPS " + Math.round((frameCount * 1000) / elapsed);
+        frameCount = 0;
+        fpsTimer = now;
+      }
+    }
+
+    // ===== 9. 按鈕事件 =====
+    startBtn.addEventListener("click", () => {
+      if (running) stopCamera();
+      else startCamera();
+    });
+
+    switchBtn.addEventListener("click", () => {
+      facingMode = facingMode === "user" ? "environment" : "user";
+      startCamera();
+    });
+
+    // 頁面切到背景時暫停，回到前景再繼續（省電）
+    document.addEventListener("visibilitychange", () => {
+      if (!running) return;
+      if (document.hidden) {
+        if (rafId) cancelAnimationFrame(rafId);
+        rafId = null;
+      } else if (!rafId) {
+        rafId = requestAnimationFrame(loop);
+      }
+    });
+
+    // 自我測試用（網址加 ?selftest 才會開放），一般使用不會用到
+    if (new URLSearchParams(location.search).has("selftest")) {
+      window.__finger = { tracker, FingerTracker, FINGERS, lastResult: null, get state() { return lastState; } };
+    }
+
+    // ===== 啟動 =====
+    loadModel();
+  </script>
+</body>
+</html>

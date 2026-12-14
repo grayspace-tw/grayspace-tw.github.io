@@ -42,7 +42,8 @@
       max-width: 140px;
       text-align: center;
       text-decoration: none;
-      padding: 8px 10px;
+      padding: 8px 4px;
+      white-space: nowrap; /* 四個按鈕在窄螢幕也不換行 */
       border-radius: 999px;
       background: #334155;
       color: var(--text);
@@ -224,11 +225,12 @@
 <body>
   <h1>👁️ 眼球辨識</h1>
 
-  <!-- 三個辨識頁之間的切換 -->
+  <!-- 四個辨識頁之間的切換 -->
   <nav class="nav" aria-label="辨識頁面切換">
     <a href="../">手勢</a>
     <a href="../lip/">嘴型</a>
     <a href="./" aria-current="page">眼球</a>
+    <a href="../finger/">手指微動</a>
   </nav>
 
   <div class="layout">
