@@ -30,6 +30,16 @@
       "key": "F",
       "mode": "major",
       "path": "your-name"
+    },
+    {
+      "id": "distance-of-love",
+      "title": "以後別做朋友 The Distance of Love",
+      "artist": "周興哲",
+      "duration": 258.04,
+      "bpm": 66,
+      "key": "D#",
+      "mode": "major",
+      "path": "distance-of-love"
     }
   ]
 }

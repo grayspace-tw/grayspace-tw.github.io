@@ -916,7 +916,7 @@ try {
   await page.screenshot({ path: path.join(outDir, 'after.png'), fullPage: true });
 
   const catalog = JSON.parse(fs.readFileSync(path.join(repoRoot, 'melody/songs/index.json'), 'utf8'));
-  assert(catalog.songs?.length === 3, `song index should list strangers, red-scarf, and your-name: ${JSON.stringify(catalog.songs?.map((song) => song.id))}`);
+  assert(catalog.songs?.length === 4, `song index should list strangers, red-scarf, your-name, and distance-of-love: ${JSON.stringify(catalog.songs?.map((song) => song.id))}`);
   assert(catalog.songs[0].id === 'strangers' && catalog.songs[0].title === '甲乙丙丁 Strangers' && catalog.songs[0].artist === '李佳薇' && catalog.songs[0].path === 'strangers', JSON.stringify(catalog.songs[0]));
   const redEntry = catalog.songs[1];
   assert(redEntry.id === 'red-scarf' && redEntry.title === '如果可以 Red Scarf' && redEntry.artist === '韋禮安', JSON.stringify(redEntry));
@@ -947,6 +947,23 @@ try {
   for (const name of ['vocals.mp3', 'backing.mp3']) {
     const size = fs.statSync(path.join(repoRoot, 'melody/songs/your-name', name)).size;
     assert(size > 4_000_000, `your-name ${name} is ${size} bytes`);
+  }
+  const distanceEntry = catalog.songs[3];
+  assert(distanceEntry.id === 'distance-of-love' && distanceEntry.title === '以後別做朋友 The Distance of Love' && distanceEntry.artist === '周興哲', JSON.stringify(distanceEntry));
+  assert(distanceEntry.duration === 258.04 && distanceEntry.bpm === 66 && distanceEntry.key === 'D#' && distanceEntry.mode === 'major' && distanceEntry.path === 'distance-of-love', JSON.stringify(distanceEntry));
+  const distanceBook = JSON.parse(fs.readFileSync(path.join(repoRoot, 'melody/songs/distance-of-love/melody.json'), 'utf8'));
+  const distanceChars = distanceBook.lyrics.reduce((sum, line) => sum + line.chars.length, 0);
+  const distanceMelisma = distanceBook.lyrics.reduce((sum, line) => sum + line.chars.filter((glyph) => Array.isArray(glyph.midis) && glyph.midis.length >= 2).length, 0);
+  const distanceFrames = distanceBook.contour.segments.reduce((sum, segment) => sum + (segment.length - 1), 0);
+  const distanceMidis = distanceBook.notes.map((note) => note.midi);
+  assert(distanceBook.id === 'distance-of-love' && distanceBook.notes.length === 488 && distanceBook.duration === 258.04, JSON.stringify({ id: distanceBook.id, notes: distanceBook.notes.length, duration: distanceBook.duration }));
+  assert(distanceBook.phrases.length === 26 && distanceBook.lyrics.length === 26 && distanceChars === 293, JSON.stringify({ phrases: distanceBook.phrases.length, lyrics: distanceBook.lyrics.length, distanceChars }));
+  assert(distanceMelisma === 140, `melisma chars ${distanceMelisma}`);
+  assert(distanceBook.contour.hop === 0.02 && distanceBook.contour.segments.length === 182 && distanceFrames === 7669, JSON.stringify({ hop: distanceBook.contour.hop, segments: distanceBook.contour.segments.length, distanceFrames }));
+  assert(Math.min(...distanceMidis) === 43 && Math.max(...distanceMidis) === 70, `midi range ${Math.min(...distanceMidis)}–${Math.max(...distanceMidis)}`);
+  for (const name of ['vocals.mp3', 'backing.mp3']) {
+    const size = fs.statSync(path.join(repoRoot, 'melody/songs/distance-of-love', name)).size;
+    assert(size > 4_000_000, `distance-of-love ${name} is ${size} bytes`);
   }
 
   if (await page.evaluate(() => window.__melody.state().playing)) await page.click('#btn-play');
@@ -1331,6 +1348,168 @@ try {
   assert(nameContourOff.pressed === 'false' && nameContourOff.show === false && nameContourOff.stored === '0', JSON.stringify(nameContourOff));
   assert(errors.length === errorsBeforeName, `console errors after your-name:\n${errors.slice(errorsBeforeName).join('\n')}`);
 
+  if (await page.evaluate(() => window.__melody.state().playing)) await page.click('#btn-play');
+  const errorsBeforeDistance = errors.length;
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await page.select('#song-select', 'distance-of-love');
+  await page.waitForFunction(() => {
+    const state = window.__melody?.state();
+    const now = document.querySelector('#lyric-now')?.textContent ?? '';
+    return !!state
+      && state.songTitle.includes('以後別做朋友')
+      && state.songArtist.includes('周興哲')
+      && state.notes.length === 488
+      && state.lyricCount === 26
+      && state.lyricChars === 293
+      && state.phrases.length === 26
+      && state.mediaReady
+      && state.backingReady
+      && state.hasContour === true
+      && now.includes('習慣聽你分享');
+  }, { timeout: 30000 });
+  assert(errors.length === errorsBeforeDistance, `console errors while loading distance-of-love:\n${errors.slice(errorsBeforeDistance).join('\n')}`);
+  assert(saw('/melody/songs/distance-of-love/melody.json'), 'distance-of-love melody.json was not loaded');
+  assert(saw('/melody/songs/distance-of-love/vocals.mp3'), 'distance-of-love vocals.mp3 was not loaded');
+  assert(saw('/melody/songs/distance-of-love/backing.mp3'), 'distance-of-love backing.mp3 was not loaded');
+
+  const distanceChrome = await page.evaluate(() => {
+    window.scrollTo(0, 0);
+    const vh = window.innerHeight;
+    const onScreen = (sel) => {
+      const rect = document.querySelector(sel).getBoundingClientRect();
+      return rect.height > 20 && rect.top >= -1 && rect.bottom <= vh + 1;
+    };
+    const listed = [...document.querySelectorAll('#song-list [data-song]')].map((el) => el.dataset.song);
+    const options = [...document.querySelectorAll('#song-select option')].map((el) => el.value);
+    return {
+      select: document.querySelector('#song-select')?.value ?? '',
+      title: window.__melody.state().songTitle,
+      artist: window.__melody.state().songArtist,
+      label: document.querySelector('#key-label')?.textContent ?? '',
+      notes: window.__melody.state().notes.length,
+      noteCount: document.querySelector('#note-count')?.textContent ?? '',
+      lyricCount: window.__melody.state().lyricCount,
+      lyricChars: window.__melody.state().lyricChars,
+      rollLyrics: (document.querySelector('#btn-roll-lyrics')?.textContent || '').trim(),
+      rollPressed: document.querySelector('#btn-roll-lyrics')?.getAttribute('aria-pressed'),
+      showRollLyrics: window.__melody.state().showRollLyrics,
+      contour: (document.querySelector('#btn-contour')?.textContent || '').trim(),
+      contourHidden: document.querySelector('#btn-contour')?.hidden ?? null,
+      contourPressed: document.querySelector('#btn-contour')?.getAttribute('aria-pressed'),
+      showContour: window.__melody.state().showContour,
+      hasContour: window.__melody.state().hasContour,
+      width: window.innerWidth,
+      vh,
+      above: onScreen('#btn-roll-lyrics') && onScreen('#btn-contour') && onScreen('#lyric-bar') && onScreen('#roll') && onScreen('#btn-play'),
+      listed,
+      options,
+    };
+  });
+  assert(distanceChrome.width === 390 && distanceChrome.vh === 844, `viewport ${distanceChrome.width}×${distanceChrome.vh}`);
+  assert(distanceChrome.select === 'distance-of-love' && distanceChrome.title.includes('以後別做朋友') && distanceChrome.artist.includes('周興哲'), JSON.stringify(distanceChrome));
+  assert(distanceChrome.label.includes('E♭') && distanceChrome.label.includes('大調'), distanceChrome.label);
+  assert(distanceChrome.notes === 488 && distanceChrome.noteCount.includes('488'), JSON.stringify({ notes: distanceChrome.notes, noteCount: distanceChrome.noteCount }));
+  assert(distanceChrome.lyricCount === 26 && distanceChrome.lyricChars === 293, JSON.stringify(distanceChrome));
+  assert(distanceChrome.rollLyrics === '琴卷歌詞' && distanceChrome.rollPressed === 'true' && distanceChrome.showRollLyrics === true, JSON.stringify(distanceChrome));
+  assert(distanceChrome.contour === '原唱曲線' && distanceChrome.contourHidden === false && distanceChrome.hasContour === true, JSON.stringify(distanceChrome));
+  assert(distanceChrome.contourPressed === 'false' && distanceChrome.showContour === false, JSON.stringify(distanceChrome));
+  assert(distanceChrome.above, 'distance-of-love 原唱曲線 or 琴卷歌詞 fell below the 390×844 fold');
+  assert(distanceChrome.options.join(',') === 'strangers,red-scarf,your-name,distance-of-love', `song select should list 4 songs, got ${distanceChrome.options.join(',')}`);
+  assert(distanceChrome.listed.join(',') === distanceChrome.options.join(','), `song list ${distanceChrome.listed.join(',')}`);
+
+  await parkName(17.7);
+  const opening = await readNameLyric();
+  assert(opening.now === '習慣聽你分享 生活細節', opening.now);
+  assert(opening.active === '慣', `active char at 17.7s should be 慣, got ${opening.active}`);
+  assert(opening.chips.map((chip) => chip.text).join('') === '習慣聽你分享生活細節', JSON.stringify(opening.chips));
+  assert(opening.chips.every((chip) => [...chip.text].length === 1), `opening syllables should stay one character ${JSON.stringify(opening.chips)}`);
+  assert(opening.punct.join('') === ' ', `display space should stay punctuation, got ${JSON.stringify(opening.punct)}`);
+  assert(opening.next.includes('害怕破壞'), opening.next);
+  assert(opening.glyphs.includes('慣'), `opening roll missing 慣 in ${opening.glyphs.join('')}`);
+  const distanceCurveOff = await curvePixels();
+  await page.click('#btn-contour');
+  await parkName(17.7);
+  const distanceCurveOn = await curvePixels();
+  const openingContour = await page.evaluate(() => {
+    window.scrollTo(0, 0);
+    const vh = window.innerHeight;
+    const onScreen = (sel) => {
+      const rect = document.querySelector(sel).getBoundingClientRect();
+      return rect.height > 20 && rect.top >= -1 && rect.bottom <= vh + 1;
+    };
+    return {
+      pressed: document.querySelector('#btn-contour')?.getAttribute('aria-pressed'),
+      show: window.__melody.state().showContour,
+      stored: localStorage.getItem('melody-contour'),
+      active: document.querySelector('#lyric-now .ch.on')?.textContent ?? '',
+      now: document.querySelector('#lyric-now')?.textContent ?? '',
+      width: window.innerWidth,
+      vh,
+      above: onScreen('#btn-contour') && onScreen('#btn-roll-lyrics') && onScreen('#lyric-bar') && onScreen('#roll') && onScreen('#btn-play'),
+    };
+  });
+  await page.screenshot({ path: path.join(outDir, 'distance-of-love-opening-390.png') });
+  assert(openingContour.pressed === 'true' && openingContour.show === true && openingContour.stored === '1', JSON.stringify(openingContour));
+  assert(openingContour.now === '習慣聽你分享 生活細節' && openingContour.active === '慣', JSON.stringify(openingContour));
+  assert(openingContour.width === 390 && openingContour.vh === 844 && openingContour.above, '原唱曲線 pushed distance-of-love below the 390×844 fold');
+  assert(distanceCurveOn.indigo > distanceCurveOff.indigo + 40, `distance-of-love steady vocal curve missing: ${JSON.stringify({ off: distanceCurveOff, on: distanceCurveOn })}`);
+  await layout('distance-of-love opening');
+
+  await parkName(74.5);
+  const hook = await readNameLyric();
+  assert(hook.now === '以後別做朋友 朋友不能牽手', hook.now);
+  assert(hook.active === '後', `active char at 74.5s should be 後, got ${hook.active}`);
+  assert(hook.chips.map((chip) => chip.text).join('') === '以後別做朋友朋友不能牽手', JSON.stringify(hook.chips));
+  assert(hook.punct.join('') === ' ', `display space should stay punctuation, got ${JSON.stringify(hook.punct)}`);
+  assert(hook.next.includes('想愛你的衝動'), hook.next);
+  for (const ch of ['以', '後', '別', '做', '朋']) {
+    assert(hook.glyphs.includes(ch), `hook roll missing ${ch} in ${hook.glyphs.join('')}`);
+  }
+  await assertLyricPlacement(await readLyricLayout(), 'distance-of-love hook');
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await page.screenshot({ path: path.join(outDir, 'distance-of-love-hook-390.png') });
+  await layout('distance-of-love hook');
+  await parkName(76.4);
+  const youChar = await readNameLyric();
+  assert(youChar.now === '以後別做朋友 朋友不能牽手' && youChar.active === '友', JSON.stringify({ now: youChar.now, active: youChar.active, chips: youChar.chips }));
+  assert(youChar.glyphs.includes('友'), `友 is not on the roll at 76.4s: ${youChar.glyphs.join('')}`);
+
+  await page.evaluate(() => window.__melody.seek(17.15));
+  await page.click('#btn-play');
+  await page.waitForFunction(() => {
+    const state = window.__melody.state();
+    return state.playing && state.playTime > 17.5 && state.backingReady;
+  }, { timeout: 8000 });
+  const distanceSynced = await page.evaluate(() => {
+    const state = window.__melody.state();
+    const canvas = document.querySelector('#roll');
+    const ctx = canvas.getContext('2d');
+    const pixels = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+    let diff = 0;
+    const first = `${pixels[0]},${pixels[1]},${pixels[2]}`;
+    for (let i = 0; i < pixels.length; i += 64) {
+      if (`${pixels[i]},${pixels[i + 1]},${pixels[i + 2]}` !== first) diff += 1;
+    }
+    return {
+      t: state.playTime,
+      b: state.backingTime,
+      rate: state.playbackRate,
+      backingRate: state.backingRate,
+      diff,
+    };
+  });
+  assert(Math.abs(distanceSynced.t - distanceSynced.b) < 0.2, `distance-of-love vocals and backing drifted: ${JSON.stringify(distanceSynced)}`);
+  assert(distanceSynced.diff > 30, 'distance-of-love piano roll looks blank');
+  if (await page.evaluate(() => window.__melody.state().playing)) await page.click('#btn-play');
+  await page.click('#btn-contour');
+  const distanceContourOff = await page.evaluate(() => ({
+    pressed: document.querySelector('#btn-contour').getAttribute('aria-pressed'),
+    show: window.__melody.state().showContour,
+    stored: localStorage.getItem('melody-contour'),
+  }));
+  assert(distanceContourOff.pressed === 'false' && distanceContourOff.show === false && distanceContourOff.stored === '0', JSON.stringify(distanceContourOff));
+  assert(errors.length === errorsBeforeDistance, `console errors after distance-of-love:\n${errors.slice(errorsBeforeDistance).join('\n')}`);
+
   const summary = await page.evaluate(() => {
     const state = window.__melody.state();
     return {
@@ -1508,7 +1687,7 @@ try {
   assertMixUi(ignored, defaults, 'malformed mix');
   assertSyncCleared(ignored, 'malformed load');
   const songs = await mixPage.$$eval('#song-select option', (els) => els.map((el) => el.value));
-  assert(songs.includes('strangers') && songs.includes('red-scarf') && songs.includes('your-name'), `song list should include your-name, got ${songs.join(',')}`);
+  assert(songs.join(',') === 'strangers,red-scarf,your-name,distance-of-love', `song list should list 4 songs, got ${songs.join(',')}`);
 
   await mixPage.evaluate(() => { document.querySelector('#mixer').open = true; });
   await mixPage.evaluate(() => {
