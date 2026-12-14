@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <!-- 讓手機以裝置寬度顯示，避免被縮小 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>手勢辨識</title>
+  <style>
+    /* ===== 基本樣式 ===== */
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --ok: #4ade80;
+      --err: #f87171;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 12px;
+      padding-bottom: calc(12px + env(safe-area-inset-bottom));
+    }
+    h1 { font-size: 1.4rem; margin: 4px 0 12px; text-align: center; }
+
+    /* 版面：手機直向時上下排列；寬螢幕（筆電）時左右排列 */
+    .layout {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    @media (min-width: 900px) {
+      .layout { flex-direction: row; align-items: flex-start; }
+      .side { width: 360px; flex-shrink: 0; }
+    }
+
+    /* ===== 影像區 ===== */
+    .stage {
+      position: relative;
+      flex: 1;
+      background: #000;
+      border-radius: 16px;
+      overflow: hidden;
+      /* 預設 4:3，影像載入後會依實際比例調整 */
+      aspect-ratio: 4 / 3;
+      max-height: 70vh;
+      margin: 0 auto;
+      width: 100%;
+    }
+    .stage video, .stage canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      /* 讓畫面與標記點完整顯示、不裁切 */
+      object-fit: contain;
+    }
+    /* 鏡像：前鏡頭時像照鏡子一樣，使用者比較直覺 */
+    .stage.mirror video, .stage.mirror canvas { transform: scaleX(-1); }
+
+    /* 左上角的狀態與 FPS */
+    .badge {
+      position: absolute;
+      top: 8px; left: 8px;
+      background: rgba(0, 0, 0, 0.55);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      z-index: 2;
+    }
+    .badge.right { left: auto; right: 8px; }
+
+    /* 尚未開啟鏡頭時的提示 */
+    .placeholder {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 16px;
+      color: var(--muted);
+      font-size: 1rem;
+      z-index: 1;
+    }
+
+    /* ===== 側邊資訊區 ===== */
+    .side { display: flex; flex-direction: column; gap: 12px; }
+
+    .controls { display: flex; gap: 8px; flex-wrap: wrap; }
+    button {
+      flex: 1 1 auto;
+      font-size: 1.05rem;
+      font-weight: 600;
+      padding: 14px 16px;
+      border: none;
+      border-radius: 12px;
+      background: var(--accent);
+      color: #082f49;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    button.secondary { background: #334155; color: var(--text); }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .status { font-size: 0.9rem; color: var(--muted); min-height: 1.3em; }
+    .status.error { color: var(--err); white-space: pre-line; }
+
+    /* 每隻手的辨識結果卡片 */
+    .hands { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .hand-card {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 12px 8px;
+      text-align: center;
+      min-height: 150px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      border: 2px solid transparent;
+      transition: border-color 0.2s;
+    }
+    .hand-card.active { border-color: var(--accent); }
+    .hand-card .who { font-size: 0.85rem; color: var(--muted); }
+    .hand-card .emoji { font-size: 3rem; line-height: 1.2; }
+    .hand-card .label { font-size: 1.4rem; font-weight: 700; }
+    .hand-card .conf { font-size: 0.9rem; color: var(--ok); }
+
+    /* 信心度長條 */
+    .bar { height: 6px; background: #334155; border-radius: 999px; margin-top: 6px; overflow: hidden; }
+    .bar > i { display: block; height: 100%; width: 0; background: var(--ok); transition: width 0.1s; }
+
+    .legend {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 10px 12px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+    .legend b { color: var(--text); }
+    .note { font-size: 0.8rem; color: var(--muted); line-height: 1.6; }
+    .note code { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <h1>✋ 手勢辨識</h1>
+
+  <div class="layout">
+    <!-- 影像 + 骨架疊加 -->
+    <div class="stage" id="stage">
+      <!-- playsinline：iPhone 不會強制全螢幕播放；muted：行動瀏覽器才允許自動播放 -->
+      <video id="video" playsinline muted autoplay></video>
+      <canvas id="canvas"></canvas>
+      <div class="placeholder" id="placeholder">請按「開啟鏡頭」開始</div>
+      <div class="badge" id="modelStatus">模型載入中…</div>
+      <div class="badge right" id="fps">FPS --</div>
+    </div>
+
+    <div class="side">
+      <div class="controls">
+        <button id="startBtn" disabled>開啟鏡頭</button>
+        <button id="switchBtn" class="secondary" disabled>🔄 切換前後鏡頭</button>
+      </div>
+      <div class="status" id="status">正在載入辨識模型，請稍候…</div>
+
+      <!-- 兩隻手的結果 -->
+      <div class="hands">
+        <div class="hand-card" id="card0">
+          <div class="who">手 1</div>
+          <div class="emoji">—</div>
+          <div class="label">尚未偵測</div>
+          <div class="conf"></div>
+          <div class="bar"><i></i></div>
+        </div>
+        <div class="hand-card" id="card1">
+          <div class="who">手 2</div>
+          <div class="emoji">—</div>
+          <div class="label">尚未偵測</div>
+          <div class="conf"></div>
+          <div class="bar"><i></i></div>
+        </div>
+      </div>
+
+      <div class="legend">
+        <b>可辨識的手勢：</b><br />
+        ✊ 握拳　✋ 張開手掌　☝️ 食指向上　👍 讚<br />
+        👎 倒讚　✌️ YA　🤟 我愛你
+      </div>
+
+      <div class="note">
+        提示：鏡頭需要在 <code>https://</code> 或 <code>localhost</code> 的網址下才能使用。
+        若手機直接開啟本機檔案（file://）會無法使用鏡頭，建議放到 GitHub Pages。
+      </div>
+    </div>
+  </div>
+
+  <!--
+    以 ES 模組方式從 CDN（jsDelivr）載入 MediaPipe Tasks Vision。
+    版本固定為 1.4.0，避免日後 CDN 更新造成行為改變。
+  -->
+  <script type="module">
+    import {
+      GestureRecognizer,
+      FilesetResolver,
+      DrawingUtils,
+    } from "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@1.4.0/vision_bundle.mjs";
+
+    // ===== 設定 =====
+    const WASM_PATH = "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@1.4.0/wasm";
+    const MODEL_PATH =
+      "https://storage.googleapis.com/mediapipe-models/gesture_recognizer/gesture_recognizer/float16/1/gesture_recognizer.task";
+
+    // MediaPipe 內建的 7 種手勢（加上 None）對應的中文名稱與 emoji
+    const GESTURES = {
+      None:         { label: "無",       emoji: "❔" },
+      Closed_Fist:  { label: "握拳",     emoji: "✊" },
+      Open_Palm:    { label: "張開手掌", emoji: "✋" },
+      Pointing_Up:  { label: "食指向上", emoji: "☝️" },
+      Thumb_Down:   { label: "倒讚",     emoji: "👎" },
+      Thumb_Up:     { label: "讚",       emoji: "👍" },
+      Victory:      { label: "YA",       emoji: "✌️" },
+      ILoveYou:     { label: "我愛你",   emoji: "🤟" },
+    };
+
+    // 兩隻手的骨架顏色
+    const HAND_COLORS = ["#38bdf8", "#f472b6"];
+
+    // ===== 取得頁面元素 =====
+    const video = document.getElementById("video");
+    const canvas = document.getElementById("canvas");
+    const ctx = canvas.getContext("2d");
+    const stage = document.getElementById("stage");
+    const placeholder = document.getElementById("placeholder");
+    const startBtn = document.getElementById("startBtn");
+    const switchBtn = document.getElementById("switchBtn");
+    const statusEl = document.getElementById("status");
+    const modelStatusEl = document.getElementById("modelStatus");
+    const fpsEl = document.getElementById("fps");
+    const cards = [document.getElementById("card0"), document.getElementById("card1")];
+
+    // ===== 狀態變數 =====
+    let recognizer = null;      // 手勢辨識器
+    let stream = null;          // 目前的鏡頭串流
+    let facingMode = "user";    // "user" = 前鏡頭，"environment" = 後鏡頭
+    let running = false;        // 是否正在辨識
+    let lastVideoTime = -1;     // 用來判斷影像是否有新的一格
+    let lastTimestamp = -1;     // 確保送進模型的時間戳記遞增
+    let rafId = null;
+    let delegateUsed = "";      // 實際使用 GPU 或 CPU
+
+    // FPS 計算用
+    let frameCount = 0;
+    let fpsTimer = performance.now();
+
+    // DrawingUtils 負責畫手部骨架
+    const drawingUtils = new DrawingUtils(ctx);
+
+    // ===== 小工具 =====
+    function setStatus(msg, isError = false) {
+      statusEl.textContent = msg;
+      statusEl.classList.toggle("error", isError);
+    }
+
+    // 判斷目前是否為「鏡像顯示」：只有前鏡頭才鏡像
+    function isMirrored() {
+      return facingMode === "user";
+    }
+
+    // ===== 1. 載入模型 =====
+    async function loadModel() {
+      try {
+        // 載入 WebAssembly 執行環境
+        const vision = await FilesetResolver.forVisionTasks(WASM_PATH);
+
+        const options = (delegate) => ({
+          baseOptions: { modelAssetPath: MODEL_PATH, delegate },
+          runningMode: "VIDEO", // 逐格處理影片
+          numHands: 2,          // 最多同時辨識兩隻手
+        });
+
+        // 先嘗試 GPU（較快），失敗再改用 CPU
+        try {
+          recognizer = await GestureRecognizer.createFromOptions(vision, options("GPU"));
+          delegateUsed = "GPU";
+        } catch (gpuErr) {
+          console.warn("GPU 模式失敗，改用 CPU：", gpuErr);
+          recognizer = await GestureRecognizer.createFromOptions(vision, options("CPU"));
+          delegateUsed = "CPU";
+        }
+
+        modelStatusEl.textContent = "模型就緒（" + delegateUsed + "）";
+        startBtn.disabled = false;
+
+        // 先檢查環境是否允許使用鏡頭，提早給提示
+        const envError = checkEnvironment();
+        if (envError) {
+          setStatus(envError, true);
+          startBtn.disabled = true;
+        } else {
+          setStatus("模型已就緒，請按「開啟鏡頭」。");
+        }
+      } catch (err) {
+        console.error(err);
+        modelStatusEl.textContent = "模型載入失敗";
+        setStatus("模型載入失敗，請確認網路連線後重新整理頁面。\n" + (err && err.message ? err.message : err), true);
+      }
+    }
+
+    // ===== 2. 檢查環境（HTTPS / 瀏覽器支援） =====
+    function checkEnvironment() {
+      // 瀏覽器只在「安全來源」開放鏡頭：https 或 localhost
+      if (!window.isSecureContext) {
+        return "⚠️ 此頁面不是安全連線（HTTPS），瀏覽器不允許使用鏡頭。\n請改用 https:// 開頭的網址（例如 GitHub Pages），或在電腦上用 localhost 開啟。";
+      }
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        return "⚠️ 這個瀏覽器不支援開啟鏡頭，請改用較新的 Chrome、Safari 或 Edge。";
+      }
+      return null;
+    }
+
+    // ===== 3. 開啟鏡頭 =====
+    async function startCamera() {
+      const envError = checkEnvironment();
+      if (envError) { setStatus(envError, true); return; }
+
+      startBtn.disabled = true;
+      switchBtn.disabled = true;
+      setStatus("正在開啟鏡頭…");
+
+      // 先關閉舊的串流（切換鏡頭時需要）
+      stopStream();
+
+      try {
+        stream = await navigator.mediaDevices.getUserMedia({
+          audio: false,
+          video: {
+            facingMode: { ideal: facingMode },
+            width: { ideal: 1280 },
+            height: { ideal: 720 },
+          },
+        });
+      } catch (err) {
+        console.error(err);
+        setStatus(describeCameraError(err), true);
+        startBtn.disabled = false;
+        startBtn.textContent = "開啟鏡頭";
+        return;
+      }
+
+      video.srcObject = stream;
+      // 等待影像的尺寸資訊準備好
+      await new Promise((resolve) => {
+        if (video.readyState >= 1) resolve();
+        else video.onloadedmetadata = () => resolve();
+      });
+      try { await video.play(); } catch (e) { /* 某些瀏覽器會忽略 */ }
+
+      // 依影像實際比例調整顯示區，並設定畫布大小等於影像解析度
+      const vw = video.videoWidth || 640;
+      const vh = video.videoHeight || 480;
+      canvas.width = vw;
+      canvas.height = vh;
+      stage.style.aspectRatio = vw + " / " + vh;
+
+      // 前鏡頭鏡像，後鏡頭不鏡像
+      stage.classList.toggle("mirror", isMirrored());
+
+      placeholder.style.display = "none";
+      startBtn.textContent = "關閉鏡頭";
+      startBtn.disabled = false;
+      switchBtn.disabled = false;
+      setStatus("辨識中，請把手放在鏡頭前 👋");
+
+      lastVideoTime = -1;
+      if (!running) {
+        running = true;
+        rafId = requestAnimationFrame(loop);
+      }
+    }
+
+    // 把鏡頭錯誤轉成看得懂的中文說明
+    function describeCameraError(err) {
+      const name = err && err.name;
+      if (name === "NotAllowedError" || name === "PermissionDeniedError" || name === "SecurityError") {
+        return "⚠️ 鏡頭權限被拒絕。\n請在瀏覽器的網站設定中允許使用相機，然後重新整理頁面再試一次。";
+      }
+      if (name === "NotFoundError" || name === "DevicesNotFoundError") {
+        return "⚠️ 找不到鏡頭，請確認裝置有可用的相機。";
+      }
+      if (name === "NotReadableError" || name === "TrackStartError") {
+        return "⚠️ 鏡頭無法啟動，可能正被其他程式或分頁使用中。";
+      }
+      if (name === "OverconstrainedError") {
+        return "⚠️ 找不到符合條件的鏡頭。";
+      }
+      return "⚠️ 開啟鏡頭時發生錯誤：" + (err && err.message ? err.message : err);
+    }
+
+    function stopStream() {
+      if (stream) {
+        stream.getTracks().forEach((t) => t.stop());
+        stream = null;
+      }
+      video.srcObject = null;
+    }
+
+    function stopCamera() {
+      running = false;
+      if (rafId) cancelAnimationFrame(rafId);
+      rafId = null;
+      stopStream();
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      placeholder.style.display = "flex";
+      placeholder.textContent = "鏡頭已關閉，請按「開啟鏡頭」";
+      startBtn.textContent = "開啟鏡頭";
+      switchBtn.disabled = true;
+      fpsEl.textContent = "FPS --";
+      updateCards([]);
+      setStatus("鏡頭已關閉。");
+    }
+
+    // ===== 4. 每一格畫面的辨識迴圈 =====
+    function loop() {
+      if (!running) return;
+
+      // 只有在影像出現新的一格時才辨識，避免重複計算同一格
+      if (recognizer && video.readyState >= 2 && video.currentTime !== lastVideoTime) {
+        lastVideoTime = video.currentTime;
+
+        // 時間戳記必須遞增
+        let ts = performance.now();
+        if (ts <= lastTimestamp) ts = lastTimestamp + 1;
+        lastTimestamp = ts;
+
+        try {
+          const result = recognizer.recognizeForVideo(video, ts);
+          drawResult(result);
+          updateCards(buildHands(result));
+          countFps();
+        } catch (err) {
+          console.error("辨識時發生錯誤：", err);
+        }
+      }
+      rafId = requestAnimationFrame(loop);
+    }
+
+    // ===== 5. 畫出手部骨架 =====
+    function drawResult(result) {
+      ctx.save();
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      const landmarksList = result.landmarks || [];
+      landmarksList.forEach((landmarks, i) => {
+        const color = HAND_COLORS[i % HAND_COLORS.length];
+        drawingUtils.drawConnectors(landmarks, GestureRecognizer.HAND_CONNECTIONS, {
+          color: color,
+          lineWidth: 4,
+        });
+        drawingUtils.drawLandmarks(landmarks, {
+          color: "#ffffff",
+          fillColor: color,
+          lineWidth: 1,
+          radius: 4,
+        });
+      });
+      ctx.restore();
+    }
+
+    // ===== 6. 整理每隻手的結果 =====
+    function buildHands(result) {
+      const hands = [];
+      const landmarksList = result.landmarks || [];
+      for (let i = 0; i < landmarksList.length; i++) {
+        const gesture = result.gestures && result.gestures[i] && result.gestures[i][0];
+        const handed = result.handedness && result.handedness[i] && result.handedness[i][0];
+
+        // 左右手：MediaPipe 回傳的是「被拍的人自己的」左右手（假設輸入影像沒有被鏡像）。
+        // 我們是把原始影像送進模型，所以直接使用它的結果即可；畫面是否鏡像顯示不影響這個判斷。
+        let side = "未知";
+        if (handed) {
+          const name = handed.categoryName || handed.displayName;
+          if (name === "Left") side = "左手";
+          else if (name === "Right") side = "右手";
+        }
+
+        hands.push({
+          name: gesture ? gesture.categoryName : "None",
+          score: gesture ? gesture.score : 0,
+          side,
+        });
+      }
+      return hands;
+    }
+
+    function updateCards(hands) {
+      cards.forEach((card, i) => {
+        const who = card.querySelector(".who");
+        const emoji = card.querySelector(".emoji");
+        const label = card.querySelector(".label");
+        const conf = card.querySelector(".conf");
+        const bar = card.querySelector(".bar > i");
+        const hand = hands[i];
+
+        if (!hand) {
+          card.classList.remove("active");
+          card.style.borderColor = "";
+          who.textContent = "手 " + (i + 1);
+          emoji.textContent = "—";
+          label.textContent = running ? "未偵測到手" : "尚未偵測";
+          conf.textContent = "";
+          bar.style.width = "0";
+          return;
+        }
+
+        const info = GESTURES[hand.name] || { label: hand.name, emoji: "❓" };
+        const pct = Math.round(hand.score * 100);
+        card.classList.add("active");
+        card.style.borderColor = HAND_COLORS[i % HAND_COLORS.length];
+        who.textContent = hand.side + "（骨架顏色對應）";
+        emoji.textContent = info.emoji;
+        label.textContent = info.label;
+        conf.textContent = "信心度 " + pct + "%";
+        bar.style.width = pct + "%";
+      });
+    }
+
+    // ===== 7. FPS =====
+    function countFps() {
+      frameCount++;
+      const now = performance.now();
+      const elapsed = now - fpsTimer;
+      if (elapsed >= 1000) {
+        fpsEl.textContent = "FPS " + Math.round((frameCount * 1000) / elapsed);
+        frameCount = 0;
+        fpsTimer = now;
+      }
+    }
+
+    // ===== 8. 按鈕事件 =====
+    startBtn.addEventListener("click", () => {
+      if (running) stopCamera();
+      else startCamera();
+    });
+
+    switchBtn.addEventListener("click", () => {
+      facingMode = facingMode === "user" ? "environment" : "user";
+      startCamera();
+    });
+
+    // 頁面切到背景時暫停，回到前景再繼續（省電）
+    document.addEventListener("visibilitychange", () => {
+      if (!running) return;
+      if (document.hidden) {
+        if (rafId) cancelAnimationFrame(rafId);
+        rafId = null;
+      } else if (!rafId) {
+        rafId = requestAnimationFrame(loop);
+      }
+    });
+
+    // ===== 啟動 =====
+    loadModel();
+  </script>
+</body>
+</html>
