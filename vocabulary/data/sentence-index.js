@@ -1,6 +1,6 @@
 window.VOCAB_SENTENCE_INDEX = {
   "version": 1,
-  "generated": "2026-12-16T17:31:33.866Z",
+  "generated": "2026-12-16T23:41:29.981Z",
   "chunks": [
     "tango2000-p4",
     "tango2000-p6",
