@@ -1,6 +1,6 @@
 window.VOCAB_SENTENCE_INDEX = {
   "version": 1,
-  "generated": "2026-11-13T14:46:46.998Z",
+  "generated": "2026-12-16T17:31:33.866Z",
   "chunks": [
     "tango2000-p4",
     "tango2000-p6",
@@ -51,7 +51,38 @@ window.VOCAB_SENTENCE_INDEX = {
     "tango2000-p72",
     "tango2000-p73",
     "tango2000-p76",
-    "tango2000-p77"
+    "tango2000-p77",
+    "tango2000-p80",
+    "tango2000-p82",
+    "tango2000-p83",
+    "tango2000-p84",
+    "tango2000-p87",
+    "tango2000-p88",
+    "tango2000-p89",
+    "tango2000-p91",
+    "tango2000-p92",
+    "tango2000-p94",
+    "tango2000-p95",
+    "tango2000-p96",
+    "tango2000-p98-u32",
+    "tango2000-p98-u33",
+    "tango2000-p100",
+    "tango2000-p101",
+    "tango2000-p102",
+    "tango2000-p103",
+    "tango2000-p104",
+    "tango2000-p107",
+    "tango2000-p108",
+    "tango2000-p111",
+    "tango2000-p112",
+    "tango2000-p115",
+    "tango2000-p116",
+    "tango2000-p119",
+    "tango2000-p120",
+    "tango2000-p121",
+    "tango2000-p124",
+    "tango2000-p125",
+    "tango2000-p126"
   ],
   "words": {
     "p4-01": {
@@ -3753,6 +3784,2551 @@ window.VOCAB_SENTENCE_INDEX = {
       "word": "star",
       "meaning": "名 星星",
       "chunk": "tango2000-p77"
+    },
+    "p80-01": {
+      "word": "area",
+      "meaning": "名 ❶地面；地區 ❷範圍",
+      "chunk": "tango2000-p80"
+    },
+    "p80-02": {
+      "word": "bank",
+      "meaning": "名 ❶河岸 ❷銀行",
+      "chunk": "tango2000-p80"
+    },
+    "p80-03": {
+      "word": "beach",
+      "meaning": "名 海灘（複 beaches）",
+      "chunk": "tango2000-p80"
+    },
+    "p80-04": {
+      "word": "hill",
+      "meaning": "名 小山；丘陵",
+      "chunk": "tango2000-p80"
+    },
+    "p80-05": {
+      "word": "island",
+      "meaning": "名 島",
+      "chunk": "tango2000-p80"
+    },
+    "p80-06": {
+      "word": "lake",
+      "meaning": "名 湖；潭",
+      "chunk": "tango2000-p80"
+    },
+    "p80-07": {
+      "word": "mountain",
+      "meaning": "名 山岳（簡稱 Mt.）",
+      "chunk": "tango2000-p80"
+    },
+    "p80-08": {
+      "word": "pond",
+      "meaning": "名 池塘",
+      "chunk": "tango2000-p80"
+    },
+    "p80-09": {
+      "word": "pool",
+      "meaning": "名 游泳池",
+      "chunk": "tango2000-p80"
+    },
+    "p80-10": {
+      "word": "river",
+      "meaning": "名 河",
+      "chunk": "tango2000-p80"
+    },
+    "p80-11": {
+      "word": "sea",
+      "meaning": "名 海",
+      "chunk": "tango2000-p80"
+    },
+    "p80-12": {
+      "word": "spring",
+      "meaning": "❶名 ❶春天 ❷泉水 ❸彈簧 ❹動 跳躍",
+      "chunk": "tango2000-p80"
+    },
+    "p82-01": {
+      "word": "animal",
+      "meaning": "❶名 動物 ❷形 殘暴的人",
+      "chunk": "tango2000-p82"
+    },
+    "p82-02": {
+      "word": "bear",
+      "meaning": "名 熊",
+      "chunk": "tango2000-p82"
+    },
+    "p82-03": {
+      "word": "cat",
+      "meaning": "名 貓",
+      "chunk": "tango2000-p82"
+    },
+    "p82-04": {
+      "word": "chicken",
+      "meaning": "名 ❶雞（可數）❷雞肉（不可數）❸怯弱 ❹懦夫",
+      "chunk": "tango2000-p82"
+    },
+    "p82-05": {
+      "word": "cow",
+      "meaning": "名 乳牛",
+      "chunk": "tango2000-p82"
+    },
+    "p82-06": {
+      "word": "dog",
+      "meaning": "名 狗",
+      "chunk": "tango2000-p82"
+    },
+    "p82-07": {
+      "word": "duck",
+      "meaning": "名 ❶鴨子 ❷鴨肉",
+      "chunk": "tango2000-p82"
+    },
+    "p82-08": {
+      "word": "elephant",
+      "meaning": "名 象",
+      "chunk": "tango2000-p82"
+    },
+    "p82-09": {
+      "word": "fox",
+      "meaning": "名 狐狸（複 foxes）",
+      "chunk": "tango2000-p82"
+    },
+    "p82-10": {
+      "word": "frog",
+      "meaning": "名 青蛙",
+      "chunk": "tango2000-p82"
+    },
+    "p82-11": {
+      "word": "goat",
+      "meaning": "名 山羊",
+      "chunk": "tango2000-p82"
+    },
+    "p82-12": {
+      "word": "goose",
+      "meaning": "名 ❶鵝肉 ❷鵝（複 geese）",
+      "chunk": "tango2000-p82"
+    },
+    "p82-13": {
+      "word": "hen",
+      "meaning": "名 母雞",
+      "chunk": "tango2000-p82"
+    },
+    "p82-14": {
+      "word": "horse",
+      "meaning": "名 馬",
+      "chunk": "tango2000-p82"
+    },
+    "p82-15": {
+      "word": "lion",
+      "meaning": "名 獅",
+      "chunk": "tango2000-p82"
+    },
+    "p82-16": {
+      "word": "monkey",
+      "meaning": "名 猴（複 monkeys）",
+      "chunk": "tango2000-p82"
+    },
+    "p83-17": {
+      "word": "mouse",
+      "meaning": "名 老鼠（常指電腦滑鼠）（複 mice）",
+      "chunk": "tango2000-p83"
+    },
+    "p83-18": {
+      "word": "pet",
+      "meaning": "名 寵物",
+      "chunk": "tango2000-p83"
+    },
+    "p83-19": {
+      "word": "pig",
+      "meaning": "名 豬",
+      "chunk": "tango2000-p83"
+    },
+    "p83-20": {
+      "word": "puppy",
+      "meaning": "名 ❶小狗 ❷年輕自大 ❸沒教養的人（複 puppies）",
+      "chunk": "tango2000-p83"
+    },
+    "p83-21": {
+      "word": "rabbit",
+      "meaning": "名 兔子",
+      "chunk": "tango2000-p83"
+    },
+    "p83-22": {
+      "word": "rat",
+      "meaning": "❶名 鼠（比 mouse 大）❷嘆 糟糕",
+      "chunk": "tango2000-p83"
+    },
+    "p83-23": {
+      "word": "sheep",
+      "meaning": "名 綿羊（單複數同形）",
+      "chunk": "tango2000-p83"
+    },
+    "p83-24": {
+      "word": "tiger",
+      "meaning": "名 虎　tigress 名 母老虎",
+      "chunk": "tango2000-p83"
+    },
+    "p83-25": {
+      "word": "zebra",
+      "meaning": "名 斑馬",
+      "chunk": "tango2000-p83"
+    },
+    "p83-26": {
+      "word": "insect",
+      "meaning": "名 昆蟲",
+      "chunk": "tango2000-p83"
+    },
+    "p83-27": {
+      "word": "ant",
+      "meaning": "名 螞蟻（與 aunt [ænt] 舅媽、阿姨、姑姑同音）",
+      "chunk": "tango2000-p83"
+    },
+    "p83-28": {
+      "word": "bat",
+      "meaning": "❶名 蝙蝠 ❷名 球棒 ❸動 打擊",
+      "chunk": "tango2000-p83"
+    },
+    "p83-29": {
+      "word": "bee",
+      "meaning": "名 蜜蜂",
+      "chunk": "tango2000-p83"
+    },
+    "p83-30": {
+      "word": "bird",
+      "meaning": "名 鳥",
+      "chunk": "tango2000-p83"
+    },
+    "p83-31": {
+      "word": "bug",
+      "meaning": "❶名 小蟲 ❷名 竊聽器 ❸動 打擾 ❹動 被裝竊聽器的",
+      "chunk": "tango2000-p83"
+    },
+    "p83-32": {
+      "word": "butterfly",
+      "meaning": "名 蝴蝶（複 butterflies）",
+      "chunk": "tango2000-p83"
+    },
+    "p83-33": {
+      "word": "snake",
+      "meaning": "名 蛇",
+      "chunk": "tango2000-p83"
+    },
+    "p83-34": {
+      "word": "spider",
+      "meaning": "名 蜘蛛",
+      "chunk": "tango2000-p83"
+    },
+    "p84-35": {
+      "word": "fish",
+      "meaning": "名 ❶魚（單複數同形）❷魚肉（不可數）",
+      "chunk": "tango2000-p84"
+    },
+    "p84-36": {
+      "word": "turtle",
+      "meaning": "名 龜",
+      "chunk": "tango2000-p84"
+    },
+    "p84-37": {
+      "word": "bite",
+      "meaning": "❶動 咬；刺穿 ❷名 一口的量",
+      "chunk": "tango2000-p84"
+    },
+    "p84-38": {
+      "word": "tail",
+      "meaning": "名 ❶尾巴 ❷辮子 ❸銅幣的背面",
+      "chunk": "tango2000-p84"
+    },
+    "p87-01": {
+      "word": "a / an",
+      "meaning": "❶冠 一（個、位、顆、件…）❷冠 本冠詞後之字，若為母音開始，則用 an。",
+      "chunk": "tango2000-p87"
+    },
+    "p87-02": {
+      "word": "every",
+      "meaning": "形 每（個、日、週、位、顆、件…）",
+      "chunk": "tango2000-p87"
+    },
+    "p87-03": {
+      "word": "the",
+      "meaning": "冠 ❶這；這些 ❷那；那些",
+      "chunk": "tango2000-p87"
+    },
+    "p87-04": {
+      "word": "this",
+      "meaning": "指 這（個）",
+      "chunk": "tango2000-p87"
+    },
+    "p87-05": {
+      "word": "that",
+      "meaning": "指 那（個）",
+      "chunk": "tango2000-p87"
+    },
+    "p87-06": {
+      "word": "these",
+      "meaning": "指 這些",
+      "chunk": "tango2000-p87"
+    },
+    "p87-07": {
+      "word": "those",
+      "meaning": "指 那些",
+      "chunk": "tango2000-p87"
+    },
+    "p87-08": {
+      "word": "my",
+      "meaning": "所 我的（所有格）",
+      "chunk": "tango2000-p87"
+    },
+    "p87-09": {
+      "word": "our",
+      "meaning": "所 我們的",
+      "chunk": "tango2000-p87"
+    },
+    "p87-10": {
+      "word": "your",
+      "meaning": "所 你的；你們的",
+      "chunk": "tango2000-p87"
+    },
+    "p87-11": {
+      "word": "his",
+      "meaning": "所 他的",
+      "chunk": "tango2000-p87"
+    },
+    "p87-12": {
+      "word": "her",
+      "meaning": "所 她的",
+      "chunk": "tango2000-p87"
+    },
+    "p87-13": {
+      "word": "its",
+      "meaning": "所 它的",
+      "chunk": "tango2000-p87"
+    },
+    "p87-14": {
+      "word": "their",
+      "meaning": "所 他們的",
+      "chunk": "tango2000-p87"
+    },
+    "p88-01": {
+      "word": "all",
+      "meaning": "❶形 全部的 ❷代 全部",
+      "chunk": "tango2000-p88"
+    },
+    "p88-02": {
+      "word": "another",
+      "meaning": "❶形 另外的 ❷代 另一個",
+      "chunk": "tango2000-p88"
+    },
+    "p88-03": {
+      "word": "any",
+      "meaning": "❶形 任何的 ❷代 任何；任一",
+      "chunk": "tango2000-p88"
+    },
+    "p88-04": {
+      "word": "anyone",
+      "meaning": "代 任何一（個）人（用法同 anybody）",
+      "chunk": "tango2000-p88"
+    },
+    "p88-05": {
+      "word": "anybody",
+      "meaning": "代 任何人（用法同 anyone）",
+      "chunk": "tango2000-p88"
+    },
+    "p88-06": {
+      "word": "anything",
+      "meaning": "代 任何東西；事情",
+      "chunk": "tango2000-p88"
+    },
+    "p88-07": {
+      "word": "both",
+      "meaning": "❶形 ❷代 兩者都",
+      "chunk": "tango2000-p88"
+    },
+    "p88-08": {
+      "word": "each",
+      "meaning": "❶形 ❷代 每個（兩者之一）",
+      "chunk": "tango2000-p88"
+    },
+    "p88-09": {
+      "word": "everyone",
+      "meaning": "代 每個人（同 everybody）",
+      "chunk": "tango2000-p88"
+    },
+    "p88-10": {
+      "word": "everybody",
+      "meaning": "代 每個人",
+      "chunk": "tango2000-p88"
+    },
+    "p88-11": {
+      "word": "everything",
+      "meaning": "代 每件事",
+      "chunk": "tango2000-p88"
+    },
+    "p88-12": {
+      "word": "many",
+      "meaning": "❶形 ❷代 很多",
+      "chunk": "tango2000-p88"
+    },
+    "p88-13": {
+      "word": "most",
+      "meaning": "❶形 ❷代 最多；大部分",
+      "chunk": "tango2000-p88"
+    },
+    "p88-14": {
+      "word": "nobody",
+      "meaning": "代 沒有人",
+      "chunk": "tango2000-p88"
+    },
+    "p88-15": {
+      "word": "nothing",
+      "meaning": "代 沒有事（東西）",
+      "chunk": "tango2000-p88"
+    },
+    "p88-16": {
+      "word": "other",
+      "meaning": "❶形 ❷代 其他",
+      "chunk": "tango2000-p88"
+    },
+    "p88-17": {
+      "word": "part",
+      "meaning": "名 部分（可數）",
+      "chunk": "tango2000-p88"
+    },
+    "p88-18": {
+      "word": "some",
+      "meaning": "❶形 ❷代 一些",
+      "chunk": "tango2000-p88"
+    },
+    "p88-19": {
+      "word": "someone",
+      "meaning": "代 某人（同 somebody）",
+      "chunk": "tango2000-p88"
+    },
+    "p89-20": {
+      "word": "somebody",
+      "meaning": "代 某人（同 someone）",
+      "chunk": "tango2000-p89"
+    },
+    "p89-21": {
+      "word": "something",
+      "meaning": "代 某事物",
+      "chunk": "tango2000-p89"
+    },
+    "p91-01": {
+      "word": "how",
+      "meaning": "副 如何",
+      "chunk": "tango2000-p91"
+    },
+    "p91-02": {
+      "word": "what",
+      "meaning": "副 什麼",
+      "chunk": "tango2000-p91"
+    },
+    "p91-03": {
+      "word": "which",
+      "meaning": "副 哪一（個）",
+      "chunk": "tango2000-p91"
+    },
+    "p91-04": {
+      "word": "who",
+      "meaning": "副 誰",
+      "chunk": "tango2000-p91"
+    },
+    "p91-05": {
+      "word": "whose",
+      "meaning": "副 誰的",
+      "chunk": "tango2000-p91"
+    },
+    "p91-06": {
+      "word": "when",
+      "meaning": "❶副 何時 ❷連 當",
+      "chunk": "tango2000-p91"
+    },
+    "p91-07": {
+      "word": "where",
+      "meaning": "副 何地",
+      "chunk": "tango2000-p91"
+    },
+    "p91-08": {
+      "word": "whether",
+      "meaning": "連 是否",
+      "chunk": "tango2000-p91"
+    },
+    "p91-09": {
+      "word": "why",
+      "meaning": "副 為何",
+      "chunk": "tango2000-p91"
+    },
+    "p92-01": {
+      "word": "be",
+      "meaning": "動 是（為原形動詞，衍生出 am, are, is, was, were, been）",
+      "chunk": "tango2000-p92"
+    },
+    "p92-02": {
+      "word": "am",
+      "meaning": "動 是（用於第一人稱）",
+      "chunk": "tango2000-p92"
+    },
+    "p92-03": {
+      "word": "are",
+      "meaning": "動 是（be 的第二、三人稱複數）",
+      "chunk": "tango2000-p92"
+    },
+    "p92-04": {
+      "word": "is",
+      "meaning": "動 是（用於第三人稱單數）",
+      "chunk": "tango2000-p92"
+    },
+    "p92-05": {
+      "word": "was",
+      "meaning": "動（is 的過去式）",
+      "chunk": "tango2000-p92"
+    },
+    "p92-06": {
+      "word": "were",
+      "meaning": "動（are 的過去式）",
+      "chunk": "tango2000-p92"
+    },
+    "p92-07": {
+      "word": "been",
+      "meaning": "（be 的過去分詞）",
+      "chunk": "tango2000-p92"
+    },
+    "p92-08": {
+      "word": "do",
+      "meaning": "❶助（用於第一、二人稱、第三人稱複數）❷動 做",
+      "chunk": "tango2000-p92"
+    },
+    "p92-09": {
+      "word": "does",
+      "meaning": "助（用於現在簡單式第三人稱單數）",
+      "chunk": "tango2000-p92"
+    },
+    "p92-10": {
+      "word": "did",
+      "meaning": "助（用於過去式）",
+      "chunk": "tango2000-p92"
+    },
+    "p92-11": {
+      "word": "done",
+      "meaning": "（do 之過去分詞）",
+      "chunk": "tango2000-p92"
+    },
+    "p92-12": {
+      "word": "have",
+      "meaning": "❶助（用於完成式，第一、二人稱及第三人稱複數）動 ❷有 ❸吃；喝（have-had-had）",
+      "chunk": "tango2000-p92"
+    },
+    "p92-13": {
+      "word": "has",
+      "meaning": "助（have 的第三人稱單數）",
+      "chunk": "tango2000-p92"
+    },
+    "p92-14": {
+      "word": "had",
+      "meaning": "助（have 的過去式及過去分詞）",
+      "chunk": "tango2000-p92"
+    },
+    "p92-15": {
+      "word": "can",
+      "meaning": "助 能；可以（參考 P.100 其他用法）",
+      "chunk": "tango2000-p92"
+    },
+    "p92-16": {
+      "word": "could",
+      "meaning": "助（can 的過去式）",
+      "chunk": "tango2000-p92"
+    },
+    "p92-17": {
+      "word": "will",
+      "meaning": "助 將；願（過去式為 would）",
+      "chunk": "tango2000-p92"
+    },
+    "p92-18": {
+      "word": "would",
+      "meaning": "助（will 的過去式）",
+      "chunk": "tango2000-p92"
+    },
+    "p92-19": {
+      "word": "may",
+      "meaning": "助 可能；可以（過去式為 might）",
+      "chunk": "tango2000-p92"
+    },
+    "p92-20": {
+      "word": "might",
+      "meaning": "助（may 的過去式）",
+      "chunk": "tango2000-p92"
+    },
+    "p92-21": {
+      "word": "must",
+      "meaning": "助 必須",
+      "chunk": "tango2000-p92"
+    },
+    "p92-22": {
+      "word": "should",
+      "meaning": "助 應該",
+      "chunk": "tango2000-p92"
+    },
+    "p94-01": {
+      "word": "about",
+      "meaning": "介 關於",
+      "chunk": "tango2000-p94"
+    },
+    "p94-02": {
+      "word": "above",
+      "meaning": "介 在…之上",
+      "chunk": "tango2000-p94"
+    },
+    "p94-03": {
+      "word": "across",
+      "meaning": "介 在…對面",
+      "chunk": "tango2000-p94"
+    },
+    "p94-04": {
+      "word": "after",
+      "meaning": "介 在…之後",
+      "chunk": "tango2000-p94"
+    },
+    "p94-05": {
+      "word": "along",
+      "meaning": "介 沿著",
+      "chunk": "tango2000-p94"
+    },
+    "p94-06": {
+      "word": "around",
+      "meaning": "介 ❶圍繞 ❷近…時 ❸差不多",
+      "chunk": "tango2000-p94"
+    },
+    "p94-07": {
+      "word": "at",
+      "meaning": "介 在",
+      "chunk": "tango2000-p94"
+    },
+    "p94-08": {
+      "word": "before",
+      "meaning": "介 在…之前",
+      "chunk": "tango2000-p94"
+    },
+    "p94-09": {
+      "word": "behind",
+      "meaning": "介 在…之後",
+      "chunk": "tango2000-p94"
+    },
+    "p94-10": {
+      "word": "below",
+      "meaning": "介 在…之下",
+      "chunk": "tango2000-p94"
+    },
+    "p94-11": {
+      "word": "beside",
+      "meaning": "介 在…之旁",
+      "chunk": "tango2000-p94"
+    },
+    "p94-12": {
+      "word": "between",
+      "meaning": "介 在…之間",
+      "chunk": "tango2000-p94"
+    },
+    "p94-13": {
+      "word": "by",
+      "meaning": "介 被；由",
+      "chunk": "tango2000-p94"
+    },
+    "p94-14": {
+      "word": "down",
+      "meaning": "介 沿著…往下",
+      "chunk": "tango2000-p94"
+    },
+    "p94-15": {
+      "word": "during",
+      "meaning": "介 在…期間",
+      "chunk": "tango2000-p94"
+    },
+    "p95-16": {
+      "word": "except",
+      "meaning": "介 除此之外",
+      "chunk": "tango2000-p95"
+    },
+    "p95-17": {
+      "word": "for",
+      "meaning": "介 為了",
+      "chunk": "tango2000-p95"
+    },
+    "p95-18": {
+      "word": "from",
+      "meaning": "介 ❶來自 ❷從",
+      "chunk": "tango2000-p95"
+    },
+    "p95-19": {
+      "word": "in",
+      "meaning": "介 在…裡面",
+      "chunk": "tango2000-p95"
+    },
+    "p95-20": {
+      "word": "inside",
+      "meaning": "介 在…裡面",
+      "chunk": "tango2000-p95"
+    },
+    "p95-21": {
+      "word": "into",
+      "meaning": "介 進入",
+      "chunk": "tango2000-p95"
+    },
+    "p95-22": {
+      "word": "like",
+      "meaning": "介 像",
+      "chunk": "tango2000-p95"
+    },
+    "p95-23": {
+      "word": "near",
+      "meaning": "介 在…附近",
+      "chunk": "tango2000-p95"
+    },
+    "p95-24": {
+      "word": "of",
+      "meaning": "介 …的…",
+      "chunk": "tango2000-p95"
+    },
+    "p95-25": {
+      "word": "off",
+      "meaning": "介 離開…",
+      "chunk": "tango2000-p95"
+    },
+    "p95-26": {
+      "word": "on",
+      "meaning": "介 在…之上",
+      "chunk": "tango2000-p95"
+    },
+    "p95-27": {
+      "word": "out",
+      "meaning": "介 從…而出",
+      "chunk": "tango2000-p95"
+    },
+    "p95-28": {
+      "word": "outside",
+      "meaning": "介 在…外面",
+      "chunk": "tango2000-p95"
+    },
+    "p95-29": {
+      "word": "over",
+      "meaning": "介 超過；越過",
+      "chunk": "tango2000-p95"
+    },
+    "p95-30": {
+      "word": "since",
+      "meaning": "介 自從…以來",
+      "chunk": "tango2000-p95"
+    },
+    "p95-31": {
+      "word": "than",
+      "meaning": "介 比較",
+      "chunk": "tango2000-p95"
+    },
+    "p95-32": {
+      "word": "through",
+      "meaning": "介 經過；通過",
+      "chunk": "tango2000-p95"
+    },
+    "p95-33": {
+      "word": "to",
+      "meaning": "介 往；到",
+      "chunk": "tango2000-p95"
+    },
+    "p95-34": {
+      "word": "under",
+      "meaning": "介 在…下面",
+      "chunk": "tango2000-p95"
+    },
+    "p95-35": {
+      "word": "until",
+      "meaning": "介 直到",
+      "chunk": "tango2000-p95"
+    },
+    "p95-36": {
+      "word": "up",
+      "meaning": "介 在…之上",
+      "chunk": "tango2000-p95"
+    },
+    "p96-37": {
+      "word": "with",
+      "meaning": "介 與…一起",
+      "chunk": "tango2000-p96"
+    },
+    "p96-38": {
+      "word": "without",
+      "meaning": "介 沒有",
+      "chunk": "tango2000-p96"
+    },
+    "p98-32-01": {
+      "word": "and",
+      "meaning": "連 以及；並且",
+      "chunk": "tango2000-p98-u32"
+    },
+    "p98-32-02": {
+      "word": "as",
+      "meaning": "連 ❶當…時 ❷依照",
+      "chunk": "tango2000-p98-u32"
+    },
+    "p98-32-03": {
+      "word": "because",
+      "meaning": "連 因為",
+      "chunk": "tango2000-p98-u32"
+    },
+    "p98-32-04": {
+      "word": "but",
+      "meaning": "連 但是",
+      "chunk": "tango2000-p98-u32"
+    },
+    "p98-32-05": {
+      "word": "however",
+      "meaning": "連 然而",
+      "chunk": "tango2000-p98-u32"
+    },
+    "p98-32-06": {
+      "word": "if",
+      "meaning": "連 如果",
+      "chunk": "tango2000-p98-u32"
+    },
+    "p98-32-07": {
+      "word": "or",
+      "meaning": "連 ❶或 ❷否則",
+      "chunk": "tango2000-p98-u32"
+    },
+    "p98-32-08": {
+      "word": "since",
+      "meaning": "連 ❶自從 ❷既然",
+      "chunk": "tango2000-p98-u32"
+    },
+    "p98-32-09": {
+      "word": "than",
+      "meaning": "連 比",
+      "chunk": "tango2000-p98-u32"
+    },
+    "p98-32-10": {
+      "word": "that",
+      "meaning": "連 （引導名詞子句）",
+      "chunk": "tango2000-p98-u32"
+    },
+    "p98-32-11": {
+      "word": "though",
+      "meaning": "連 雖然（although [ɔlˈðo]）",
+      "chunk": "tango2000-p98-u32"
+    },
+    "p98-32-12": {
+      "word": "while",
+      "meaning": "連 當…的時候",
+      "chunk": "tango2000-p98-u32"
+    },
+    "p98-33-01": {
+      "word": "hello",
+      "meaning": "感 哈囉",
+      "chunk": "tango2000-p98-u33"
+    },
+    "p98-33-02": {
+      "word": "hey",
+      "meaning": "感 嘿",
+      "chunk": "tango2000-p98-u33"
+    },
+    "p98-33-03": {
+      "word": "hi",
+      "meaning": "感 嗨；你好",
+      "chunk": "tango2000-p98-u33"
+    },
+    "p98-33-04": {
+      "word": "good-bye",
+      "meaning": "感 再見（＝goodbye, bye）",
+      "chunk": "tango2000-p98-u33"
+    },
+    "p100-01": {
+      "word": "action",
+      "meaning": "名 行動",
+      "chunk": "tango2000-p100"
+    },
+    "p100-02": {
+      "word": "age",
+      "meaning": "名 年齡",
+      "chunk": "tango2000-p100"
+    },
+    "p100-03": {
+      "word": "American",
+      "meaning": "❶名 美國人 ❷形 美國的",
+      "chunk": "tango2000-p100"
+    },
+    "p100-04": {
+      "word": "band",
+      "meaning": "名 樂團",
+      "chunk": "tango2000-p100"
+    },
+    "p100-05": {
+      "word": "bell",
+      "meaning": "名 鈴",
+      "chunk": "tango2000-p100"
+    },
+    "p100-06": {
+      "word": "birthday",
+      "meaning": "名 生日",
+      "chunk": "tango2000-p100"
+    },
+    "p100-07": {
+      "word": "blank",
+      "meaning": "名 空格",
+      "chunk": "tango2000-p100"
+    },
+    "p100-08": {
+      "word": "bottom",
+      "meaning": "名 底部",
+      "chunk": "tango2000-p100"
+    },
+    "p100-09": {
+      "word": "box",
+      "meaning": "名 盒；箱",
+      "chunk": "tango2000-p100"
+    },
+    "p100-10": {
+      "word": "can",
+      "meaning": "❶名 罐子；桶子 ❷動 開（罐）",
+      "chunk": "tango2000-p100"
+    },
+    "p100-11": {
+      "word": "case",
+      "meaning": "名 ❶案例 ❷箱子",
+      "chunk": "tango2000-p100"
+    },
+    "p100-12": {
+      "word": "castle",
+      "meaning": "名 城堡",
+      "chunk": "tango2000-p100"
+    },
+    "p100-13": {
+      "word": "cellphone",
+      "meaning": "名 手機",
+      "chunk": "tango2000-p100"
+    },
+    "p100-14": {
+      "word": "center",
+      "meaning": "名 中心",
+      "chunk": "tango2000-p100"
+    },
+    "p100-15": {
+      "word": "chance",
+      "meaning": "名 機會",
+      "chunk": "tango2000-p100"
+    },
+    "p100-16": {
+      "word": "cheer",
+      "meaning": "❶名 歡呼；喝采 ❷動 歡呼；喝采",
+      "chunk": "tango2000-p100"
+    },
+    "p100-17": {
+      "word": "choice",
+      "meaning": "名 選擇",
+      "chunk": "tango2000-p100"
+    },
+    "p100-18": {
+      "word": "club",
+      "meaning": "名 ❶社團 ❷棍子",
+      "chunk": "tango2000-p100"
+    },
+    "p100-19": {
+      "word": "corner",
+      "meaning": "名 角落",
+      "chunk": "tango2000-p100"
+    },
+    "p100-20": {
+      "word": "dream",
+      "meaning": "名 夢",
+      "chunk": "tango2000-p100"
+    },
+    "p100-21": {
+      "word": "e-mail",
+      "meaning": "名 電子郵件",
+      "chunk": "tango2000-p100"
+    },
+    "p100-22": {
+      "word": "error",
+      "meaning": "名 錯誤　an error",
+      "chunk": "tango2000-p100"
+    },
+    "p100-23": {
+      "word": "eve",
+      "meaning": "名 前夕（通常大寫）",
+      "chunk": "tango2000-p100"
+    },
+    "p101-24": {
+      "word": "excuse",
+      "meaning": "名 藉口　an excuse",
+      "chunk": "tango2000-p101"
+    },
+    "p101-25": {
+      "word": "experience",
+      "meaning": "名 經驗",
+      "chunk": "tango2000-p101"
+    },
+    "p101-26": {
+      "word": "fact",
+      "meaning": "名 事實",
+      "chunk": "tango2000-p101"
+    },
+    "p101-27": {
+      "word": "file",
+      "meaning": "名 檔案",
+      "chunk": "tango2000-p101"
+    },
+    "p101-28": {
+      "word": "fire",
+      "meaning": "名 火",
+      "chunk": "tango2000-p101"
+    },
+    "p101-29": {
+      "word": "foreigner",
+      "meaning": "名 外國人",
+      "chunk": "tango2000-p101"
+    },
+    "p101-30": {
+      "word": "flower",
+      "meaning": "名 花",
+      "chunk": "tango2000-p101"
+    },
+    "p101-31": {
+      "word": "fun",
+      "meaning": "名 樂趣（不可數）",
+      "chunk": "tango2000-p101"
+    },
+    "p101-32": {
+      "word": "garbage",
+      "meaning": "名 垃圾（不可數）",
+      "chunk": "tango2000-p101"
+    },
+    "p101-33": {
+      "word": "gas",
+      "meaning": "名 ❶瓦斯 ❷汽油（不可數）",
+      "chunk": "tango2000-p101"
+    },
+    "p101-34": {
+      "word": "ghost",
+      "meaning": "名 鬼",
+      "chunk": "tango2000-p101"
+    },
+    "p101-35": {
+      "word": "gift",
+      "meaning": "名 禮物",
+      "chunk": "tango2000-p101"
+    },
+    "p101-36": {
+      "word": "god",
+      "meaning": "名 神（大寫指上帝）",
+      "chunk": "tango2000-p101"
+    },
+    "p101-37": {
+      "word": "grass",
+      "meaning": "名 草",
+      "chunk": "tango2000-p101"
+    },
+    "p101-38": {
+      "word": "ground",
+      "meaning": "名 地面",
+      "chunk": "tango2000-p101"
+    },
+    "p101-39": {
+      "word": "group",
+      "meaning": "名 ❶團體 ❷群",
+      "chunk": "tango2000-p101"
+    },
+    "p101-40": {
+      "word": "habit",
+      "meaning": "名 習慣",
+      "chunk": "tango2000-p101"
+    },
+    "p101-41": {
+      "word": "heat",
+      "meaning": "名 ❶熱度 ❷高溫（不可數）",
+      "chunk": "tango2000-p101"
+    },
+    "p101-42": {
+      "word": "honey",
+      "meaning": "名 蜂蜜（不可數）",
+      "chunk": "tango2000-p101"
+    },
+    "p101-43": {
+      "word": "idea",
+      "meaning": "名 想法；主意（an idea）",
+      "chunk": "tango2000-p101"
+    },
+    "p101-44": {
+      "word": "interest",
+      "meaning": "❶名 興趣；利息 ❷動 使…感興趣",
+      "chunk": "tango2000-p101"
+    },
+    "p101-45": {
+      "word": "Internet",
+      "meaning": "（Net） 名 網際網路（前面要加 the）",
+      "chunk": "tango2000-p101"
+    },
+    "p101-46": {
+      "word": "interview",
+      "meaning": "名 ❶訪問 ❷面試",
+      "chunk": "tango2000-p101"
+    },
+    "p101-47": {
+      "word": "item",
+      "meaning": "名 項目",
+      "chunk": "tango2000-p101"
+    },
+    "p101-48": {
+      "word": "joke",
+      "meaning": "名 笑話",
+      "chunk": "tango2000-p101"
+    },
+    "p102-49": {
+      "word": "joy",
+      "meaning": "名 ❶歡樂（不可數）❷樂事（可數）",
+      "chunk": "tango2000-p102"
+    },
+    "p102-50": {
+      "word": "kind",
+      "meaning": "名 種類　形 仁慈的",
+      "chunk": "tango2000-p102"
+    },
+    "p102-51": {
+      "word": "leader",
+      "meaning": "名 領導者",
+      "chunk": "tango2000-p102"
+    },
+    "p102-52": {
+      "word": "level",
+      "meaning": "名 ❶水平 ❷程度",
+      "chunk": "tango2000-p102"
+    },
+    "p102-53": {
+      "word": "mail",
+      "meaning": "名 郵件（不可數）",
+      "chunk": "tango2000-p102"
+    },
+    "p102-54": {
+      "word": "matter",
+      "meaning": "名 事件",
+      "chunk": "tango2000-p102"
+    },
+    "p102-55": {
+      "word": "meeting",
+      "meaning": "名 會議",
+      "chunk": "tango2000-p102"
+    },
+    "p102-56": {
+      "word": "member",
+      "meaning": "名 會員；成員",
+      "chunk": "tango2000-p102"
+    },
+    "p102-57": {
+      "word": "metro",
+      "meaning": "名（尤指法國的）地鐵（美國地鐵：subway）",
+      "chunk": "tango2000-p102"
+    },
+    "p102-58": {
+      "word": "mind",
+      "meaning": "名 ❶心意 ❷頭腦",
+      "chunk": "tango2000-p102"
+    },
+    "p102-59": {
+      "word": "mistake",
+      "meaning": "名 錯誤",
+      "chunk": "tango2000-p102"
+    },
+    "p102-60": {
+      "word": "mud",
+      "meaning": "名 泥土（不可數）",
+      "chunk": "tango2000-p102"
+    },
+    "p102-61": {
+      "word": "news",
+      "meaning": "名 ❶新聞 ❷消息（不可數）",
+      "chunk": "tango2000-p102"
+    },
+    "p102-62": {
+      "word": "newspaper",
+      "meaning": "名 報紙",
+      "chunk": "tango2000-p102"
+    },
+    "p102-63": {
+      "word": "noise",
+      "meaning": "名 噪音（可數）（不可數）",
+      "chunk": "tango2000-p102"
+    },
+    "p102-64": {
+      "word": "note",
+      "meaning": "名 筆記",
+      "chunk": "tango2000-p102"
+    },
+    "p102-65": {
+      "word": "order",
+      "meaning": "名 ❶秩序 ❷命令 ❸訂購 ❹份數",
+      "chunk": "tango2000-p102"
+    },
+    "p102-66": {
+      "word": "party",
+      "meaning": "名 ❶宴會 ❷政黨 ❸聚會",
+      "chunk": "tango2000-p102"
+    },
+    "p102-67": {
+      "word": "photo",
+      "meaning": "名 相片　複 photos",
+      "chunk": "tango2000-p102"
+    },
+    "p102-68": {
+      "word": "pin",
+      "meaning": "名 ❶別針 ❷大頭針",
+      "chunk": "tango2000-p102"
+    },
+    "p102-69": {
+      "word": "pipe",
+      "meaning": "名 管",
+      "chunk": "tango2000-p102"
+    },
+    "p102-70": {
+      "word": "planet",
+      "meaning": "名 行星",
+      "chunk": "tango2000-p102"
+    },
+    "p102-71": {
+      "word": "player",
+      "meaning": "名 球員",
+      "chunk": "tango2000-p102"
+    },
+    "p103-72": {
+      "word": "pleasure",
+      "meaning": "名 榮幸（不可數）",
+      "chunk": "tango2000-p103"
+    },
+    "p103-73": {
+      "word": "power",
+      "meaning": "名 ❶力量 ❷電力（不可數）",
+      "chunk": "tango2000-p103"
+    },
+    "p103-74": {
+      "word": "prize",
+      "meaning": "名 獎品",
+      "chunk": "tango2000-p103"
+    },
+    "p103-75": {
+      "word": "program",
+      "meaning": "名 ❶節目 ❷程序表",
+      "chunk": "tango2000-p103"
+    },
+    "p103-76": {
+      "word": "reason",
+      "meaning": "名 理由；動機",
+      "chunk": "tango2000-p103"
+    },
+    "p103-77": {
+      "word": "report",
+      "meaning": "❶名 報告 ❷動 報告",
+      "chunk": "tango2000-p103"
+    },
+    "p103-78": {
+      "word": "robot",
+      "meaning": "名 機器人",
+      "chunk": "tango2000-p103"
+    },
+    "p103-79": {
+      "word": "rock",
+      "meaning": "名 岩石",
+      "chunk": "tango2000-p103"
+    },
+    "p103-80": {
+      "word": "root",
+      "meaning": "名 根；根莖",
+      "chunk": "tango2000-p103"
+    },
+    "p103-81": {
+      "word": "rope",
+      "meaning": "名 繩子",
+      "chunk": "tango2000-p103"
+    },
+    "p103-82": {
+      "word": "rose",
+      "meaning": "名 玫瑰",
+      "chunk": "tango2000-p103"
+    },
+    "p103-83": {
+      "word": "rule",
+      "meaning": "名 規則",
+      "chunk": "tango2000-p103"
+    },
+    "p103-84": {
+      "word": "sale",
+      "meaning": "名 拍賣",
+      "chunk": "tango2000-p103"
+    },
+    "p103-85": {
+      "word": "screen",
+      "meaning": "名 螢幕",
+      "chunk": "tango2000-p103"
+    },
+    "p103-86": {
+      "word": "seat",
+      "meaning": "名 座位",
+      "chunk": "tango2000-p103"
+    },
+    "p103-87": {
+      "word": "seed",
+      "meaning": "名 種子",
+      "chunk": "tango2000-p103"
+    },
+    "p103-88": {
+      "word": "sentence",
+      "meaning": "名 句子",
+      "chunk": "tango2000-p103"
+    },
+    "p103-89": {
+      "word": "service",
+      "meaning": "名 服務",
+      "chunk": "tango2000-p103"
+    },
+    "p103-90": {
+      "word": "set",
+      "meaning": "名 ❶一套 ❷電視機",
+      "chunk": "tango2000-p103"
+    },
+    "p103-91": {
+      "word": "side",
+      "meaning": "名 旁邊",
+      "chunk": "tango2000-p103"
+    },
+    "p103-92": {
+      "word": "sight",
+      "meaning": "名 視力",
+      "chunk": "tango2000-p103"
+    },
+    "p103-93": {
+      "word": "smile",
+      "meaning": "名 微笑",
+      "chunk": "tango2000-p103"
+    },
+    "p103-94": {
+      "word": "space",
+      "meaning": "名 ❶空位（可數）❷空間（不可數）",
+      "chunk": "tango2000-p103"
+    },
+    "p103-95": {
+      "word": "story",
+      "meaning": "名 ❶故事 ❷樓層　複 stories",
+      "chunk": "tango2000-p103"
+    },
+    "p103-96": {
+      "word": "string",
+      "meaning": "名 ❶線；細繩 ❷（弦樂器的）弦 ❸一串",
+      "chunk": "tango2000-p103"
+    },
+    "p104-97": {
+      "word": "subject",
+      "meaning": "名 科目",
+      "chunk": "tango2000-p104"
+    },
+    "p104-98": {
+      "word": "swing",
+      "meaning": "名 ❶搖擺 ❷鞦韆",
+      "chunk": "tango2000-p104"
+    },
+    "p104-99": {
+      "word": "thing",
+      "meaning": "名 事物",
+      "chunk": "tango2000-p104"
+    },
+    "p104-100": {
+      "word": "ticket",
+      "meaning": "名 ❶票 ❷罰單",
+      "chunk": "tango2000-p104"
+    },
+    "p104-101": {
+      "word": "tip",
+      "meaning": "名 ❶祕訣 ❷小費",
+      "chunk": "tango2000-p104"
+    },
+    "p104-102": {
+      "word": "tool",
+      "meaning": "名 工具",
+      "chunk": "tango2000-p104"
+    },
+    "p104-103": {
+      "word": "topic",
+      "meaning": "名 話題；主題",
+      "chunk": "tango2000-p104"
+    },
+    "p104-104": {
+      "word": "trash",
+      "meaning": "名 垃圾",
+      "chunk": "tango2000-p104"
+    },
+    "p104-105": {
+      "word": "treat",
+      "meaning": "❶名 招待 ❷動 對待",
+      "chunk": "tango2000-p104"
+    },
+    "p104-106": {
+      "word": "tree",
+      "meaning": "名 樹",
+      "chunk": "tango2000-p104"
+    },
+    "p104-107": {
+      "word": "trick",
+      "meaning": "名 詭計；惡作劇",
+      "chunk": "tango2000-p104"
+    },
+    "p104-108": {
+      "word": "trouble",
+      "meaning": "名 麻煩（可數）（不可數）",
+      "chunk": "tango2000-p104"
+    },
+    "p104-109": {
+      "word": "voice",
+      "meaning": "名 聲音",
+      "chunk": "tango2000-p104"
+    },
+    "p104-110": {
+      "word": "way",
+      "meaning": "名 方法；道路",
+      "chunk": "tango2000-p104"
+    },
+    "p104-111": {
+      "word": "word",
+      "meaning": "名 ❶字 ❷話語",
+      "chunk": "tango2000-p104"
+    },
+    "p107-01": {
+      "word": "feel",
+      "meaning": "動 感覺",
+      "chunk": "tango2000-p107"
+    },
+    "p107-02": {
+      "word": "hear",
+      "meaning": "動 聽見",
+      "chunk": "tango2000-p107"
+    },
+    "p107-03": {
+      "word": "listen",
+      "meaning": "動 聽",
+      "chunk": "tango2000-p107"
+    },
+    "p107-04": {
+      "word": "look",
+      "meaning": "動 ❶看 ❷看起來（look 用形容詞修飾，look at 用副詞修飾）",
+      "chunk": "tango2000-p107"
+    },
+    "p107-05": {
+      "word": "see",
+      "meaning": "動 看見；看",
+      "chunk": "tango2000-p107"
+    },
+    "p107-06": {
+      "word": "smell",
+      "meaning": "動 聞起來",
+      "chunk": "tango2000-p107"
+    },
+    "p107-07": {
+      "word": "sound",
+      "meaning": "動 聽起來",
+      "chunk": "tango2000-p107"
+    },
+    "p107-08": {
+      "word": "taste",
+      "meaning": "動 嘗起來",
+      "chunk": "tango2000-p107"
+    },
+    "p107-09": {
+      "word": "watch",
+      "meaning": "動 看",
+      "chunk": "tango2000-p107"
+    },
+    "p107-10": {
+      "word": "check",
+      "meaning": "動 檢查",
+      "chunk": "tango2000-p107"
+    },
+    "p107-11": {
+      "word": "end",
+      "meaning": "動 結束",
+      "chunk": "tango2000-p107"
+    },
+    "p107-12": {
+      "word": "finish",
+      "meaning": "動 完成（後接 V-ing）",
+      "chunk": "tango2000-p107"
+    },
+    "p107-13": {
+      "word": "believe",
+      "meaning": "動 相信",
+      "chunk": "tango2000-p107"
+    },
+    "p107-14": {
+      "word": "forget",
+      "meaning": "動 忘記（接 to V 代表動作未做；接 V-ing 代表動作已做）",
+      "chunk": "tango2000-p107"
+    },
+    "p107-15": {
+      "word": "guess",
+      "meaning": "動 猜",
+      "chunk": "tango2000-p107"
+    },
+    "p107-16": {
+      "word": "hate",
+      "meaning": "動 討厭",
+      "chunk": "tango2000-p107"
+    },
+    "p107-17": {
+      "word": "hope",
+      "meaning": "動 希望",
+      "chunk": "tango2000-p107"
+    },
+    "p107-18": {
+      "word": "know",
+      "meaning": "動 ❶認識 ❷知道",
+      "chunk": "tango2000-p107"
+    },
+    "p107-19": {
+      "word": "like",
+      "meaning": "動 喜歡",
+      "chunk": "tango2000-p107"
+    },
+    "p108-20": {
+      "word": "love",
+      "meaning": "動 喜愛",
+      "chunk": "tango2000-p108"
+    },
+    "p108-21": {
+      "word": "mind",
+      "meaning": "動 介意（後接 V-ing）",
+      "chunk": "tango2000-p108"
+    },
+    "p108-22": {
+      "word": "need",
+      "meaning": "動 需要",
+      "chunk": "tango2000-p108"
+    },
+    "p108-23": {
+      "word": "notice",
+      "meaning": "動 注意",
+      "chunk": "tango2000-p108"
+    },
+    "p108-24": {
+      "word": "remember",
+      "meaning": "動 記得",
+      "chunk": "tango2000-p108"
+    },
+    "p108-25": {
+      "word": "surprise",
+      "meaning": "動 使…驚訝",
+      "chunk": "tango2000-p108"
+    },
+    "p108-26": {
+      "word": "think",
+      "meaning": "動 想",
+      "chunk": "tango2000-p108"
+    },
+    "p108-27": {
+      "word": "want",
+      "meaning": "動 想要；需要",
+      "chunk": "tango2000-p108"
+    },
+    "p108-28": {
+      "word": "wish",
+      "meaning": "動 希望",
+      "chunk": "tango2000-p108"
+    },
+    "p108-29": {
+      "word": "worry",
+      "meaning": "動 擔心",
+      "chunk": "tango2000-p108"
+    },
+    "p108-30": {
+      "word": "act",
+      "meaning": "動 ❶行動 ❷演…角色",
+      "chunk": "tango2000-p108"
+    },
+    "p108-31": {
+      "word": "blow",
+      "meaning": "動 吹",
+      "chunk": "tango2000-p108"
+    },
+    "p108-32": {
+      "word": "bow",
+      "meaning": "動 鞠躬",
+      "chunk": "tango2000-p108"
+    },
+    "p108-33": {
+      "word": "break",
+      "meaning": "動 ❶打破 ❷斷裂",
+      "chunk": "tango2000-p108"
+    },
+    "p111-01": {
+      "word": "bring",
+      "meaning": "動 攜帶；帶來",
+      "chunk": "tango2000-p111"
+    },
+    "p111-02": {
+      "word": "brush",
+      "meaning": "動 刷",
+      "chunk": "tango2000-p111"
+    },
+    "p111-03": {
+      "word": "carry",
+      "meaning": "動 ❶提 ❷帶去",
+      "chunk": "tango2000-p111"
+    },
+    "p111-04": {
+      "word": "catch",
+      "meaning": "動 ❶捕捉 ❷趕上",
+      "chunk": "tango2000-p111"
+    },
+    "p111-05": {
+      "word": "cheat",
+      "meaning": "動 欺騙",
+      "chunk": "tango2000-p111"
+    },
+    "p111-06": {
+      "word": "choose",
+      "meaning": "動 選擇",
+      "chunk": "tango2000-p111"
+    },
+    "p111-07": {
+      "word": "clap",
+      "meaning": "動 拍手（重複字尾加 ed 或 ing）",
+      "chunk": "tango2000-p111"
+    },
+    "p111-08": {
+      "word": "close",
+      "meaning": "動 關上；闔上",
+      "chunk": "tango2000-p111"
+    },
+    "p111-09": {
+      "word": "come",
+      "meaning": "動 來",
+      "chunk": "tango2000-p111"
+    },
+    "p111-10": {
+      "word": "collect",
+      "meaning": "動 蒐集",
+      "chunk": "tango2000-p111"
+    },
+    "p111-11": {
+      "word": "correct",
+      "meaning": "動 訂正　形 正確的",
+      "chunk": "tango2000-p111"
+    },
+    "p111-12": {
+      "word": "copy",
+      "meaning": "動 抄襲",
+      "chunk": "tango2000-p111"
+    },
+    "p111-13": {
+      "word": "count",
+      "meaning": "動 數",
+      "chunk": "tango2000-p111"
+    },
+    "p111-14": {
+      "word": "cover",
+      "meaning": "動 覆蓋",
+      "chunk": "tango2000-p111"
+    },
+    "p111-15": {
+      "word": "cry",
+      "meaning": "動 哭",
+      "chunk": "tango2000-p111"
+    },
+    "p111-16": {
+      "word": "cut",
+      "meaning": "動 切割",
+      "chunk": "tango2000-p111"
+    },
+    "p111-17": {
+      "word": "dig",
+      "meaning": "動 挖",
+      "chunk": "tango2000-p111"
+    },
+    "p111-18": {
+      "word": "define",
+      "meaning": "動 下定義",
+      "chunk": "tango2000-p111"
+    },
+    "p111-19": {
+      "word": "drop",
+      "meaning": "動 掉落（重複字尾＋ed 或 ing）",
+      "chunk": "tango2000-p111"
+    },
+    "p112-20": {
+      "word": "enter",
+      "meaning": "動 進入",
+      "chunk": "tango2000-p112"
+    },
+    "p112-21": {
+      "word": "feed",
+      "meaning": "動 餵食",
+      "chunk": "tango2000-p112"
+    },
+    "p112-22": {
+      "word": "fight",
+      "meaning": "動 戰鬥；抗爭",
+      "chunk": "tango2000-p112"
+    },
+    "p112-23": {
+      "word": "follow",
+      "meaning": "動 ❶跟隨 ❷遵守",
+      "chunk": "tango2000-p112"
+    },
+    "p112-24": {
+      "word": "fry",
+      "meaning": "動 ❶煎 ❷炸（去 y＋ied 或 ing）",
+      "chunk": "tango2000-p112"
+    },
+    "p112-25": {
+      "word": "go",
+      "meaning": "動 去　動詞三態 go-went-gone",
+      "chunk": "tango2000-p112"
+    },
+    "p112-26": {
+      "word": "grow",
+      "meaning": "動 ❶成長 ❷種植 ❸逐漸",
+      "chunk": "tango2000-p112"
+    },
+    "p112-27": {
+      "word": "hand",
+      "meaning": "動 交付　名 手",
+      "chunk": "tango2000-p112"
+    },
+    "p112-28": {
+      "word": "hang",
+      "meaning": "動 掛；吊",
+      "chunk": "tango2000-p112"
+    },
+    "p112-29": {
+      "word": "help",
+      "meaning": "動 幫助",
+      "chunk": "tango2000-p112"
+    },
+    "p112-30": {
+      "word": "hit",
+      "meaning": "動 ❶打擊 ❷碰撞",
+      "chunk": "tango2000-p112"
+    },
+    "p112-31": {
+      "word": "hold",
+      "meaning": "動 ❶握住；持有 ❷舉辦",
+      "chunk": "tango2000-p112"
+    },
+    "p112-32": {
+      "word": "hunt",
+      "meaning": "動 打獵",
+      "chunk": "tango2000-p112"
+    },
+    "p112-33": {
+      "word": "hurry",
+      "meaning": "動 趕快",
+      "chunk": "tango2000-p112"
+    },
+    "p112-34": {
+      "word": "jump",
+      "meaning": "動 跳",
+      "chunk": "tango2000-p112"
+    },
+    "p112-35": {
+      "word": "kick",
+      "meaning": "動 踢",
+      "chunk": "tango2000-p112"
+    },
+    "p112-36": {
+      "word": "knock",
+      "meaning": "動 敲擊",
+      "chunk": "tango2000-p112"
+    },
+    "p112-37": {
+      "word": "kill",
+      "meaning": "動 殺",
+      "chunk": "tango2000-p112"
+    },
+    "p115-01": {
+      "word": "kiss",
+      "meaning": "動 親吻",
+      "chunk": "tango2000-p115"
+    },
+    "p115-02": {
+      "word": "laugh",
+      "meaning": "動 笑",
+      "chunk": "tango2000-p115"
+    },
+    "p115-03": {
+      "word": "leave",
+      "meaning": "動 離開",
+      "chunk": "tango2000-p115"
+    },
+    "p115-04": {
+      "word": "list",
+      "meaning": "❶動 條列 ❷名 表",
+      "chunk": "tango2000-p115"
+    },
+    "p115-05": {
+      "word": "make",
+      "meaning": "動 ❶做 ❷使得",
+      "chunk": "tango2000-p115"
+    },
+    "p115-06": {
+      "word": "meet",
+      "meaning": "動 遇見",
+      "chunk": "tango2000-p115"
+    },
+    "p115-07": {
+      "word": "miss",
+      "meaning": "動 ❶想念 ❷錯過",
+      "chunk": "tango2000-p115"
+    },
+    "p115-08": {
+      "word": "move",
+      "meaning": "動 ❶移動 ❷搬家",
+      "chunk": "tango2000-p115"
+    },
+    "p115-09": {
+      "word": "open",
+      "meaning": "動 打開",
+      "chunk": "tango2000-p115"
+    },
+    "p115-10": {
+      "word": "pack",
+      "meaning": "動 打包",
+      "chunk": "tango2000-p115"
+    },
+    "p115-11": {
+      "word": "park",
+      "meaning": "動 停車",
+      "chunk": "tango2000-p115"
+    },
+    "p115-12": {
+      "word": "paste",
+      "meaning": "動 黏貼",
+      "chunk": "tango2000-p115"
+    },
+    "p115-13": {
+      "word": "pick",
+      "meaning": "動 ❶挑選 ❷採摘",
+      "chunk": "tango2000-p115"
+    },
+    "p115-14": {
+      "word": "plant",
+      "meaning": "動 種植",
+      "chunk": "tango2000-p115"
+    },
+    "p115-15": {
+      "word": "pull",
+      "meaning": "動 拉",
+      "chunk": "tango2000-p115"
+    },
+    "p115-16": {
+      "word": "push",
+      "meaning": "動 推",
+      "chunk": "tango2000-p115"
+    },
+    "p115-17": {
+      "word": "put",
+      "meaning": "動 放",
+      "chunk": "tango2000-p115"
+    },
+    "p115-18": {
+      "word": "rise",
+      "meaning": "動 升起",
+      "chunk": "tango2000-p115"
+    },
+    "p116-19": {
+      "word": "roll",
+      "meaning": "動 轉動；捲",
+      "chunk": "tango2000-p116"
+    },
+    "p116-20": {
+      "word": "run",
+      "meaning": "動 ❶跑 ❷經營",
+      "chunk": "tango2000-p116"
+    },
+    "p116-21": {
+      "word": "rest",
+      "meaning": "動 休息",
+      "chunk": "tango2000-p116"
+    },
+    "p116-22": {
+      "word": "shake",
+      "meaning": "動 ❶搖；搖動 ❷抖動",
+      "chunk": "tango2000-p116"
+    },
+    "p116-23": {
+      "word": "shout",
+      "meaning": "動 叫；喊；大叫",
+      "chunk": "tango2000-p116"
+    },
+    "p116-24": {
+      "word": "smoke",
+      "meaning": "動 抽菸",
+      "chunk": "tango2000-p116"
+    },
+    "p116-25": {
+      "word": "sign",
+      "meaning": "動 簽名",
+      "chunk": "tango2000-p116"
+    },
+    "p116-26": {
+      "word": "stand",
+      "meaning": "動 ❶站立 ❷忍受",
+      "chunk": "tango2000-p116"
+    },
+    "p116-27": {
+      "word": "take",
+      "meaning": "動 ❶帶…去 ❷服用 ❸搭乘",
+      "chunk": "tango2000-p116"
+    },
+    "p116-28": {
+      "word": "tell",
+      "meaning": "動 ❶告訴 ❷分辨",
+      "chunk": "tango2000-p116"
+    },
+    "p116-29": {
+      "word": "throw",
+      "meaning": "動 丟",
+      "chunk": "tango2000-p116"
+    },
+    "p116-30": {
+      "word": "touch",
+      "meaning": "動 接觸；碰觸",
+      "chunk": "tango2000-p116"
+    },
+    "p116-31": {
+      "word": "type",
+      "meaning": "❶動 打字 ❷名 類型",
+      "chunk": "tango2000-p116"
+    },
+    "p116-32": {
+      "word": "use",
+      "meaning": "動 使用",
+      "chunk": "tango2000-p116"
+    },
+    "p116-33": {
+      "word": "walk",
+      "meaning": "動 走路",
+      "chunk": "tango2000-p116"
+    },
+    "p116-34": {
+      "word": "wave",
+      "meaning": "動 ❶揮動 ❷揮手 ❸飄揚",
+      "chunk": "tango2000-p116"
+    },
+    "p116-35": {
+      "word": "mop",
+      "meaning": "動 拖地",
+      "chunk": "tango2000-p116"
+    },
+    "p116-36": {
+      "word": "agree",
+      "meaning": "動 同意",
+      "chunk": "tango2000-p116"
+    },
+    "p116-37": {
+      "word": "allow",
+      "meaning": "動 允許；准許",
+      "chunk": "tango2000-p116"
+    },
+    "p116-38": {
+      "word": "appear",
+      "meaning": "動 ❶出現 ❷似乎",
+      "chunk": "tango2000-p116"
+    },
+    "p119-01": {
+      "word": "attack",
+      "meaning": "動 攻擊",
+      "chunk": "tango2000-p119"
+    },
+    "p119-02": {
+      "word": "become",
+      "meaning": "動 ❶成為 ❷變得…（後接形容詞）",
+      "chunk": "tango2000-p119"
+    },
+    "p119-03": {
+      "word": "begin",
+      "meaning": "動 開始（後接 V-ing 或 to V，意義相同）",
+      "chunk": "tango2000-p119"
+    },
+    "p119-04": {
+      "word": "belong",
+      "meaning": "動 屬於…（後接 to＋N）",
+      "chunk": "tango2000-p119"
+    },
+    "p119-05": {
+      "word": "call",
+      "meaning": "動 ❶打電話 ❷稱作",
+      "chunk": "tango2000-p119"
+    },
+    "p119-06": {
+      "word": "care",
+      "meaning": "動 關心；在乎",
+      "chunk": "tango2000-p119"
+    },
+    "p119-07": {
+      "word": "check",
+      "meaning": "❶動 檢查；檢驗；核對；在…上打勾 ❷名 檢查；支票",
+      "chunk": "tango2000-p119"
+    },
+    "p119-08": {
+      "word": "date",
+      "meaning": "❶動 與人約會；記載日期 ❷名 日期；約會",
+      "chunk": "tango2000-p119"
+    },
+    "p119-09": {
+      "word": "deal",
+      "meaning": "動 ❶應付 ❷買賣",
+      "chunk": "tango2000-p119"
+    },
+    "p119-10": {
+      "word": "decide",
+      "meaning": "動 決定（後接 to V）",
+      "chunk": "tango2000-p119"
+    },
+    "p119-11": {
+      "word": "die",
+      "meaning": "動 死亡　現在分詞 dying",
+      "chunk": "tango2000-p119"
+    },
+    "p119-12": {
+      "word": "download",
+      "meaning": "動 下載",
+      "chunk": "tango2000-p119"
+    },
+    "p119-13": {
+      "word": "enjoy",
+      "meaning": "動 喜愛（後接 V-ing）",
+      "chunk": "tango2000-p119"
+    },
+    "p119-14": {
+      "word": "expect",
+      "meaning": "動 期待；盼望",
+      "chunk": "tango2000-p119"
+    },
+    "p119-15": {
+      "word": "fall",
+      "meaning": "❶動 掉落 ❷名 秋天，同 autumn（P.23）",
+      "chunk": "tango2000-p119"
+    },
+    "p119-16": {
+      "word": "fill",
+      "meaning": "動 填；裝",
+      "chunk": "tango2000-p119"
+    },
+    "p119-17": {
+      "word": "find",
+      "meaning": "動 發現；找到",
+      "chunk": "tango2000-p119"
+    },
+    "p119-18": {
+      "word": "get",
+      "meaning": "動 ❶到達 ❷變得…",
+      "chunk": "tango2000-p119"
+    },
+    "p120-19": {
+      "word": "give",
+      "meaning": "動 給",
+      "chunk": "tango2000-p120"
+    },
+    "p120-20": {
+      "word": "happen",
+      "meaning": "動 ❶發生 ❷碰巧",
+      "chunk": "tango2000-p120"
+    },
+    "p120-21": {
+      "word": "hide",
+      "meaning": "動 躲藏",
+      "chunk": "tango2000-p120"
+    },
+    "p120-22": {
+      "word": "hurt",
+      "meaning": "動 ❶受傷 ❷痛",
+      "chunk": "tango2000-p120"
+    },
+    "p120-23": {
+      "word": "invite",
+      "meaning": "動 邀請",
+      "chunk": "tango2000-p120"
+    },
+    "p120-24": {
+      "word": "join",
+      "meaning": "動 參加",
+      "chunk": "tango2000-p120"
+    },
+    "p120-25": {
+      "word": "keep",
+      "meaning": "動 保持；持續",
+      "chunk": "tango2000-p120"
+    },
+    "p120-26": {
+      "word": "lead",
+      "meaning": "動 領導　動詞三態 lead-led-led",
+      "chunk": "tango2000-p120"
+    },
+    "p120-27": {
+      "word": "let",
+      "meaning": "動 讓",
+      "chunk": "tango2000-p120"
+    },
+    "p120-28": {
+      "word": "lie",
+      "meaning": "動",
+      "chunk": "tango2000-p120"
+    },
+    "p120-29": {
+      "word": "mean",
+      "meaning": "動 意指",
+      "chunk": "tango2000-p120"
+    },
+    "p120-30": {
+      "word": "own",
+      "meaning": "❶動 有；擁有 ❷形 自己的",
+      "chunk": "tango2000-p120"
+    },
+    "p120-31": {
+      "word": "plan",
+      "meaning": "動 計畫",
+      "chunk": "tango2000-p120"
+    },
+    "p120-32": {
+      "word": "please",
+      "meaning": "動 ❶使…高興 ❷請求 ❸願意",
+      "chunk": "tango2000-p120"
+    },
+    "p120-33": {
+      "word": "pray",
+      "meaning": "動 祈求",
+      "chunk": "tango2000-p120"
+    },
+    "p120-34": {
+      "word": "prepare",
+      "meaning": "動 準備",
+      "chunk": "tango2000-p120"
+    },
+    "p120-35": {
+      "word": "raise",
+      "meaning": "動 ❶舉起 ❷增加 ❸扶養",
+      "chunk": "tango2000-p120"
+    },
+    "p120-36": {
+      "word": "reach",
+      "meaning": "動 到達；達到",
+      "chunk": "tango2000-p120"
+    },
+    "p120-37": {
+      "word": "save",
+      "meaning": "動 ❶拯救 ❷節省",
+      "chunk": "tango2000-p120"
+    },
+    "p121-38": {
+      "word": "sell",
+      "meaning": "動 賣",
+      "chunk": "tango2000-p121"
+    },
+    "p121-39": {
+      "word": "send",
+      "meaning": "動 送",
+      "chunk": "tango2000-p121"
+    },
+    "p121-40": {
+      "word": "share",
+      "meaning": "動 分享",
+      "chunk": "tango2000-p121"
+    },
+    "p121-41": {
+      "word": "show",
+      "meaning": "動 ❶顯示；展現 ❷指出",
+      "chunk": "tango2000-p121"
+    },
+    "p121-42": {
+      "word": "sit",
+      "meaning": "動 坐",
+      "chunk": "tango2000-p121"
+    },
+    "p121-43": {
+      "word": "sleep",
+      "meaning": "動 睡覺",
+      "chunk": "tango2000-p121"
+    },
+    "p121-44": {
+      "word": "start",
+      "meaning": "動 開始（後接 V-ing 或 to V，意義相同）",
+      "chunk": "tango2000-p121"
+    },
+    "p121-45": {
+      "word": "stay",
+      "meaning": "動 停留",
+      "chunk": "tango2000-p121"
+    },
+    "p121-46": {
+      "word": "stop",
+      "meaning": "動 停止（重複字尾＋ed 或 ing）",
+      "chunk": "tango2000-p121"
+    },
+    "p121-47": {
+      "word": "thank",
+      "meaning": "動 謝謝",
+      "chunk": "tango2000-p121"
+    },
+    "p121-48": {
+      "word": "treat",
+      "meaning": "❶動 對待；看待；把…看作 ❷名 招待（O）（＋as／like）",
+      "chunk": "tango2000-p121"
+    },
+    "p121-49": {
+      "word": "try",
+      "meaning": "動 嘗試（後接 to V 表「努力試著」，後接 V-ing 表「嘗試」）",
+      "chunk": "tango2000-p121"
+    },
+    "p121-50": {
+      "word": "upload",
+      "meaning": "動 上傳",
+      "chunk": "tango2000-p121"
+    },
+    "p121-51": {
+      "word": "visit",
+      "meaning": "動 ❶參觀 ❷拜訪",
+      "chunk": "tango2000-p121"
+    },
+    "p121-52": {
+      "word": "wait",
+      "meaning": "動 等待",
+      "chunk": "tango2000-p121"
+    },
+    "p121-53": {
+      "word": "wake",
+      "meaning": "動 喚醒",
+      "chunk": "tango2000-p121"
+    },
+    "p121-54": {
+      "word": "welcome",
+      "meaning": "動 歡迎",
+      "chunk": "tango2000-p121"
+    },
+    "p124-01": {
+      "word": "able",
+      "meaning": "形 ❶能夠 ❷有能力的",
+      "chunk": "tango2000-p124"
+    },
+    "p124-02": {
+      "word": "afraid",
+      "meaning": "形 害怕的",
+      "chunk": "tango2000-p124"
+    },
+    "p124-03": {
+      "word": "bright",
+      "meaning": "形 明亮的",
+      "chunk": "tango2000-p124"
+    },
+    "p124-04": {
+      "word": "common",
+      "meaning": "形 常見的",
+      "chunk": "tango2000-p124"
+    },
+    "p124-05": {
+      "word": "convenient",
+      "meaning": "形 方便的",
+      "chunk": "tango2000-p124"
+    },
+    "p124-06": {
+      "word": "correct",
+      "meaning": "❶形 正確的 ❷動 訂正",
+      "chunk": "tango2000-p124"
+    },
+    "p124-07": {
+      "word": "dangerous",
+      "meaning": "形 危險的",
+      "chunk": "tango2000-p124"
+    },
+    "p124-08": {
+      "word": "dark",
+      "meaning": "形 黑暗的",
+      "chunk": "tango2000-p124"
+    },
+    "p124-09": {
+      "word": "dead",
+      "meaning": "形 死亡的",
+      "chunk": "tango2000-p124"
+    },
+    "p124-10": {
+      "word": "dear",
+      "meaning": "形 親愛的",
+      "chunk": "tango2000-p124"
+    },
+    "p124-11": {
+      "word": "different",
+      "meaning": "形 不同的",
+      "chunk": "tango2000-p124"
+    },
+    "p124-12": {
+      "word": "difficult",
+      "meaning": "形 困難的",
+      "chunk": "tango2000-p124"
+    },
+    "p124-13": {
+      "word": "dirty",
+      "meaning": "形 髒的",
+      "chunk": "tango2000-p124"
+    },
+    "p124-14": {
+      "word": "easy",
+      "meaning": "形 容易的",
+      "chunk": "tango2000-p124"
+    },
+    "p124-15": {
+      "word": "else",
+      "meaning": "形 其他的",
+      "chunk": "tango2000-p124"
+    },
+    "p124-16": {
+      "word": "enough",
+      "meaning": "形 足夠的",
+      "chunk": "tango2000-p124"
+    },
+    "p124-17": {
+      "word": "excellent",
+      "meaning": "形 優秀的；很棒的",
+      "chunk": "tango2000-p124"
+    },
+    "p124-18": {
+      "word": "favorite",
+      "meaning": "形 最喜愛的",
+      "chunk": "tango2000-p124"
+    },
+    "p124-19": {
+      "word": "fine",
+      "meaning": "形 好的",
+      "chunk": "tango2000-p124"
+    },
+    "p124-20": {
+      "word": "foreign",
+      "meaning": "形 外國的",
+      "chunk": "tango2000-p124"
+    },
+    "p125-21": {
+      "word": "free",
+      "meaning": "形 ❶有空的 ❷免費的",
+      "chunk": "tango2000-p125"
+    },
+    "p125-22": {
+      "word": "fresh",
+      "meaning": "形 新鮮的",
+      "chunk": "tango2000-p125"
+    },
+    "p125-23": {
+      "word": "glad",
+      "meaning": "形 高興的",
+      "chunk": "tango2000-p125"
+    },
+    "p125-24": {
+      "word": "great",
+      "meaning": "形 ❶很好的 ❷偉大的",
+      "chunk": "tango2000-p125"
+    },
+    "p125-25": {
+      "word": "hard",
+      "meaning": "形 ❶努力的 ❷困難的",
+      "chunk": "tango2000-p125"
+    },
+    "p125-26": {
+      "word": "helpful",
+      "meaning": "形 有助益的",
+      "chunk": "tango2000-p125"
+    },
+    "p125-27": {
+      "word": "important",
+      "meaning": "形 重要的",
+      "chunk": "tango2000-p125"
+    },
+    "p125-28": {
+      "word": "interesting",
+      "meaning": "形 有趣的",
+      "chunk": "tango2000-p125"
+    },
+    "p125-29": {
+      "word": "loud",
+      "meaning": "形 大聲的",
+      "chunk": "tango2000-p125"
+    },
+    "p125-30": {
+      "word": "lucky",
+      "meaning": "形 幸運的",
+      "chunk": "tango2000-p125"
+    },
+    "p125-31": {
+      "word": "magic",
+      "meaning": "形 神奇的",
+      "chunk": "tango2000-p125"
+    },
+    "p125-32": {
+      "word": "main",
+      "meaning": "形 主要的；最重要的",
+      "chunk": "tango2000-p125"
+    },
+    "p125-33": {
+      "word": "modern",
+      "meaning": "形 現代的；摩登的",
+      "chunk": "tango2000-p125"
+    },
+    "p125-34": {
+      "word": "national",
+      "meaning": "形 國家的",
+      "chunk": "tango2000-p125"
+    },
+    "p125-35": {
+      "word": "new",
+      "meaning": "形 新的",
+      "chunk": "tango2000-p125"
+    },
+    "p125-36": {
+      "word": "noisy",
+      "meaning": "形 喧鬧的；嘈雜的",
+      "chunk": "tango2000-p125"
+    },
+    "p125-37": {
+      "word": "only",
+      "meaning": "❶形 唯一的 ❷副 只",
+      "chunk": "tango2000-p125"
+    },
+    "p125-38": {
+      "word": "other",
+      "meaning": "形 其他的",
+      "chunk": "tango2000-p125"
+    },
+    "p125-39": {
+      "word": "own",
+      "meaning": "形 自己的",
+      "chunk": "tango2000-p125"
+    },
+    "p125-40": {
+      "word": "OK",
+      "meaning": "❶形 很好的；可以的 ❷副 很好",
+      "chunk": "tango2000-p125"
+    },
+    "p125-41": {
+      "word": "pop",
+      "meaning": "❶形 流行的 ❷動 彈出；跳出",
+      "chunk": "tango2000-p125"
+    },
+    "p125-42": {
+      "word": "popular",
+      "meaning": "形 受歡迎的",
+      "chunk": "tango2000-p125"
+    },
+    "p125-43": {
+      "word": "possible",
+      "meaning": "形 可能的",
+      "chunk": "tango2000-p125"
+    },
+    "p126-44": {
+      "word": "present",
+      "meaning": "❶形 出席的 ❷名 禮物",
+      "chunk": "tango2000-p126"
+    },
+    "p126-45": {
+      "word": "public",
+      "meaning": "形 公共的",
+      "chunk": "tango2000-p126"
+    },
+    "p126-46": {
+      "word": "quiet",
+      "meaning": "形 安靜的",
+      "chunk": "tango2000-p126"
+    },
+    "p126-47": {
+      "word": "ready",
+      "meaning": "形 準備好的",
+      "chunk": "tango2000-p126"
+    },
+    "p126-48": {
+      "word": "real",
+      "meaning": "形 真實的",
+      "chunk": "tango2000-p126"
+    },
+    "p126-49": {
+      "word": "right",
+      "meaning": "形 ❶正確的 ❷右邊的",
+      "chunk": "tango2000-p126"
+    },
+    "p126-50": {
+      "word": "safe",
+      "meaning": "形 安全的",
+      "chunk": "tango2000-p126"
+    },
+    "p126-51": {
+      "word": "same",
+      "meaning": "形 相同的",
+      "chunk": "tango2000-p126"
+    },
+    "p126-52": {
+      "word": "serious",
+      "meaning": "形 ❶嚴重的 ❷認真的",
+      "chunk": "tango2000-p126"
+    },
+    "p126-53": {
+      "word": "sharp",
+      "meaning": "形 ❶尖的 ❷銳利的",
+      "chunk": "tango2000-p126"
+    },
+    "p126-54": {
+      "word": "simple",
+      "meaning": "形 ❶簡單的 ❷樸實的",
+      "chunk": "tango2000-p126"
+    },
+    "p126-55": {
+      "word": "sorry",
+      "meaning": "形 抱歉的；遺憾的",
+      "chunk": "tango2000-p126"
+    },
+    "p126-56": {
+      "word": "special",
+      "meaning": "形 特別的",
+      "chunk": "tango2000-p126"
+    },
+    "p126-57": {
+      "word": "strange",
+      "meaning": "形 ❶奇怪的 ❷生疏的",
+      "chunk": "tango2000-p126"
+    },
+    "p126-58": {
+      "word": "sure",
+      "meaning": "形 確定的",
+      "chunk": "tango2000-p126"
+    },
+    "p126-59": {
+      "word": "surprised",
+      "meaning": "形 驚訝的",
+      "chunk": "tango2000-p126"
+    },
+    "p126-60": {
+      "word": "terrible",
+      "meaning": "形 可怕的；糟糕的",
+      "chunk": "tango2000-p126"
+    },
+    "p126-61": {
+      "word": "thick",
+      "meaning": "形 厚的",
+      "chunk": "tango2000-p126"
+    },
+    "p126-62": {
+      "word": "tidy",
+      "meaning": "形 整潔的",
+      "chunk": "tango2000-p126"
+    },
+    "p126-63": {
+      "word": "true",
+      "meaning": "形 真正的；真實的",
+      "chunk": "tango2000-p126"
+    },
+    "p126-64": {
+      "word": "useful",
+      "meaning": "形 有用的",
+      "chunk": "tango2000-p126"
+    },
+    "p126-65": {
+      "word": "wonderful",
+      "meaning": "形 美妙的",
+      "chunk": "tango2000-p126"
+    },
+    "p126-66": {
+      "word": "wrong",
+      "meaning": "形 錯誤的",
+      "chunk": "tango2000-p126"
     }
   },
   "forms": {
@@ -3816,7 +6392,8 @@ window.VOCAB_SENTENCE_INDEX = {
       "Teenagers"
     ],
     "p4-17": [
-      "visitors"
+      "visitors",
+      "Visitors"
     ],
     "p4-18": [
       "woman"
@@ -3869,7 +6446,8 @@ window.VOCAB_SENTENCE_INDEX = {
     "p6-14": [
       "young",
       "Young",
-      "youngest"
+      "youngest",
+      "younger"
     ],
     "p6-15": [
       "angry"
@@ -3890,16 +6468,19 @@ window.VOCAB_SENTENCE_INDEX = {
       "busy"
     ],
     "p7-21": [
-      "careful"
+      "careful",
+      "carefully"
     ],
     "p7-22": [
-      "cool"
+      "cool",
+      "cooler"
     ],
     "p7-23": [
       "crazy"
     ],
     "p7-24": [
-      "excited"
+      "excited",
+      "excitedly"
     ],
     "p7-25": [
       "exciting"
@@ -3916,10 +6497,13 @@ window.VOCAB_SENTENCE_INDEX = {
     "p7-29": [
       "good",
       "better",
-      "best"
+      "best",
+      "Good"
     ],
     "p7-30": [
-      "happy"
+      "happy",
+      "happily",
+      "happier"
     ],
     "p7-31": [
       "hard-working"
@@ -3944,10 +6528,12 @@ window.VOCAB_SENTENCE_INDEX = {
       "lovely"
     ],
     "p8-38": [
-      "mad"
+      "mad",
+      "Mad"
     ],
     "p8-39": [
-      "nice"
+      "nice",
+      "Nice"
     ],
     "p8-40": [
       "polite"
@@ -3962,7 +6548,8 @@ window.VOCAB_SENTENCE_INDEX = {
       "rich"
     ],
     "p8-44": [
-      "Sad"
+      "Sad",
+      "sad"
     ],
     "p8-45": [
       "scared"
@@ -3983,7 +6570,8 @@ window.VOCAB_SENTENCE_INDEX = {
       "unhappy"
     ],
     "p9-51": [
-      "wise"
+      "wise",
+      "Wise"
     ],
     "p11-01": [
       "ears",
@@ -4010,13 +6598,15 @@ window.VOCAB_SENTENCE_INDEX = {
     ],
     "p11-08": [],
     "p11-09": [
-      "arms"
+      "arms",
+      "arm"
     ],
     "p11-10": [
       "back"
     ],
     "p11-11": [
-      "body"
+      "body",
+      "bodies"
     ],
     "p11-12": [
       "finger"
@@ -4029,20 +6619,23 @@ window.VOCAB_SENTENCE_INDEX = {
       "hand"
     ],
     "p11-15": [
-      "head"
+      "head",
+      "Heads"
     ],
     "p11-16": [
       "knees"
     ],
     "p11-17": [
-      "legs"
+      "legs",
+      "leg"
     ],
     "p11-18": [
       "Nail"
     ],
     "p11-19": [
       "necks",
-      "neck"
+      "neck",
+      "necked"
     ],
     "p11-20": [
       "shoulders"
@@ -4078,7 +6671,8 @@ window.VOCAB_SENTENCE_INDEX = {
       "weak"
     ],
     "p13-07": [
-      "well"
+      "well",
+      "Well"
     ],
     "p13-08": [
       "cold",
@@ -4110,7 +6704,8 @@ window.VOCAB_SENTENCE_INDEX = {
     "p14-02": [],
     "p14-03": [],
     "p14-04": [
-      "Miss"
+      "Miss",
+      "miss"
     ],
     "p14-05": [],
     "p14-06": [
@@ -4155,7 +6750,8 @@ window.VOCAB_SENTENCE_INDEX = {
       "Mother"
     ],
     "p16-11": [
-      "parents"
+      "parents",
+      "Parents"
     ],
     "p16-12": [
       "relatives"
@@ -4177,7 +6773,8 @@ window.VOCAB_SENTENCE_INDEX = {
     ],
     "p16-18": [
       "grows",
-      "grow"
+      "grow",
+      "growing"
     ],
     "p16-19": [
       "lived",
@@ -4416,7 +7013,8 @@ window.VOCAB_SENTENCE_INDEX = {
       "April"
     ],
     "p23-20": [
-      "May"
+      "May",
+      "may"
     ],
     "p23-21": [
       "June"
@@ -4453,7 +7051,8 @@ window.VOCAB_SENTENCE_INDEX = {
       "autumn"
     ],
     "p23-32": [
-      "winter"
+      "winter",
+      "Winter"
     ],
     "p23-33": [
       "clock"
@@ -4461,7 +7060,8 @@ window.VOCAB_SENTENCE_INDEX = {
     "p23-34": [
       "watch",
       "watching",
-      "watched"
+      "watched",
+      "Watch"
     ],
     "p23-35": [],
     "p23-36": [],
@@ -4484,7 +7084,8 @@ window.VOCAB_SENTENCE_INDEX = {
       "o'clock"
     ],
     "p24-42": [
-      "past"
+      "past",
+      "pasted"
     ],
     "p24-43": [
       "quarters"
@@ -4511,7 +7112,8 @@ window.VOCAB_SENTENCE_INDEX = {
     ],
     "p24-50": [
       "later",
-      "late"
+      "late",
+      "latest"
     ],
     "p24-51": [
       "later"
@@ -4536,7 +7138,8 @@ window.VOCAB_SENTENCE_INDEX = {
       "Today"
     ],
     "p24-58": [
-      "tonight"
+      "tonight",
+      "Tonight"
     ],
     "p24-59": [
       "tomorrow"
@@ -4556,7 +7159,8 @@ window.VOCAB_SENTENCE_INDEX = {
       "Daily"
     ],
     "p28-01": [
-      "cents"
+      "cents",
+      "center"
     ],
     "p28-02": [
       "change"
@@ -4597,7 +7201,8 @@ window.VOCAB_SENTENCE_INDEX = {
       "cheaper"
     ],
     "p28-13": [
-      "expensive"
+      "expensive",
+      "more expensive"
     ],
     "p29-01": [
       "fruit",
@@ -4673,10 +7278,13 @@ window.VOCAB_SENTENCE_INDEX = {
     ],
     "p30-23": [
       "fishing",
-      "fish"
+      "fish",
+      "fishes",
+      "Fish"
     ],
     "p30-24": [
-      "food"
+      "food",
+      "foods"
     ],
     "p30-25": [
       "fries"
@@ -4817,7 +7425,8 @@ window.VOCAB_SENTENCE_INDEX = {
       "delicious"
     ],
     "p32-66": [
-      "hot"
+      "hot",
+      "hotter"
     ],
     "p32-67": [
       "sweet"
@@ -4836,7 +7445,8 @@ window.VOCAB_SENTENCE_INDEX = {
     ],
     "p32-72": [
       "cooking",
-      "cook"
+      "cook",
+      "cooked"
     ],
     "p32-73": [
       "eating",
@@ -4846,7 +7456,8 @@ window.VOCAB_SENTENCE_INDEX = {
       "eater"
     ],
     "p32-74": [
-      "order"
+      "order",
+      "orders"
     ],
     "p32-75": [
       "menu"
@@ -4945,7 +7556,8 @@ window.VOCAB_SENTENCE_INDEX = {
       "pockets"
     ],
     "p36-21": [
-      "Rings"
+      "Rings",
+      "ringing"
     ],
     "p36-22": [
       "shoes"
@@ -4963,7 +7575,8 @@ window.VOCAB_SENTENCE_INDEX = {
       "wallet"
     ],
     "p37-12-27": [
-      "clothes"
+      "clothes",
+      "Clothes"
     ],
     "p37-12-28": [
       "wear",
@@ -5004,7 +7617,8 @@ window.VOCAB_SENTENCE_INDEX = {
       "Purple"
     ],
     "p37-13-10": [
-      "red"
+      "red",
+      "Red"
     ],
     "p37-13-11": [
       "White",
@@ -5045,7 +7659,8 @@ window.VOCAB_SENTENCE_INDEX = {
     ],
     "p40-10": [
       "cooking",
-      "cook"
+      "cook",
+      "cooked"
     ],
     "p40-11": [
       "dance"
@@ -5055,11 +7670,14 @@ window.VOCAB_SENTENCE_INDEX = {
       "drawer"
     ],
     "p40-13": [
-      "exercise"
+      "exercise",
+      "Exercise"
     ],
     "p40-14": [
       "fishing",
-      "fish"
+      "fish",
+      "fishes",
+      "Fish"
     ],
     "p40-15": [
       "hiking"
@@ -5073,10 +7691,12 @@ window.VOCAB_SENTENCE_INDEX = {
     ],
     "p41-18": [
       "running",
-      "runner"
+      "runner",
+      "run"
     ],
     "p41-19": [
-      "sailing"
+      "sailing",
+      "sailed"
     ],
     "p41-20": [
       "singer",
@@ -5091,13 +7711,15 @@ window.VOCAB_SENTENCE_INDEX = {
       "surf"
     ],
     "p41-23": [
-      "swim"
+      "swim",
+      "swimming"
     ],
     "p41-24": [
       "trip"
     ],
     "p41-25": [
-      "hobbies"
+      "hobbies",
+      "hobby"
     ],
     "p41-26": [
       "band"
@@ -5110,7 +7732,8 @@ window.VOCAB_SENTENCE_INDEX = {
       "comic"
     ],
     "p41-29": [
-      "Doll"
+      "Doll",
+      "dolls"
     ],
     "p41-30": [
       "drums"
@@ -5159,18 +7782,21 @@ window.VOCAB_SENTENCE_INDEX = {
       "play",
       "player",
       "plays",
-      "playing"
+      "playing",
+      "Playing"
     ],
     "p42-44": [],
     "p42-45": [
-      "fan"
+      "fan",
+      "fans"
     ],
     "p45-01": [
       "apartment"
     ],
     "p45-02": [
       "house",
-      "houses"
+      "houses",
+      "Houses"
     ],
     "p45-03": [
       "home"
@@ -5230,7 +7856,8 @@ window.VOCAB_SENTENCE_INDEX = {
       "bed"
     ],
     "p46-21": [
-      "bench"
+      "bench",
+      "benches"
     ],
     "p46-22": [
       "chairs",
@@ -5250,7 +7877,8 @@ window.VOCAB_SENTENCE_INDEX = {
     ],
     "p46-27": [
       "light",
-      "lighter"
+      "lighter",
+      "lights"
     ],
     "p46-28": [
       "sofa"
@@ -5268,7 +7896,8 @@ window.VOCAB_SENTENCE_INDEX = {
       "camera"
     ],
     "p46-33": [
-      "computer"
+      "computer",
+      "computers"
     ],
     "p47-34": [
       "machine"
@@ -5318,10 +7947,12 @@ window.VOCAB_SENTENCE_INDEX = {
     ],
     "p47-49": [
       "wash",
-      "washes"
+      "washes",
+      "washing"
     ],
     "p47-50": [
-      "road"
+      "road",
+      "roads"
     ],
     "p47-51": [
       "street"
@@ -5335,7 +7966,9 @@ window.VOCAB_SENTENCE_INDEX = {
     ],
     "p50-03": [
       "school",
-      "School"
+      "School",
+      "schools",
+      "Schools"
     ],
     "p50-04": [
       "senior high school"
@@ -5367,7 +8000,8 @@ window.VOCAB_SENTENCE_INDEX = {
     ],
     "p50-13": [
       "book",
-      "books"
+      "books",
+      "Books"
     ],
     "p50-14": [
       "chalk"
@@ -5407,13 +8041,15 @@ window.VOCAB_SENTENCE_INDEX = {
       "paper"
     ],
     "p51-26": [
-      "pen"
+      "pen",
+      "pens"
     ],
     "p51-27": [
       "pencil"
     ],
     "p51-28": [
-      "picture"
+      "picture",
+      "pictures"
     ],
     "p51-29": [
       "postcards",
@@ -5441,7 +8077,8 @@ window.VOCAB_SENTENCE_INDEX = {
       "English"
     ],
     "p51-37": [
-      "history"
+      "history",
+      "History"
     ],
     "p52-38": [
       "language",
@@ -5466,7 +8103,8 @@ window.VOCAB_SENTENCE_INDEX = {
     ],
     "p52-44": [
       "friendly",
-      "friends"
+      "friends",
+      "friend"
     ],
     "p52-45": [
       "Students",
@@ -5478,7 +8116,10 @@ window.VOCAB_SENTENCE_INDEX = {
       "Teachers"
     ],
     "p52-47": [
-      "answer"
+      "answer",
+      "answering",
+      "answers",
+      "answered"
     ],
     "p52-48": [
       "asked",
@@ -5497,7 +8138,8 @@ window.VOCAB_SENTENCE_INDEX = {
     ],
     "p52-52": [
       "Listen",
-      "listen"
+      "listen",
+      "Listening"
     ],
     "p52-53": [
       "Mark",
@@ -5508,14 +8150,17 @@ window.VOCAB_SENTENCE_INDEX = {
       "passed"
     ],
     "p52-55": [
-      "practices"
+      "practices",
+      "practicing"
     ],
     "p52-56": [
-      "prepare"
+      "prepare",
+      "preparing"
     ],
     "p52-57": [
       "read",
-      "reading"
+      "reading",
+      "Reading"
     ],
     "p52-58": [
       "repeat"
@@ -5537,11 +8182,13 @@ window.VOCAB_SENTENCE_INDEX = {
       "Study"
     ],
     "p53-63": [
-      "talk"
+      "talk",
+      "talking"
     ],
     "p53-64": [
       "teacher",
-      "teaching"
+      "teaching",
+      "teach"
     ],
     "p53-65": [
       "understand",
@@ -5563,7 +8210,8 @@ window.VOCAB_SENTENCE_INDEX = {
       "homework"
     ],
     "p53-70": [
-      "knowledge"
+      "knowledge",
+      "Knowledge"
     ],
     "p53-71": [
       "lesson",
@@ -5588,7 +8236,8 @@ window.VOCAB_SENTENCE_INDEX = {
       "test"
     ],
     "p58-01": [
-      "here"
+      "here",
+      "Here"
     ],
     "p58-02": [
       "There",
@@ -5626,14 +8275,16 @@ window.VOCAB_SENTENCE_INDEX = {
       "North"
     ],
     "p58-12": [
-      "tops"
+      "tops",
+      "top"
     ],
     "p58-13": [
       "bakery"
     ],
     "p58-14": [
       "Banks",
-      "bank"
+      "bank",
+      "banks"
     ],
     "p58-15": [
       "beach"
@@ -5650,7 +8301,8 @@ window.VOCAB_SENTENCE_INDEX = {
     ],
     "p58-19": [
       "Factory",
-      "factory"
+      "factory",
+      "factories"
     ],
     "p58-20": [
       "hospital"
@@ -5672,7 +8324,10 @@ window.VOCAB_SENTENCE_INDEX = {
     ],
     "p59-25": [
       "park",
-      "parks"
+      "parks",
+      "parking",
+      "parked",
+      "Parking"
     ],
     "p59-26": [
       "pool"
@@ -5716,7 +8371,8 @@ window.VOCAB_SENTENCE_INDEX = {
     ],
     "p59-37": [
       "city",
-      "City"
+      "City",
+      "cities"
     ],
     "p59-38": [
       "country"
@@ -5740,13 +8396,15 @@ window.VOCAB_SENTENCE_INDEX = {
       "bicycles"
     ],
     "p62-03": [
-      "boat"
+      "boat",
+      "boating"
     ],
     "p62-04": [
       "bus"
     ],
     "p62-05": [
-      "car"
+      "car",
+      "cars"
     ],
     "p62-06": [
       "motorcycle"
@@ -5761,7 +8419,9 @@ window.VOCAB_SENTENCE_INDEX = {
       "taxi"
     ],
     "p62-10": [
-      "train"
+      "train",
+      "training",
+      "Trains"
     ],
     "p62-11": [
       "truck"
@@ -5815,13 +8475,15 @@ window.VOCAB_SENTENCE_INDEX = {
       "Turn"
     ],
     "p63-25": [
-      "fast"
+      "fast",
+      "faster"
     ],
     "p63-26": [
       "quick"
     ],
     "p63-27": [
-      "slow"
+      "slow",
+      "slowly"
     ],
     "p65-01": [
       "centimeters"
@@ -5833,7 +8495,8 @@ window.VOCAB_SENTENCE_INDEX = {
       "grams"
     ],
     "p65-04": [
-      "inches"
+      "inches",
+      "inch"
     ],
     "p65-05": [
       "kilogram"
@@ -5873,7 +8536,8 @@ window.VOCAB_SENTENCE_INDEX = {
     ],
     "p65-16": [
       "big",
-      "biggest"
+      "biggest",
+      "bigger"
     ],
     "p65-17": [
       "deep"
@@ -5891,7 +8555,8 @@ window.VOCAB_SENTENCE_INDEX = {
     ],
     "p65-21": [
       "light",
-      "lighter"
+      "lighter",
+      "lights"
     ],
     "p66-22": [
       "little"
@@ -5939,7 +8604,8 @@ window.VOCAB_SENTENCE_INDEX = {
       "glass"
     ],
     "p66-35": [
-      "pack"
+      "pack",
+      "Pack"
     ],
     "p66-36": [
       "package"
@@ -6019,7 +8685,8 @@ window.VOCAB_SENTENCE_INDEX = {
     ],
     "p72-06": [
       "cooking",
-      "cook"
+      "cook",
+      "cooked"
     ],
     "p72-07": [
       "dentist"
@@ -6035,7 +8702,8 @@ window.VOCAB_SENTENCE_INDEX = {
       "engineer"
     ],
     "p72-11": [
-      "farmer"
+      "farmer",
+      "Farmers"
     ],
     "p72-12": [
       "fisherman"
@@ -6060,7 +8728,8 @@ window.VOCAB_SENTENCE_INDEX = {
       "salesman"
     ],
     "p73-20": [
-      "secretary"
+      "secretary",
+      "Secretaries"
     ],
     "p73-21": [
       "shopkeeper"
@@ -6082,7 +8751,8 @@ window.VOCAB_SENTENCE_INDEX = {
       "worker"
     ],
     "p73-27": [
-      "writer"
+      "writer",
+      "Writers"
     ],
     "p73-28": [
       "business"
@@ -6113,13 +8783,15 @@ window.VOCAB_SENTENCE_INDEX = {
       "colder"
     ],
     "p76-05": [
-      "cool"
+      "cool",
+      "cooler"
     ],
     "p76-06": [
       "dry"
     ],
     "p76-07": [
-      "hot"
+      "hot",
+      "hotter"
     ],
     "p76-08": [
       "rainy"
@@ -6152,7 +8824,8 @@ window.VOCAB_SENTENCE_INDEX = {
     "p76-17": [
       "typhoon",
       "Typhoon",
-      "typhoons"
+      "typhoons",
+      "Typhoons"
     ],
     "p76-18": [
       "wind"
@@ -6162,7 +8835,8 @@ window.VOCAB_SENTENCE_INDEX = {
     ],
     "p77-20": [
       "raining",
-      "rain"
+      "rain",
+      "rains"
     ],
     "p77-21": [],
     "p77-22": [
@@ -6190,6 +8864,1846 @@ window.VOCAB_SENTENCE_INDEX = {
     "p77-29": [
       "star",
       "stars"
+    ],
+    "p80-01": [
+      "area"
+    ],
+    "p80-02": [
+      "Banks",
+      "bank",
+      "banks"
+    ],
+    "p80-03": [
+      "beach"
+    ],
+    "p80-04": [
+      "hill"
+    ],
+    "p80-05": [
+      "island"
+    ],
+    "p80-06": [
+      "lake"
+    ],
+    "p80-07": [
+      "mountains",
+      "mountain",
+      "Mountain"
+    ],
+    "p80-08": [
+      "pond"
+    ],
+    "p80-09": [
+      "pool"
+    ],
+    "p80-10": [
+      "river"
+    ],
+    "p80-11": [
+      "sea"
+    ],
+    "p80-12": [
+      "spring"
+    ],
+    "p82-01": [
+      "animals",
+      "animal"
+    ],
+    "p82-02": [
+      "bear",
+      "Bears"
+    ],
+    "p82-03": [
+      "cat"
+    ],
+    "p82-04": [
+      "chicken"
+    ],
+    "p82-05": [
+      "cows",
+      "Cow"
+    ],
+    "p82-06": [
+      "dogs",
+      "dog"
+    ],
+    "p82-07": [
+      "duck",
+      "Ducks"
+    ],
+    "p82-08": [
+      "Elephants",
+      "elephant"
+    ],
+    "p82-09": [
+      "fox"
+    ],
+    "p82-10": [
+      "Frogs"
+    ],
+    "p82-11": [
+      "Goats"
+    ],
+    "p82-12": [
+      "goose"
+    ],
+    "p82-13": [
+      "hen",
+      "hens"
+    ],
+    "p82-14": [
+      "horse",
+      "Horses"
+    ],
+    "p82-15": [
+      "lion",
+      "Lions",
+      "Lion"
+    ],
+    "p82-16": [
+      "Monkeys",
+      "monkey"
+    ],
+    "p83-17": [
+      "Mouse"
+    ],
+    "p83-18": [
+      "pets",
+      "Peter"
+    ],
+    "p83-19": [
+      "pigs",
+      "pig"
+    ],
+    "p83-20": [
+      "puppies"
+    ],
+    "p83-21": [
+      "rabbits",
+      "rabbit"
+    ],
+    "p83-22": [
+      "Rats",
+      "rats"
+    ],
+    "p83-23": [
+      "sheep"
+    ],
+    "p83-24": [
+      "Tigers",
+      "tiger"
+    ],
+    "p83-25": [
+      "Zebras"
+    ],
+    "p83-26": [
+      "insect"
+    ],
+    "p83-27": [
+      "Ants"
+    ],
+    "p83-28": [
+      "Bats",
+      "bat",
+      "batting"
+    ],
+    "p83-29": [
+      "Bees"
+    ],
+    "p83-30": [
+      "bird",
+      "Bird",
+      "birds"
+    ],
+    "p83-31": [
+      "bugs",
+      "bugging",
+      "bugged",
+      "bug"
+    ],
+    "p83-32": [
+      "Butterflies"
+    ],
+    "p83-33": [
+      "snake"
+    ],
+    "p83-34": [
+      "spider"
+    ],
+    "p84-35": [
+      "fishing",
+      "fish",
+      "fishes",
+      "Fish"
+    ],
+    "p84-36": [
+      "Turtles"
+    ],
+    "p84-37": [
+      "bite"
+    ],
+    "p84-38": [
+      "tail",
+      "tails"
+    ],
+    "p87-01": [],
+    "p87-02": [
+      "every"
+    ],
+    "p87-03": [
+      "The",
+      "the",
+      "thing"
+    ],
+    "p87-04": [
+      "This",
+      "this"
+    ],
+    "p87-05": [
+      "that",
+      "That"
+    ],
+    "p87-06": [
+      "These",
+      "these"
+    ],
+    "p87-07": [
+      "those"
+    ],
+    "p87-08": [
+      "My",
+      "my"
+    ],
+    "p87-09": [
+      "our",
+      "Our"
+    ],
+    "p87-10": [
+      "your",
+      "Your",
+      "yours"
+    ],
+    "p87-11": [
+      "His",
+      "his"
+    ],
+    "p87-12": [
+      "her",
+      "Her"
+    ],
+    "p87-13": [
+      "its"
+    ],
+    "p87-14": [
+      "their",
+      "Their"
+    ],
+    "p88-01": [
+      "all",
+      "All"
+    ],
+    "p88-02": [
+      "another"
+    ],
+    "p88-03": [
+      "any"
+    ],
+    "p88-04": [
+      "anyone"
+    ],
+    "p88-05": [
+      "Anybody"
+    ],
+    "p88-06": [
+      "Anything",
+      "anything"
+    ],
+    "p88-07": [
+      "Both",
+      "both"
+    ],
+    "p88-08": [
+      "Each",
+      "each"
+    ],
+    "p88-09": [
+      "everyone",
+      "Everyone"
+    ],
+    "p88-10": [
+      "everybody"
+    ],
+    "p88-11": [
+      "everything"
+    ],
+    "p88-12": [
+      "many",
+      "Many"
+    ],
+    "p88-13": [
+      "Most",
+      "most"
+    ],
+    "p88-14": [
+      "Nobody"
+    ],
+    "p88-15": [
+      "nothing",
+      "Nothing"
+    ],
+    "p88-16": [
+      "others",
+      "other"
+    ],
+    "p88-17": [
+      "part",
+      "Part"
+    ],
+    "p88-18": [
+      "some",
+      "Some"
+    ],
+    "p88-19": [
+      "Someone",
+      "someone"
+    ],
+    "p89-20": [
+      "somebody"
+    ],
+    "p89-21": [
+      "something",
+      "Something"
+    ],
+    "p91-01": [
+      "How",
+      "how"
+    ],
+    "p91-02": [
+      "What",
+      "what"
+    ],
+    "p91-03": [
+      "Which",
+      "which"
+    ],
+    "p91-04": [
+      "Who",
+      "who"
+    ],
+    "p91-05": [
+      "whose",
+      "Whose"
+    ],
+    "p91-06": [
+      "when",
+      "When"
+    ],
+    "p91-07": [
+      "where",
+      "Where"
+    ],
+    "p91-08": [
+      "whether"
+    ],
+    "p91-09": [
+      "Why",
+      "why"
+    ],
+    "p92-01": [
+      "Be",
+      "be",
+      "being"
+    ],
+    "p92-02": [
+      "am"
+    ],
+    "p92-03": [
+      "are",
+      "Are"
+    ],
+    "p92-04": [
+      "is",
+      "Is"
+    ],
+    "p92-05": [
+      "was"
+    ],
+    "p92-06": [
+      "were"
+    ],
+    "p92-07": [
+      "been"
+    ],
+    "p92-08": [
+      "do",
+      "Doing",
+      "doing",
+      "Do"
+    ],
+    "p92-09": [
+      "Does",
+      "does"
+    ],
+    "p92-10": [
+      "did",
+      "Did"
+    ],
+    "p92-11": [
+      "done"
+    ],
+    "p92-12": [
+      "have",
+      "Have",
+      "having"
+    ],
+    "p92-13": [
+      "has",
+      "Has"
+    ],
+    "p92-14": [
+      "had"
+    ],
+    "p92-15": [
+      "can",
+      "Can"
+    ],
+    "p92-16": [
+      "Could",
+      "could"
+    ],
+    "p92-17": [
+      "will",
+      "Will"
+    ],
+    "p92-18": [
+      "Would",
+      "would"
+    ],
+    "p92-19": [
+      "May",
+      "may"
+    ],
+    "p92-20": [
+      "might"
+    ],
+    "p92-21": [
+      "must"
+    ],
+    "p92-22": [
+      "should"
+    ],
+    "p94-01": [
+      "about"
+    ],
+    "p94-02": [
+      "above"
+    ],
+    "p94-03": [
+      "across"
+    ],
+    "p94-04": [
+      "After",
+      "after"
+    ],
+    "p94-05": [
+      "along"
+    ],
+    "p94-06": [
+      "around"
+    ],
+    "p94-07": [
+      "at"
+    ],
+    "p94-08": [
+      "before"
+    ],
+    "p94-09": [
+      "behind"
+    ],
+    "p94-10": [
+      "below"
+    ],
+    "p94-11": [
+      "beside"
+    ],
+    "p94-12": [
+      "between"
+    ],
+    "p94-13": [
+      "by"
+    ],
+    "p94-14": [
+      "down"
+    ],
+    "p94-15": [
+      "during"
+    ],
+    "p95-16": [
+      "except"
+    ],
+    "p95-17": [
+      "for",
+      "forest"
+    ],
+    "p95-18": [
+      "from"
+    ],
+    "p95-19": [
+      "in",
+      "In"
+    ],
+    "p95-20": [
+      "inside"
+    ],
+    "p95-21": [
+      "into"
+    ],
+    "p95-22": [
+      "like",
+      "likes"
+    ],
+    "p95-23": [
+      "near",
+      "nearest"
+    ],
+    "p95-24": [
+      "Most of",
+      "of",
+      "most of"
+    ],
+    "p95-25": [
+      "off"
+    ],
+    "p95-26": [
+      "only",
+      "on",
+      "On",
+      "Only"
+    ],
+    "p95-27": [
+      "out"
+    ],
+    "p95-28": [
+      "outside"
+    ],
+    "p95-29": [
+      "over"
+    ],
+    "p95-30": [
+      "since"
+    ],
+    "p95-31": [
+      "than",
+      "more than"
+    ],
+    "p95-32": [
+      "through"
+    ],
+    "p95-33": [
+      "to",
+      "To"
+    ],
+    "p95-34": [
+      "under"
+    ],
+    "p95-35": [
+      "until"
+    ],
+    "p95-36": [
+      "up"
+    ],
+    "p96-37": [
+      "with",
+      "With"
+    ],
+    "p96-38": [
+      "without"
+    ],
+    "p98-32-01": [
+      "and",
+      "More and",
+      "more and"
+    ],
+    "p98-32-02": [
+      "as",
+      "As"
+    ],
+    "p98-32-03": [
+      "because",
+      "Because"
+    ],
+    "p98-32-04": [
+      "but",
+      "butter"
+    ],
+    "p98-32-05": [
+      "however"
+    ],
+    "p98-32-06": [
+      "If",
+      "if"
+    ],
+    "p98-32-07": [
+      "or"
+    ],
+    "p98-32-08": [
+      "since"
+    ],
+    "p98-32-09": [
+      "than",
+      "more than"
+    ],
+    "p98-32-10": [
+      "that",
+      "That"
+    ],
+    "p98-32-11": [
+      "Though",
+      "though"
+    ],
+    "p98-32-12": [
+      "while"
+    ],
+    "p98-33-01": [
+      "Hello"
+    ],
+    "p98-33-02": [
+      "Hey"
+    ],
+    "p98-33-03": [
+      "His",
+      "his",
+      "Hi"
+    ],
+    "p98-33-04": [
+      "Good-bye"
+    ],
+    "p100-01": [
+      "Actions"
+    ],
+    "p100-02": [
+      "age"
+    ],
+    "p100-03": [
+      "Americans",
+      "American"
+    ],
+    "p100-04": [
+      "band"
+    ],
+    "p100-05": [],
+    "p100-06": [
+      "birthday"
+    ],
+    "p100-07": [
+      "blank"
+    ],
+    "p100-08": [
+      "bottom"
+    ],
+    "p100-09": [
+      "box"
+    ],
+    "p100-10": [
+      "can",
+      "Can"
+    ],
+    "p100-11": [
+      "case"
+    ],
+    "p100-12": [
+      "castle"
+    ],
+    "p100-13": [
+      "cellphone",
+      "Cellphones"
+    ],
+    "p100-14": [
+      "center"
+    ],
+    "p100-15": [
+      "chance",
+      "chances"
+    ],
+    "p100-16": [
+      "cheers"
+    ],
+    "p100-17": [
+      "choice"
+    ],
+    "p100-18": [
+      "clubs"
+    ],
+    "p100-19": [
+      "corner"
+    ],
+    "p100-20": [
+      "dream"
+    ],
+    "p100-21": [
+      "e-mail"
+    ],
+    "p100-22": [
+      "errors"
+    ],
+    "p100-23": [
+      "ever",
+      "Eve"
+    ],
+    "p101-24": [
+      "Excuse",
+      "excuse"
+    ],
+    "p101-25": [
+      "experience"
+    ],
+    "p101-26": [
+      "fact"
+    ],
+    "p101-27": [
+      "file"
+    ],
+    "p101-28": [
+      "fire"
+    ],
+    "p101-29": [
+      "foreigners"
+    ],
+    "p101-30": [
+      "flowers"
+    ],
+    "p101-31": [
+      "fun"
+    ],
+    "p101-32": [
+      "garbage"
+    ],
+    "p101-33": [
+      "Gas",
+      "gas"
+    ],
+    "p101-34": [
+      "ghosts"
+    ],
+    "p101-35": [
+      "gift"
+    ],
+    "p101-36": [
+      "God",
+      "god"
+    ],
+    "p101-37": [
+      "grass"
+    ],
+    "p101-38": [
+      "ground"
+    ],
+    "p101-39": [
+      "group",
+      "groups"
+    ],
+    "p101-40": [
+      "habit"
+    ],
+    "p101-41": [
+      "heat"
+    ],
+    "p101-42": [
+      "honey"
+    ],
+    "p101-43": [
+      "idea"
+    ],
+    "p101-44": [
+      "interested",
+      "interest",
+      "interesting"
+    ],
+    "p101-45": [
+      "Internet"
+    ],
+    "p101-46": [
+      "interview"
+    ],
+    "p101-47": [
+      "item"
+    ],
+    "p101-48": [
+      "joke"
+    ],
+    "p102-49": [
+      "joy"
+    ],
+    "p102-50": [
+      "kind",
+      "kinds"
+    ],
+    "p102-51": [
+      "leader"
+    ],
+    "p102-52": [
+      "level"
+    ],
+    "p102-53": [
+      "mail"
+    ],
+    "p102-54": [
+      "matter"
+    ],
+    "p102-55": [
+      "meeting",
+      "Meeting"
+    ],
+    "p102-56": [
+      "members",
+      "member"
+    ],
+    "p102-57": [
+      "metro"
+    ],
+    "p102-58": [
+      "Mind",
+      "mind"
+    ],
+    "p102-59": [
+      "mistakes",
+      "mistake"
+    ],
+    "p102-60": [
+      "mud"
+    ],
+    "p102-61": [
+      "News",
+      "news"
+    ],
+    "p102-62": [
+      "newspaper"
+    ],
+    "p102-63": [
+      "noise"
+    ],
+    "p102-64": [
+      "notes",
+      "noted"
+    ],
+    "p102-65": [
+      "order",
+      "orders"
+    ],
+    "p102-66": [
+      "party"
+    ],
+    "p102-67": [
+      "photos",
+      "photo"
+    ],
+    "p102-68": [
+      "pin"
+    ],
+    "p102-69": [
+      "pipes"
+    ],
+    "p102-70": [
+      "planet"
+    ],
+    "p102-71": [
+      "player",
+      "players"
+    ],
+    "p103-72": [
+      "pleasure"
+    ],
+    "p103-73": [
+      "power"
+    ],
+    "p103-74": [
+      "prize"
+    ],
+    "p103-75": [
+      "program"
+    ],
+    "p103-76": [
+      "reason"
+    ],
+    "p103-77": [
+      "report",
+      "reporter"
+    ],
+    "p103-78": [
+      "robots"
+    ],
+    "p103-79": [
+      "rocks"
+    ],
+    "p103-80": [
+      "root"
+    ],
+    "p103-81": [
+      "rope"
+    ],
+    "p103-82": [
+      "roses"
+    ],
+    "p103-83": [
+      "ruler",
+      "rules"
+    ],
+    "p103-84": [
+      "sale",
+      "sales"
+    ],
+    "p103-85": [
+      "screen"
+    ],
+    "p103-86": [
+      "seat",
+      "seats"
+    ],
+    "p103-87": [
+      "seeds"
+    ],
+    "p103-88": [
+      "sentence"
+    ],
+    "p103-89": [
+      "service"
+    ],
+    "p103-90": [
+      "set",
+      "sets"
+    ],
+    "p103-91": [
+      "side"
+    ],
+    "p103-92": [
+      "sighted",
+      "sights",
+      "sight"
+    ],
+    "p103-93": [
+      "smile"
+    ],
+    "p103-94": [
+      "space"
+    ],
+    "p103-95": [
+      "stories",
+      "story"
+    ],
+    "p103-96": [
+      "string"
+    ],
+    "p104-97": [
+      "subject"
+    ],
+    "p104-98": [
+      "swing"
+    ],
+    "p104-99": [
+      "thing",
+      "Things",
+      "things"
+    ],
+    "p104-100": [
+      "ticket",
+      "tickets"
+    ],
+    "p104-101": [
+      "tips"
+    ],
+    "p104-102": [
+      "tools"
+    ],
+    "p104-103": [
+      "topic"
+    ],
+    "p104-104": [
+      "trash"
+    ],
+    "p104-105": [
+      "treat",
+      "Treat",
+      "treated"
+    ],
+    "p104-106": [
+      "trees",
+      "Tree",
+      "tree",
+      "Trees"
+    ],
+    "p104-107": [
+      "Trick"
+    ],
+    "p104-108": [
+      "trouble"
+    ],
+    "p104-109": [
+      "voice"
+    ],
+    "p104-110": [
+      "ways",
+      "way"
+    ],
+    "p104-111": [
+      "word",
+      "words"
+    ],
+    "p107-01": [
+      "feel"
+    ],
+    "p107-02": [
+      "hear"
+    ],
+    "p107-03": [
+      "Listen",
+      "listen",
+      "Listening"
+    ],
+    "p107-04": [
+      "looking",
+      "looks",
+      "look",
+      "Look"
+    ],
+    "p107-05": [
+      "see"
+    ],
+    "p107-06": [
+      "smells"
+    ],
+    "p107-07": [
+      "sounds"
+    ],
+    "p107-08": [
+      "taste",
+      "tastes"
+    ],
+    "p107-09": [
+      "watch",
+      "watching",
+      "watched",
+      "Watch"
+    ],
+    "p107-10": [
+      "checked",
+      "check",
+      "Check"
+    ],
+    "p107-11": [
+      "end"
+    ],
+    "p107-12": [
+      "finish",
+      "finished"
+    ],
+    "p107-13": [
+      "believe"
+    ],
+    "p107-14": [
+      "forget",
+      "forgets"
+    ],
+    "p107-15": [
+      "guess"
+    ],
+    "p107-16": [
+      "hate"
+    ],
+    "p107-17": [
+      "Hope",
+      "hope"
+    ],
+    "p107-18": [
+      "know"
+    ],
+    "p107-19": [
+      "like",
+      "likes"
+    ],
+    "p108-20": [
+      "lovely",
+      "love",
+      "loved",
+      "loves"
+    ],
+    "p108-21": [
+      "Mind",
+      "mind"
+    ],
+    "p108-22": [
+      "need",
+      "needs"
+    ],
+    "p108-23": [
+      "notice"
+    ],
+    "p108-24": [
+      "Remember",
+      "remember"
+    ],
+    "p108-25": [
+      "surprises",
+      "surprised"
+    ],
+    "p108-26": [
+      "think"
+    ],
+    "p108-27": [
+      "wants",
+      "want",
+      "wanted"
+    ],
+    "p108-28": [
+      "wish"
+    ],
+    "p108-29": [
+      "worry",
+      "worried",
+      "worrying"
+    ],
+    "p108-30": [
+      "act"
+    ],
+    "p108-31": [
+      "blowing"
+    ],
+    "p108-32": [
+      "bowed"
+    ],
+    "p108-33": [
+      "break"
+    ],
+    "p111-01": [
+      "bring",
+      "brings",
+      "Bring"
+    ],
+    "p111-02": [
+      "brush",
+      "Brush"
+    ],
+    "p111-03": [
+      "carry",
+      "carried"
+    ],
+    "p111-04": [
+      "catches",
+      "catch"
+    ],
+    "p111-05": [
+      "Cheating",
+      "cheated"
+    ],
+    "p111-06": [
+      "Choose"
+    ],
+    "p111-07": [
+      "clapped"
+    ],
+    "p111-08": [
+      "closed",
+      "close",
+      "closes",
+      "closing",
+      "Close"
+    ],
+    "p111-09": [
+      "Come",
+      "come",
+      "comes",
+      "coming",
+      "comer"
+    ],
+    "p111-10": [
+      "collected",
+      "collect"
+    ],
+    "p111-11": [
+      "correct"
+    ],
+    "p111-12": [
+      "copy"
+    ],
+    "p111-13": [
+      "count"
+    ],
+    "p111-14": [
+      "covering",
+      "cover",
+      "covered"
+    ],
+    "p111-15": [
+      "cry",
+      "crying"
+    ],
+    "p111-16": [
+      "cut"
+    ],
+    "p111-17": [
+      "digging"
+    ],
+    "p111-18": [
+      "define"
+    ],
+    "p111-19": [
+      "drop"
+    ],
+    "p112-20": [
+      "enter",
+      "entered"
+    ],
+    "p112-21": [
+      "feed"
+    ],
+    "p112-22": [
+      "fight"
+    ],
+    "p112-23": [
+      "followed",
+      "follow",
+      "Following",
+      "Follow"
+    ],
+    "p112-24": [
+      "fried",
+      "fries",
+      "fry"
+    ],
+    "p112-25": [
+      "going",
+      "go",
+      "Going",
+      "Go"
+    ],
+    "p112-26": [
+      "grows",
+      "grow",
+      "growing"
+    ],
+    "p112-27": [
+      "hands",
+      "hand"
+    ],
+    "p112-28": [
+      "hanging"
+    ],
+    "p112-29": [
+      "help",
+      "helps",
+      "Help"
+    ],
+    "p112-30": [
+      "hit",
+      "Hit"
+    ],
+    "p112-31": [
+      "Hold",
+      "holding"
+    ],
+    "p112-32": [
+      "hunting"
+    ],
+    "p112-33": [
+      "Hurry",
+      "hurry"
+    ],
+    "p112-34": [
+      "jumped",
+      "jump"
+    ],
+    "p112-35": [
+      "kicking"
+    ],
+    "p112-36": [
+      "knock",
+      "knocked"
+    ],
+    "p112-37": [
+      "Kill",
+      "killed"
+    ],
+    "p115-01": [
+      "kissed"
+    ],
+    "p115-02": [
+      "laugh",
+      "laughs"
+    ],
+    "p115-03": [
+      "leave",
+      "leaves",
+      "Leaves",
+      "leaving"
+    ],
+    "p115-04": [
+      "list",
+      "listed"
+    ],
+    "p115-05": [
+      "make",
+      "makes",
+      "making",
+      "Make",
+      "Making"
+    ],
+    "p115-06": [
+      "Meet",
+      "meeting",
+      "meet",
+      "Meeting"
+    ],
+    "p115-07": [
+      "Miss",
+      "miss"
+    ],
+    "p115-08": [
+      "move",
+      "moved"
+    ],
+    "p115-09": [
+      "opened",
+      "open",
+      "Open"
+    ],
+    "p115-10": [
+      "pack",
+      "Pack"
+    ],
+    "p115-11": [
+      "park",
+      "parks",
+      "parking",
+      "parked",
+      "Parking"
+    ],
+    "p115-12": [
+      "pasted"
+    ],
+    "p115-13": [
+      "picked",
+      "picking",
+      "pick"
+    ],
+    "p115-14": [
+      "planted",
+      "plant"
+    ],
+    "p115-15": [
+      "pulled"
+    ],
+    "p115-16": [
+      "push"
+    ],
+    "p115-17": [
+      "put",
+      "Put"
+    ],
+    "p115-18": [
+      "rises"
+    ],
+    "p116-19": [
+      "Roll"
+    ],
+    "p116-20": [
+      "running",
+      "runner",
+      "run"
+    ],
+    "p116-21": [
+      "rest"
+    ],
+    "p116-22": [
+      "Shake"
+    ],
+    "p116-23": [
+      "shouted"
+    ],
+    "p116-24": [
+      "smoking",
+      "Smoking"
+    ],
+    "p116-25": [
+      "Sign",
+      "sign"
+    ],
+    "p116-26": [
+      "standing"
+    ],
+    "p116-27": [
+      "take",
+      "takes",
+      "taking",
+      "Take",
+      "Taking"
+    ],
+    "p116-28": [
+      "tell"
+    ],
+    "p116-29": [],
+    "p116-30": [
+      "touch",
+      "touched"
+    ],
+    "p116-31": [
+      "typing",
+      "type"
+    ],
+    "p116-32": [
+      "used",
+      "use",
+      "using",
+      "Use"
+    ],
+    "p116-33": [
+      "walk",
+      "walking",
+      "Walk",
+      "walked"
+    ],
+    "p116-34": [
+      "waved"
+    ],
+    "p116-35": [
+      "mop"
+    ],
+    "p116-36": [
+      "agree"
+    ],
+    "p116-37": [
+      "allowed"
+    ],
+    "p116-38": [
+      "appeared"
+    ],
+    "p119-01": [
+      "attack"
+    ],
+    "p119-02": [
+      "become",
+      "becoming",
+      "becomes"
+    ],
+    "p119-03": [
+      "begins",
+      "beginning",
+      "begin"
+    ],
+    "p119-04": [
+      "belongs"
+    ],
+    "p119-05": [
+      "call",
+      "Call",
+      "called"
+    ],
+    "p119-06": [
+      "care",
+      "cares"
+    ],
+    "p119-07": [
+      "checked",
+      "check",
+      "Check"
+    ],
+    "p119-08": [
+      "dating"
+    ],
+    "p119-09": [
+      "deal"
+    ],
+    "p119-10": [
+      "decided"
+    ],
+    "p119-11": [
+      "died"
+    ],
+    "p119-12": [
+      "download"
+    ],
+    "p119-13": [
+      "enjoy"
+    ],
+    "p119-14": [
+      "expect"
+    ],
+    "p119-15": [
+      "Fall",
+      "fall",
+      "falling"
+    ],
+    "p119-16": [
+      "filled"
+    ],
+    "p119-17": [
+      "find"
+    ],
+    "p119-18": [
+      "get",
+      "gets",
+      "getting",
+      "Getting"
+    ],
+    "p120-19": [
+      "give",
+      "Give",
+      "gives"
+    ],
+    "p120-20": [
+      "happened"
+    ],
+    "p120-21": [
+      "hiding"
+    ],
+    "p120-22": [
+      "hurt"
+    ],
+    "p120-23": [
+      "invited"
+    ],
+    "p120-24": [
+      "join",
+      "joins"
+    ],
+    "p120-25": [
+      "Keep",
+      "keep"
+    ],
+    "p120-26": [
+      "lead",
+      "leader"
+    ],
+    "p120-27": [
+      "Let",
+      "let",
+      "letter"
+    ],
+    "p120-28": [
+      "lie",
+      "lies",
+      "lied"
+    ],
+    "p120-29": [
+      "meaning",
+      "mean"
+    ],
+    "p120-30": [
+      "own",
+      "owns"
+    ],
+    "p120-31": [
+      "plan"
+    ],
+    "p120-32": [
+      "please",
+      "Please"
+    ],
+    "p120-33": [
+      "praying",
+      "pray"
+    ],
+    "p120-34": [
+      "prepare",
+      "preparing"
+    ],
+    "p120-35": [
+      "raise"
+    ],
+    "p120-36": [
+      "reach"
+    ],
+    "p120-37": [
+      "saved",
+      "saves",
+      "save"
+    ],
+    "p121-38": [
+      "sells",
+      "sell"
+    ],
+    "p121-39": [],
+    "p121-40": [
+      "share"
+    ],
+    "p121-41": [
+      "show",
+      "shows",
+      "shower"
+    ],
+    "p121-42": [
+      "sit",
+      "sitting",
+      "sits"
+    ],
+    "p121-43": [
+      "sleeping",
+      "sleep"
+    ],
+    "p121-44": [
+      "started",
+      "starting",
+      "start"
+    ],
+    "p121-45": [
+      "stay",
+      "stayed"
+    ],
+    "p121-46": [
+      "Stop",
+      "stop",
+      "stopped"
+    ],
+    "p121-47": [
+      "thank",
+      "Thank",
+      "Thanks"
+    ],
+    "p121-48": [
+      "treat",
+      "Treat",
+      "treated"
+    ],
+    "p121-49": [
+      "Try",
+      "tried",
+      "try"
+    ],
+    "p121-50": [
+      "upload"
+    ],
+    "p121-51": [
+      "visit",
+      "visited"
+    ],
+    "p121-52": [
+      "Wait",
+      "waiting",
+      "waiter",
+      "wait"
+    ],
+    "p121-53": [
+      "wakes"
+    ],
+    "p121-54": [
+      "welcome"
+    ],
+    "p124-01": [
+      "able"
+    ],
+    "p124-02": [
+      "afraid"
+    ],
+    "p124-03": [
+      "bright"
+    ],
+    "p124-04": [
+      "common"
+    ],
+    "p124-05": [
+      "convenient"
+    ],
+    "p124-06": [
+      "correct"
+    ],
+    "p124-07": [
+      "dangerous"
+    ],
+    "p124-08": [
+      "dark",
+      "darker"
+    ],
+    "p124-09": [
+      "dead"
+    ],
+    "p124-10": [
+      "Dear"
+    ],
+    "p124-11": [
+      "different"
+    ],
+    "p124-12": [
+      "difficult"
+    ],
+    "p124-13": [
+      "dirty"
+    ],
+    "p124-14": [
+      "easily",
+      "easy"
+    ],
+    "p124-15": [
+      "else"
+    ],
+    "p124-16": [
+      "enough"
+    ],
+    "p124-17": [
+      "excellent"
+    ],
+    "p124-18": [
+      "favorite"
+    ],
+    "p124-19": [
+      "fine"
+    ],
+    "p124-20": [
+      "foreign"
+    ],
+    "p125-21": [
+      "free"
+    ],
+    "p125-22": [
+      "fresh"
+    ],
+    "p125-23": [
+      "glad"
+    ],
+    "p125-24": [
+      "great",
+      "greatest"
+    ],
+    "p125-25": [
+      "hard",
+      "harder",
+      "hardly"
+    ],
+    "p125-26": [
+      "helpful"
+    ],
+    "p125-27": [
+      "important"
+    ],
+    "p125-28": [
+      "interesting"
+    ],
+    "p125-29": [
+      "loudly",
+      "loud",
+      "louder"
+    ],
+    "p125-30": [
+      "lucky"
+    ],
+    "p125-31": [
+      "magic"
+    ],
+    "p125-32": [
+      "main"
+    ],
+    "p125-33": [
+      "modern"
+    ],
+    "p125-34": [
+      "National",
+      "national"
+    ],
+    "p125-35": [
+      "new",
+      "New",
+      "News",
+      "news"
+    ],
+    "p125-36": [
+      "noisy"
+    ],
+    "p125-37": [
+      "only",
+      "Only"
+    ],
+    "p125-38": [
+      "others",
+      "other"
+    ],
+    "p125-39": [
+      "own",
+      "owns"
+    ],
+    "p125-40": [
+      "OK"
+    ],
+    "p125-41": [
+      "pop"
+    ],
+    "p125-42": [
+      "popular",
+      "most popular"
+    ],
+    "p125-43": [
+      "possible"
+    ],
+    "p126-44": [
+      "present"
+    ],
+    "p126-45": [
+      "public"
+    ],
+    "p126-46": [
+      "quiet",
+      "quietly"
+    ],
+    "p126-47": [
+      "ready"
+    ],
+    "p126-48": [
+      "really",
+      "real"
+    ],
+    "p126-49": [
+      "right"
+    ],
+    "p126-50": [
+      "safer"
+    ],
+    "p126-51": [
+      "same"
+    ],
+    "p126-52": [
+      "serious"
+    ],
+    "p126-53": [
+      "sharp"
+    ],
+    "p126-54": [
+      "simple"
+    ],
+    "p126-55": [
+      "sorry",
+      "Sorry"
+    ],
+    "p126-56": [
+      "special"
+    ],
+    "p126-57": [
+      "strange",
+      "stranger"
+    ],
+    "p126-58": [
+      "sure"
+    ],
+    "p126-59": [
+      "surprised"
+    ],
+    "p126-60": [
+      "terrible"
+    ],
+    "p126-61": [
+      "thick"
+    ],
+    "p126-62": [
+      "tidy"
+    ],
+    "p126-63": [
+      "True"
+    ],
+    "p126-64": [
+      "useful"
+    ],
+    "p126-65": [
+      "most wonderful",
+      "wonderful"
+    ],
+    "p126-66": [
+      "wrongs",
+      "wrong"
     ]
   },
   "occurrences": {
@@ -6235,6 +10749,34 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "baby"
         ]
+      },
+      {
+        "sentenceOf": "p83-21",
+        "chunk": "tango2000-p83",
+        "forms": [
+          "baby"
+        ]
+      },
+      {
+        "sentenceOf": "p102-63",
+        "chunk": "tango2000-p102",
+        "forms": [
+          "baby"
+        ]
+      },
+      {
+        "sentenceOf": "p111-15",
+        "chunk": "tango2000-p111",
+        "forms": [
+          "Babies"
+        ]
+      },
+      {
+        "sentenceOf": "p112-35",
+        "chunk": "tango2000-p112",
+        "forms": [
+          "baby"
+        ]
       }
     ],
     "p4-02": [
@@ -6264,6 +10806,20 @@ window.VOCAB_SENTENCE_INDEX = {
         "chunk": "tango2000-p41",
         "forms": [
           "boys"
+        ]
+      },
+      {
+        "sentenceOf": "p115-01",
+        "chunk": "tango2000-p115",
+        "forms": [
+          "boy"
+        ]
+      },
+      {
+        "sentenceOf": "p116-26",
+        "chunk": "tango2000-p116",
+        "forms": [
+          "boy"
         ]
       }
     ],
@@ -6339,6 +10895,48 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "girl"
         ]
+      },
+      {
+        "sentenceOf": "p87-05",
+        "chunk": "tango2000-p87",
+        "forms": [
+          "girl"
+        ]
+      },
+      {
+        "sentenceOf": "p98-32-04",
+        "chunk": "tango2000-p98-u32",
+        "forms": [
+          "girl"
+        ]
+      },
+      {
+        "sentenceOf": "p115-01",
+        "chunk": "tango2000-p115",
+        "forms": [
+          "girl"
+        ]
+      },
+      {
+        "sentenceOf": "p119-13",
+        "chunk": "tango2000-p119",
+        "forms": [
+          "Girls"
+        ]
+      },
+      {
+        "sentenceOf": "p120-21",
+        "chunk": "tango2000-p120",
+        "forms": [
+          "girl"
+        ]
+      },
+      {
+        "sentenceOf": "p125-37",
+        "chunk": "tango2000-p125",
+        "forms": [
+          "girl"
+        ]
       }
     ],
     "p4-07": [
@@ -6405,6 +11003,27 @@ window.VOCAB_SENTENCE_INDEX = {
       {
         "sentenceOf": "p37-13-01",
         "chunk": "tango2000-p37-u13",
+        "forms": [
+          "man"
+        ]
+      },
+      {
+        "sentenceOf": "p87-09",
+        "chunk": "tango2000-p87",
+        "forms": [
+          "man"
+        ]
+      },
+      {
+        "sentenceOf": "p100-12",
+        "chunk": "tango2000-p100",
+        "forms": [
+          "man"
+        ]
+      },
+      {
+        "sentenceOf": "p116-23",
+        "chunk": "tango2000-p116",
         "forms": [
           "man"
         ]
@@ -6517,6 +11136,104 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "People"
         ]
+      },
+      {
+        "sentenceOf": "p94-06",
+        "chunk": "tango2000-p94",
+        "forms": [
+          "people"
+        ]
+      },
+      {
+        "sentenceOf": "p101-45",
+        "chunk": "tango2000-p101",
+        "forms": [
+          "people"
+        ]
+      },
+      {
+        "sentenceOf": "p102-50",
+        "chunk": "tango2000-p102",
+        "forms": [
+          "People"
+        ]
+      },
+      {
+        "sentenceOf": "p104-98",
+        "chunk": "tango2000-p104",
+        "forms": [
+          "people"
+        ]
+      },
+      {
+        "sentenceOf": "p107-09",
+        "chunk": "tango2000-p107",
+        "forms": [
+          "people"
+        ]
+      },
+      {
+        "sentenceOf": "p115-05",
+        "chunk": "tango2000-p115",
+        "forms": [
+          "people"
+        ]
+      },
+      {
+        "sentenceOf": "p115-07",
+        "chunk": "tango2000-p115",
+        "forms": [
+          "people"
+        ]
+      },
+      {
+        "sentenceOf": "p115-13",
+        "chunk": "tango2000-p115",
+        "forms": [
+          "People"
+        ]
+      },
+      {
+        "sentenceOf": "p115-14",
+        "chunk": "tango2000-p115",
+        "forms": [
+          "People"
+        ]
+      },
+      {
+        "sentenceOf": "p116-29",
+        "chunk": "tango2000-p116",
+        "forms": [
+          "people"
+        ]
+      },
+      {
+        "sentenceOf": "p119-14",
+        "chunk": "tango2000-p119",
+        "forms": [
+          "people"
+        ]
+      },
+      {
+        "sentenceOf": "p120-26",
+        "chunk": "tango2000-p120",
+        "forms": [
+          "people"
+        ]
+      },
+      {
+        "sentenceOf": "p120-33",
+        "chunk": "tango2000-p120",
+        "forms": [
+          "People"
+        ]
+      },
+      {
+        "sentenceOf": "p124-09",
+        "chunk": "tango2000-p124",
+        "forms": [
+          "people"
+        ]
       }
     ],
     "p4-13": [
@@ -6547,6 +11264,13 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "person"
         ]
+      },
+      {
+        "sentenceOf": "p125-30",
+        "chunk": "tango2000-p125",
+        "forms": [
+          "person"
+        ]
       }
     ],
     "p4-15": [
@@ -6556,6 +11280,13 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "strangers"
         ]
+      },
+      {
+        "sentenceOf": "p116-38",
+        "chunk": "tango2000-p116",
+        "forms": [
+          "stranger"
+        ]
       }
     ],
     "p4-16": [
@@ -6564,6 +11295,29 @@ window.VOCAB_SENTENCE_INDEX = {
         "chunk": "tango2000-p18",
         "forms": [
           "Teenagers"
+        ]
+      },
+      {
+        "sentenceOf": "p125-41",
+        "chunk": "tango2000-p125",
+        "forms": [
+          "teenagers"
+        ]
+      }
+    ],
+    "p4-17": [
+      {
+        "sentenceOf": "p116-30",
+        "chunk": "tango2000-p116",
+        "forms": [
+          "Visitors"
+        ]
+      },
+      {
+        "sentenceOf": "p124-20",
+        "chunk": "tango2000-p124",
+        "forms": [
+          "visitors"
         ]
       }
     ],
@@ -6578,6 +11332,13 @@ window.VOCAB_SENTENCE_INDEX = {
       {
         "sentenceOf": "p72-13",
         "chunk": "tango2000-p72",
+        "forms": [
+          "woman"
+        ]
+      },
+      {
+        "sentenceOf": "p87-01",
+        "chunk": "tango2000-p87",
         "forms": [
           "woman"
         ]
@@ -6601,6 +11362,41 @@ window.VOCAB_SENTENCE_INDEX = {
       {
         "sentenceOf": "p59-40",
         "chunk": "tango2000-p59",
+        "forms": [
+          "beautiful"
+        ]
+      },
+      {
+        "sentenceOf": "p87-06",
+        "chunk": "tango2000-p87",
+        "forms": [
+          "beautiful"
+        ]
+      },
+      {
+        "sentenceOf": "p95-28",
+        "chunk": "tango2000-p95",
+        "forms": [
+          "beautiful"
+        ]
+      },
+      {
+        "sentenceOf": "p107-04",
+        "chunk": "tango2000-p107",
+        "forms": [
+          "beautiful"
+        ]
+      },
+      {
+        "sentenceOf": "p107-07",
+        "chunk": "tango2000-p107",
+        "forms": [
+          "beautiful"
+        ]
+      },
+      {
+        "sentenceOf": "p116-29",
+        "chunk": "tango2000-p116",
         "forms": [
           "beautiful"
         ]
@@ -6631,6 +11427,13 @@ window.VOCAB_SENTENCE_INDEX = {
       {
         "sentenceOf": "p36-07",
         "chunk": "tango2000-p36",
+        "forms": [
+          "cute"
+        ]
+      },
+      {
+        "sentenceOf": "p107-05",
+        "chunk": "tango2000-p107",
         "forms": [
           "cute"
         ]
@@ -6680,6 +11483,20 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "heaviest"
         ]
+      },
+      {
+        "sentenceOf": "p87-04",
+        "chunk": "tango2000-p87",
+        "forms": [
+          "heavy"
+        ]
+      },
+      {
+        "sentenceOf": "p111-03",
+        "chunk": "tango2000-p111",
+        "forms": [
+          "heavy"
+        ]
       }
     ],
     "p6-07": [
@@ -6707,6 +11524,34 @@ window.VOCAB_SENTENCE_INDEX = {
       {
         "sentenceOf": "p50-01",
         "chunk": "tango2000-p50",
+        "forms": [
+          "old"
+        ]
+      },
+      {
+        "sentenceOf": "p82-09",
+        "chunk": "tango2000-p82",
+        "forms": [
+          "old"
+        ]
+      },
+      {
+        "sentenceOf": "p92-17",
+        "chunk": "tango2000-p92",
+        "forms": [
+          "old"
+        ]
+      },
+      {
+        "sentenceOf": "p98-32-11",
+        "chunk": "tango2000-p98-u32",
+        "forms": [
+          "old"
+        ]
+      },
+      {
+        "sentenceOf": "p100-02",
+        "chunk": "tango2000-p100",
         "forms": [
           "old"
         ]
@@ -6763,6 +11608,13 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "short"
         ]
+      },
+      {
+        "sentenceOf": "p92-05",
+        "chunk": "tango2000-p92",
+        "forms": [
+          "short"
+        ]
       }
     ],
     "p6-11": [
@@ -6785,6 +11637,13 @@ window.VOCAB_SENTENCE_INDEX = {
         "chunk": "tango2000-p65",
         "forms": [
           "tall"
+        ]
+      },
+      {
+        "sentenceOf": "p95-31",
+        "chunk": "tango2000-p95",
+        "forms": [
+          "taller"
         ]
       }
     ],
@@ -6867,12 +11726,63 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "youngest"
         ]
+      },
+      {
+        "sentenceOf": "p98-32-04",
+        "chunk": "tango2000-p98-u32",
+        "forms": [
+          "young"
+        ]
+      },
+      {
+        "sentenceOf": "p98-32-09",
+        "chunk": "tango2000-p98-u32",
+        "forms": [
+          "younger"
+        ]
+      },
+      {
+        "sentenceOf": "p111-13",
+        "chunk": "tango2000-p111",
+        "forms": [
+          "younger"
+        ]
+      },
+      {
+        "sentenceOf": "p115-02",
+        "chunk": "tango2000-p115",
+        "forms": [
+          "younger"
+        ]
+      }
+    ],
+    "p6-15": [
+      {
+        "sentenceOf": "p98-32-03",
+        "chunk": "tango2000-p98-u32",
+        "forms": [
+          "angry"
+        ]
       }
     ],
     "p6-16": [
       {
         "sentenceOf": "p31-50",
         "chunk": "tango2000-p31",
+        "forms": [
+          "bad"
+        ]
+      },
+      {
+        "sentenceOf": "p100-20",
+        "chunk": "tango2000-p100",
+        "forms": [
+          "bad"
+        ]
+      },
+      {
+        "sentenceOf": "p116-27",
+        "chunk": "tango2000-p116",
         "forms": [
           "bad"
         ]
@@ -6884,6 +11794,24 @@ window.VOCAB_SENTENCE_INDEX = {
         "chunk": "tango2000-p7",
         "forms": [
           "boring"
+        ]
+      }
+    ],
+    "p7-19": [
+      {
+        "sentenceOf": "p82-04",
+        "chunk": "tango2000-p82",
+        "forms": [
+          "brave"
+        ]
+      }
+    ],
+    "p7-20": [
+      {
+        "sentenceOf": "p126-46",
+        "chunk": "tango2000-p126",
+        "forms": [
+          "busy"
         ]
       }
     ],
@@ -6901,6 +11829,27 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "careful"
         ]
+      },
+      {
+        "sentenceOf": "p82-03",
+        "chunk": "tango2000-p82",
+        "forms": [
+          "careful"
+        ]
+      },
+      {
+        "sentenceOf": "p83-33",
+        "chunk": "tango2000-p83",
+        "forms": [
+          "careful"
+        ]
+      },
+      {
+        "sentenceOf": "p88-17",
+        "chunk": "tango2000-p88",
+        "forms": [
+          "carefully"
+        ]
       }
     ],
     "p7-22": [
@@ -6917,6 +11866,13 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "cool"
         ]
+      },
+      {
+        "sentenceOf": "p120-31",
+        "chunk": "tango2000-p120",
+        "forms": [
+          "cooler"
+        ]
       }
     ],
     "p7-23": [
@@ -6932,6 +11888,15 @@ window.VOCAB_SENTENCE_INDEX = {
         "chunk": "tango2000-p40",
         "forms": [
           "crazy"
+        ]
+      }
+    ],
+    "p7-24": [
+      {
+        "sentenceOf": "p84-38",
+        "chunk": "tango2000-p84",
+        "forms": [
+          "excitedly"
         ]
       }
     ],
@@ -6962,6 +11927,13 @@ window.VOCAB_SENTENCE_INDEX = {
       {
         "sentenceOf": "p73-27",
         "chunk": "tango2000-p73",
+        "forms": [
+          "famous"
+        ]
+      },
+      {
+        "sentenceOf": "p101-30",
+        "chunk": "tango2000-p101",
         "forms": [
           "famous"
         ]
@@ -7115,6 +12087,118 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "better"
         ]
+      },
+      {
+        "sentenceOf": "p82-04",
+        "chunk": "tango2000-p82",
+        "forms": [
+          "better"
+        ]
+      },
+      {
+        "sentenceOf": "p89-21",
+        "chunk": "tango2000-p89",
+        "forms": [
+          "good"
+        ]
+      },
+      {
+        "sentenceOf": "p92-01",
+        "chunk": "tango2000-p92",
+        "forms": [
+          "good"
+        ]
+      },
+      {
+        "sentenceOf": "p98-33-04",
+        "chunk": "tango2000-p98-u33",
+        "forms": [
+          "Good"
+        ]
+      },
+      {
+        "sentenceOf": "p101-40",
+        "chunk": "tango2000-p101",
+        "forms": [
+          "good"
+        ]
+      },
+      {
+        "sentenceOf": "p101-43",
+        "chunk": "tango2000-p101",
+        "forms": [
+          "good"
+        ]
+      },
+      {
+        "sentenceOf": "p102-61",
+        "chunk": "tango2000-p102",
+        "forms": [
+          "good"
+        ]
+      },
+      {
+        "sentenceOf": "p104-109",
+        "chunk": "tango2000-p104",
+        "forms": [
+          "good"
+        ]
+      },
+      {
+        "sentenceOf": "p104-110",
+        "chunk": "tango2000-p104",
+        "forms": [
+          "good"
+        ]
+      },
+      {
+        "sentenceOf": "p107-01",
+        "chunk": "tango2000-p107",
+        "forms": [
+          "better"
+        ]
+      },
+      {
+        "sentenceOf": "p107-08",
+        "chunk": "tango2000-p107",
+        "forms": [
+          "good"
+        ]
+      },
+      {
+        "sentenceOf": "p111-05",
+        "chunk": "tango2000-p111",
+        "forms": [
+          "best"
+        ]
+      },
+      {
+        "sentenceOf": "p116-24",
+        "chunk": "tango2000-p116",
+        "forms": [
+          "good"
+        ]
+      },
+      {
+        "sentenceOf": "p120-33",
+        "chunk": "tango2000-p120",
+        "forms": [
+          "good"
+        ]
+      },
+      {
+        "sentenceOf": "p121-40",
+        "chunk": "tango2000-p121",
+        "forms": [
+          "Good"
+        ]
+      },
+      {
+        "sentenceOf": "p121-48",
+        "chunk": "tango2000-p121",
+        "forms": [
+          "best"
+        ]
       }
     ],
     "p7-30": [
@@ -7130,6 +12214,28 @@ window.VOCAB_SENTENCE_INDEX = {
         "chunk": "tango2000-p52",
         "forms": [
           "happy"
+        ]
+      },
+      {
+        "sentenceOf": "p94-15",
+        "chunk": "tango2000-p94",
+        "forms": [
+          "happy"
+        ]
+      },
+      {
+        "sentenceOf": "p107-04",
+        "chunk": "tango2000-p107",
+        "forms": [
+          "happily",
+          "happy"
+        ]
+      },
+      {
+        "sentenceOf": "p115-05",
+        "chunk": "tango2000-p115",
+        "forms": [
+          "happier"
         ]
       }
     ],
@@ -7168,6 +12274,43 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "kind"
         ]
+      },
+      {
+        "sentenceOf": "p83-26",
+        "chunk": "tango2000-p83",
+        "forms": [
+          "kind"
+        ]
+      },
+      {
+        "sentenceOf": "p84-35",
+        "chunk": "tango2000-p84",
+        "forms": [
+          "kinds"
+        ]
+      },
+      {
+        "sentenceOf": "p101-30",
+        "chunk": "tango2000-p101",
+        "forms": [
+          "kinds"
+        ]
+      },
+      {
+        "sentenceOf": "p102-50",
+        "chunk": "tango2000-p102",
+        "forms": [
+          "kinds"
+        ]
+      }
+    ],
+    "p8-38": [
+      {
+        "sentenceOf": "p82-05",
+        "chunk": "tango2000-p82",
+        "forms": [
+          "Mad"
+        ]
       }
     ],
     "p8-39": [
@@ -7205,6 +12348,20 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "nice"
         ]
+      },
+      {
+        "sentenceOf": "p98-32-11",
+        "chunk": "tango2000-p98-u32",
+        "forms": [
+          "Nice"
+        ]
+      },
+      {
+        "sentenceOf": "p115-06",
+        "chunk": "tango2000-p115",
+        "forms": [
+          "Nice"
+        ]
       }
     ],
     "p8-41": [
@@ -7218,6 +12375,20 @@ window.VOCAB_SENTENCE_INDEX = {
       {
         "sentenceOf": "p19-36",
         "chunk": "tango2000-p19",
+        "forms": [
+          "poor"
+        ]
+      },
+      {
+        "sentenceOf": "p103-92",
+        "chunk": "tango2000-p103",
+        "forms": [
+          "poor"
+        ]
+      },
+      {
+        "sentenceOf": "p112-37",
+        "chunk": "tango2000-p112",
         "forms": [
           "poor"
         ]
@@ -7237,6 +12408,31 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "rich"
         ]
+      },
+      {
+        "sentenceOf": "p100-12",
+        "chunk": "tango2000-p100",
+        "forms": [
+          "rich"
+        ]
+      }
+    ],
+    "p8-44": [
+      {
+        "sentenceOf": "p124-10",
+        "chunk": "tango2000-p124",
+        "forms": [
+          "sad"
+        ]
+      }
+    ],
+    "p8-45": [
+      {
+        "sentenceOf": "p104-111",
+        "chunk": "tango2000-p104",
+        "forms": [
+          "scared"
+        ]
       }
     ],
     "p8-49": [
@@ -7245,6 +12441,22 @@ window.VOCAB_SENTENCE_INDEX = {
         "chunk": "tango2000-p72",
         "forms": [
           "successful"
+        ]
+      },
+      {
+        "sentenceOf": "p102-71",
+        "chunk": "tango2000-p102",
+        "forms": [
+          "successful"
+        ]
+      }
+    ],
+    "p9-51": [
+      {
+        "sentenceOf": "p115-05",
+        "chunk": "tango2000-p115",
+        "forms": [
+          "Wise"
         ]
       }
     ],
@@ -7266,6 +12478,27 @@ window.VOCAB_SENTENCE_INDEX = {
       {
         "sentenceOf": "p66-35",
         "chunk": "tango2000-p66",
+        "forms": [
+          "early"
+        ]
+      },
+      {
+        "sentenceOf": "p88-08",
+        "chunk": "tango2000-p88",
+        "forms": [
+          "early"
+        ]
+      },
+      {
+        "sentenceOf": "p101-40",
+        "chunk": "tango2000-p101",
+        "forms": [
+          "early"
+        ]
+      },
+      {
+        "sentenceOf": "p107-16",
+        "chunk": "tango2000-p107",
         "forms": [
           "early"
         ]
@@ -7306,6 +12539,34 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "eyes"
         ]
+      },
+      {
+        "sentenceOf": "p103-92",
+        "chunk": "tango2000-p103",
+        "forms": [
+          "eye"
+        ]
+      },
+      {
+        "sentenceOf": "p121-43",
+        "chunk": "tango2000-p121",
+        "forms": [
+          "eyes"
+        ]
+      },
+      {
+        "sentenceOf": "p124-03",
+        "chunk": "tango2000-p124",
+        "forms": [
+          "eyes"
+        ]
+      },
+      {
+        "sentenceOf": "p126-49",
+        "chunk": "tango2000-p126",
+        "forms": [
+          "eye"
+        ]
       }
     ],
     "p11-03": [
@@ -7319,6 +12580,13 @@ window.VOCAB_SENTENCE_INDEX = {
       {
         "sentenceOf": "p66-27",
         "chunk": "tango2000-p66",
+        "forms": [
+          "face"
+        ]
+      },
+      {
+        "sentenceOf": "p103-93",
+        "chunk": "tango2000-p103",
         "forms": [
           "face"
         ]
@@ -7377,6 +12645,13 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "arms"
         ]
+      },
+      {
+        "sentenceOf": "p84-37",
+        "chunk": "tango2000-p84",
+        "forms": [
+          "arm"
+        ]
       }
     ],
     "p11-10": [
@@ -7416,10 +12691,49 @@ window.VOCAB_SENTENCE_INDEX = {
         ]
       }
     ],
+    "p11-11": [
+      {
+        "sentenceOf": "p83-25",
+        "chunk": "tango2000-p83",
+        "forms": [
+          "bodies"
+        ]
+      },
+      {
+        "sentenceOf": "p84-36",
+        "chunk": "tango2000-p84",
+        "forms": [
+          "bodies"
+        ]
+      },
+      {
+        "sentenceOf": "p116-22",
+        "chunk": "tango2000-p116",
+        "forms": [
+          "body"
+        ]
+      }
+    ],
+    "p11-12": [
+      {
+        "sentenceOf": "p111-16",
+        "chunk": "tango2000-p111",
+        "forms": [
+          "finger"
+        ]
+      }
+    ],
     "p11-13": [
       {
         "sentenceOf": "p65-02",
         "chunk": "tango2000-p65",
+        "forms": [
+          "foot"
+        ]
+      },
+      {
+        "sentenceOf": "p98-32-07",
+        "chunk": "tango2000-p98-u32",
         "forms": [
           "foot"
         ]
@@ -7453,6 +12767,73 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "hands"
         ]
+      },
+      {
+        "sentenceOf": "p88-16",
+        "chunk": "tango2000-p88",
+        "forms": [
+          "hand"
+        ]
+      },
+      {
+        "sentenceOf": "p92-21",
+        "chunk": "tango2000-p92",
+        "forms": [
+          "hands"
+        ]
+      },
+      {
+        "sentenceOf": "p112-27",
+        "chunk": "tango2000-p112",
+        "forms": [
+          "hand"
+        ]
+      },
+      {
+        "sentenceOf": "p112-31",
+        "chunk": "tango2000-p112",
+        "forms": [
+          "hand"
+        ]
+      },
+      {
+        "sentenceOf": "p116-34",
+        "chunk": "tango2000-p116",
+        "forms": [
+          "hand"
+        ]
+      },
+      {
+        "sentenceOf": "p120-35",
+        "chunk": "tango2000-p120",
+        "forms": [
+          "hand"
+        ]
+      }
+    ],
+    "p11-15": [
+      {
+        "sentenceOf": "p84-38",
+        "chunk": "tango2000-p84",
+        "forms": [
+          "Heads"
+        ]
+      },
+      {
+        "sentenceOf": "p119-15",
+        "chunk": "tango2000-p119",
+        "forms": [
+          "head"
+        ]
+      }
+    ],
+    "p11-17": [
+      {
+        "sentenceOf": "p83-26",
+        "chunk": "tango2000-p83",
+        "forms": [
+          "leg"
+        ]
       }
     ],
     "p11-19": [
@@ -7462,6 +12843,13 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "neck"
         ]
+      },
+      {
+        "sentenceOf": "p82-12",
+        "chunk": "tango2000-p82",
+        "forms": [
+          "necked"
+        ]
       }
     ],
     "p12-23": [
@@ -7470,6 +12858,15 @@ window.VOCAB_SENTENCE_INDEX = {
         "chunk": "tango2000-p31",
         "forms": [
           "heart"
+        ]
+      }
+    ],
+    "p13-01": [
+      {
+        "sentenceOf": "p101-37",
+        "chunk": "tango2000-p101",
+        "forms": [
+          "comfortable"
         ]
       }
     ],
@@ -7547,6 +12944,27 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "well"
         ]
+      },
+      {
+        "sentenceOf": "p92-11",
+        "chunk": "tango2000-p92",
+        "forms": [
+          "Well"
+        ]
+      },
+      {
+        "sentenceOf": "p102-51",
+        "chunk": "tango2000-p102",
+        "forms": [
+          "well"
+        ]
+      },
+      {
+        "sentenceOf": "p116-32",
+        "chunk": "tango2000-p116",
+        "forms": [
+          "well"
+        ]
       }
     ],
     "p13-08": [
@@ -7591,6 +13009,41 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "cold"
         ]
+      },
+      {
+        "sentenceOf": "p98-32-11",
+        "chunk": "tango2000-p98-u32",
+        "forms": [
+          "cold"
+        ]
+      },
+      {
+        "sentenceOf": "p102-49",
+        "chunk": "tango2000-p102",
+        "forms": [
+          "cold"
+        ]
+      },
+      {
+        "sentenceOf": "p107-16",
+        "chunk": "tango2000-p107",
+        "forms": [
+          "cold"
+        ]
+      },
+      {
+        "sentenceOf": "p108-26",
+        "chunk": "tango2000-p108",
+        "forms": [
+          "cold"
+        ]
+      },
+      {
+        "sentenceOf": "p116-27",
+        "chunk": "tango2000-p116",
+        "forms": [
+          "cold"
+        ]
       }
     ],
     "p13-11": [
@@ -7616,12 +13069,40 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "health"
         ]
+      },
+      {
+        "sentenceOf": "p98-32-05",
+        "chunk": "tango2000-p98-u32",
+        "forms": [
+          "health"
+        ]
       }
     ],
     "p13-14": [
       {
         "sentenceOf": "p59-38",
         "chunk": "tango2000-p59",
+        "forms": [
+          "life"
+        ]
+      },
+      {
+        "sentenceOf": "p115-05",
+        "chunk": "tango2000-p115",
+        "forms": [
+          "life"
+        ]
+      },
+      {
+        "sentenceOf": "p125-33",
+        "chunk": "tango2000-p125",
+        "forms": [
+          "life"
+        ]
+      },
+      {
+        "sentenceOf": "p126-54",
+        "chunk": "tango2000-p126",
         "forms": [
           "life"
         ]
@@ -7633,6 +13114,66 @@ window.VOCAB_SENTENCE_INDEX = {
         "chunk": "tango2000-p13",
         "forms": [
           "medicine"
+        ]
+      },
+      {
+        "sentenceOf": "p116-27",
+        "chunk": "tango2000-p116",
+        "forms": [
+          "medicine"
+        ]
+      }
+    ],
+    "p14-04": [
+      {
+        "sentenceOf": "p103-85",
+        "chunk": "tango2000-p103",
+        "forms": [
+          "Miss"
+        ]
+      },
+      {
+        "sentenceOf": "p115-07",
+        "chunk": "tango2000-p115",
+        "forms": [
+          "miss"
+        ]
+      },
+      {
+        "sentenceOf": "p121-41",
+        "chunk": "tango2000-p121",
+        "forms": [
+          "Miss"
+        ]
+      }
+    ],
+    "p14-07": [
+      {
+        "sentenceOf": "p100-07",
+        "chunk": "tango2000-p100",
+        "forms": [
+          "name"
+        ]
+      },
+      {
+        "sentenceOf": "p102-67",
+        "chunk": "tango2000-p102",
+        "forms": [
+          "name"
+        ]
+      },
+      {
+        "sentenceOf": "p116-25",
+        "chunk": "tango2000-p116",
+        "forms": [
+          "name"
+        ]
+      },
+      {
+        "sentenceOf": "p124-04",
+        "chunk": "tango2000-p124",
+        "forms": [
+          "name"
         ]
       }
     ],
@@ -7694,6 +13235,34 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "brother"
         ]
+      },
+      {
+        "sentenceOf": "p92-04",
+        "chunk": "tango2000-p92",
+        "forms": [
+          "brother"
+        ]
+      },
+      {
+        "sentenceOf": "p96-37",
+        "chunk": "tango2000-p96",
+        "forms": [
+          "brother"
+        ]
+      },
+      {
+        "sentenceOf": "p111-13",
+        "chunk": "tango2000-p111",
+        "forms": [
+          "brother"
+        ]
+      },
+      {
+        "sentenceOf": "p115-02",
+        "chunk": "tango2000-p115",
+        "forms": [
+          "brother"
+        ]
       }
     ],
     "p16-03": [
@@ -7719,6 +13288,13 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "daughter"
         ]
+      },
+      {
+        "sentenceOf": "p108-29",
+        "chunk": "tango2000-p108",
+        "forms": [
+          "daughter"
+        ]
       }
     ],
     "p16-05": [
@@ -7739,6 +13315,48 @@ window.VOCAB_SENTENCE_INDEX = {
       {
         "sentenceOf": "p22-10",
         "chunk": "tango2000-p22",
+        "forms": [
+          "family"
+        ]
+      },
+      {
+        "sentenceOf": "p82-08",
+        "chunk": "tango2000-p82",
+        "forms": [
+          "family"
+        ]
+      },
+      {
+        "sentenceOf": "p83-19",
+        "chunk": "tango2000-p83",
+        "forms": [
+          "family"
+        ]
+      },
+      {
+        "sentenceOf": "p87-11",
+        "chunk": "tango2000-p87",
+        "forms": [
+          "family"
+        ]
+      },
+      {
+        "sentenceOf": "p102-66",
+        "chunk": "tango2000-p102",
+        "forms": [
+          "family"
+        ]
+      },
+      {
+        "sentenceOf": "p115-03",
+        "chunk": "tango2000-p115",
+        "forms": [
+          "family"
+        ]
+      },
+      {
+        "sentenceOf": "p125-37",
+        "chunk": "tango2000-p125",
         "forms": [
           "family"
         ]
@@ -7835,6 +13453,34 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "father"
         ]
+      },
+      {
+        "sentenceOf": "p87-09",
+        "chunk": "tango2000-p87",
+        "forms": [
+          "father"
+        ]
+      },
+      {
+        "sentenceOf": "p120-27",
+        "chunk": "tango2000-p120",
+        "forms": [
+          "Father"
+        ]
+      },
+      {
+        "sentenceOf": "p125-29",
+        "chunk": "tango2000-p125",
+        "forms": [
+          "father"
+        ]
+      },
+      {
+        "sentenceOf": "p126-60",
+        "chunk": "tango2000-p126",
+        "forms": [
+          "Father"
+        ]
       }
     ],
     "p16-07": [
@@ -7918,6 +13564,13 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "mother"
         ]
+      },
+      {
+        "sentenceOf": "p100-06",
+        "chunk": "tango2000-p100",
+        "forms": [
+          "mother"
+        ]
       }
     ],
     "p16-11": [
@@ -7933,6 +13586,13 @@ window.VOCAB_SENTENCE_INDEX = {
         "chunk": "tango2000-p52",
         "forms": [
           "parents"
+        ]
+      },
+      {
+        "sentenceOf": "p119-14",
+        "chunk": "tango2000-p119",
+        "forms": [
+          "Parents"
         ]
       }
     ],
@@ -7971,6 +13631,20 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "sister"
         ]
+      },
+      {
+        "sentenceOf": "p87-05",
+        "chunk": "tango2000-p87",
+        "forms": [
+          "sister"
+        ]
+      },
+      {
+        "sentenceOf": "p108-20",
+        "chunk": "tango2000-p108",
+        "forms": [
+          "sister"
+        ]
       }
     ],
     "p16-14": [
@@ -7986,6 +13660,15 @@ window.VOCAB_SENTENCE_INDEX = {
         "chunk": "tango2000-p52",
         "forms": [
           "son"
+        ]
+      }
+    ],
+    "p16-16": [
+      {
+        "sentenceOf": "p100-12",
+        "chunk": "tango2000-p100",
+        "forms": [
+          "wife"
         ]
       }
     ],
@@ -8011,6 +13694,14 @@ window.VOCAB_SENTENCE_INDEX = {
         "chunk": "tango2000-p73",
         "forms": [
           "grow"
+        ]
+      },
+      {
+        "sentenceOf": "p112-26",
+        "chunk": "tango2000-p112",
+        "forms": [
+          "grow",
+          "growing"
         ]
       }
     ],
@@ -8074,6 +13765,62 @@ window.VOCAB_SENTENCE_INDEX = {
       {
         "sentenceOf": "p72-12",
         "chunk": "tango2000-p72",
+        "forms": [
+          "live"
+        ]
+      },
+      {
+        "sentenceOf": "p80-05",
+        "chunk": "tango2000-p80",
+        "forms": [
+          "live"
+        ]
+      },
+      {
+        "sentenceOf": "p83-27",
+        "chunk": "tango2000-p83",
+        "forms": [
+          "live"
+        ]
+      },
+      {
+        "sentenceOf": "p84-35",
+        "chunk": "tango2000-p84",
+        "forms": [
+          "living"
+        ]
+      },
+      {
+        "sentenceOf": "p95-23",
+        "chunk": "tango2000-p95",
+        "forms": [
+          "lives"
+        ]
+      },
+      {
+        "sentenceOf": "p96-38",
+        "chunk": "tango2000-p96",
+        "forms": [
+          "live"
+        ]
+      },
+      {
+        "sentenceOf": "p121-38",
+        "chunk": "tango2000-p121",
+        "forms": [
+          "living"
+        ]
+      },
+      {
+        "sentenceOf": "p125-33",
+        "chunk": "tango2000-p125",
+        "forms": [
+          "live"
+        ]
+      },
+      {
+        "sentenceOf": "p126-54",
+        "chunk": "tango2000-p126",
         "forms": [
           "live"
         ]
@@ -8191,6 +13938,48 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "one"
         ]
+      },
+      {
+        "sentenceOf": "p88-16",
+        "chunk": "tango2000-p88",
+        "forms": [
+          "one"
+        ]
+      },
+      {
+        "sentenceOf": "p103-87",
+        "chunk": "tango2000-p103",
+        "forms": [
+          "one"
+        ]
+      },
+      {
+        "sentenceOf": "p112-36",
+        "chunk": "tango2000-p112",
+        "forms": [
+          "one"
+        ]
+      },
+      {
+        "sentenceOf": "p119-06",
+        "chunk": "tango2000-p119",
+        "forms": [
+          "one"
+        ]
+      },
+      {
+        "sentenceOf": "p124-13",
+        "chunk": "tango2000-p124",
+        "forms": [
+          "one"
+        ]
+      },
+      {
+        "sentenceOf": "p126-48",
+        "chunk": "tango2000-p126",
+        "forms": [
+          "one"
+        ]
       }
     ],
     "p18-03": [
@@ -8284,6 +14073,34 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "two"
         ]
+      },
+      {
+        "sentenceOf": "p82-13",
+        "chunk": "tango2000-p82",
+        "forms": [
+          "two"
+        ]
+      },
+      {
+        "sentenceOf": "p83-18",
+        "chunk": "tango2000-p83",
+        "forms": [
+          "two"
+        ]
+      },
+      {
+        "sentenceOf": "p94-05",
+        "chunk": "tango2000-p94",
+        "forms": [
+          "two"
+        ]
+      },
+      {
+        "sentenceOf": "p102-65",
+        "chunk": "tango2000-p102",
+        "forms": [
+          "two"
+        ]
       }
     ],
     "p18-04": [
@@ -8311,6 +14128,41 @@ window.VOCAB_SENTENCE_INDEX = {
       {
         "sentenceOf": "p53-62",
         "chunk": "tango2000-p53",
+        "forms": [
+          "three"
+        ]
+      },
+      {
+        "sentenceOf": "p87-01",
+        "chunk": "tango2000-p87",
+        "forms": [
+          "three"
+        ]
+      },
+      {
+        "sentenceOf": "p95-26",
+        "chunk": "tango2000-p95",
+        "forms": [
+          "three"
+        ]
+      },
+      {
+        "sentenceOf": "p116-27",
+        "chunk": "tango2000-p116",
+        "forms": [
+          "three"
+        ]
+      },
+      {
+        "sentenceOf": "p120-30",
+        "chunk": "tango2000-p120",
+        "forms": [
+          "three"
+        ]
+      },
+      {
+        "sentenceOf": "p124-14",
+        "chunk": "tango2000-p124",
         "forms": [
           "three"
         ]
@@ -8351,12 +14203,47 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "four"
         ]
+      },
+      {
+        "sentenceOf": "p83-20",
+        "chunk": "tango2000-p83",
+        "forms": [
+          "four"
+        ]
       }
     ],
     "p18-06": [
       {
         "sentenceOf": "p28-13",
         "chunk": "tango2000-p28",
+        "forms": [
+          "five"
+        ]
+      },
+      {
+        "sentenceOf": "p92-17",
+        "chunk": "tango2000-p92",
+        "forms": [
+          "five"
+        ]
+      },
+      {
+        "sentenceOf": "p100-22",
+        "chunk": "tango2000-p100",
+        "forms": [
+          "five"
+        ]
+      },
+      {
+        "sentenceOf": "p115-13",
+        "chunk": "tango2000-p115",
+        "forms": [
+          "five"
+        ]
+      },
+      {
+        "sentenceOf": "p121-45",
+        "chunk": "tango2000-p121",
         "forms": [
           "five"
         ]
@@ -8423,6 +14310,13 @@ window.VOCAB_SENTENCE_INDEX = {
       {
         "sentenceOf": "p65-06",
         "chunk": "tango2000-p65",
+        "forms": [
+          "ten"
+        ]
+      },
+      {
+        "sentenceOf": "p107-18",
+        "chunk": "tango2000-p107",
         "forms": [
           "ten"
         ]
@@ -8612,6 +14506,55 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "last"
         ]
+      },
+      {
+        "sentenceOf": "p95-30",
+        "chunk": "tango2000-p95",
+        "forms": [
+          "last"
+        ]
+      },
+      {
+        "sentenceOf": "p98-33-02",
+        "chunk": "tango2000-p98-u33",
+        "forms": [
+          "last"
+        ]
+      },
+      {
+        "sentenceOf": "p100-20",
+        "chunk": "tango2000-p100",
+        "forms": [
+          "last"
+        ]
+      },
+      {
+        "sentenceOf": "p101-47",
+        "chunk": "tango2000-p101",
+        "forms": [
+          "last"
+        ]
+      },
+      {
+        "sentenceOf": "p112-32",
+        "chunk": "tango2000-p112",
+        "forms": [
+          "last"
+        ]
+      },
+      {
+        "sentenceOf": "p115-03",
+        "chunk": "tango2000-p115",
+        "forms": [
+          "last"
+        ]
+      },
+      {
+        "sentenceOf": "p115-08",
+        "chunk": "tango2000-p115",
+        "forms": [
+          "last"
+        ]
       }
     ],
     "p19-36": [
@@ -8691,6 +14634,71 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "all"
         ]
+      },
+      {
+        "sentenceOf": "p83-31",
+        "chunk": "tango2000-p83",
+        "forms": [
+          "all"
+        ]
+      },
+      {
+        "sentenceOf": "p88-01",
+        "chunk": "tango2000-p88",
+        "forms": [
+          "all"
+        ]
+      },
+      {
+        "sentenceOf": "p94-10",
+        "chunk": "tango2000-p94",
+        "forms": [
+          "all"
+        ]
+      },
+      {
+        "sentenceOf": "p95-33",
+        "chunk": "tango2000-p95",
+        "forms": [
+          "All"
+        ]
+      },
+      {
+        "sentenceOf": "p101-30",
+        "chunk": "tango2000-p101",
+        "forms": [
+          "all"
+        ]
+      },
+      {
+        "sentenceOf": "p102-50",
+        "chunk": "tango2000-p102",
+        "forms": [
+          "all"
+        ]
+      },
+      {
+        "sentenceOf": "p111-07",
+        "chunk": "tango2000-p111",
+        "forms": [
+          "All"
+        ]
+      },
+      {
+        "sentenceOf": "p115-14",
+        "chunk": "tango2000-p115",
+        "forms": [
+          "all"
+        ]
+      }
+    ],
+    "p19-37": [
+      {
+        "sentenceOf": "p119-12",
+        "chunk": "tango2000-p119",
+        "forms": [
+          "a few"
+        ]
       }
     ],
     "p19-38": [
@@ -8720,6 +14728,29 @@ window.VOCAB_SENTENCE_INDEX = {
         "chunk": "tango2000-p66",
         "forms": [
           "a little"
+        ]
+      },
+      {
+        "sentenceOf": "p107-04",
+        "chunk": "tango2000-p107",
+        "forms": [
+          "a little"
+        ]
+      }
+    ],
+    "p19-39": [
+      {
+        "sentenceOf": "p101-31",
+        "chunk": "tango2000-p101",
+        "forms": [
+          "a lot"
+        ]
+      },
+      {
+        "sentenceOf": "p111-01",
+        "chunk": "tango2000-p111",
+        "forms": [
+          "a lot"
         ]
       }
     ],
@@ -8772,6 +14803,27 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "any"
         ]
+      },
+      {
+        "sentenceOf": "p88-03",
+        "chunk": "tango2000-p88",
+        "forms": [
+          "any"
+        ]
+      },
+      {
+        "sentenceOf": "p100-17",
+        "chunk": "tango2000-p100",
+        "forms": [
+          "any"
+        ]
+      },
+      {
+        "sentenceOf": "p101-25",
+        "chunk": "tango2000-p101",
+        "forms": [
+          "any"
+        ]
       }
     ],
     "p20-41": [
@@ -8788,12 +14840,33 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "both"
         ]
+      },
+      {
+        "sentenceOf": "p82-01",
+        "chunk": "tango2000-p82",
+        "forms": [
+          "Both"
+        ]
+      },
+      {
+        "sentenceOf": "p88-07",
+        "chunk": "tango2000-p88",
+        "forms": [
+          "Both"
+        ]
       }
     ],
     "p20-42": [
       {
         "sentenceOf": "p19-37",
         "chunk": "tango2000-p19",
+        "forms": [
+          "few"
+        ]
+      },
+      {
+        "sentenceOf": "p119-12",
+        "chunk": "tango2000-p119",
         "forms": [
           "few"
         ]
@@ -8873,6 +14946,34 @@ window.VOCAB_SENTENCE_INDEX = {
       {
         "sentenceOf": "p66-22",
         "chunk": "tango2000-p66",
+        "forms": [
+          "little"
+        ]
+      },
+      {
+        "sentenceOf": "p95-34",
+        "chunk": "tango2000-p95",
+        "forms": [
+          "little"
+        ]
+      },
+      {
+        "sentenceOf": "p107-04",
+        "chunk": "tango2000-p107",
+        "forms": [
+          "little"
+        ]
+      },
+      {
+        "sentenceOf": "p115-01",
+        "chunk": "tango2000-p115",
+        "forms": [
+          "little"
+        ]
+      },
+      {
+        "sentenceOf": "p120-21",
+        "chunk": "tango2000-p120",
         "forms": [
           "little"
         ]
@@ -8983,6 +15084,139 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "many"
         ]
+      },
+      {
+        "sentenceOf": "p83-31",
+        "chunk": "tango2000-p83",
+        "forms": [
+          "many"
+        ]
+      },
+      {
+        "sentenceOf": "p88-12",
+        "chunk": "tango2000-p88",
+        "forms": [
+          "many"
+        ]
+      },
+      {
+        "sentenceOf": "p94-02",
+        "chunk": "tango2000-p94",
+        "forms": [
+          "many"
+        ]
+      },
+      {
+        "sentenceOf": "p94-06",
+        "chunk": "tango2000-p94",
+        "forms": [
+          "Many"
+        ]
+      },
+      {
+        "sentenceOf": "p100-15",
+        "chunk": "tango2000-p100",
+        "forms": [
+          "Many"
+        ]
+      },
+      {
+        "sentenceOf": "p100-18",
+        "chunk": "tango2000-p100",
+        "forms": [
+          "many"
+        ]
+      },
+      {
+        "sentenceOf": "p101-29",
+        "chunk": "tango2000-p101",
+        "forms": [
+          "Many"
+        ]
+      },
+      {
+        "sentenceOf": "p101-45",
+        "chunk": "tango2000-p101",
+        "forms": [
+          "Many"
+        ]
+      },
+      {
+        "sentenceOf": "p103-78",
+        "chunk": "tango2000-p103",
+        "forms": [
+          "Many"
+        ]
+      },
+      {
+        "sentenceOf": "p103-79",
+        "chunk": "tango2000-p103",
+        "forms": [
+          "many"
+        ]
+      },
+      {
+        "sentenceOf": "p104-98",
+        "chunk": "tango2000-p104",
+        "forms": [
+          "many"
+        ]
+      },
+      {
+        "sentenceOf": "p107-05",
+        "chunk": "tango2000-p107",
+        "forms": [
+          "many"
+        ]
+      },
+      {
+        "sentenceOf": "p107-09",
+        "chunk": "tango2000-p107",
+        "forms": [
+          "Many"
+        ]
+      },
+      {
+        "sentenceOf": "p112-28",
+        "chunk": "tango2000-p112",
+        "forms": [
+          "many"
+        ]
+      },
+      {
+        "sentenceOf": "p115-07",
+        "chunk": "tango2000-p115",
+        "forms": [
+          "Many"
+        ]
+      },
+      {
+        "sentenceOf": "p124-09",
+        "chunk": "tango2000-p124",
+        "forms": [
+          "Many"
+        ]
+      },
+      {
+        "sentenceOf": "p124-20",
+        "chunk": "tango2000-p124",
+        "forms": [
+          "Many"
+        ]
+      },
+      {
+        "sentenceOf": "p125-34",
+        "chunk": "tango2000-p125",
+        "forms": [
+          "many"
+        ]
+      },
+      {
+        "sentenceOf": "p126-52",
+        "chunk": "tango2000-p126",
+        "forms": [
+          "many"
+        ]
       }
     ],
     "p20-46": [
@@ -9052,6 +15286,27 @@ window.VOCAB_SENTENCE_INDEX = {
       {
         "sentenceOf": "p73-25",
         "chunk": "tango2000-p73",
+        "forms": [
+          "more"
+        ]
+      },
+      {
+        "sentenceOf": "p88-15",
+        "chunk": "tango2000-p88",
+        "forms": [
+          "more"
+        ]
+      },
+      {
+        "sentenceOf": "p101-33",
+        "chunk": "tango2000-p101",
+        "forms": [
+          "more"
+        ]
+      },
+      {
+        "sentenceOf": "p111-18",
+        "chunk": "tango2000-p111",
         "forms": [
           "more"
         ]
@@ -9134,6 +15389,34 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "much"
         ]
+      },
+      {
+        "sentenceOf": "p95-31",
+        "chunk": "tango2000-p95",
+        "forms": [
+          "much"
+        ]
+      },
+      {
+        "sentenceOf": "p107-01",
+        "chunk": "tango2000-p107",
+        "forms": [
+          "much"
+        ]
+      },
+      {
+        "sentenceOf": "p120-22",
+        "chunk": "tango2000-p120",
+        "forms": [
+          "much"
+        ]
+      },
+      {
+        "sentenceOf": "p125-21",
+        "chunk": "tango2000-p125",
+        "forms": [
+          "much"
+        ]
       }
     ],
     "p20-48": [
@@ -9143,12 +15426,33 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "number"
         ]
+      },
+      {
+        "sentenceOf": "p126-66",
+        "chunk": "tango2000-p126",
+        "forms": [
+          "number"
+        ]
       }
     ],
     "p20-49": [
       {
         "sentenceOf": "p62-17",
         "chunk": "tango2000-p62",
+        "forms": [
+          "several"
+        ]
+      },
+      {
+        "sentenceOf": "p83-18",
+        "chunk": "tango2000-p83",
+        "forms": [
+          "several"
+        ]
+      },
+      {
+        "sentenceOf": "p84-35",
+        "chunk": "tango2000-p84",
         "forms": [
           "several"
         ]
@@ -9252,6 +15556,69 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "Some"
         ]
+      },
+      {
+        "sentenceOf": "p82-06",
+        "chunk": "tango2000-p82",
+        "forms": [
+          "some"
+        ]
+      },
+      {
+        "sentenceOf": "p83-26",
+        "chunk": "tango2000-p83",
+        "forms": [
+          "some"
+        ]
+      },
+      {
+        "sentenceOf": "p88-18",
+        "chunk": "tango2000-p88",
+        "forms": [
+          "some"
+        ]
+      },
+      {
+        "sentenceOf": "p92-12",
+        "chunk": "tango2000-p92",
+        "forms": [
+          "some"
+        ]
+      },
+      {
+        "sentenceOf": "p92-20",
+        "chunk": "tango2000-p92",
+        "forms": [
+          "some"
+        ]
+      },
+      {
+        "sentenceOf": "p104-101",
+        "chunk": "tango2000-p104",
+        "forms": [
+          "some"
+        ]
+      },
+      {
+        "sentenceOf": "p116-22",
+        "chunk": "tango2000-p116",
+        "forms": [
+          "some"
+        ]
+      },
+      {
+        "sentenceOf": "p120-37",
+        "chunk": "tango2000-p120",
+        "forms": [
+          "some"
+        ]
+      },
+      {
+        "sentenceOf": "p121-46",
+        "chunk": "tango2000-p121",
+        "forms": [
+          "some"
+        ]
       }
     ],
     "p22-01": [
@@ -9352,6 +15719,64 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "morning"
         ]
+      },
+      {
+        "sentenceOf": "p83-31",
+        "chunk": "tango2000-p83",
+        "forms": [
+          "morning"
+        ]
+      },
+      {
+        "sentenceOf": "p88-08",
+        "chunk": "tango2000-p88",
+        "forms": [
+          "morning"
+        ]
+      },
+      {
+        "sentenceOf": "p92-10",
+        "chunk": "tango2000-p92",
+        "forms": [
+          "morning"
+        ]
+      },
+      {
+        "sentenceOf": "p98-32-03",
+        "chunk": "tango2000-p98-u32",
+        "forms": [
+          "morning"
+        ]
+      },
+      {
+        "sentenceOf": "p107-14",
+        "chunk": "tango2000-p107",
+        "forms": [
+          "morning"
+        ]
+      },
+      {
+        "sentenceOf": "p108-26",
+        "chunk": "tango2000-p108",
+        "forms": [
+          "mornings"
+        ]
+      },
+      {
+        "sentenceOf": "p121-53",
+        "chunk": "tango2000-p121",
+        "forms": [
+          "morning"
+        ]
+      }
+    ],
+    "p22-02": [
+      {
+        "sentenceOf": "p112-33",
+        "chunk": "tango2000-p112",
+        "forms": [
+          "noon"
+        ]
       }
     ],
     "p22-03": [
@@ -9421,6 +15846,34 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "night"
         ]
+      },
+      {
+        "sentenceOf": "p83-28",
+        "chunk": "tango2000-p83",
+        "forms": [
+          "night"
+        ]
+      },
+      {
+        "sentenceOf": "p98-33-02",
+        "chunk": "tango2000-p98-u33",
+        "forms": [
+          "night"
+        ]
+      },
+      {
+        "sentenceOf": "p100-20",
+        "chunk": "tango2000-p100",
+        "forms": [
+          "night"
+        ]
+      },
+      {
+        "sentenceOf": "p126-46",
+        "chunk": "tango2000-p126",
+        "forms": [
+          "night"
+        ]
       }
     ],
     "p22-07": [
@@ -9466,6 +15919,41 @@ window.VOCAB_SENTENCE_INDEX = {
       {
         "sentenceOf": "p41-23",
         "chunk": "tango2000-p41",
+        "forms": [
+          "Sunday"
+        ]
+      },
+      {
+        "sentenceOf": "p87-02",
+        "chunk": "tango2000-p87",
+        "forms": [
+          "Sunday"
+        ]
+      },
+      {
+        "sentenceOf": "p95-16",
+        "chunk": "tango2000-p95",
+        "forms": [
+          "Sunday"
+        ]
+      },
+      {
+        "sentenceOf": "p98-32-01",
+        "chunk": "tango2000-p98-u32",
+        "forms": [
+          "Sunday"
+        ]
+      },
+      {
+        "sentenceOf": "p102-66",
+        "chunk": "tango2000-p102",
+        "forms": [
+          "Sunday"
+        ]
+      },
+      {
+        "sentenceOf": "p112-32",
+        "chunk": "tango2000-p112",
         "forms": [
           "Sunday"
         ]
@@ -9534,6 +16022,20 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "week"
         ]
+      },
+      {
+        "sentenceOf": "p115-03",
+        "chunk": "tango2000-p115",
+        "forms": [
+          "week"
+        ]
+      },
+      {
+        "sentenceOf": "p119-08",
+        "chunk": "tango2000-p119",
+        "forms": [
+          "weeks"
+        ]
       }
     ],
     "p22-14": [
@@ -9549,6 +16051,13 @@ window.VOCAB_SENTENCE_INDEX = {
         "chunk": "tango2000-p40",
         "forms": [
           "weekends"
+        ]
+      },
+      {
+        "sentenceOf": "p124-01",
+        "chunk": "tango2000-p124",
+        "forms": [
+          "weekend"
         ]
       }
     ],
@@ -9577,6 +16086,13 @@ window.VOCAB_SENTENCE_INDEX = {
       {
         "sentenceOf": "p69-20-04",
         "chunk": "tango2000-p69-u20",
+        "forms": [
+          "month"
+        ]
+      },
+      {
+        "sentenceOf": "p92-17",
+        "chunk": "tango2000-p92",
         "forms": [
           "month"
         ]
@@ -9612,6 +16128,62 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "May"
         ]
+      },
+      {
+        "sentenceOf": "p92-19",
+        "chunk": "tango2000-p92",
+        "forms": [
+          "May"
+        ]
+      },
+      {
+        "sentenceOf": "p98-33-01",
+        "chunk": "tango2000-p98-u33",
+        "forms": [
+          "May"
+        ]
+      },
+      {
+        "sentenceOf": "p100-04",
+        "chunk": "tango2000-p100",
+        "forms": [
+          "May"
+        ]
+      },
+      {
+        "sentenceOf": "p102-62",
+        "chunk": "tango2000-p102",
+        "forms": [
+          "May"
+        ]
+      },
+      {
+        "sentenceOf": "p108-30",
+        "chunk": "tango2000-p108",
+        "forms": [
+          "may"
+        ]
+      },
+      {
+        "sentenceOf": "p112-29",
+        "chunk": "tango2000-p112",
+        "forms": [
+          "May"
+        ]
+      },
+      {
+        "sentenceOf": "p115-16",
+        "chunk": "tango2000-p115",
+        "forms": [
+          "may"
+        ]
+      },
+      {
+        "sentenceOf": "p124-13",
+        "chunk": "tango2000-p124",
+        "forms": [
+          "May"
+        ]
       }
     ],
     "p23-21": [
@@ -9620,6 +16192,31 @@ window.VOCAB_SENTENCE_INDEX = {
         "chunk": "tango2000-p70",
         "forms": [
           "June"
+        ]
+      }
+    ],
+    "p23-22": [
+      {
+        "sentenceOf": "p100-06",
+        "chunk": "tango2000-p100",
+        "forms": [
+          "July"
+        ]
+      },
+      {
+        "sentenceOf": "p121-51",
+        "chunk": "tango2000-p121",
+        "forms": [
+          "July"
+        ]
+      }
+    ],
+    "p23-24": [
+      {
+        "sentenceOf": "p119-03",
+        "chunk": "tango2000-p119",
+        "forms": [
+          "September"
         ]
       }
     ],
@@ -9662,6 +16259,20 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "spring"
         ]
+      },
+      {
+        "sentenceOf": "p80-12",
+        "chunk": "tango2000-p80",
+        "forms": [
+          "spring"
+        ]
+      },
+      {
+        "sentenceOf": "p111-09",
+        "chunk": "tango2000-p111",
+        "forms": [
+          "spring"
+        ]
       }
     ],
     "p23-30": [
@@ -9685,12 +16296,54 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "summer"
         ]
+      },
+      {
+        "sentenceOf": "p80-09",
+        "chunk": "tango2000-p80",
+        "forms": [
+          "summer"
+        ]
+      },
+      {
+        "sentenceOf": "p95-22",
+        "chunk": "tango2000-p95",
+        "forms": [
+          "summer"
+        ]
+      },
+      {
+        "sentenceOf": "p120-31",
+        "chunk": "tango2000-p120",
+        "forms": [
+          "summer"
+        ]
       }
     ],
     "p23-32": [
       {
         "sentenceOf": "p76-09",
         "chunk": "tango2000-p76",
+        "forms": [
+          "winter"
+        ]
+      },
+      {
+        "sentenceOf": "p94-08",
+        "chunk": "tango2000-p94",
+        "forms": [
+          "winter"
+        ]
+      },
+      {
+        "sentenceOf": "p111-09",
+        "chunk": "tango2000-p111",
+        "forms": [
+          "Winter"
+        ]
+      },
+      {
+        "sentenceOf": "p115-08",
+        "chunk": "tango2000-p115",
         "forms": [
           "winter"
         ]
@@ -9758,6 +16411,34 @@ window.VOCAB_SENTENCE_INDEX = {
       {
         "sentenceOf": "p59-35",
         "chunk": "tango2000-p59",
+        "forms": [
+          "watch"
+        ]
+      },
+      {
+        "sentenceOf": "p102-68",
+        "chunk": "tango2000-p102",
+        "forms": [
+          "Watch"
+        ]
+      },
+      {
+        "sentenceOf": "p107-09",
+        "chunk": "tango2000-p107",
+        "forms": [
+          "watch"
+        ]
+      },
+      {
+        "sentenceOf": "p120-27",
+        "chunk": "tango2000-p120",
+        "forms": [
+          "watch"
+        ]
+      },
+      {
+        "sentenceOf": "p126-51",
+        "chunk": "tango2000-p126",
         "forms": [
           "watch"
         ]
@@ -9858,6 +16539,20 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "minute"
         ]
+      },
+      {
+        "sentenceOf": "p111-11",
+        "chunk": "tango2000-p111",
+        "forms": [
+          "minutes"
+        ]
+      },
+      {
+        "sentenceOf": "p119-12",
+        "chunk": "tango2000-p119",
+        "forms": [
+          "minutes"
+        ]
       }
     ],
     "p24-41": [
@@ -9866,6 +16561,15 @@ window.VOCAB_SENTENCE_INDEX = {
         "chunk": "tango2000-p59",
         "forms": [
           "o'clock"
+        ]
+      }
+    ],
+    "p24-42": [
+      {
+        "sentenceOf": "p115-12",
+        "chunk": "tango2000-p115",
+        "forms": [
+          "pasted"
         ]
       }
     ],
@@ -9997,6 +16701,48 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "time"
         ]
+      },
+      {
+        "sentenceOf": "p98-33-03",
+        "chunk": "tango2000-p98-u33",
+        "forms": [
+          "time"
+        ]
+      },
+      {
+        "sentenceOf": "p107-09",
+        "chunk": "tango2000-p107",
+        "forms": [
+          "time"
+        ]
+      },
+      {
+        "sentenceOf": "p107-11",
+        "chunk": "tango2000-p107",
+        "forms": [
+          "time"
+        ]
+      },
+      {
+        "sentenceOf": "p116-27",
+        "chunk": "tango2000-p116",
+        "forms": [
+          "times"
+        ]
+      },
+      {
+        "sentenceOf": "p116-32",
+        "chunk": "tango2000-p116",
+        "forms": [
+          "time"
+        ]
+      },
+      {
+        "sentenceOf": "p125-21",
+        "chunk": "tango2000-p125",
+        "forms": [
+          "time"
+        ]
       }
     ],
     "p24-46": [
@@ -10022,12 +16768,47 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "already"
         ]
+      },
+      {
+        "sentenceOf": "p88-09",
+        "chunk": "tango2000-p88",
+        "forms": [
+          "already"
+        ]
+      },
+      {
+        "sentenceOf": "p107-12",
+        "chunk": "tango2000-p107",
+        "forms": [
+          "already"
+        ]
       }
     ],
     "p24-48": [
       {
         "sentenceOf": "p66-35",
         "chunk": "tango2000-p66",
+        "forms": [
+          "early"
+        ]
+      },
+      {
+        "sentenceOf": "p88-08",
+        "chunk": "tango2000-p88",
+        "forms": [
+          "early"
+        ]
+      },
+      {
+        "sentenceOf": "p101-40",
+        "chunk": "tango2000-p101",
+        "forms": [
+          "early"
+        ]
+      },
+      {
+        "sentenceOf": "p107-16",
+        "chunk": "tango2000-p107",
         "forms": [
           "early"
         ]
@@ -10082,6 +16863,55 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "last"
         ]
+      },
+      {
+        "sentenceOf": "p95-30",
+        "chunk": "tango2000-p95",
+        "forms": [
+          "last"
+        ]
+      },
+      {
+        "sentenceOf": "p98-33-02",
+        "chunk": "tango2000-p98-u33",
+        "forms": [
+          "last"
+        ]
+      },
+      {
+        "sentenceOf": "p100-20",
+        "chunk": "tango2000-p100",
+        "forms": [
+          "last"
+        ]
+      },
+      {
+        "sentenceOf": "p101-47",
+        "chunk": "tango2000-p101",
+        "forms": [
+          "last"
+        ]
+      },
+      {
+        "sentenceOf": "p112-32",
+        "chunk": "tango2000-p112",
+        "forms": [
+          "last"
+        ]
+      },
+      {
+        "sentenceOf": "p115-03",
+        "chunk": "tango2000-p115",
+        "forms": [
+          "last"
+        ]
+      },
+      {
+        "sentenceOf": "p115-08",
+        "chunk": "tango2000-p115",
+        "forms": [
+          "last"
+        ]
       }
     ],
     "p24-50": [
@@ -10111,6 +16941,34 @@ window.VOCAB_SENTENCE_INDEX = {
         "chunk": "tango2000-p24",
         "forms": [
           "later"
+        ]
+      },
+      {
+        "sentenceOf": "p94-07",
+        "chunk": "tango2000-p94",
+        "forms": [
+          "late"
+        ]
+      },
+      {
+        "sentenceOf": "p98-32-03",
+        "chunk": "tango2000-p98-u32",
+        "forms": [
+          "late"
+        ]
+      },
+      {
+        "sentenceOf": "p121-52",
+        "chunk": "tango2000-p121",
+        "forms": [
+          "latest"
+        ]
+      },
+      {
+        "sentenceOf": "p126-55",
+        "chunk": "tango2000-p126",
+        "forms": [
+          "late"
         ]
       }
     ],
@@ -10148,6 +17006,34 @@ window.VOCAB_SENTENCE_INDEX = {
       {
         "sentenceOf": "p70-05",
         "chunk": "tango2000-p70",
+        "forms": [
+          "next"
+        ]
+      },
+      {
+        "sentenceOf": "p80-12",
+        "chunk": "tango2000-p80",
+        "forms": [
+          "next"
+        ]
+      },
+      {
+        "sentenceOf": "p92-17",
+        "chunk": "tango2000-p92",
+        "forms": [
+          "next"
+        ]
+      },
+      {
+        "sentenceOf": "p95-25",
+        "chunk": "tango2000-p95",
+        "forms": [
+          "next"
+        ]
+      },
+      {
+        "sentenceOf": "p102-66",
+        "chunk": "tango2000-p102",
         "forms": [
           "next"
         ]
@@ -10265,6 +17151,27 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "now"
         ]
+      },
+      {
+        "sentenceOf": "p92-19",
+        "chunk": "tango2000-p92",
+        "forms": [
+          "now"
+        ]
+      },
+      {
+        "sentenceOf": "p104-99",
+        "chunk": "tango2000-p104",
+        "forms": [
+          "now"
+        ]
+      },
+      {
+        "sentenceOf": "p119-10",
+        "chunk": "tango2000-p119",
+        "forms": [
+          "now"
+        ]
       }
     ],
     "p24-54": [
@@ -10273,6 +17180,15 @@ window.VOCAB_SENTENCE_INDEX = {
         "chunk": "tango2000-p22",
         "forms": [
           "once"
+        ]
+      }
+    ],
+    "p24-55": [
+      {
+        "sentenceOf": "p108-27",
+        "chunk": "tango2000-p108",
+        "forms": [
+          "future"
         ]
       }
     ],
@@ -10287,6 +17203,20 @@ window.VOCAB_SENTENCE_INDEX = {
       {
         "sentenceOf": "p31-53",
         "chunk": "tango2000-p31",
+        "forms": [
+          "soon"
+        ]
+      },
+      {
+        "sentenceOf": "p98-33-04",
+        "chunk": "tango2000-p98-u33",
+        "forms": [
+          "soon"
+        ]
+      },
+      {
+        "sentenceOf": "p119-16",
+        "chunk": "tango2000-p119",
         "forms": [
           "soon"
         ]
@@ -10362,6 +17292,41 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "Today"
         ]
+      },
+      {
+        "sentenceOf": "p104-103",
+        "chunk": "tango2000-p104",
+        "forms": [
+          "today"
+        ]
+      },
+      {
+        "sentenceOf": "p121-48",
+        "chunk": "tango2000-p121",
+        "forms": [
+          "today"
+        ]
+      },
+      {
+        "sentenceOf": "p124-19",
+        "chunk": "tango2000-p124",
+        "forms": [
+          "today"
+        ]
+      },
+      {
+        "sentenceOf": "p126-44",
+        "chunk": "tango2000-p126",
+        "forms": [
+          "today"
+        ]
+      },
+      {
+        "sentenceOf": "p126-56",
+        "chunk": "tango2000-p126",
+        "forms": [
+          "today"
+        ]
       }
     ],
     "p24-58": [
@@ -10370,6 +17335,20 @@ window.VOCAB_SENTENCE_INDEX = {
         "chunk": "tango2000-p77",
         "forms": [
           "tonight"
+        ]
+      },
+      {
+        "sentenceOf": "p94-02",
+        "chunk": "tango2000-p94",
+        "forms": [
+          "tonight"
+        ]
+      },
+      {
+        "sentenceOf": "p100-23",
+        "chunk": "tango2000-p100",
+        "forms": [
+          "Tonight"
         ]
       }
     ],
@@ -10447,6 +17426,41 @@ window.VOCAB_SENTENCE_INDEX = {
       {
         "sentenceOf": "p76-10",
         "chunk": "tango2000-p76",
+        "forms": [
+          "tomorrow"
+        ]
+      },
+      {
+        "sentenceOf": "p80-07",
+        "chunk": "tango2000-p80",
+        "forms": [
+          "tomorrow"
+        ]
+      },
+      {
+        "sentenceOf": "p82-06",
+        "chunk": "tango2000-p82",
+        "forms": [
+          "tomorrow"
+        ]
+      },
+      {
+        "sentenceOf": "p92-18",
+        "chunk": "tango2000-p92",
+        "forms": [
+          "tomorrow"
+        ]
+      },
+      {
+        "sentenceOf": "p98-32-06",
+        "chunk": "tango2000-p98-u32",
+        "forms": [
+          "tomorrow"
+        ]
+      },
+      {
+        "sentenceOf": "p121-51",
+        "chunk": "tango2000-p121",
         "forms": [
           "tomorrow"
         ]
@@ -10549,6 +17563,64 @@ window.VOCAB_SENTENCE_INDEX = {
         "chunk": "tango2000-p76",
         "forms": [
           "years"
+        ]
+      },
+      {
+        "sentenceOf": "p92-17",
+        "chunk": "tango2000-p92",
+        "forms": [
+          "years"
+        ]
+      },
+      {
+        "sentenceOf": "p94-15",
+        "chunk": "tango2000-p94",
+        "forms": [
+          "Year"
+        ]
+      },
+      {
+        "sentenceOf": "p95-30",
+        "chunk": "tango2000-p95",
+        "forms": [
+          "year"
+        ]
+      },
+      {
+        "sentenceOf": "p98-32-11",
+        "chunk": "tango2000-p98-u32",
+        "forms": [
+          "years"
+        ]
+      },
+      {
+        "sentenceOf": "p107-18",
+        "chunk": "tango2000-p107",
+        "forms": [
+          "years"
+        ]
+      },
+      {
+        "sentenceOf": "p124-20",
+        "chunk": "tango2000-p124",
+        "forms": [
+          "year"
+        ]
+      }
+    ],
+    "p25-61": [
+      {
+        "sentenceOf": "p94-01",
+        "chunk": "tango2000-p94",
+        "forms": [
+          "yesterday"
+        ]
+      },
+      {
+        "sentenceOf": "p119-05",
+        "chunk": "tango2000-p119",
+        "forms": [
+          "yesterday"
         ]
       }
     ],
@@ -10762,6 +17834,94 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "days"
         ]
+      },
+      {
+        "sentenceOf": "p95-16",
+        "chunk": "tango2000-p95",
+        "forms": [
+          "day"
+        ]
+      },
+      {
+        "sentenceOf": "p98-32-11",
+        "chunk": "tango2000-p98-u32",
+        "forms": [
+          "day"
+        ]
+      },
+      {
+        "sentenceOf": "p100-04",
+        "chunk": "tango2000-p100",
+        "forms": [
+          "Day"
+        ]
+      },
+      {
+        "sentenceOf": "p102-49",
+        "chunk": "tango2000-p102",
+        "forms": [
+          "day"
+        ]
+      },
+      {
+        "sentenceOf": "p102-53",
+        "chunk": "tango2000-p102",
+        "forms": [
+          "day"
+        ]
+      },
+      {
+        "sentenceOf": "p102-65",
+        "chunk": "tango2000-p102",
+        "forms": [
+          "days"
+        ]
+      },
+      {
+        "sentenceOf": "p107-16",
+        "chunk": "tango2000-p107",
+        "forms": [
+          "days"
+        ]
+      },
+      {
+        "sentenceOf": "p108-28",
+        "chunk": "tango2000-p108",
+        "forms": [
+          "day"
+        ]
+      },
+      {
+        "sentenceOf": "p116-27",
+        "chunk": "tango2000-p116",
+        "forms": [
+          "day"
+        ]
+      },
+      {
+        "sentenceOf": "p126-65",
+        "chunk": "tango2000-p126",
+        "forms": [
+          "day"
+        ]
+      }
+    ],
+    "p28-01": [
+      {
+        "sentenceOf": "p100-14",
+        "chunk": "tango2000-p100",
+        "forms": [
+          "center"
+        ]
+      }
+    ],
+    "p28-02": [
+      {
+        "sentenceOf": "p101-26",
+        "chunk": "tango2000-p101",
+        "forms": [
+          "change"
+        ]
       }
     ],
     "p28-03": [
@@ -10808,6 +17968,34 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "money"
         ]
+      },
+      {
+        "sentenceOf": "p111-05",
+        "chunk": "tango2000-p111",
+        "forms": [
+          "money"
+        ]
+      },
+      {
+        "sentenceOf": "p116-32",
+        "chunk": "tango2000-p116",
+        "forms": [
+          "money"
+        ]
+      },
+      {
+        "sentenceOf": "p120-37",
+        "chunk": "tango2000-p120",
+        "forms": [
+          "money"
+        ]
+      },
+      {
+        "sentenceOf": "p124-16",
+        "chunk": "tango2000-p124",
+        "forms": [
+          "money"
+        ]
       }
     ],
     "p28-07": [
@@ -10849,6 +18037,34 @@ window.VOCAB_SENTENCE_INDEX = {
       {
         "sentenceOf": "p59-31",
         "chunk": "tango2000-p59",
+        "forms": [
+          "buy"
+        ]
+      },
+      {
+        "sentenceOf": "p82-06",
+        "chunk": "tango2000-p82",
+        "forms": [
+          "buy"
+        ]
+      },
+      {
+        "sentenceOf": "p102-50",
+        "chunk": "tango2000-p102",
+        "forms": [
+          "buy"
+        ]
+      },
+      {
+        "sentenceOf": "p115-04",
+        "chunk": "tango2000-p115",
+        "forms": [
+          "buy"
+        ]
+      },
+      {
+        "sentenceOf": "p124-16",
+        "chunk": "tango2000-p124",
         "forms": [
           "buy"
         ]
@@ -10902,6 +18118,13 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "cheaper"
         ]
+      },
+      {
+        "sentenceOf": "p103-84",
+        "chunk": "tango2000-p103",
+        "forms": [
+          "cheaper"
+        ]
       }
     ],
     "p28-13": [
@@ -10910,6 +18133,27 @@ window.VOCAB_SENTENCE_INDEX = {
         "chunk": "tango2000-p29",
         "forms": [
           "expensive"
+        ]
+      },
+      {
+        "sentenceOf": "p80-01",
+        "chunk": "tango2000-p80",
+        "forms": [
+          "expensive"
+        ]
+      },
+      {
+        "sentenceOf": "p87-03",
+        "chunk": "tango2000-p87",
+        "forms": [
+          "expensive"
+        ]
+      },
+      {
+        "sentenceOf": "p101-33",
+        "chunk": "tango2000-p101",
+        "forms": [
+          "more expensive"
         ]
       }
     ],
@@ -10948,6 +18192,13 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "fruit"
         ]
+      },
+      {
+        "sentenceOf": "p83-31",
+        "chunk": "tango2000-p83",
+        "forms": [
+          "fruit"
+        ]
       }
     ],
     "p29-02": [
@@ -10963,6 +18214,27 @@ window.VOCAB_SENTENCE_INDEX = {
         "chunk": "tango2000-p32",
         "forms": [
           "apples"
+        ]
+      },
+      {
+        "sentenceOf": "p88-02",
+        "chunk": "tango2000-p88",
+        "forms": [
+          "apple"
+        ]
+      },
+      {
+        "sentenceOf": "p104-101",
+        "chunk": "tango2000-p104",
+        "forms": [
+          "apples"
+        ]
+      },
+      {
+        "sentenceOf": "p119-15",
+        "chunk": "tango2000-p119",
+        "forms": [
+          "apple"
         ]
       }
     ],
@@ -10989,12 +18261,26 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "oranges"
         ]
+      },
+      {
+        "sentenceOf": "p98-32-04",
+        "chunk": "tango2000-p98-u32",
+        "forms": [
+          "oranges"
+        ]
       }
     ],
     "p29-11": [
       {
         "sentenceOf": "p47-41",
         "chunk": "tango2000-p47",
+        "forms": [
+          "strawberries"
+        ]
+      },
+      {
+        "sentenceOf": "p115-13",
+        "chunk": "tango2000-p115",
         "forms": [
           "strawberries"
         ]
@@ -11053,6 +18339,13 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "Pumpkin"
         ]
+      },
+      {
+        "sentenceOf": "p103-87",
+        "chunk": "tango2000-p103",
+        "forms": [
+          "Pumpkin"
+        ]
       }
     ],
     "p29-17": [
@@ -11062,12 +18355,35 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "meat"
         ]
+      },
+      {
+        "sentenceOf": "p92-08",
+        "chunk": "tango2000-p92",
+        "forms": [
+          "meat"
+        ]
+      }
+    ],
+    "p29-18": [
+      {
+        "sentenceOf": "p82-04",
+        "chunk": "tango2000-p82",
+        "forms": [
+          "beef"
+        ]
       }
     ],
     "p30-21": [
       {
         "sentenceOf": "p47-44",
         "chunk": "tango2000-p47",
+        "forms": [
+          "chicken"
+        ]
+      },
+      {
+        "sentenceOf": "p82-04",
+        "chunk": "tango2000-p82",
         "forms": [
           "chicken"
         ]
@@ -11116,6 +18432,35 @@ window.VOCAB_SENTENCE_INDEX = {
         "chunk": "tango2000-p40",
         "forms": [
           "fishing"
+        ]
+      },
+      {
+        "sentenceOf": "p84-35",
+        "chunk": "tango2000-p84",
+        "forms": [
+          "fish",
+          "fishes"
+        ]
+      },
+      {
+        "sentenceOf": "p101-44",
+        "chunk": "tango2000-p101",
+        "forms": [
+          "fishing"
+        ]
+      },
+      {
+        "sentenceOf": "p112-24",
+        "chunk": "tango2000-p112",
+        "forms": [
+          "fish"
+        ]
+      },
+      {
+        "sentenceOf": "p121-43",
+        "chunk": "tango2000-p121",
+        "forms": [
+          "Fish"
         ]
       }
     ],
@@ -11175,6 +18520,48 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "food"
         ]
+      },
+      {
+        "sentenceOf": "p82-06",
+        "chunk": "tango2000-p82",
+        "forms": [
+          "food"
+        ]
+      },
+      {
+        "sentenceOf": "p103-87",
+        "chunk": "tango2000-p103",
+        "forms": [
+          "foods"
+        ]
+      },
+      {
+        "sentenceOf": "p107-06",
+        "chunk": "tango2000-p107",
+        "forms": [
+          "food"
+        ]
+      },
+      {
+        "sentenceOf": "p115-07",
+        "chunk": "tango2000-p115",
+        "forms": [
+          "food"
+        ]
+      },
+      {
+        "sentenceOf": "p126-50",
+        "chunk": "tango2000-p126",
+        "forms": [
+          "food"
+        ]
+      },
+      {
+        "sentenceOf": "p126-60",
+        "chunk": "tango2000-p126",
+        "forms": [
+          "food"
+        ]
       }
     ],
     "p30-29": [
@@ -11230,6 +18617,13 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "rice"
         ]
+      },
+      {
+        "sentenceOf": "p112-26",
+        "chunk": "tango2000-p112",
+        "forms": [
+          "rice"
+        ]
       }
     ],
     "p30-33": [
@@ -11247,6 +18641,20 @@ window.VOCAB_SENTENCE_INDEX = {
         "chunk": "tango2000-p30",
         "forms": [
           "sandwich"
+        ]
+      },
+      {
+        "sentenceOf": "p92-14",
+        "chunk": "tango2000-p92",
+        "forms": [
+          "sandwich"
+        ]
+      },
+      {
+        "sentenceOf": "p92-20",
+        "chunk": "tango2000-p92",
+        "forms": [
+          "sandwiches"
         ]
       }
     ],
@@ -11277,6 +18685,13 @@ window.VOCAB_SENTENCE_INDEX = {
       {
         "sentenceOf": "p66-25",
         "chunk": "tango2000-p66",
+        "forms": [
+          "steak"
+        ]
+      },
+      {
+        "sentenceOf": "p107-08",
+        "chunk": "tango2000-p107",
         "forms": [
           "steak"
         ]
@@ -11361,6 +18776,27 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "dinner"
         ]
+      },
+      {
+        "sentenceOf": "p92-13",
+        "chunk": "tango2000-p92",
+        "forms": [
+          "dinner"
+        ]
+      },
+      {
+        "sentenceOf": "p103-90",
+        "chunk": "tango2000-p103",
+        "forms": [
+          "dinner"
+        ]
+      },
+      {
+        "sentenceOf": "p120-23",
+        "chunk": "tango2000-p120",
+        "forms": [
+          "dinner"
+        ]
       }
     ],
     "p31-39": [
@@ -11418,6 +18854,13 @@ window.VOCAB_SENTENCE_INDEX = {
       {
         "sentenceOf": "p52-56",
         "chunk": "tango2000-p52",
+        "forms": [
+          "meal"
+        ]
+      },
+      {
+        "sentenceOf": "p111-02",
+        "chunk": "tango2000-p111",
         "forms": [
           "meal"
         ]
@@ -11509,6 +18952,27 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "drinks"
         ]
+      },
+      {
+        "sentenceOf": "p88-01",
+        "chunk": "tango2000-p88",
+        "forms": [
+          "drink"
+        ]
+      },
+      {
+        "sentenceOf": "p88-11",
+        "chunk": "tango2000-p88",
+        "forms": [
+          "drink"
+        ]
+      },
+      {
+        "sentenceOf": "p121-46",
+        "chunk": "tango2000-p121",
+        "forms": [
+          "drink"
+        ]
       }
     ],
     "p31-44": [
@@ -11569,6 +19033,13 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "milk"
         ]
+      },
+      {
+        "sentenceOf": "p88-01",
+        "chunk": "tango2000-p88",
+        "forms": [
+          "milk"
+        ]
       }
     ],
     "p31-47": [
@@ -11589,6 +19060,27 @@ window.VOCAB_SENTENCE_INDEX = {
       {
         "sentenceOf": "p66-32",
         "chunk": "tango2000-p66",
+        "forms": [
+          "tea"
+        ]
+      },
+      {
+        "sentenceOf": "p92-12",
+        "chunk": "tango2000-p92",
+        "forms": [
+          "tea"
+        ]
+      },
+      {
+        "sentenceOf": "p108-22",
+        "chunk": "tango2000-p108",
+        "forms": [
+          "tea"
+        ]
+      },
+      {
+        "sentenceOf": "p121-38",
+        "chunk": "tango2000-p121",
         "forms": [
           "tea"
         ]
@@ -11626,6 +19118,20 @@ window.VOCAB_SENTENCE_INDEX = {
       {
         "sentenceOf": "p73-25",
         "chunk": "tango2000-p73",
+        "forms": [
+          "water"
+        ]
+      },
+      {
+        "sentenceOf": "p82-12",
+        "chunk": "tango2000-p82",
+        "forms": [
+          "water"
+        ]
+      },
+      {
+        "sentenceOf": "p121-46",
+        "chunk": "tango2000-p121",
         "forms": [
           "water"
         ]
@@ -11684,6 +19190,20 @@ window.VOCAB_SENTENCE_INDEX = {
       {
         "sentenceOf": "p66-38",
         "chunk": "tango2000-p66",
+        "forms": [
+          "cake"
+        ]
+      },
+      {
+        "sentenceOf": "p88-18",
+        "chunk": "tango2000-p88",
+        "forms": [
+          "cake"
+        ]
+      },
+      {
+        "sentenceOf": "p94-13",
+        "chunk": "tango2000-p94",
         "forms": [
           "cake"
         ]
@@ -11753,6 +19273,27 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "hungry"
         ]
+      },
+      {
+        "sentenceOf": "p92-20",
+        "chunk": "tango2000-p92",
+        "forms": [
+          "hungry"
+        ]
+      },
+      {
+        "sentenceOf": "p111-15",
+        "chunk": "tango2000-p111",
+        "forms": [
+          "hungry"
+        ]
+      },
+      {
+        "sentenceOf": "p112-37",
+        "chunk": "tango2000-p112",
+        "forms": [
+          "hungry"
+        ]
       }
     ],
     "p32-63": [
@@ -11769,6 +19310,13 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "full"
         ]
+      },
+      {
+        "sentenceOf": "p121-46",
+        "chunk": "tango2000-p121",
+        "forms": [
+          "full"
+        ]
       }
     ],
     "p32-65": [
@@ -11782,6 +19330,13 @@ window.VOCAB_SENTENCE_INDEX = {
       {
         "sentenceOf": "p29-08",
         "chunk": "tango2000-p29",
+        "forms": [
+          "delicious"
+        ]
+      },
+      {
+        "sentenceOf": "p107-06",
+        "chunk": "tango2000-p107",
         "forms": [
           "delicious"
         ]
@@ -11829,6 +19384,34 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "hot"
         ]
+      },
+      {
+        "sentenceOf": "p80-12",
+        "chunk": "tango2000-p80",
+        "forms": [
+          "hot"
+        ]
+      },
+      {
+        "sentenceOf": "p92-12",
+        "chunk": "tango2000-p92",
+        "forms": [
+          "hot"
+        ]
+      },
+      {
+        "sentenceOf": "p102-49",
+        "chunk": "tango2000-p102",
+        "forms": [
+          "hot"
+        ]
+      },
+      {
+        "sentenceOf": "p112-26",
+        "chunk": "tango2000-p112",
+        "forms": [
+          "hotter"
+        ]
       }
     ],
     "p32-72": [
@@ -11859,6 +19442,13 @@ window.VOCAB_SENTENCE_INDEX = {
         "chunk": "tango2000-p72",
         "forms": [
           "cooking"
+        ]
+      },
+      {
+        "sentenceOf": "p126-60",
+        "chunk": "tango2000-p126",
+        "forms": [
+          "cooked"
         ]
       }
     ],
@@ -12016,6 +19606,41 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "eater"
         ]
+      },
+      {
+        "sentenceOf": "p82-07",
+        "chunk": "tango2000-p82",
+        "forms": [
+          "eat"
+        ]
+      },
+      {
+        "sentenceOf": "p92-21",
+        "chunk": "tango2000-p92",
+        "forms": [
+          "eating"
+        ]
+      },
+      {
+        "sentenceOf": "p101-42",
+        "chunk": "tango2000-p101",
+        "forms": [
+          "eat"
+        ]
+      },
+      {
+        "sentenceOf": "p121-46",
+        "chunk": "tango2000-p121",
+        "forms": [
+          "eating"
+        ]
+      },
+      {
+        "sentenceOf": "p126-50",
+        "chunk": "tango2000-p126",
+        "forms": [
+          "eat"
+        ]
       }
     ],
     "p32-74": [
@@ -12024,6 +19649,13 @@ window.VOCAB_SENTENCE_INDEX = {
         "chunk": "tango2000-p18",
         "forms": [
           "order"
+        ]
+      },
+      {
+        "sentenceOf": "p102-65",
+        "chunk": "tango2000-p102",
+        "forms": [
+          "orders"
         ]
       }
     ],
@@ -12040,6 +19672,13 @@ window.VOCAB_SENTENCE_INDEX = {
       {
         "sentenceOf": "p66-32",
         "chunk": "tango2000-p66",
+        "forms": [
+          "cup"
+        ]
+      },
+      {
+        "sentenceOf": "p108-22",
+        "chunk": "tango2000-p108",
         "forms": [
           "cup"
         ]
@@ -12063,6 +19702,20 @@ window.VOCAB_SENTENCE_INDEX = {
       {
         "sentenceOf": "p63-24",
         "chunk": "tango2000-p63",
+        "forms": [
+          "dishes"
+        ]
+      },
+      {
+        "sentenceOf": "p95-16",
+        "chunk": "tango2000-p95",
+        "forms": [
+          "dishes"
+        ]
+      },
+      {
+        "sentenceOf": "p107-12",
+        "chunk": "tango2000-p107",
         "forms": [
           "dishes"
         ]
@@ -12103,12 +19756,33 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "glass"
         ]
+      },
+      {
+        "sentenceOf": "p103-92",
+        "chunk": "tango2000-p103",
+        "forms": [
+          "glasses"
+        ]
+      },
+      {
+        "sentenceOf": "p124-13",
+        "chunk": "tango2000-p124",
+        "forms": [
+          "glass"
+        ]
       }
     ],
     "p35-11-07": [
       {
         "sentenceOf": "p65-11",
         "chunk": "tango2000-p65",
+        "forms": [
+          "knife"
+        ]
+      },
+      {
+        "sentenceOf": "p126-53",
+        "chunk": "tango2000-p126",
         "forms": [
           "knife"
         ]
@@ -12130,12 +19804,30 @@ window.VOCAB_SENTENCE_INDEX = {
         ]
       }
     ],
+    "p35-12-02": [
+      {
+        "sentenceOf": "p126-57",
+        "chunk": "tango2000-p126",
+        "forms": [
+          "dress"
+        ]
+      }
+    ],
     "p36-03": [
       {
         "sentenceOf": "p76-06",
         "chunk": "tango2000-p76",
         "forms": [
           "jacket"
+        ]
+      }
+    ],
+    "p36-04": [
+      {
+        "sentenceOf": "p125-38",
+        "chunk": "tango2000-p125",
+        "forms": [
+          "jeans"
         ]
       }
     ],
@@ -12150,6 +19842,13 @@ window.VOCAB_SENTENCE_INDEX = {
       {
         "sentenceOf": "p36-13",
         "chunk": "tango2000-p36",
+        "forms": [
+          "pants"
+        ]
+      },
+      {
+        "sentenceOf": "p116-19",
+        "chunk": "tango2000-p116",
         "forms": [
           "pants"
         ]
@@ -12176,6 +19875,13 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "shirts"
         ]
+      },
+      {
+        "sentenceOf": "p87-03",
+        "chunk": "tango2000-p87",
+        "forms": [
+          "shirt"
+        ]
       }
     ],
     "p36-09": [
@@ -12189,6 +19895,13 @@ window.VOCAB_SENTENCE_INDEX = {
       {
         "sentenceOf": "p65-09",
         "chunk": "tango2000-p65",
+        "forms": [
+          "skirt"
+        ]
+      },
+      {
+        "sentenceOf": "p88-03",
+        "chunk": "tango2000-p88",
         "forms": [
           "skirt"
         ]
@@ -12229,6 +19942,20 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "bag"
         ]
+      },
+      {
+        "sentenceOf": "p107-10",
+        "chunk": "tango2000-p107",
+        "forms": [
+          "bag"
+        ]
+      },
+      {
+        "sentenceOf": "p107-15",
+        "chunk": "tango2000-p107",
+        "forms": [
+          "bag"
+        ]
       }
     ],
     "p36-18": [
@@ -12249,10 +19976,40 @@ window.VOCAB_SENTENCE_INDEX = {
         ]
       }
     ],
+    "p36-21": [
+      {
+        "sentenceOf": "p100-05",
+        "chunk": "tango2000-p100",
+        "forms": [
+          "ringing"
+        ]
+      }
+    ],
     "p36-22": [
       {
         "sentenceOf": "p47-49",
         "chunk": "tango2000-p47",
+        "forms": [
+          "shoes"
+        ]
+      },
+      {
+        "sentenceOf": "p102-60",
+        "chunk": "tango2000-p102",
+        "forms": [
+          "shoes"
+        ]
+      },
+      {
+        "sentenceOf": "p112-20",
+        "chunk": "tango2000-p112",
+        "forms": [
+          "shoes"
+        ]
+      },
+      {
+        "sentenceOf": "p120-28",
+        "chunk": "tango2000-p120",
         "forms": [
           "shoes"
         ]
@@ -12289,6 +20046,13 @@ window.VOCAB_SENTENCE_INDEX = {
         "chunk": "tango2000-p4",
         "forms": [
           "clothes"
+        ]
+      },
+      {
+        "sentenceOf": "p103-84",
+        "chunk": "tango2000-p103",
+        "forms": [
+          "Clothes"
         ]
       }
     ],
@@ -12397,6 +20161,13 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "wear"
         ]
+      },
+      {
+        "sentenceOf": "p84-38",
+        "chunk": "tango2000-p84",
+        "forms": [
+          "wears"
+        ]
       }
     ],
     "p37-13-01": [
@@ -12410,6 +20181,20 @@ window.VOCAB_SENTENCE_INDEX = {
       {
         "sentenceOf": "p53-66",
         "chunk": "tango2000-p53",
+        "forms": [
+          "black"
+        ]
+      },
+      {
+        "sentenceOf": "p95-24",
+        "chunk": "tango2000-p95",
+        "forms": [
+          "black"
+        ]
+      },
+      {
+        "sentenceOf": "p107-19",
+        "chunk": "tango2000-p107",
         "forms": [
           "black"
         ]
@@ -12450,6 +20235,13 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "blue"
         ]
+      },
+      {
+        "sentenceOf": "p95-28",
+        "chunk": "tango2000-p95",
+        "forms": [
+          "blue"
+        ]
       }
     ],
     "p37-13-03": [
@@ -12481,6 +20273,20 @@ window.VOCAB_SENTENCE_INDEX = {
         "chunk": "tango2000-p76",
         "forms": [
           "colors"
+        ]
+      },
+      {
+        "sentenceOf": "p107-19",
+        "chunk": "tango2000-p107",
+        "forms": [
+          "color"
+        ]
+      },
+      {
+        "sentenceOf": "p124-18",
+        "chunk": "tango2000-p124",
+        "forms": [
+          "color"
         ]
       }
     ],
@@ -12514,6 +20320,13 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "oranges"
         ]
+      },
+      {
+        "sentenceOf": "p98-32-04",
+        "chunk": "tango2000-p98-u32",
+        "forms": [
+          "oranges"
+        ]
       }
     ],
     "p37-13-09": [
@@ -12539,6 +20352,27 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "red"
         ]
+      },
+      {
+        "sentenceOf": "p103-82",
+        "chunk": "tango2000-p103",
+        "forms": [
+          "Red"
+        ]
+      },
+      {
+        "sentenceOf": "p119-04",
+        "chunk": "tango2000-p119",
+        "forms": [
+          "red"
+        ]
+      },
+      {
+        "sentenceOf": "p120-29",
+        "chunk": "tango2000-p120",
+        "forms": [
+          "Red"
+        ]
       }
     ],
     "p37-13-11": [
@@ -12561,6 +20395,27 @@ window.VOCAB_SENTENCE_INDEX = {
         "chunk": "tango2000-p65",
         "forms": [
           "white"
+        ]
+      },
+      {
+        "sentenceOf": "p83-25",
+        "chunk": "tango2000-p83",
+        "forms": [
+          "white"
+        ]
+      },
+      {
+        "sentenceOf": "p107-19",
+        "chunk": "tango2000-p107",
+        "forms": [
+          "white"
+        ]
+      },
+      {
+        "sentenceOf": "p124-18",
+        "chunk": "tango2000-p124",
+        "forms": [
+          "White"
         ]
       }
     ],
@@ -12586,6 +20441,41 @@ window.VOCAB_SENTENCE_INDEX = {
         "chunk": "tango2000-p36",
         "forms": [
           "baseball"
+        ]
+      },
+      {
+        "sentenceOf": "p94-01",
+        "chunk": "tango2000-p94",
+        "forms": [
+          "baseball"
+        ]
+      },
+      {
+        "sentenceOf": "p96-37",
+        "chunk": "tango2000-p96",
+        "forms": [
+          "baseball"
+        ]
+      },
+      {
+        "sentenceOf": "p98-32-08",
+        "chunk": "tango2000-p98-u32",
+        "forms": [
+          "baseball"
+        ]
+      },
+      {
+        "sentenceOf": "p102-71",
+        "chunk": "tango2000-p102",
+        "forms": [
+          "baseball"
+        ]
+      },
+      {
+        "sentenceOf": "p125-42",
+        "chunk": "tango2000-p125",
+        "forms": [
+          "Baseball"
         ]
       }
     ],
@@ -12628,6 +20518,13 @@ window.VOCAB_SENTENCE_INDEX = {
       {
         "sentenceOf": "p47-40",
         "chunk": "tango2000-p47",
+        "forms": [
+          "basketball"
+        ]
+      },
+      {
+        "sentenceOf": "p120-24",
+        "chunk": "tango2000-p120",
         "forms": [
           "basketball"
         ]
@@ -12702,6 +20599,13 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "cooking"
         ]
+      },
+      {
+        "sentenceOf": "p126-60",
+        "chunk": "tango2000-p126",
+        "forms": [
+          "cooked"
+        ]
       }
     ],
     "p40-12": [
@@ -12734,6 +20638,13 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "exercise"
         ]
+      },
+      {
+        "sentenceOf": "p125-26",
+        "chunk": "tango2000-p125",
+        "forms": [
+          "Exercise"
+        ]
       }
     ],
     "p40-14": [
@@ -12749,6 +20660,35 @@ window.VOCAB_SENTENCE_INDEX = {
         "chunk": "tango2000-p30",
         "forms": [
           "fish"
+        ]
+      },
+      {
+        "sentenceOf": "p84-35",
+        "chunk": "tango2000-p84",
+        "forms": [
+          "fish",
+          "fishes"
+        ]
+      },
+      {
+        "sentenceOf": "p101-44",
+        "chunk": "tango2000-p101",
+        "forms": [
+          "fishing"
+        ]
+      },
+      {
+        "sentenceOf": "p112-24",
+        "chunk": "tango2000-p112",
+        "forms": [
+          "fish"
+        ]
+      },
+      {
+        "sentenceOf": "p121-43",
+        "chunk": "tango2000-p121",
+        "forms": [
+          "Fish"
         ]
       }
     ],
@@ -12772,6 +20712,13 @@ window.VOCAB_SENTENCE_INDEX = {
       {
         "sentenceOf": "p76-01",
         "chunk": "tango2000-p76",
+        "forms": [
+          "picnic"
+        ]
+      },
+      {
+        "sentenceOf": "p98-32-06",
+        "chunk": "tango2000-p98-u32",
         "forms": [
           "picnic"
         ]
@@ -12805,6 +20752,13 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "runner"
         ]
+      },
+      {
+        "sentenceOf": "p116-20",
+        "chunk": "tango2000-p116",
+        "forms": [
+          "run"
+        ]
       }
     ],
     "p41-19": [
@@ -12813,6 +20767,13 @@ window.VOCAB_SENTENCE_INDEX = {
         "chunk": "tango2000-p41",
         "forms": [
           "sailing"
+        ]
+      },
+      {
+        "sentenceOf": "p80-10",
+        "chunk": "tango2000-p80",
+        "forms": [
+          "sailed"
         ]
       }
     ],
@@ -12844,6 +20805,13 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "singer"
         ]
+      },
+      {
+        "sentenceOf": "p108-32",
+        "chunk": "tango2000-p108",
+        "forms": [
+          "singer"
+        ]
       }
     ],
     "p41-21": [
@@ -12861,6 +20829,50 @@ window.VOCAB_SENTENCE_INDEX = {
         "chunk": "tango2000-p40",
         "forms": [
           "Surfing"
+        ]
+      },
+      {
+        "sentenceOf": "p125-28",
+        "chunk": "tango2000-p125",
+        "forms": [
+          "Surfing"
+        ]
+      }
+    ],
+    "p41-23": [
+      {
+        "sentenceOf": "p80-09",
+        "chunk": "tango2000-p80",
+        "forms": [
+          "swimming"
+        ]
+      },
+      {
+        "sentenceOf": "p80-11",
+        "chunk": "tango2000-p80",
+        "forms": [
+          "swimming"
+        ]
+      },
+      {
+        "sentenceOf": "p94-03",
+        "chunk": "tango2000-p94",
+        "forms": [
+          "swimming"
+        ]
+      },
+      {
+        "sentenceOf": "p98-32-11",
+        "chunk": "tango2000-p98-u32",
+        "forms": [
+          "swim"
+        ]
+      },
+      {
+        "sentenceOf": "p108-26",
+        "chunk": "tango2000-p108",
+        "forms": [
+          "swim"
         ]
       }
     ],
@@ -12884,6 +20896,31 @@ window.VOCAB_SENTENCE_INDEX = {
         "chunk": "tango2000-p30",
         "forms": [
           "trip"
+        ]
+      },
+      {
+        "sentenceOf": "p121-45",
+        "chunk": "tango2000-p121",
+        "forms": [
+          "trip"
+        ]
+      }
+    ],
+    "p41-25": [
+      {
+        "sentenceOf": "p111-10",
+        "chunk": "tango2000-p111",
+        "forms": [
+          "hobby"
+        ]
+      }
+    ],
+    "p41-26": [
+      {
+        "sentenceOf": "p100-04",
+        "chunk": "tango2000-p100",
+        "forms": [
+          "band"
         ]
       }
     ],
@@ -12914,6 +20951,31 @@ window.VOCAB_SENTENCE_INDEX = {
         "chunk": "tango2000-p28",
         "forms": [
           "card"
+        ]
+      },
+      {
+        "sentenceOf": "p121-39",
+        "chunk": "tango2000-p121",
+        "forms": [
+          "card"
+        ]
+      }
+    ],
+    "p41-28": [
+      {
+        "sentenceOf": "p115-02",
+        "chunk": "tango2000-p115",
+        "forms": [
+          "comic"
+        ]
+      }
+    ],
+    "p41-29": [
+      {
+        "sentenceOf": "p111-10",
+        "chunk": "tango2000-p111",
+        "forms": [
+          "dolls"
         ]
       }
     ],
@@ -12958,6 +21020,13 @@ window.VOCAB_SENTENCE_INDEX = {
         "chunk": "tango2000-p47",
         "forms": [
           "game"
+        ]
+      },
+      {
+        "sentenceOf": "p98-32-05",
+        "chunk": "tango2000-p98-u32",
+        "forms": [
+          "games"
         ]
       }
     ],
@@ -13028,6 +21097,27 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "movie"
         ]
+      },
+      {
+        "sentenceOf": "p94-01",
+        "chunk": "tango2000-p94",
+        "forms": [
+          "movie"
+        ]
+      },
+      {
+        "sentenceOf": "p102-67",
+        "chunk": "tango2000-p102",
+        "forms": [
+          "movie"
+        ]
+      },
+      {
+        "sentenceOf": "p108-25",
+        "chunk": "tango2000-p108",
+        "forms": [
+          "movie"
+        ]
       }
     ],
     "p42-35": [
@@ -13065,6 +21155,27 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "music"
         ]
+      },
+      {
+        "sentenceOf": "p107-03",
+        "chunk": "tango2000-p107",
+        "forms": [
+          "music"
+        ]
+      },
+      {
+        "sentenceOf": "p125-24",
+        "chunk": "tango2000-p125",
+        "forms": [
+          "music"
+        ]
+      },
+      {
+        "sentenceOf": "p125-41",
+        "chunk": "tango2000-p125",
+        "forms": [
+          "music"
+        ]
       }
     ],
     "p42-36": [
@@ -13098,6 +21209,59 @@ window.VOCAB_SENTENCE_INDEX = {
         "chunk": "tango2000-p29",
         "forms": [
           "song"
+        ]
+      },
+      {
+        "sentenceOf": "p104-110",
+        "chunk": "tango2000-p104",
+        "forms": [
+          "songs"
+        ]
+      },
+      {
+        "sentenceOf": "p107-07",
+        "chunk": "tango2000-p107",
+        "forms": [
+          "song"
+        ]
+      },
+      {
+        "sentenceOf": "p121-52",
+        "chunk": "tango2000-p121",
+        "forms": [
+          "song"
+        ]
+      }
+    ],
+    "p42-39": [
+      {
+        "sentenceOf": "p102-56",
+        "chunk": "tango2000-p102",
+        "forms": [
+          "team"
+        ]
+      },
+      {
+        "sentenceOf": "p120-24",
+        "chunk": "tango2000-p120",
+        "forms": [
+          "team"
+        ]
+      }
+    ],
+    "p42-42": [
+      {
+        "sentenceOf": "p108-30",
+        "chunk": "tango2000-p108",
+        "forms": [
+          "lose"
+        ]
+      },
+      {
+        "sentenceOf": "p116-22",
+        "chunk": "tango2000-p116",
+        "forms": [
+          "lose"
         ]
       }
     ],
@@ -13256,6 +21420,78 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "play"
         ]
+      },
+      {
+        "sentenceOf": "p83-17",
+        "chunk": "tango2000-p83",
+        "forms": [
+          "play"
+        ]
+      },
+      {
+        "sentenceOf": "p87-01",
+        "chunk": "tango2000-p87",
+        "forms": [
+          "player"
+        ]
+      },
+      {
+        "sentenceOf": "p94-01",
+        "chunk": "tango2000-p94",
+        "forms": [
+          "player"
+        ]
+      },
+      {
+        "sentenceOf": "p96-37",
+        "chunk": "tango2000-p96",
+        "forms": [
+          "plays"
+        ]
+      },
+      {
+        "sentenceOf": "p98-32-05",
+        "chunk": "tango2000-p98-u32",
+        "forms": [
+          "Playing"
+        ]
+      },
+      {
+        "sentenceOf": "p98-32-08",
+        "chunk": "tango2000-p98-u32",
+        "forms": [
+          "player"
+        ]
+      },
+      {
+        "sentenceOf": "p102-71",
+        "chunk": "tango2000-p102",
+        "forms": [
+          "player"
+        ]
+      }
+    ],
+    "p42-45": [
+      {
+        "sentenceOf": "p100-16",
+        "chunk": "tango2000-p100",
+        "forms": [
+          "fans"
+        ]
+      },
+      {
+        "sentenceOf": "p102-67",
+        "chunk": "tango2000-p102",
+        "forms": [
+          "fan"
+        ]
+      },
+      {
+        "sentenceOf": "p108-32",
+        "chunk": "tango2000-p108",
+        "forms": [
+          "fans"
+        ]
       }
     ],
     "p45-01": [
@@ -13330,6 +21566,55 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "house"
         ]
+      },
+      {
+        "sentenceOf": "p80-01",
+        "chunk": "tango2000-p80",
+        "forms": [
+          "Houses"
+        ]
+      },
+      {
+        "sentenceOf": "p80-04",
+        "chunk": "tango2000-p80",
+        "forms": [
+          "house"
+        ]
+      },
+      {
+        "sentenceOf": "p87-14",
+        "chunk": "tango2000-p87",
+        "forms": [
+          "house"
+        ]
+      },
+      {
+        "sentenceOf": "p95-29",
+        "chunk": "tango2000-p95",
+        "forms": [
+          "house"
+        ]
+      },
+      {
+        "sentenceOf": "p112-20",
+        "chunk": "tango2000-p112",
+        "forms": [
+          "house"
+        ]
+      },
+      {
+        "sentenceOf": "p120-30",
+        "chunk": "tango2000-p120",
+        "forms": [
+          "houses"
+        ]
+      },
+      {
+        "sentenceOf": "p125-39",
+        "chunk": "tango2000-p125",
+        "forms": [
+          "house"
+        ]
       }
     ],
     "p45-03": [
@@ -13367,6 +21652,48 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "home"
         ]
+      },
+      {
+        "sentenceOf": "p88-05",
+        "chunk": "tango2000-p88",
+        "forms": [
+          "home"
+        ]
+      },
+      {
+        "sentenceOf": "p88-14",
+        "chunk": "tango2000-p88",
+        "forms": [
+          "home"
+        ]
+      },
+      {
+        "sentenceOf": "p95-35",
+        "chunk": "tango2000-p95",
+        "forms": [
+          "home"
+        ]
+      },
+      {
+        "sentenceOf": "p108-24",
+        "chunk": "tango2000-p108",
+        "forms": [
+          "home"
+        ]
+      },
+      {
+        "sentenceOf": "p108-29",
+        "chunk": "tango2000-p108",
+        "forms": [
+          "home"
+        ]
+      },
+      {
+        "sentenceOf": "p115-10",
+        "chunk": "tango2000-p115",
+        "forms": [
+          "home"
+        ]
       }
     ],
     "p45-07": [
@@ -13390,6 +21717,20 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "garden"
         ]
+      },
+      {
+        "sentenceOf": "p94-09",
+        "chunk": "tango2000-p94",
+        "forms": [
+          "garden"
+        ]
+      },
+      {
+        "sentenceOf": "p101-30",
+        "chunk": "tango2000-p101",
+        "forms": [
+          "garden"
+        ]
       }
     ],
     "p45-08": [
@@ -13410,6 +21751,13 @@ window.VOCAB_SENTENCE_INDEX = {
       {
         "sentenceOf": "p66-22",
         "chunk": "tango2000-p66",
+        "forms": [
+          "kitchen"
+        ]
+      },
+      {
+        "sentenceOf": "p88-18",
+        "chunk": "tango2000-p88",
         "forms": [
           "kitchen"
         ]
@@ -13464,12 +21812,82 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "room"
         ]
+      },
+      {
+        "sentenceOf": "p95-21",
+        "chunk": "tango2000-p95",
+        "forms": [
+          "room"
+        ]
+      },
+      {
+        "sentenceOf": "p98-32-02",
+        "chunk": "tango2000-p98-u32",
+        "forms": [
+          "room"
+        ]
+      },
+      {
+        "sentenceOf": "p126-62",
+        "chunk": "tango2000-p126",
+        "forms": [
+          "room"
+        ]
       }
     ],
     "p45-13": [
       {
         "sentenceOf": "p47-43",
         "chunk": "tango2000-p47",
+        "forms": [
+          "door"
+        ]
+      },
+      {
+        "sentenceOf": "p92-16",
+        "chunk": "tango2000-p92",
+        "forms": [
+          "door"
+        ]
+      },
+      {
+        "sentenceOf": "p104-107",
+        "chunk": "tango2000-p104",
+        "forms": [
+          "door"
+        ]
+      },
+      {
+        "sentenceOf": "p107-02",
+        "chunk": "tango2000-p107",
+        "forms": [
+          "door"
+        ]
+      },
+      {
+        "sentenceOf": "p108-21",
+        "chunk": "tango2000-p108",
+        "forms": [
+          "door"
+        ]
+      },
+      {
+        "sentenceOf": "p112-36",
+        "chunk": "tango2000-p112",
+        "forms": [
+          "door"
+        ]
+      },
+      {
+        "sentenceOf": "p115-15",
+        "chunk": "tango2000-p115",
+        "forms": [
+          "door"
+        ]
+      },
+      {
+        "sentenceOf": "p124-06",
+        "chunk": "tango2000-p124",
         "forms": [
           "door"
         ]
@@ -13482,6 +21900,36 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "floor"
         ]
+      },
+      {
+        "sentenceOf": "p102-68",
+        "chunk": "tango2000-p102",
+        "forms": [
+          "floor"
+        ]
+      },
+      {
+        "sentenceOf": "p112-29",
+        "chunk": "tango2000-p112",
+        "forms": [
+          "floor"
+        ]
+      },
+      {
+        "sentenceOf": "p116-35",
+        "chunk": "tango2000-p116",
+        "forms": [
+          "floor"
+        ]
+      }
+    ],
+    "p45-16": [
+      {
+        "sentenceOf": "p95-36",
+        "chunk": "tango2000-p95",
+        "forms": [
+          "stairs"
+        ]
       }
     ],
     "p46-17": [
@@ -13490,6 +21938,52 @@ window.VOCAB_SENTENCE_INDEX = {
         "chunk": "tango2000-p23",
         "forms": [
           "wall"
+        ]
+      },
+      {
+        "sentenceOf": "p112-28",
+        "chunk": "tango2000-p112",
+        "forms": [
+          "wall"
+        ]
+      },
+      {
+        "sentenceOf": "p115-12",
+        "chunk": "tango2000-p115",
+        "forms": [
+          "wall"
+        ]
+      }
+    ],
+    "p46-18": [
+      {
+        "sentenceOf": "p95-27",
+        "chunk": "tango2000-p95",
+        "forms": [
+          "window"
+        ]
+      },
+      {
+        "sentenceOf": "p95-28",
+        "chunk": "tango2000-p95",
+        "forms": [
+          "window"
+        ]
+      }
+    ],
+    "p46-19": [
+      {
+        "sentenceOf": "p80-12",
+        "chunk": "tango2000-p80",
+        "forms": [
+          "bath"
+        ]
+      },
+      {
+        "sentenceOf": "p102-49",
+        "chunk": "tango2000-p102",
+        "forms": [
+          "bath"
         ]
       }
     ],
@@ -13523,6 +22017,15 @@ window.VOCAB_SENTENCE_INDEX = {
         ]
       }
     ],
+    "p46-21": [
+      {
+        "sentenceOf": "p103-91",
+        "chunk": "tango2000-p103",
+        "forms": [
+          "benches"
+        ]
+      }
+    ],
     "p46-22": [
       {
         "sentenceOf": "p46-20",
@@ -13530,12 +22033,47 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "chairs"
         ]
+      },
+      {
+        "sentenceOf": "p88-16",
+        "chunk": "tango2000-p88",
+        "forms": [
+          "chair"
+        ]
       }
     ],
     "p46-24": [
       {
         "sentenceOf": "p66-40",
         "chunk": "tango2000-p66",
+        "forms": [
+          "desk"
+        ]
+      },
+      {
+        "sentenceOf": "p88-12",
+        "chunk": "tango2000-p88",
+        "forms": [
+          "desk"
+        ]
+      },
+      {
+        "sentenceOf": "p88-16",
+        "chunk": "tango2000-p88",
+        "forms": [
+          "desk"
+        ]
+      },
+      {
+        "sentenceOf": "p95-34",
+        "chunk": "tango2000-p95",
+        "forms": [
+          "desk"
+        ]
+      },
+      {
+        "sentenceOf": "p121-42",
+        "chunk": "tango2000-p121",
         "forms": [
           "desk"
         ]
@@ -13562,6 +22100,20 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "lighter"
         ]
+      },
+      {
+        "sentenceOf": "p98-32-02",
+        "chunk": "tango2000-p98-u32",
+        "forms": [
+          "light"
+        ]
+      },
+      {
+        "sentenceOf": "p120-29",
+        "chunk": "tango2000-p120",
+        "forms": [
+          "lights"
+        ]
       }
     ],
     "p46-28": [
@@ -13578,6 +22130,13 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "sofa"
         ]
+      },
+      {
+        "sentenceOf": "p120-28",
+        "chunk": "tango2000-p120",
+        "forms": [
+          "sofa"
+        ]
       }
     ],
     "p46-29": [
@@ -13586,6 +22145,45 @@ window.VOCAB_SENTENCE_INDEX = {
         "chunk": "tango2000-p46",
         "forms": [
           "table"
+        ]
+      },
+      {
+        "sentenceOf": "p89-21",
+        "chunk": "tango2000-p89",
+        "forms": [
+          "table"
+        ]
+      },
+      {
+        "sentenceOf": "p95-26",
+        "chunk": "tango2000-p95",
+        "forms": [
+          "table"
+        ]
+      }
+    ],
+    "p46-31": [
+      {
+        "sentenceOf": "p80-03",
+        "chunk": "tango2000-p80",
+        "forms": [
+          "towel"
+        ]
+      }
+    ],
+    "p46-32": [
+      {
+        "sentenceOf": "p120-21",
+        "chunk": "tango2000-p120",
+        "forms": [
+          "camera"
+        ]
+      },
+      {
+        "sentenceOf": "p121-50",
+        "chunk": "tango2000-p121",
+        "forms": [
+          "camera"
         ]
       }
     ],
@@ -13610,12 +22208,40 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "computer"
         ]
+      },
+      {
+        "sentenceOf": "p98-32-05",
+        "chunk": "tango2000-p98-u32",
+        "forms": [
+          "computer"
+        ]
+      },
+      {
+        "sentenceOf": "p101-35",
+        "chunk": "tango2000-p101",
+        "forms": [
+          "computer"
+        ]
+      },
+      {
+        "sentenceOf": "p125-33",
+        "chunk": "tango2000-p125",
+        "forms": [
+          "computers"
+        ]
       }
     ],
     "p47-35": [
       {
         "sentenceOf": "p40-11",
         "chunk": "tango2000-p40",
+        "forms": [
+          "radio"
+        ]
+      },
+      {
+        "sentenceOf": "p108-33",
+        "chunk": "tango2000-p108",
         "forms": [
           "radio"
         ]
@@ -13644,6 +22270,13 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "keys"
         ]
+      },
+      {
+        "sentenceOf": "p124-07",
+        "chunk": "tango2000-p124",
+        "forms": [
+          "key"
+        ]
       }
     ],
     "p47-44": [
@@ -13657,6 +22290,13 @@ window.VOCAB_SENTENCE_INDEX = {
       {
         "sentenceOf": "p41-34",
         "chunk": "tango2000-p41",
+        "forms": [
+          "Potter"
+        ]
+      },
+      {
+        "sentenceOf": "p125-31",
+        "chunk": "tango2000-p125",
         "forms": [
           "Potter"
         ]
@@ -13689,6 +22329,13 @@ window.VOCAB_SENTENCE_INDEX = {
       {
         "sentenceOf": "p41-18",
         "chunk": "tango2000-p41",
+        "forms": [
+          "building"
+        ]
+      },
+      {
+        "sentenceOf": "p115-15",
+        "chunk": "tango2000-p115",
         "forms": [
           "building"
         ]
@@ -13738,6 +22385,27 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "washes"
         ]
+      },
+      {
+        "sentenceOf": "p92-21",
+        "chunk": "tango2000-p92",
+        "forms": [
+          "wash"
+        ]
+      },
+      {
+        "sentenceOf": "p95-16",
+        "chunk": "tango2000-p95",
+        "forms": [
+          "wash"
+        ]
+      },
+      {
+        "sentenceOf": "p107-12",
+        "chunk": "tango2000-p107",
+        "forms": [
+          "washing"
+        ]
       }
     ],
     "p47-50": [
@@ -13758,6 +22426,34 @@ window.VOCAB_SENTENCE_INDEX = {
       {
         "sentenceOf": "p63-19",
         "chunk": "tango2000-p63",
+        "forms": [
+          "road"
+        ]
+      },
+      {
+        "sentenceOf": "p95-33",
+        "chunk": "tango2000-p95",
+        "forms": [
+          "roads"
+        ]
+      },
+      {
+        "sentenceOf": "p102-69",
+        "chunk": "tango2000-p102",
+        "forms": [
+          "road"
+        ]
+      },
+      {
+        "sentenceOf": "p103-91",
+        "chunk": "tango2000-p103",
+        "forms": [
+          "road"
+        ]
+      },
+      {
+        "sentenceOf": "p111-17",
+        "chunk": "tango2000-p111",
         "forms": [
           "road"
         ]
@@ -13788,6 +22484,27 @@ window.VOCAB_SENTENCE_INDEX = {
       {
         "sentenceOf": "p46-26",
         "chunk": "tango2000-p46",
+        "forms": [
+          "street"
+        ]
+      },
+      {
+        "sentenceOf": "p94-05",
+        "chunk": "tango2000-p94",
+        "forms": [
+          "street"
+        ]
+      },
+      {
+        "sentenceOf": "p94-14",
+        "chunk": "tango2000-p94",
+        "forms": [
+          "street"
+        ]
+      },
+      {
+        "sentenceOf": "p126-46",
+        "chunk": "tango2000-p126",
         "forms": [
           "street"
         ]
@@ -13827,6 +22544,13 @@ window.VOCAB_SENTENCE_INDEX = {
       {
         "sentenceOf": "p52-43",
         "chunk": "tango2000-p52",
+        "forms": [
+          "junior high school"
+        ]
+      },
+      {
+        "sentenceOf": "p98-32-08",
+        "chunk": "tango2000-p98-u32",
         "forms": [
           "junior high school"
         ]
@@ -13965,6 +22689,118 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "school"
         ]
+      },
+      {
+        "sentenceOf": "p84-38",
+        "chunk": "tango2000-p84",
+        "forms": [
+          "school"
+        ]
+      },
+      {
+        "sentenceOf": "p88-13",
+        "chunk": "tango2000-p88",
+        "forms": [
+          "school"
+        ]
+      },
+      {
+        "sentenceOf": "p92-09",
+        "chunk": "tango2000-p92",
+        "forms": [
+          "school"
+        ]
+      },
+      {
+        "sentenceOf": "p92-22",
+        "chunk": "tango2000-p92",
+        "forms": [
+          "school"
+        ]
+      },
+      {
+        "sentenceOf": "p94-03",
+        "chunk": "tango2000-p94",
+        "forms": [
+          "school"
+        ]
+      },
+      {
+        "sentenceOf": "p98-32-01",
+        "chunk": "tango2000-p98-u32",
+        "forms": [
+          "school"
+        ]
+      },
+      {
+        "sentenceOf": "p98-32-07",
+        "chunk": "tango2000-p98-u32",
+        "forms": [
+          "school"
+        ]
+      },
+      {
+        "sentenceOf": "p98-32-08",
+        "chunk": "tango2000-p98-u32",
+        "forms": [
+          "school"
+        ]
+      },
+      {
+        "sentenceOf": "p100-15",
+        "chunk": "tango2000-p100",
+        "forms": [
+          "school"
+        ]
+      },
+      {
+        "sentenceOf": "p100-18",
+        "chunk": "tango2000-p100",
+        "forms": [
+          "school"
+        ]
+      },
+      {
+        "sentenceOf": "p102-56",
+        "chunk": "tango2000-p102",
+        "forms": [
+          "school"
+        ]
+      },
+      {
+        "sentenceOf": "p112-25",
+        "chunk": "tango2000-p112",
+        "forms": [
+          "school"
+        ]
+      },
+      {
+        "sentenceOf": "p116-33",
+        "chunk": "tango2000-p116",
+        "forms": [
+          "school"
+        ]
+      },
+      {
+        "sentenceOf": "p116-37",
+        "chunk": "tango2000-p116",
+        "forms": [
+          "schools"
+        ]
+      },
+      {
+        "sentenceOf": "p119-03",
+        "chunk": "tango2000-p119",
+        "forms": [
+          "Schools"
+        ]
+      },
+      {
+        "sentenceOf": "p120-24",
+        "chunk": "tango2000-p120",
+        "forms": [
+          "school"
+        ]
       }
     ],
     "p50-05": [
@@ -13974,12 +22810,33 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "classroom"
         ]
+      },
+      {
+        "sentenceOf": "p95-36",
+        "chunk": "tango2000-p95",
+        "forms": [
+          "classroom"
+        ]
+      },
+      {
+        "sentenceOf": "p125-36",
+        "chunk": "tango2000-p125",
+        "forms": [
+          "classroom"
+        ]
       }
     ],
     "p50-08": [
       {
         "sentenceOf": "p52-57",
         "chunk": "tango2000-p52",
+        "forms": [
+          "library"
+        ]
+      },
+      {
+        "sentenceOf": "p115-11",
+        "chunk": "tango2000-p115",
         "forms": [
           "library"
         ]
@@ -14031,6 +22888,20 @@ window.VOCAB_SENTENCE_INDEX = {
       {
         "sentenceOf": "p53-76",
         "chunk": "tango2000-p53",
+        "forms": [
+          "class"
+        ]
+      },
+      {
+        "sentenceOf": "p102-64",
+        "chunk": "tango2000-p102",
+        "forms": [
+          "class"
+        ]
+      },
+      {
+        "sentenceOf": "p125-32",
+        "chunk": "tango2000-p125",
         "forms": [
           "class"
         ]
@@ -14115,6 +22986,83 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "books"
         ]
+      },
+      {
+        "sentenceOf": "p87-06",
+        "chunk": "tango2000-p87",
+        "forms": [
+          "books"
+        ]
+      },
+      {
+        "sentenceOf": "p87-13",
+        "chunk": "tango2000-p87",
+        "forms": [
+          "book"
+        ]
+      },
+      {
+        "sentenceOf": "p88-09",
+        "chunk": "tango2000-p88",
+        "forms": [
+          "book"
+        ]
+      },
+      {
+        "sentenceOf": "p88-12",
+        "chunk": "tango2000-p88",
+        "forms": [
+          "books"
+        ]
+      },
+      {
+        "sentenceOf": "p94-10",
+        "chunk": "tango2000-p94",
+        "forms": [
+          "Books"
+        ]
+      },
+      {
+        "sentenceOf": "p95-24",
+        "chunk": "tango2000-p95",
+        "forms": [
+          "book"
+        ]
+      },
+      {
+        "sentenceOf": "p107-10",
+        "chunk": "tango2000-p107",
+        "forms": [
+          "book"
+        ]
+      },
+      {
+        "sentenceOf": "p111-08",
+        "chunk": "tango2000-p111",
+        "forms": [
+          "book"
+        ]
+      },
+      {
+        "sentenceOf": "p115-02",
+        "chunk": "tango2000-p115",
+        "forms": [
+          "books"
+        ]
+      },
+      {
+        "sentenceOf": "p115-09",
+        "chunk": "tango2000-p115",
+        "forms": [
+          "book"
+        ]
+      },
+      {
+        "sentenceOf": "p126-61",
+        "chunk": "tango2000-p126",
+        "forms": [
+          "books"
+        ]
       }
     ],
     "p50-14": [
@@ -14140,6 +23088,20 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "Dictionaries"
         ]
+      },
+      {
+        "sentenceOf": "p102-52",
+        "chunk": "tango2000-p102",
+        "forms": [
+          "dictionary"
+        ]
+      },
+      {
+        "sentenceOf": "p104-102",
+        "chunk": "tango2000-p104",
+        "forms": [
+          "Dictionaries"
+        ]
       }
     ],
     "p50-16": [
@@ -14158,6 +23120,13 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "glasses"
         ]
+      },
+      {
+        "sentenceOf": "p103-92",
+        "chunk": "tango2000-p103",
+        "forms": [
+          "glasses"
+        ]
       }
     ],
     "p51-20": [
@@ -14166,6 +23135,36 @@ window.VOCAB_SENTENCE_INDEX = {
         "chunk": "tango2000-p50",
         "forms": [
           "letter"
+        ]
+      },
+      {
+        "sentenceOf": "p100-22",
+        "chunk": "tango2000-p100",
+        "forms": [
+          "letter"
+        ]
+      },
+      {
+        "sentenceOf": "p121-42",
+        "chunk": "tango2000-p121",
+        "forms": [
+          "letter"
+        ]
+      },
+      {
+        "sentenceOf": "p124-10",
+        "chunk": "tango2000-p124",
+        "forms": [
+          "letter"
+        ]
+      }
+    ],
+    "p51-24": [
+      {
+        "sentenceOf": "p115-09",
+        "chunk": "tango2000-p115",
+        "forms": [
+          "page"
         ]
       }
     ],
@@ -14189,6 +23188,50 @@ window.VOCAB_SENTENCE_INDEX = {
         "chunk": "tango2000-p59",
         "forms": [
           "paper"
+        ]
+      },
+      {
+        "sentenceOf": "p83-24",
+        "chunk": "tango2000-p83",
+        "forms": [
+          "paper"
+        ]
+      },
+      {
+        "sentenceOf": "p111-08",
+        "chunk": "tango2000-p111",
+        "forms": [
+          "paper"
+        ]
+      }
+    ],
+    "p51-26": [
+      {
+        "sentenceOf": "p91-05",
+        "chunk": "tango2000-p91",
+        "forms": [
+          "pen"
+        ]
+      },
+      {
+        "sentenceOf": "p95-26",
+        "chunk": "tango2000-p95",
+        "forms": [
+          "pens"
+        ]
+      },
+      {
+        "sentenceOf": "p112-31",
+        "chunk": "tango2000-p112",
+        "forms": [
+          "pen"
+        ]
+      },
+      {
+        "sentenceOf": "p115-17",
+        "chunk": "tango2000-p115",
+        "forms": [
+          "pen"
         ]
       }
     ],
@@ -14215,6 +23258,34 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "picture"
         ]
+      },
+      {
+        "sentenceOf": "p103-96",
+        "chunk": "tango2000-p103",
+        "forms": [
+          "pictures"
+        ]
+      },
+      {
+        "sentenceOf": "p112-27",
+        "chunk": "tango2000-p112",
+        "forms": [
+          "pictures"
+        ]
+      },
+      {
+        "sentenceOf": "p112-28",
+        "chunk": "tango2000-p112",
+        "forms": [
+          "pictures"
+        ]
+      },
+      {
+        "sentenceOf": "p121-50",
+        "chunk": "tango2000-p121",
+        "forms": [
+          "pictures"
+        ]
       }
     ],
     "p51-29": [
@@ -14223,6 +23294,22 @@ window.VOCAB_SENTENCE_INDEX = {
         "chunk": "tango2000-p19",
         "forms": [
           "postcards"
+        ]
+      }
+    ],
+    "p51-30": [
+      {
+        "sentenceOf": "p95-17",
+        "chunk": "tango2000-p95",
+        "forms": [
+          "present"
+        ]
+      },
+      {
+        "sentenceOf": "p126-44",
+        "chunk": "tango2000-p126",
+        "forms": [
+          "present"
         ]
       }
     ],
@@ -14253,6 +23340,20 @@ window.VOCAB_SENTENCE_INDEX = {
       {
         "sentenceOf": "p69-21-01",
         "chunk": "tango2000-p69-u21",
+        "forms": [
+          "Chinese"
+        ]
+      },
+      {
+        "sentenceOf": "p88-13",
+        "chunk": "tango2000-p88",
+        "forms": [
+          "Chinese"
+        ]
+      },
+      {
+        "sentenceOf": "p94-15",
+        "chunk": "tango2000-p94",
         "forms": [
           "Chinese"
         ]
@@ -14300,6 +23401,48 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "English"
         ]
+      },
+      {
+        "sentenceOf": "p95-30",
+        "chunk": "tango2000-p95",
+        "forms": [
+          "English"
+        ]
+      },
+      {
+        "sentenceOf": "p101-29",
+        "chunk": "tango2000-p101",
+        "forms": [
+          "English"
+        ]
+      },
+      {
+        "sentenceOf": "p104-97",
+        "chunk": "tango2000-p104",
+        "forms": [
+          "English"
+        ]
+      },
+      {
+        "sentenceOf": "p104-110",
+        "chunk": "tango2000-p104",
+        "forms": [
+          "English"
+        ]
+      },
+      {
+        "sentenceOf": "p124-02",
+        "chunk": "tango2000-p124",
+        "forms": [
+          "English"
+        ]
+      },
+      {
+        "sentenceOf": "p125-27",
+        "chunk": "tango2000-p125",
+        "forms": [
+          "English"
+        ]
       }
     ],
     "p51-37": [
@@ -14309,12 +23452,26 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "history"
         ]
+      },
+      {
+        "sentenceOf": "p121-51",
+        "chunk": "tango2000-p121",
+        "forms": [
+          "History"
+        ]
       }
     ],
     "p52-38": [
       {
         "sentenceOf": "p51-36",
         "chunk": "tango2000-p51",
+        "forms": [
+          "language"
+        ]
+      },
+      {
+        "sentenceOf": "p125-27",
+        "chunk": "tango2000-p125",
         "forms": [
           "language"
         ]
@@ -14340,6 +23497,13 @@ window.VOCAB_SENTENCE_INDEX = {
         "chunk": "tango2000-p52",
         "forms": [
           "math"
+        ]
+      },
+      {
+        "sentenceOf": "p124-12",
+        "chunk": "tango2000-p124",
+        "forms": [
+          "Math"
         ]
       }
     ],
@@ -14378,6 +23542,27 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "music"
         ]
+      },
+      {
+        "sentenceOf": "p107-03",
+        "chunk": "tango2000-p107",
+        "forms": [
+          "music"
+        ]
+      },
+      {
+        "sentenceOf": "p125-24",
+        "chunk": "tango2000-p125",
+        "forms": [
+          "music"
+        ]
+      },
+      {
+        "sentenceOf": "p125-41",
+        "chunk": "tango2000-p125",
+        "forms": [
+          "music"
+        ]
       }
     ],
     "p52-41": [
@@ -14403,6 +23588,20 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "classmates"
         ]
+      },
+      {
+        "sentenceOf": "p111-07",
+        "chunk": "tango2000-p111",
+        "forms": [
+          "classmates"
+        ]
+      },
+      {
+        "sentenceOf": "p125-35",
+        "chunk": "tango2000-p125",
+        "forms": [
+          "classmate"
+        ]
       }
     ],
     "p52-44": [
@@ -14423,6 +23622,55 @@ window.VOCAB_SENTENCE_INDEX = {
       {
         "sentenceOf": "p20-42",
         "chunk": "tango2000-p20",
+        "forms": [
+          "friends"
+        ]
+      },
+      {
+        "sentenceOf": "p101-45",
+        "chunk": "tango2000-p101",
+        "forms": [
+          "friends"
+        ]
+      },
+      {
+        "sentenceOf": "p111-05",
+        "chunk": "tango2000-p111",
+        "forms": [
+          "friend"
+        ]
+      },
+      {
+        "sentenceOf": "p119-13",
+        "chunk": "tango2000-p119",
+        "forms": [
+          "friends"
+        ]
+      },
+      {
+        "sentenceOf": "p121-40",
+        "chunk": "tango2000-p121",
+        "forms": [
+          "friends"
+        ]
+      },
+      {
+        "sentenceOf": "p121-48",
+        "chunk": "tango2000-p121",
+        "forms": [
+          "friend"
+        ]
+      },
+      {
+        "sentenceOf": "p121-50",
+        "chunk": "tango2000-p121",
+        "forms": [
+          "friends"
+        ]
+      },
+      {
+        "sentenceOf": "p126-63",
+        "chunk": "tango2000-p126",
         "forms": [
           "friends"
         ]
@@ -14512,6 +23760,48 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "students"
         ]
+      },
+      {
+        "sentenceOf": "p88-07",
+        "chunk": "tango2000-p88",
+        "forms": [
+          "students"
+        ]
+      },
+      {
+        "sentenceOf": "p88-08",
+        "chunk": "tango2000-p88",
+        "forms": [
+          "students"
+        ]
+      },
+      {
+        "sentenceOf": "p92-22",
+        "chunk": "tango2000-p92",
+        "forms": [
+          "Students"
+        ]
+      },
+      {
+        "sentenceOf": "p98-32-07",
+        "chunk": "tango2000-p98-u32",
+        "forms": [
+          "students"
+        ]
+      },
+      {
+        "sentenceOf": "p102-52",
+        "chunk": "tango2000-p102",
+        "forms": [
+          "students"
+        ]
+      },
+      {
+        "sentenceOf": "p124-12",
+        "chunk": "tango2000-p124",
+        "forms": [
+          "students"
+        ]
       }
     ],
     "p52-46": [
@@ -14570,6 +23860,27 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "teacher"
         ]
+      },
+      {
+        "sentenceOf": "p102-52",
+        "chunk": "tango2000-p102",
+        "forms": [
+          "teacher"
+        ]
+      },
+      {
+        "sentenceOf": "p111-11",
+        "chunk": "tango2000-p111",
+        "forms": [
+          "teacher"
+        ]
+      },
+      {
+        "sentenceOf": "p121-39",
+        "chunk": "tango2000-p121",
+        "forms": [
+          "teacher"
+        ]
       }
     ],
     "p52-47": [
@@ -14614,6 +23925,41 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "answer"
         ]
+      },
+      {
+        "sentenceOf": "p103-89",
+        "chunk": "tango2000-p103",
+        "forms": [
+          "answering"
+        ]
+      },
+      {
+        "sentenceOf": "p111-11",
+        "chunk": "tango2000-p111",
+        "forms": [
+          "answers"
+        ]
+      },
+      {
+        "sentenceOf": "p112-36",
+        "chunk": "tango2000-p112",
+        "forms": [
+          "answered"
+        ]
+      },
+      {
+        "sentenceOf": "p119-07",
+        "chunk": "tango2000-p119",
+        "forms": [
+          "answer"
+        ]
+      },
+      {
+        "sentenceOf": "p126-49",
+        "chunk": "tango2000-p126",
+        "forms": [
+          "answer"
+        ]
       }
     ],
     "p52-48": [
@@ -14636,6 +23982,27 @@ window.VOCAB_SENTENCE_INDEX = {
         "chunk": "tango2000-p73",
         "forms": [
           "ask"
+        ]
+      },
+      {
+        "sentenceOf": "p89-20",
+        "chunk": "tango2000-p89",
+        "forms": [
+          "ask"
+        ]
+      },
+      {
+        "sentenceOf": "p102-67",
+        "chunk": "tango2000-p102",
+        "forms": [
+          "asked"
+        ]
+      },
+      {
+        "sentenceOf": "p116-30",
+        "chunk": "tango2000-p116",
+        "forms": [
+          "asked"
         ]
       }
     ],
@@ -14681,6 +24048,20 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "learns"
         ]
+      },
+      {
+        "sentenceOf": "p104-102",
+        "chunk": "tango2000-p104",
+        "forms": [
+          "learning"
+        ]
+      },
+      {
+        "sentenceOf": "p104-110",
+        "chunk": "tango2000-p104",
+        "forms": [
+          "learn"
+        ]
       }
     ],
     "p52-52": [
@@ -14694,6 +24075,34 @@ window.VOCAB_SENTENCE_INDEX = {
       {
         "sentenceOf": "p47-35",
         "chunk": "tango2000-p47",
+        "forms": [
+          "listen"
+        ]
+      },
+      {
+        "sentenceOf": "p88-17",
+        "chunk": "tango2000-p88",
+        "forms": [
+          "listen"
+        ]
+      },
+      {
+        "sentenceOf": "p104-110",
+        "chunk": "tango2000-p104",
+        "forms": [
+          "Listening"
+        ]
+      },
+      {
+        "sentenceOf": "p107-03",
+        "chunk": "tango2000-p107",
+        "forms": [
+          "listen"
+        ]
+      },
+      {
+        "sentenceOf": "p121-52",
+        "chunk": "tango2000-p121",
         "forms": [
           "listen"
         ]
@@ -14721,6 +24130,24 @@ window.VOCAB_SENTENCE_INDEX = {
         "chunk": "tango2000-p23",
         "forms": [
           "pass"
+        ]
+      }
+    ],
+    "p52-55": [
+      {
+        "sentenceOf": "p124-02",
+        "chunk": "tango2000-p124",
+        "forms": [
+          "practicing"
+        ]
+      }
+    ],
+    "p52-56": [
+      {
+        "sentenceOf": "p120-34",
+        "chunk": "tango2000-p120",
+        "forms": [
+          "preparing"
         ]
       }
     ],
@@ -14759,6 +24186,34 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "read"
         ]
+      },
+      {
+        "sentenceOf": "p101-31",
+        "chunk": "tango2000-p101",
+        "forms": [
+          "Reading"
+        ]
+      },
+      {
+        "sentenceOf": "p102-62",
+        "chunk": "tango2000-p102",
+        "forms": [
+          "read"
+        ]
+      },
+      {
+        "sentenceOf": "p115-02",
+        "chunk": "tango2000-p115",
+        "forms": [
+          "reading"
+        ]
+      },
+      {
+        "sentenceOf": "p126-61",
+        "chunk": "tango2000-p126",
+        "forms": [
+          "read"
+        ]
       }
     ],
     "p53-59": [
@@ -14782,6 +24237,20 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "say"
         ]
+      },
+      {
+        "sentenceOf": "p104-107",
+        "chunk": "tango2000-p104",
+        "forms": [
+          "say"
+        ]
+      },
+      {
+        "sentenceOf": "p104-111",
+        "chunk": "tango2000-p104",
+        "forms": [
+          "say"
+        ]
       }
     ],
     "p53-60": [
@@ -14795,6 +24264,20 @@ window.VOCAB_SENTENCE_INDEX = {
       {
         "sentenceOf": "p69-21-01",
         "chunk": "tango2000-p69-u21",
+        "forms": [
+          "speak"
+        ]
+      },
+      {
+        "sentenceOf": "p98-33-01",
+        "chunk": "tango2000-p98-u33",
+        "forms": [
+          "speak"
+        ]
+      },
+      {
+        "sentenceOf": "p100-01",
+        "chunk": "tango2000-p100",
         "forms": [
           "speak"
         ]
@@ -14851,6 +24334,34 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "Study"
         ]
+      },
+      {
+        "sentenceOf": "p95-30",
+        "chunk": "tango2000-p95",
+        "forms": [
+          "studied"
+        ]
+      },
+      {
+        "sentenceOf": "p98-32-08",
+        "chunk": "tango2000-p98-u32",
+        "forms": [
+          "studied"
+        ]
+      },
+      {
+        "sentenceOf": "p115-07",
+        "chunk": "tango2000-p115",
+        "forms": [
+          "study"
+        ]
+      },
+      {
+        "sentenceOf": "p119-10",
+        "chunk": "tango2000-p119",
+        "forms": [
+          "study"
+        ]
       }
     ],
     "p53-63": [
@@ -14887,6 +24398,27 @@ window.VOCAB_SENTENCE_INDEX = {
         "chunk": "tango2000-p50",
         "forms": [
           "talk"
+        ]
+      },
+      {
+        "sentenceOf": "p100-13",
+        "chunk": "tango2000-p100",
+        "forms": [
+          "talk"
+        ]
+      },
+      {
+        "sentenceOf": "p107-02",
+        "chunk": "tango2000-p107",
+        "forms": [
+          "talking"
+        ]
+      },
+      {
+        "sentenceOf": "p119-13",
+        "chunk": "tango2000-p119",
+        "forms": [
+          "talking"
         ]
       }
     ],
@@ -14953,12 +24485,47 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "teacher"
         ]
+      },
+      {
+        "sentenceOf": "p101-29",
+        "chunk": "tango2000-p101",
+        "forms": [
+          "teach"
+        ]
+      },
+      {
+        "sentenceOf": "p102-52",
+        "chunk": "tango2000-p102",
+        "forms": [
+          "teacher"
+        ]
+      },
+      {
+        "sentenceOf": "p111-11",
+        "chunk": "tango2000-p111",
+        "forms": [
+          "teacher"
+        ]
+      },
+      {
+        "sentenceOf": "p121-39",
+        "chunk": "tango2000-p121",
+        "forms": [
+          "teacher"
+        ]
       }
     ],
     "p53-65": [
       {
         "sentenceOf": "p52-49",
         "chunk": "tango2000-p52",
+        "forms": [
+          "understand"
+        ]
+      },
+      {
+        "sentenceOf": "p120-35",
+        "chunk": "tango2000-p120",
         "forms": [
           "understand"
         ]
@@ -15027,6 +24594,27 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "writer"
         ]
+      },
+      {
+        "sentenceOf": "p100-21",
+        "chunk": "tango2000-p100",
+        "forms": [
+          "write"
+        ]
+      },
+      {
+        "sentenceOf": "p103-77",
+        "chunk": "tango2000-p103",
+        "forms": [
+          "write"
+        ]
+      },
+      {
+        "sentenceOf": "p121-42",
+        "chunk": "tango2000-p121",
+        "forms": [
+          "write"
+        ]
       }
     ],
     "p53-68": [
@@ -15040,6 +24628,13 @@ window.VOCAB_SENTENCE_INDEX = {
       {
         "sentenceOf": "p24-52",
         "chunk": "tango2000-p24",
+        "forms": [
+          "grade"
+        ]
+      },
+      {
+        "sentenceOf": "p125-21",
+        "chunk": "tango2000-p125",
         "forms": [
           "grade"
         ]
@@ -15066,6 +24661,27 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "homework"
         ]
+      },
+      {
+        "sentenceOf": "p107-14",
+        "chunk": "tango2000-p107",
+        "forms": [
+          "homework"
+        ]
+      },
+      {
+        "sentenceOf": "p108-28",
+        "chunk": "tango2000-p108",
+        "forms": [
+          "homework"
+        ]
+      },
+      {
+        "sentenceOf": "p111-12",
+        "chunk": "tango2000-p111",
+        "forms": [
+          "homework"
+        ]
       }
     ],
     "p53-70": [
@@ -15074,6 +24690,13 @@ window.VOCAB_SENTENCE_INDEX = {
         "chunk": "tango2000-p28",
         "forms": [
           "knowledge"
+        ]
+      },
+      {
+        "sentenceOf": "p103-73",
+        "chunk": "tango2000-p103",
+        "forms": [
+          "Knowledge"
         ]
       }
     ],
@@ -15090,6 +24713,27 @@ window.VOCAB_SENTENCE_INDEX = {
       {
         "sentenceOf": "p52-47",
         "chunk": "tango2000-p52",
+        "forms": [
+          "problem"
+        ]
+      },
+      {
+        "sentenceOf": "p88-17",
+        "chunk": "tango2000-p88",
+        "forms": [
+          "problem"
+        ]
+      },
+      {
+        "sentenceOf": "p119-09",
+        "chunk": "tango2000-p119",
+        "forms": [
+          "problem"
+        ]
+      },
+      {
+        "sentenceOf": "p126-52",
+        "chunk": "tango2000-p126",
         "forms": [
           "problem"
         ]
@@ -15137,6 +24781,13 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "questioning"
         ]
+      },
+      {
+        "sentenceOf": "p120-35",
+        "chunk": "tango2000-p120",
+        "forms": [
+          "question"
+        ]
       }
     ],
     "p53-75": [
@@ -15150,6 +24801,27 @@ window.VOCAB_SENTENCE_INDEX = {
       {
         "sentenceOf": "p24-46",
         "chunk": "tango2000-p24",
+        "forms": [
+          "story"
+        ]
+      },
+      {
+        "sentenceOf": "p82-15",
+        "chunk": "tango2000-p82",
+        "forms": [
+          "story"
+        ]
+      },
+      {
+        "sentenceOf": "p103-95",
+        "chunk": "tango2000-p103",
+        "forms": [
+          "stories"
+        ]
+      },
+      {
+        "sentenceOf": "p126-48",
+        "chunk": "tango2000-p126",
         "forms": [
           "story"
         ]
@@ -15196,6 +24868,76 @@ window.VOCAB_SENTENCE_INDEX = {
       {
         "sentenceOf": "p65-18",
         "chunk": "tango2000-p65",
+        "forms": [
+          "here"
+        ]
+      },
+      {
+        "sentenceOf": "p88-03",
+        "chunk": "tango2000-p88",
+        "forms": [
+          "here"
+        ]
+      },
+      {
+        "sentenceOf": "p92-06",
+        "chunk": "tango2000-p92",
+        "forms": [
+          "here"
+        ]
+      },
+      {
+        "sentenceOf": "p92-07",
+        "chunk": "tango2000-p92",
+        "forms": [
+          "here"
+        ]
+      },
+      {
+        "sentenceOf": "p94-10",
+        "chunk": "tango2000-p94",
+        "forms": [
+          "here"
+        ]
+      },
+      {
+        "sentenceOf": "p100-11",
+        "chunk": "tango2000-p100",
+        "forms": [
+          "Here"
+        ]
+      },
+      {
+        "sentenceOf": "p103-76",
+        "chunk": "tango2000-p103",
+        "forms": [
+          "here"
+        ]
+      },
+      {
+        "sentenceOf": "p103-94",
+        "chunk": "tango2000-p103",
+        "forms": [
+          "here"
+        ]
+      },
+      {
+        "sentenceOf": "p104-101",
+        "chunk": "tango2000-p104",
+        "forms": [
+          "Here"
+        ]
+      },
+      {
+        "sentenceOf": "p116-21",
+        "chunk": "tango2000-p116",
+        "forms": [
+          "here"
+        ]
+      },
+      {
+        "sentenceOf": "p116-25",
+        "chunk": "tango2000-p116",
         "forms": [
           "here"
         ]
@@ -15404,6 +25146,181 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "There"
         ]
+      },
+      {
+        "sentenceOf": "p80-02",
+        "chunk": "tango2000-p80",
+        "forms": [
+          "There"
+        ]
+      },
+      {
+        "sentenceOf": "p80-08",
+        "chunk": "tango2000-p80",
+        "forms": [
+          "There"
+        ]
+      },
+      {
+        "sentenceOf": "p82-13",
+        "chunk": "tango2000-p82",
+        "forms": [
+          "There"
+        ]
+      },
+      {
+        "sentenceOf": "p83-31",
+        "chunk": "tango2000-p83",
+        "forms": [
+          "There"
+        ]
+      },
+      {
+        "sentenceOf": "p84-35",
+        "chunk": "tango2000-p84",
+        "forms": [
+          "There"
+        ]
+      },
+      {
+        "sentenceOf": "p87-01",
+        "chunk": "tango2000-p87",
+        "forms": [
+          "There"
+        ]
+      },
+      {
+        "sentenceOf": "p88-12",
+        "chunk": "tango2000-p88",
+        "forms": [
+          "There"
+        ]
+      },
+      {
+        "sentenceOf": "p88-18",
+        "chunk": "tango2000-p88",
+        "forms": [
+          "There"
+        ]
+      },
+      {
+        "sentenceOf": "p92-10",
+        "chunk": "tango2000-p92",
+        "forms": [
+          "there"
+        ]
+      },
+      {
+        "sentenceOf": "p94-02",
+        "chunk": "tango2000-p94",
+        "forms": [
+          "There"
+        ]
+      },
+      {
+        "sentenceOf": "p94-09",
+        "chunk": "tango2000-p94",
+        "forms": [
+          "There"
+        ]
+      },
+      {
+        "sentenceOf": "p95-26",
+        "chunk": "tango2000-p95",
+        "forms": [
+          "There"
+        ]
+      },
+      {
+        "sentenceOf": "p95-28",
+        "chunk": "tango2000-p95",
+        "forms": [
+          "There"
+        ]
+      },
+      {
+        "sentenceOf": "p100-10",
+        "chunk": "tango2000-p100",
+        "forms": [
+          "There"
+        ]
+      },
+      {
+        "sentenceOf": "p100-18",
+        "chunk": "tango2000-p100",
+        "forms": [
+          "There"
+        ]
+      },
+      {
+        "sentenceOf": "p100-22",
+        "chunk": "tango2000-p100",
+        "forms": [
+          "There"
+        ]
+      },
+      {
+        "sentenceOf": "p101-24",
+        "chunk": "tango2000-p101",
+        "forms": [
+          "There"
+        ]
+      },
+      {
+        "sentenceOf": "p102-57",
+        "chunk": "tango2000-p102",
+        "forms": [
+          "there"
+        ]
+      },
+      {
+        "sentenceOf": "p102-68",
+        "chunk": "tango2000-p102",
+        "forms": [
+          "There"
+        ]
+      },
+      {
+        "sentenceOf": "p103-76",
+        "chunk": "tango2000-p103",
+        "forms": [
+          "There"
+        ]
+      },
+      {
+        "sentenceOf": "p103-91",
+        "chunk": "tango2000-p103",
+        "forms": [
+          "There"
+        ]
+      },
+      {
+        "sentenceOf": "p104-104",
+        "chunk": "tango2000-p104",
+        "forms": [
+          "There"
+        ]
+      },
+      {
+        "sentenceOf": "p116-26",
+        "chunk": "tango2000-p116",
+        "forms": [
+          "there"
+        ]
+      },
+      {
+        "sentenceOf": "p125-34",
+        "chunk": "tango2000-p125",
+        "forms": [
+          "there"
+        ]
+      },
+      {
+        "sentenceOf": "p126-45",
+        "chunk": "tango2000-p126",
+        "forms": [
+          "There"
+        ]
       }
     ],
     "p58-03": [
@@ -15471,6 +25388,13 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "front"
         ]
+      },
+      {
+        "sentenceOf": "p115-11",
+        "chunk": "tango2000-p115",
+        "forms": [
+          "front"
+        ]
       }
     ],
     "p58-05": [
@@ -15491,6 +25415,20 @@ window.VOCAB_SENTENCE_INDEX = {
       {
         "sentenceOf": "p63-26",
         "chunk": "tango2000-p63",
+        "forms": [
+          "left"
+        ]
+      },
+      {
+        "sentenceOf": "p98-32-02",
+        "chunk": "tango2000-p98-u32",
+        "forms": [
+          "left"
+        ]
+      },
+      {
+        "sentenceOf": "p115-03",
+        "chunk": "tango2000-p115",
         "forms": [
           "left"
         ]
@@ -15524,6 +25462,27 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "right"
         ]
+      },
+      {
+        "sentenceOf": "p108-30",
+        "chunk": "tango2000-p108",
+        "forms": [
+          "right"
+        ]
+      },
+      {
+        "sentenceOf": "p121-50",
+        "chunk": "tango2000-p121",
+        "forms": [
+          "right"
+        ]
+      },
+      {
+        "sentenceOf": "p126-49",
+        "chunk": "tango2000-p126",
+        "forms": [
+          "right"
+        ]
       }
     ],
     "p58-08": [
@@ -15547,6 +25506,13 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "Easter"
         ]
+      },
+      {
+        "sentenceOf": "p115-18",
+        "chunk": "tango2000-p115",
+        "forms": [
+          "east"
+        ]
       }
     ],
     "p58-09": [
@@ -15567,12 +25533,37 @@ window.VOCAB_SENTENCE_INDEX = {
         ]
       }
     ],
+    "p58-11": [
+      {
+        "sentenceOf": "p101-27",
+        "chunk": "tango2000-p101",
+        "forms": [
+          "North"
+        ]
+      }
+    ],
+    "p58-12": [
+      {
+        "sentenceOf": "p80-04",
+        "chunk": "tango2000-p80",
+        "forms": [
+          "top"
+        ]
+      }
+    ],
     "p58-14": [
       {
         "sentenceOf": "p23-36",
         "chunk": "tango2000-p23",
         "forms": [
           "Banks"
+        ]
+      },
+      {
+        "sentenceOf": "p80-02",
+        "chunk": "tango2000-p80",
+        "forms": [
+          "banks"
         ]
       }
     ],
@@ -15587,6 +25578,13 @@ window.VOCAB_SENTENCE_INDEX = {
       {
         "sentenceOf": "p36-18",
         "chunk": "tango2000-p36",
+        "forms": [
+          "beach"
+        ]
+      },
+      {
+        "sentenceOf": "p80-03",
+        "chunk": "tango2000-p80",
         "forms": [
           "beach"
         ]
@@ -15608,6 +25606,20 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "church"
         ]
+      },
+      {
+        "sentenceOf": "p94-09",
+        "chunk": "tango2000-p94",
+        "forms": [
+          "church"
+        ]
+      },
+      {
+        "sentenceOf": "p116-38",
+        "chunk": "tango2000-p116",
+        "forms": [
+          "church"
+        ]
       }
     ],
     "p58-18": [
@@ -15626,12 +25638,40 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "factory"
         ]
+      },
+      {
+        "sentenceOf": "p95-19",
+        "chunk": "tango2000-p95",
+        "forms": [
+          "factory"
+        ]
+      },
+      {
+        "sentenceOf": "p103-78",
+        "chunk": "tango2000-p103",
+        "forms": [
+          "factories"
+        ]
       }
     ],
     "p58-20": [
       {
         "sentenceOf": "p72-16",
         "chunk": "tango2000-p72",
+        "forms": [
+          "hospital"
+        ]
+      },
+      {
+        "sentenceOf": "p116-27",
+        "chunk": "tango2000-p116",
+        "forms": [
+          "hospital"
+        ]
+      },
+      {
+        "sentenceOf": "p121-51",
+        "chunk": "tango2000-p121",
         "forms": [
           "hospital"
         ]
@@ -15665,6 +25705,20 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "hotel"
         ]
+      },
+      {
+        "sentenceOf": "p83-31",
+        "chunk": "tango2000-p83",
+        "forms": [
+          "hotel"
+        ]
+      },
+      {
+        "sentenceOf": "p121-45",
+        "chunk": "tango2000-p121",
+        "forms": [
+          "hotel"
+        ]
       }
     ],
     "p59-22": [
@@ -15687,6 +25741,13 @@ window.VOCAB_SENTENCE_INDEX = {
       {
         "sentenceOf": "p22-07",
         "chunk": "tango2000-p22",
+        "forms": [
+          "Museum"
+        ]
+      },
+      {
+        "sentenceOf": "p121-51",
+        "chunk": "tango2000-p121",
         "forms": [
           "Museum"
         ]
@@ -15727,6 +25788,13 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "officer"
         ]
+      },
+      {
+        "sentenceOf": "p95-23",
+        "chunk": "tango2000-p95",
+        "forms": [
+          "office"
+        ]
       }
     ],
     "p59-25": [
@@ -15757,6 +25825,78 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "parks"
         ]
+      },
+      {
+        "sentenceOf": "p94-05",
+        "chunk": "tango2000-p94",
+        "forms": [
+          "park"
+        ]
+      },
+      {
+        "sentenceOf": "p95-32",
+        "chunk": "tango2000-p95",
+        "forms": [
+          "park"
+        ]
+      },
+      {
+        "sentenceOf": "p100-16",
+        "chunk": "tango2000-p100",
+        "forms": [
+          "park"
+        ]
+      },
+      {
+        "sentenceOf": "p103-94",
+        "chunk": "tango2000-p103",
+        "forms": [
+          "parking"
+        ]
+      },
+      {
+        "sentenceOf": "p115-11",
+        "chunk": "tango2000-p115",
+        "forms": [
+          "parked"
+        ]
+      },
+      {
+        "sentenceOf": "p116-29",
+        "chunk": "tango2000-p116",
+        "forms": [
+          "park"
+        ]
+      },
+      {
+        "sentenceOf": "p125-34",
+        "chunk": "tango2000-p125",
+        "forms": [
+          "parks"
+        ]
+      },
+      {
+        "sentenceOf": "p126-52",
+        "chunk": "tango2000-p126",
+        "forms": [
+          "Parking"
+        ]
+      }
+    ],
+    "p59-26": [
+      {
+        "sentenceOf": "p80-09",
+        "chunk": "tango2000-p80",
+        "forms": [
+          "pool"
+        ]
+      },
+      {
+        "sentenceOf": "p94-03",
+        "chunk": "tango2000-p94",
+        "forms": [
+          "pool"
+        ]
       }
     ],
     "p59-27": [
@@ -15786,6 +25926,13 @@ window.VOCAB_SENTENCE_INDEX = {
       {
         "sentenceOf": "p73-24",
         "chunk": "tango2000-p73",
+        "forms": [
+          "restaurant"
+        ]
+      },
+      {
+        "sentenceOf": "p119-16",
+        "chunk": "tango2000-p119",
         "forms": [
           "restaurant"
         ]
@@ -15854,6 +26001,34 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "shop"
         ]
+      },
+      {
+        "sentenceOf": "p94-04",
+        "chunk": "tango2000-p94",
+        "forms": [
+          "shopping"
+        ]
+      },
+      {
+        "sentenceOf": "p101-43",
+        "chunk": "tango2000-p101",
+        "forms": [
+          "shopping"
+        ]
+      },
+      {
+        "sentenceOf": "p102-50",
+        "chunk": "tango2000-p102",
+        "forms": [
+          "shopping"
+        ]
+      },
+      {
+        "sentenceOf": "p124-05",
+        "chunk": "tango2000-p124",
+        "forms": [
+          "shop"
+        ]
       }
     ],
     "p59-32": [
@@ -15907,12 +26082,33 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "supermarket"
         ]
+      },
+      {
+        "sentenceOf": "p100-19",
+        "chunk": "tango2000-p100",
+        "forms": [
+          "supermarket"
+        ]
       }
     ],
     "p59-34": [
       {
         "sentenceOf": "p36-08",
         "chunk": "tango2000-p36",
+        "forms": [
+          "temple"
+        ]
+      },
+      {
+        "sentenceOf": "p100-02",
+        "chunk": "tango2000-p100",
+        "forms": [
+          "temple"
+        ]
+      },
+      {
+        "sentenceOf": "p120-33",
+        "chunk": "tango2000-p120",
         "forms": [
           "temple"
         ]
@@ -15925,12 +26121,33 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "theater"
         ]
+      },
+      {
+        "sentenceOf": "p104-100",
+        "chunk": "tango2000-p104",
+        "forms": [
+          "theater"
+        ]
       }
     ],
     "p59-36": [
       {
         "sentenceOf": "p6-03",
         "chunk": "tango2000-p6",
+        "forms": [
+          "zoo"
+        ]
+      },
+      {
+        "sentenceOf": "p107-05",
+        "chunk": "tango2000-p107",
+        "forms": [
+          "zoo"
+        ]
+      },
+      {
+        "sentenceOf": "p112-21",
+        "chunk": "tango2000-p112",
         "forms": [
           "zoo"
         ]
@@ -15964,12 +26181,47 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "city"
         ]
+      },
+      {
+        "sentenceOf": "p126-52",
+        "chunk": "tango2000-p126",
+        "forms": [
+          "cities"
+        ]
       }
     ],
     "p59-38": [
       {
         "sentenceOf": "p69-20-01",
         "chunk": "tango2000-p69-u20",
+        "forms": [
+          "country"
+        ]
+      },
+      {
+        "sentenceOf": "p91-03",
+        "chunk": "tango2000-p91",
+        "forms": [
+          "country"
+        ]
+      },
+      {
+        "sentenceOf": "p119-11",
+        "chunk": "tango2000-p119",
+        "forms": [
+          "country"
+        ]
+      },
+      {
+        "sentenceOf": "p120-31",
+        "chunk": "tango2000-p120",
+        "forms": [
+          "country"
+        ]
+      },
+      {
+        "sentenceOf": "p126-54",
+        "chunk": "tango2000-p126",
         "forms": [
           "country"
         ]
@@ -15995,6 +26247,27 @@ window.VOCAB_SENTENCE_INDEX = {
         "chunk": "tango2000-p72",
         "forms": [
           "farmer"
+        ]
+      },
+      {
+        "sentenceOf": "p83-19",
+        "chunk": "tango2000-p83",
+        "forms": [
+          "farm"
+        ]
+      },
+      {
+        "sentenceOf": "p101-48",
+        "chunk": "tango2000-p101",
+        "forms": [
+          "farmer"
+        ]
+      },
+      {
+        "sentenceOf": "p112-26",
+        "chunk": "tango2000-p112",
+        "forms": [
+          "farm"
         ]
       }
     ],
@@ -16033,6 +26306,20 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "places"
         ]
+      },
+      {
+        "sentenceOf": "p125-36",
+        "chunk": "tango2000-p125",
+        "forms": [
+          "place"
+        ]
+      },
+      {
+        "sentenceOf": "p126-45",
+        "chunk": "tango2000-p126",
+        "forms": [
+          "places"
+        ]
       }
     ],
     "p59-41": [
@@ -16056,6 +26343,13 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "town"
         ]
+      },
+      {
+        "sentenceOf": "p115-14",
+        "chunk": "tango2000-p115",
+        "forms": [
+          "town"
+        ]
       }
     ],
     "p62-02": [
@@ -16072,6 +26366,29 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "bicycles"
         ]
+      },
+      {
+        "sentenceOf": "p98-32-07",
+        "chunk": "tango2000-p98-u32",
+        "forms": [
+          "bicycle"
+        ]
+      },
+      {
+        "sentenceOf": "p124-11",
+        "chunk": "tango2000-p124",
+        "forms": [
+          "bicycle"
+        ]
+      }
+    ],
+    "p62-03": [
+      {
+        "sentenceOf": "p80-06",
+        "chunk": "tango2000-p80",
+        "forms": [
+          "boating"
+        ]
       }
     ],
     "p62-04": [
@@ -16085,6 +26402,20 @@ window.VOCAB_SENTENCE_INDEX = {
       {
         "sentenceOf": "p72-09",
         "chunk": "tango2000-p72",
+        "forms": [
+          "bus"
+        ]
+      },
+      {
+        "sentenceOf": "p95-25",
+        "chunk": "tango2000-p95",
+        "forms": [
+          "bus"
+        ]
+      },
+      {
+        "sentenceOf": "p120-37",
+        "chunk": "tango2000-p120",
         "forms": [
           "bus"
         ]
@@ -16110,6 +26441,87 @@ window.VOCAB_SENTENCE_INDEX = {
         "chunk": "tango2000-p73",
         "forms": [
           "car"
+        ]
+      },
+      {
+        "sentenceOf": "p87-08",
+        "chunk": "tango2000-p87",
+        "forms": [
+          "car"
+        ]
+      },
+      {
+        "sentenceOf": "p88-19",
+        "chunk": "tango2000-p88",
+        "forms": [
+          "car"
+        ]
+      },
+      {
+        "sentenceOf": "p92-12",
+        "chunk": "tango2000-p92",
+        "forms": [
+          "car"
+        ]
+      },
+      {
+        "sentenceOf": "p103-74",
+        "chunk": "tango2000-p103",
+        "forms": [
+          "car"
+        ]
+      },
+      {
+        "sentenceOf": "p112-25",
+        "chunk": "tango2000-p112",
+        "forms": [
+          "car"
+        ]
+      },
+      {
+        "sentenceOf": "p115-11",
+        "chunk": "tango2000-p115",
+        "forms": [
+          "car"
+        ]
+      },
+      {
+        "sentenceOf": "p116-20",
+        "chunk": "tango2000-p116",
+        "forms": [
+          "cars"
+        ]
+      },
+      {
+        "sentenceOf": "p119-04",
+        "chunk": "tango2000-p119",
+        "forms": [
+          "car"
+        ]
+      },
+      {
+        "sentenceOf": "p124-16",
+        "chunk": "tango2000-p124",
+        "forms": [
+          "car"
+        ]
+      }
+    ],
+    "p62-06": [
+      {
+        "sentenceOf": "p125-30",
+        "chunk": "tango2000-p125",
+        "forms": [
+          "motorcycle"
+        ]
+      }
+    ],
+    "p62-08": [
+      {
+        "sentenceOf": "p104-98",
+        "chunk": "tango2000-p104",
+        "forms": [
+          "ship"
         ]
       }
     ],
@@ -16141,6 +26553,36 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "train"
         ]
+      },
+      {
+        "sentenceOf": "p103-75",
+        "chunk": "tango2000-p103",
+        "forms": [
+          "training"
+        ]
+      },
+      {
+        "sentenceOf": "p112-23",
+        "chunk": "tango2000-p112",
+        "forms": [
+          "train"
+        ]
+      },
+      {
+        "sentenceOf": "p116-20",
+        "chunk": "tango2000-p116",
+        "forms": [
+          "Trains"
+        ]
+      }
+    ],
+    "p62-11": [
+      {
+        "sentenceOf": "p112-30",
+        "chunk": "tango2000-p112",
+        "forms": [
+          "truck"
+        ]
       }
     ],
     "p62-13": [
@@ -16171,6 +26613,20 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "station"
         ]
+      },
+      {
+        "sentenceOf": "p112-23",
+        "chunk": "tango2000-p112",
+        "forms": [
+          "station"
+        ]
+      },
+      {
+        "sentenceOf": "p119-18",
+        "chunk": "tango2000-p119",
+        "forms": [
+          "station"
+        ]
       }
     ],
     "p62-14": [
@@ -16179,6 +26635,22 @@ window.VOCAB_SENTENCE_INDEX = {
         "chunk": "tango2000-p62",
         "forms": [
           "blocked"
+        ]
+      },
+      {
+        "sentenceOf": "p94-05",
+        "chunk": "tango2000-p94",
+        "forms": [
+          "blocks"
+        ]
+      }
+    ],
+    "p62-17": [
+      {
+        "sentenceOf": "p103-83",
+        "chunk": "tango2000-p103",
+        "forms": [
+          "traffic"
         ]
       }
     ],
@@ -16228,6 +26700,20 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "driver"
         ]
+      },
+      {
+        "sentenceOf": "p95-23",
+        "chunk": "tango2000-p95",
+        "forms": [
+          "drive"
+        ]
+      },
+      {
+        "sentenceOf": "p120-37",
+        "chunk": "tango2000-p120",
+        "forms": [
+          "driving"
+        ]
       }
     ],
     "p63-21": [
@@ -16241,6 +26727,13 @@ window.VOCAB_SENTENCE_INDEX = {
       {
         "sentenceOf": "p76-18",
         "chunk": "tango2000-p76",
+        "forms": [
+          "fly"
+        ]
+      },
+      {
+        "sentenceOf": "p83-28",
+        "chunk": "tango2000-p83",
         "forms": [
           "fly"
         ]
@@ -16268,6 +26761,13 @@ window.VOCAB_SENTENCE_INDEX = {
         "chunk": "tango2000-p62",
         "forms": [
           "rides"
+        ]
+      },
+      {
+        "sentenceOf": "p82-14",
+        "chunk": "tango2000-p82",
+        "forms": [
+          "ride"
         ]
       }
     ],
@@ -16327,6 +26827,59 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "turns"
         ]
+      },
+      {
+        "sentenceOf": "p98-32-02",
+        "chunk": "tango2000-p98-u32",
+        "forms": [
+          "turned"
+        ]
+      },
+      {
+        "sentenceOf": "p108-24",
+        "chunk": "tango2000-p108",
+        "forms": [
+          "turn"
+        ]
+      },
+      {
+        "sentenceOf": "p115-09",
+        "chunk": "tango2000-p115",
+        "forms": [
+          "turn"
+        ]
+      }
+    ],
+    "p63-25": [
+      {
+        "sentenceOf": "p116-20",
+        "chunk": "tango2000-p116",
+        "forms": [
+          "faster"
+        ]
+      },
+      {
+        "sentenceOf": "p116-31",
+        "chunk": "tango2000-p116",
+        "forms": [
+          "fast"
+        ]
+      }
+    ],
+    "p63-27": [
+      {
+        "sentenceOf": "p80-10",
+        "chunk": "tango2000-p80",
+        "forms": [
+          "slowly"
+        ]
+      },
+      {
+        "sentenceOf": "p95-32",
+        "chunk": "tango2000-p95",
+        "forms": [
+          "slowly"
+        ]
       }
     ],
     "p65-01": [
@@ -16345,6 +26898,13 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "foot"
         ]
+      },
+      {
+        "sentenceOf": "p98-32-07",
+        "chunk": "tango2000-p98-u32",
+        "forms": [
+          "foot"
+        ]
       }
     ],
     "p65-03": [
@@ -16353,6 +26913,15 @@ window.VOCAB_SENTENCE_INDEX = {
         "chunk": "tango2000-p65",
         "forms": [
           "grams"
+        ]
+      }
+    ],
+    "p65-04": [
+      {
+        "sentenceOf": "p103-85",
+        "chunk": "tango2000-p103",
+        "forms": [
+          "inch"
         ]
       }
     ],
@@ -16388,12 +26957,47 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "lines"
         ]
+      },
+      {
+        "sentenceOf": "p83-25",
+        "chunk": "tango2000-p83",
+        "forms": [
+          "lines"
+        ]
+      },
+      {
+        "sentenceOf": "p100-08",
+        "chunk": "tango2000-p100",
+        "forms": [
+          "line"
+        ]
       }
     ],
     "p65-11": [
       {
         "sentenceOf": "p58-11",
         "chunk": "tango2000-p58",
+        "forms": [
+          "points"
+        ]
+      },
+      {
+        "sentenceOf": "p100-11",
+        "chunk": "tango2000-p100",
+        "forms": [
+          "point"
+        ]
+      },
+      {
+        "sentenceOf": "p124-14",
+        "chunk": "tango2000-p124",
+        "forms": [
+          "point"
+        ]
+      },
+      {
+        "sentenceOf": "p125-32",
+        "chunk": "tango2000-p125",
         "forms": [
           "points"
         ]
@@ -16472,6 +27076,34 @@ window.VOCAB_SENTENCE_INDEX = {
         "chunk": "tango2000-p62",
         "forms": [
           "big"
+        ]
+      },
+      {
+        "sentenceOf": "p87-14",
+        "chunk": "tango2000-p87",
+        "forms": [
+          "big"
+        ]
+      },
+      {
+        "sentenceOf": "p103-74",
+        "chunk": "tango2000-p103",
+        "forms": [
+          "biggest"
+        ]
+      },
+      {
+        "sentenceOf": "p124-03",
+        "chunk": "tango2000-p124",
+        "forms": [
+          "big"
+        ]
+      },
+      {
+        "sentenceOf": "p126-49",
+        "chunk": "tango2000-p126",
+        "forms": [
+          "bigger"
         ]
       }
     ],
@@ -16556,6 +27188,13 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "high"
         ]
+      },
+      {
+        "sentenceOf": "p98-32-08",
+        "chunk": "tango2000-p98-u32",
+        "forms": [
+          "high"
+        ]
       }
     ],
     "p65-20": [
@@ -16569,6 +27208,34 @@ window.VOCAB_SENTENCE_INDEX = {
       {
         "sentenceOf": "p47-44",
         "chunk": "tango2000-p47",
+        "forms": [
+          "large"
+        ]
+      },
+      {
+        "sentenceOf": "p80-05",
+        "chunk": "tango2000-p80",
+        "forms": [
+          "large"
+        ]
+      },
+      {
+        "sentenceOf": "p83-19",
+        "chunk": "tango2000-p83",
+        "forms": [
+          "large"
+        ]
+      },
+      {
+        "sentenceOf": "p83-27",
+        "chunk": "tango2000-p83",
+        "forms": [
+          "large"
+        ]
+      },
+      {
+        "sentenceOf": "p84-35",
+        "chunk": "tango2000-p84",
         "forms": [
           "large"
         ]
@@ -16594,6 +27261,20 @@ window.VOCAB_SENTENCE_INDEX = {
         "chunk": "tango2000-p66",
         "forms": [
           "lighter"
+        ]
+      },
+      {
+        "sentenceOf": "p98-32-02",
+        "chunk": "tango2000-p98-u32",
+        "forms": [
+          "light"
+        ]
+      },
+      {
+        "sentenceOf": "p120-29",
+        "chunk": "tango2000-p120",
+        "forms": [
+          "lights"
         ]
       }
     ],
@@ -16674,6 +27355,34 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "little"
         ]
+      },
+      {
+        "sentenceOf": "p95-34",
+        "chunk": "tango2000-p95",
+        "forms": [
+          "little"
+        ]
+      },
+      {
+        "sentenceOf": "p107-04",
+        "chunk": "tango2000-p107",
+        "forms": [
+          "little"
+        ]
+      },
+      {
+        "sentenceOf": "p115-01",
+        "chunk": "tango2000-p115",
+        "forms": [
+          "little"
+        ]
+      },
+      {
+        "sentenceOf": "p120-21",
+        "chunk": "tango2000-p120",
+        "forms": [
+          "little"
+        ]
       }
     ],
     "p66-23": [
@@ -16725,6 +27434,27 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "Long"
         ]
+      },
+      {
+        "sentenceOf": "p82-12",
+        "chunk": "tango2000-p82",
+        "forms": [
+          "long"
+        ]
+      },
+      {
+        "sentenceOf": "p98-33-03",
+        "chunk": "tango2000-p98-u33",
+        "forms": [
+          "Long"
+        ]
+      },
+      {
+        "sentenceOf": "p103-88",
+        "chunk": "tango2000-p103",
+        "forms": [
+          "long"
+        ]
       }
     ],
     "p66-24": [
@@ -16740,6 +27470,13 @@ window.VOCAB_SENTENCE_INDEX = {
         "chunk": "tango2000-p28",
         "forms": [
           "lowest"
+        ]
+      },
+      {
+        "sentenceOf": "p82-10",
+        "chunk": "tango2000-p82",
+        "forms": [
+          "low"
         ]
       }
     ],
@@ -16785,12 +27522,26 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "short"
         ]
+      },
+      {
+        "sentenceOf": "p92-05",
+        "chunk": "tango2000-p92",
+        "forms": [
+          "short"
+        ]
       }
     ],
     "p66-27": [
       {
         "sentenceOf": "p45-07",
         "chunk": "tango2000-p45",
+        "forms": [
+          "small"
+        ]
+      },
+      {
+        "sentenceOf": "p115-14",
+        "chunk": "tango2000-p115",
         "forms": [
           "small"
         ]
@@ -16827,6 +27578,13 @@ window.VOCAB_SENTENCE_INDEX = {
       {
         "sentenceOf": "p35-11-03",
         "chunk": "tango2000-p35-u11",
+        "forms": [
+          "cup"
+        ]
+      },
+      {
+        "sentenceOf": "p108-22",
+        "chunk": "tango2000-p108",
         "forms": [
           "cup"
         ]
@@ -16876,6 +27634,29 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "glass"
         ]
+      },
+      {
+        "sentenceOf": "p103-92",
+        "chunk": "tango2000-p103",
+        "forms": [
+          "glasses"
+        ]
+      },
+      {
+        "sentenceOf": "p124-13",
+        "chunk": "tango2000-p124",
+        "forms": [
+          "glass"
+        ]
+      }
+    ],
+    "p66-35": [
+      {
+        "sentenceOf": "p115-10",
+        "chunk": "tango2000-p115",
+        "forms": [
+          "Pack"
+        ]
       }
     ],
     "p66-36": [
@@ -16891,6 +27672,13 @@ window.VOCAB_SENTENCE_INDEX = {
       {
         "sentenceOf": "p36-22",
         "chunk": "tango2000-p36",
+        "forms": [
+          "pair"
+        ]
+      },
+      {
+        "sentenceOf": "p103-92",
+        "chunk": "tango2000-p103",
         "forms": [
           "pair"
         ]
@@ -16910,12 +27698,47 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "pieces"
         ]
+      },
+      {
+        "sentenceOf": "p111-08",
+        "chunk": "tango2000-p111",
+        "forms": [
+          "piece"
+        ]
       }
     ],
     "p69-20-01": [
       {
         "sentenceOf": "p59-38",
         "chunk": "tango2000-p59",
+        "forms": [
+          "country"
+        ]
+      },
+      {
+        "sentenceOf": "p91-03",
+        "chunk": "tango2000-p91",
+        "forms": [
+          "country"
+        ]
+      },
+      {
+        "sentenceOf": "p119-11",
+        "chunk": "tango2000-p119",
+        "forms": [
+          "country"
+        ]
+      },
+      {
+        "sentenceOf": "p120-31",
+        "chunk": "tango2000-p120",
+        "forms": [
+          "country"
+        ]
+      },
+      {
+        "sentenceOf": "p126-54",
+        "chunk": "tango2000-p126",
         "forms": [
           "country"
         ]
@@ -16946,6 +27769,13 @@ window.VOCAB_SENTENCE_INDEX = {
       {
         "sentenceOf": "p77-24",
         "chunk": "tango2000-p77",
+        "forms": [
+          "world"
+        ]
+      },
+      {
+        "sentenceOf": "p94-06",
+        "chunk": "tango2000-p94",
         "forms": [
           "world"
         ]
@@ -17053,6 +27883,76 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "Taiwan"
         ]
+      },
+      {
+        "sentenceOf": "p80-12",
+        "chunk": "tango2000-p80",
+        "forms": [
+          "Taiwan"
+        ]
+      },
+      {
+        "sentenceOf": "p100-14",
+        "chunk": "tango2000-p100",
+        "forms": [
+          "Taiwan"
+        ]
+      },
+      {
+        "sentenceOf": "p101-29",
+        "chunk": "tango2000-p101",
+        "forms": [
+          "Taiwan"
+        ]
+      },
+      {
+        "sentenceOf": "p115-03",
+        "chunk": "tango2000-p115",
+        "forms": [
+          "Taiwan"
+        ]
+      },
+      {
+        "sentenceOf": "p115-07",
+        "chunk": "tango2000-p115",
+        "forms": [
+          "Taiwan"
+        ]
+      },
+      {
+        "sentenceOf": "p119-03",
+        "chunk": "tango2000-p119",
+        "forms": [
+          "Taiwan"
+        ]
+      },
+      {
+        "sentenceOf": "p120-36",
+        "chunk": "tango2000-p120",
+        "forms": [
+          "Taiwan"
+        ]
+      },
+      {
+        "sentenceOf": "p124-20",
+        "chunk": "tango2000-p124",
+        "forms": [
+          "Taiwan"
+        ]
+      },
+      {
+        "sentenceOf": "p125-34",
+        "chunk": "tango2000-p125",
+        "forms": [
+          "Taiwan"
+        ]
+      },
+      {
+        "sentenceOf": "p125-42",
+        "chunk": "tango2000-p125",
+        "forms": [
+          "Taiwan"
+        ]
       }
     ],
     "p69-21-01": [
@@ -17073,6 +27973,20 @@ window.VOCAB_SENTENCE_INDEX = {
       {
         "sentenceOf": "p51-35",
         "chunk": "tango2000-p51",
+        "forms": [
+          "Chinese"
+        ]
+      },
+      {
+        "sentenceOf": "p88-13",
+        "chunk": "tango2000-p88",
+        "forms": [
+          "Chinese"
+        ]
+      },
+      {
+        "sentenceOf": "p94-15",
+        "chunk": "tango2000-p94",
         "forms": [
           "Chinese"
         ]
@@ -17120,6 +28034,48 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "English"
         ]
+      },
+      {
+        "sentenceOf": "p95-30",
+        "chunk": "tango2000-p95",
+        "forms": [
+          "English"
+        ]
+      },
+      {
+        "sentenceOf": "p101-29",
+        "chunk": "tango2000-p101",
+        "forms": [
+          "English"
+        ]
+      },
+      {
+        "sentenceOf": "p104-97",
+        "chunk": "tango2000-p104",
+        "forms": [
+          "English"
+        ]
+      },
+      {
+        "sentenceOf": "p104-110",
+        "chunk": "tango2000-p104",
+        "forms": [
+          "English"
+        ]
+      },
+      {
+        "sentenceOf": "p124-02",
+        "chunk": "tango2000-p124",
+        "forms": [
+          "English"
+        ]
+      },
+      {
+        "sentenceOf": "p125-27",
+        "chunk": "tango2000-p125",
+        "forms": [
+          "English"
+        ]
       }
     ],
     "p70-01": [
@@ -17129,12 +28085,26 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "Christmas"
         ]
+      },
+      {
+        "sentenceOf": "p100-23",
+        "chunk": "tango2000-p100",
+        "forms": [
+          "Christmas"
+        ]
       }
     ],
     "p70-03": [
       {
         "sentenceOf": "p36-19",
         "chunk": "tango2000-p36",
+        "forms": [
+          "Halloween"
+        ]
+      },
+      {
+        "sentenceOf": "p104-107",
+        "chunk": "tango2000-p104",
         "forms": [
           "Halloween"
         ]
@@ -17153,6 +28123,38 @@ window.VOCAB_SENTENCE_INDEX = {
         "chunk": "tango2000-p59",
         "forms": [
           "holiday"
+        ]
+      }
+    ],
+    "p70-06": [
+      {
+        "sentenceOf": "p80-09",
+        "chunk": "tango2000-p80",
+        "forms": [
+          "vacation"
+        ]
+      }
+    ],
+    "p72-03": [
+      {
+        "sentenceOf": "p98-32-03",
+        "chunk": "tango2000-p98-u32",
+        "forms": [
+          "boss"
+        ]
+      },
+      {
+        "sentenceOf": "p102-65",
+        "chunk": "tango2000-p102",
+        "forms": [
+          "boss"
+        ]
+      },
+      {
+        "sentenceOf": "p119-09",
+        "chunk": "tango2000-p119",
+        "forms": [
+          "boss"
         ]
       }
     ],
@@ -17185,6 +28187,13 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "cooking"
         ]
+      },
+      {
+        "sentenceOf": "p126-60",
+        "chunk": "tango2000-p126",
+        "forms": [
+          "cooked"
+        ]
       }
     ],
     "p72-08": [
@@ -17208,12 +28217,51 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "doctors"
         ]
+      },
+      {
+        "sentenceOf": "p92-07",
+        "chunk": "tango2000-p92",
+        "forms": [
+          "doctor"
+        ]
+      }
+    ],
+    "p72-11": [
+      {
+        "sentenceOf": "p101-48",
+        "chunk": "tango2000-p101",
+        "forms": [
+          "farmer"
+        ]
+      },
+      {
+        "sentenceOf": "p112-26",
+        "chunk": "tango2000-p112",
+        "forms": [
+          "Farmers"
+        ]
+      }
+    ],
+    "p73-20": [
+      {
+        "sentenceOf": "p116-31",
+        "chunk": "tango2000-p116",
+        "forms": [
+          "Secretaries"
+        ]
       }
     ],
     "p73-22": [
       {
         "sentenceOf": "p6-11",
         "chunk": "tango2000-p6",
+        "forms": [
+          "singer"
+        ]
+      },
+      {
+        "sentenceOf": "p108-32",
+        "chunk": "tango2000-p108",
         "forms": [
           "singer"
         ]
@@ -17225,6 +28273,20 @@ window.VOCAB_SENTENCE_INDEX = {
         "chunk": "tango2000-p13",
         "forms": [
           "workers"
+        ]
+      },
+      {
+        "sentenceOf": "p111-17",
+        "chunk": "tango2000-p111",
+        "forms": [
+          "workers"
+        ]
+      },
+      {
+        "sentenceOf": "p125-25",
+        "chunk": "tango2000-p125",
+        "forms": [
+          "worker"
         ]
       }
     ],
@@ -17242,12 +28304,33 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "writer"
         ]
+      },
+      {
+        "sentenceOf": "p103-95",
+        "chunk": "tango2000-p103",
+        "forms": [
+          "Writers"
+        ]
       }
     ],
     "p73-28": [
       {
         "sentenceOf": "p20-49",
         "chunk": "tango2000-p20",
+        "forms": [
+          "business"
+        ]
+      },
+      {
+        "sentenceOf": "p82-16",
+        "chunk": "tango2000-p82",
+        "forms": [
+          "business"
+        ]
+      },
+      {
+        "sentenceOf": "p87-10",
+        "chunk": "tango2000-p87",
         "forms": [
           "business"
         ]
@@ -17259,6 +28342,27 @@ window.VOCAB_SENTENCE_INDEX = {
         "chunk": "tango2000-p42",
         "forms": [
           "jobs"
+        ]
+      },
+      {
+        "sentenceOf": "p101-46",
+        "chunk": "tango2000-p101",
+        "forms": [
+          "job"
+        ]
+      },
+      {
+        "sentenceOf": "p102-65",
+        "chunk": "tango2000-p102",
+        "forms": [
+          "job"
+        ]
+      },
+      {
+        "sentenceOf": "p124-17",
+        "chunk": "tango2000-p124",
+        "forms": [
+          "job"
         ]
       }
     ],
@@ -17340,6 +28444,64 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "worker"
         ]
+      },
+      {
+        "sentenceOf": "p94-04",
+        "chunk": "tango2000-p94",
+        "forms": [
+          "work"
+        ]
+      },
+      {
+        "sentenceOf": "p95-19",
+        "chunk": "tango2000-p95",
+        "forms": [
+          "works"
+        ]
+      },
+      {
+        "sentenceOf": "p95-23",
+        "chunk": "tango2000-p95",
+        "forms": [
+          "work"
+        ]
+      },
+      {
+        "sentenceOf": "p115-05",
+        "chunk": "tango2000-p115",
+        "forms": [
+          "work"
+        ]
+      },
+      {
+        "sentenceOf": "p121-46",
+        "chunk": "tango2000-p121",
+        "forms": [
+          "work"
+        ]
+      },
+      {
+        "sentenceOf": "p125-25",
+        "chunk": "tango2000-p125",
+        "forms": [
+          "worker"
+        ]
+      }
+    ],
+    "p76-01": [
+      {
+        "sentenceOf": "p95-22",
+        "chunk": "tango2000-p95",
+        "forms": [
+          "weather"
+        ]
+      },
+      {
+        "sentenceOf": "p124-19",
+        "chunk": "tango2000-p124",
+        "forms": [
+          "weather"
+        ]
       }
     ],
     "p76-02": [
@@ -17355,6 +28517,13 @@ window.VOCAB_SENTENCE_INDEX = {
         "chunk": "tango2000-p66",
         "forms": [
           "clear"
+        ]
+      },
+      {
+        "sentenceOf": "p111-18",
+        "chunk": "tango2000-p111",
+        "forms": [
+          "clearly"
         ]
       }
     ],
@@ -17400,6 +28569,41 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "cold"
         ]
+      },
+      {
+        "sentenceOf": "p98-32-11",
+        "chunk": "tango2000-p98-u32",
+        "forms": [
+          "cold"
+        ]
+      },
+      {
+        "sentenceOf": "p102-49",
+        "chunk": "tango2000-p102",
+        "forms": [
+          "cold"
+        ]
+      },
+      {
+        "sentenceOf": "p107-16",
+        "chunk": "tango2000-p107",
+        "forms": [
+          "cold"
+        ]
+      },
+      {
+        "sentenceOf": "p108-26",
+        "chunk": "tango2000-p108",
+        "forms": [
+          "cold"
+        ]
+      },
+      {
+        "sentenceOf": "p116-27",
+        "chunk": "tango2000-p116",
+        "forms": [
+          "cold"
+        ]
       }
     ],
     "p76-05": [
@@ -17415,6 +28619,13 @@ window.VOCAB_SENTENCE_INDEX = {
         "chunk": "tango2000-p37-u13",
         "forms": [
           "cool"
+        ]
+      },
+      {
+        "sentenceOf": "p120-31",
+        "chunk": "tango2000-p120",
+        "forms": [
+          "cooler"
         ]
       }
     ],
@@ -17469,6 +28680,34 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "hot"
         ]
+      },
+      {
+        "sentenceOf": "p80-12",
+        "chunk": "tango2000-p80",
+        "forms": [
+          "hot"
+        ]
+      },
+      {
+        "sentenceOf": "p92-12",
+        "chunk": "tango2000-p92",
+        "forms": [
+          "hot"
+        ]
+      },
+      {
+        "sentenceOf": "p102-49",
+        "chunk": "tango2000-p102",
+        "forms": [
+          "hot"
+        ]
+      },
+      {
+        "sentenceOf": "p112-26",
+        "chunk": "tango2000-p112",
+        "forms": [
+          "hotter"
+        ]
       }
     ],
     "p76-08": [
@@ -17496,10 +28735,26 @@ window.VOCAB_SENTENCE_INDEX = {
         ]
       }
     ],
+    "p76-11": [
+      {
+        "sentenceOf": "p120-25",
+        "chunk": "tango2000-p120",
+        "forms": [
+          "warm"
+        ]
+      }
+    ],
     "p76-12": [
       {
         "sentenceOf": "p76-13",
         "chunk": "tango2000-p76",
+        "forms": [
+          "wet"
+        ]
+      },
+      {
+        "sentenceOf": "p116-19",
+        "chunk": "tango2000-p116",
         "forms": [
           "wet"
         ]
@@ -17530,6 +28785,13 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "snow"
         ]
+      },
+      {
+        "sentenceOf": "p111-14",
+        "chunk": "tango2000-p111",
+        "forms": [
+          "snow"
+        ]
       }
     ],
     "p76-17": [
@@ -17546,12 +28808,33 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "typhoons"
         ]
+      },
+      {
+        "sentenceOf": "p104-104",
+        "chunk": "tango2000-p104",
+        "forms": [
+          "typhoon"
+        ]
+      },
+      {
+        "sentenceOf": "p111-01",
+        "chunk": "tango2000-p111",
+        "forms": [
+          "Typhoons"
+        ]
       }
     ],
     "p76-18": [
       {
         "sentenceOf": "p76-19",
         "chunk": "tango2000-p76",
+        "forms": [
+          "wind"
+        ]
+      },
+      {
+        "sentenceOf": "p108-31",
+        "chunk": "tango2000-p108",
         "forms": [
           "wind"
         ]
@@ -17578,6 +28861,29 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "rain"
         ]
+      },
+      {
+        "sentenceOf": "p98-32-06",
+        "chunk": "tango2000-p98-u32",
+        "forms": [
+          "rains"
+        ]
+      },
+      {
+        "sentenceOf": "p111-01",
+        "chunk": "tango2000-p111",
+        "forms": [
+          "rain"
+        ]
+      }
+    ],
+    "p77-26": [
+      {
+        "sentenceOf": "p103-79",
+        "chunk": "tango2000-p103",
+        "forms": [
+          "moon"
+        ]
       }
     ],
     "p77-27": [
@@ -17591,6 +28897,27 @@ window.VOCAB_SENTENCE_INDEX = {
       {
         "sentenceOf": "p77-29",
         "chunk": "tango2000-p77",
+        "forms": [
+          "sky"
+        ]
+      },
+      {
+        "sentenceOf": "p94-02",
+        "chunk": "tango2000-p94",
+        "forms": [
+          "sky"
+        ]
+      },
+      {
+        "sentenceOf": "p95-28",
+        "chunk": "tango2000-p95",
+        "forms": [
+          "sky"
+        ]
+      },
+      {
+        "sentenceOf": "p119-02",
+        "chunk": "tango2000-p119",
         "forms": [
           "sky"
         ]
@@ -17624,6 +28951,34 @@ window.VOCAB_SENTENCE_INDEX = {
         "forms": [
           "sun"
         ]
+      },
+      {
+        "sentenceOf": "p101-41",
+        "chunk": "tango2000-p101",
+        "forms": [
+          "sun"
+        ]
+      },
+      {
+        "sentenceOf": "p102-70",
+        "chunk": "tango2000-p102",
+        "forms": [
+          "sun"
+        ]
+      },
+      {
+        "sentenceOf": "p115-14",
+        "chunk": "tango2000-p115",
+        "forms": [
+          "sun"
+        ]
+      },
+      {
+        "sentenceOf": "p115-18",
+        "chunk": "tango2000-p115",
+        "forms": [
+          "sun"
+        ]
       }
     ],
     "p77-29": [
@@ -17639,6 +28994,31726 @@ window.VOCAB_SENTENCE_INDEX = {
         "chunk": "tango2000-p59",
         "forms": [
           "star"
+        ]
+      },
+      {
+        "sentenceOf": "p94-02",
+        "chunk": "tango2000-p94",
+        "forms": [
+          "stars"
+        ]
+      },
+      {
+        "sentenceOf": "p101-37",
+        "chunk": "tango2000-p101",
+        "forms": [
+          "stars"
+        ]
+      },
+      {
+        "sentenceOf": "p102-67",
+        "chunk": "tango2000-p102",
+        "forms": [
+          "star"
+        ]
+      },
+      {
+        "sentenceOf": "p121-45",
+        "chunk": "tango2000-p121",
+        "forms": [
+          "star"
+        ]
+      }
+    ],
+    "p80-02": [
+      {
+        "sentenceOf": "p23-36",
+        "chunk": "tango2000-p23",
+        "forms": [
+          "Banks"
+        ]
+      },
+      {
+        "sentenceOf": "p58-14",
+        "chunk": "tango2000-p58",
+        "forms": [
+          "bank"
+        ]
+      }
+    ],
+    "p80-03": [
+      {
+        "sentenceOf": "p23-30",
+        "chunk": "tango2000-p23",
+        "forms": [
+          "beach"
+        ]
+      },
+      {
+        "sentenceOf": "p36-18",
+        "chunk": "tango2000-p36",
+        "forms": [
+          "beach"
+        ]
+      },
+      {
+        "sentenceOf": "p58-15",
+        "chunk": "tango2000-p58",
+        "forms": [
+          "beach"
+        ]
+      }
+    ],
+    "p80-06": [
+      {
+        "sentenceOf": "p41-17",
+        "chunk": "tango2000-p41",
+        "forms": [
+          "lake"
+        ]
+      }
+    ],
+    "p80-07": [
+      {
+        "sentenceOf": "p23-32",
+        "chunk": "tango2000-p23",
+        "forms": [
+          "mountains"
+        ]
+      },
+      {
+        "sentenceOf": "p37-13-06",
+        "chunk": "tango2000-p37-u13",
+        "forms": [
+          "mountains"
+        ]
+      },
+      {
+        "sentenceOf": "p40-09",
+        "chunk": "tango2000-p40",
+        "forms": [
+          "mountain"
+        ]
+      },
+      {
+        "sentenceOf": "p83-33",
+        "chunk": "tango2000-p83",
+        "forms": [
+          "mountains"
+        ]
+      }
+    ],
+    "p80-08": [
+      {
+        "sentenceOf": "p84-35",
+        "chunk": "tango2000-p84",
+        "forms": [
+          "pond"
+        ]
+      }
+    ],
+    "p80-09": [
+      {
+        "sentenceOf": "p59-26",
+        "chunk": "tango2000-p59",
+        "forms": [
+          "pool"
+        ]
+      },
+      {
+        "sentenceOf": "p94-03",
+        "chunk": "tango2000-p94",
+        "forms": [
+          "pool"
+        ]
+      }
+    ],
+    "p80-10": [
+      {
+        "sentenceOf": "p47-46",
+        "chunk": "tango2000-p47",
+        "forms": [
+          "river"
+        ]
+      },
+      {
+        "sentenceOf": "p62-03",
+        "chunk": "tango2000-p62",
+        "forms": [
+          "river"
+        ]
+      },
+      {
+        "sentenceOf": "p80-02",
+        "chunk": "tango2000-p80",
+        "forms": [
+          "river"
+        ]
+      },
+      {
+        "sentenceOf": "p84-35",
+        "chunk": "tango2000-p84",
+        "forms": [
+          "river"
+        ]
+      },
+      {
+        "sentenceOf": "p111-14",
+        "chunk": "tango2000-p111",
+        "forms": [
+          "river"
+        ]
+      },
+      {
+        "sentenceOf": "p115-16",
+        "chunk": "tango2000-p115",
+        "forms": [
+          "river"
+        ]
+      }
+    ],
+    "p80-11": [
+      {
+        "sentenceOf": "p41-19",
+        "chunk": "tango2000-p41",
+        "forms": [
+          "sea"
+        ]
+      },
+      {
+        "sentenceOf": "p119-01",
+        "chunk": "tango2000-p119",
+        "forms": [
+          "sea"
+        ]
+      }
+    ],
+    "p80-12": [
+      {
+        "sentenceOf": "p23-29",
+        "chunk": "tango2000-p23",
+        "forms": [
+          "spring"
+        ]
+      },
+      {
+        "sentenceOf": "p37-13-06",
+        "chunk": "tango2000-p37-u13",
+        "forms": [
+          "spring"
+        ]
+      },
+      {
+        "sentenceOf": "p111-09",
+        "chunk": "tango2000-p111",
+        "forms": [
+          "spring"
+        ]
+      }
+    ],
+    "p82-01": [
+      {
+        "sentenceOf": "p4-09",
+        "chunk": "tango2000-p4",
+        "forms": [
+          "animals"
+        ]
+      },
+      {
+        "sentenceOf": "p6-03",
+        "chunk": "tango2000-p6",
+        "forms": [
+          "animals"
+        ]
+      },
+      {
+        "sentenceOf": "p59-36",
+        "chunk": "tango2000-p59",
+        "forms": [
+          "animals"
+        ]
+      },
+      {
+        "sentenceOf": "p59-39",
+        "chunk": "tango2000-p59",
+        "forms": [
+          "animals"
+        ]
+      },
+      {
+        "sentenceOf": "p112-21",
+        "chunk": "tango2000-p112",
+        "forms": [
+          "animals"
+        ]
+      }
+    ],
+    "p82-02": [
+      {
+        "sentenceOf": "p101-42",
+        "chunk": "tango2000-p101",
+        "forms": [
+          "Bears"
+        ]
+      }
+    ],
+    "p82-03": [
+      {
+        "sentenceOf": "p36-12",
+        "chunk": "tango2000-p36",
+        "forms": [
+          "cat"
+        ]
+      },
+      {
+        "sentenceOf": "p83-17",
+        "chunk": "tango2000-p83",
+        "forms": [
+          "cat"
+        ]
+      },
+      {
+        "sentenceOf": "p95-34",
+        "chunk": "tango2000-p95",
+        "forms": [
+          "cat"
+        ]
+      },
+      {
+        "sentenceOf": "p107-04",
+        "chunk": "tango2000-p107",
+        "forms": [
+          "cat"
+        ]
+      },
+      {
+        "sentenceOf": "p120-25",
+        "chunk": "tango2000-p120",
+        "forms": [
+          "cat"
+        ]
+      }
+    ],
+    "p82-04": [
+      {
+        "sentenceOf": "p30-21",
+        "chunk": "tango2000-p30",
+        "forms": [
+          "chicken"
+        ]
+      },
+      {
+        "sentenceOf": "p47-44",
+        "chunk": "tango2000-p47",
+        "forms": [
+          "chicken"
+        ]
+      }
+    ],
+    "p82-05": [
+      {
+        "sentenceOf": "p59-39",
+        "chunk": "tango2000-p59",
+        "forms": [
+          "cows"
+        ]
+      }
+    ],
+    "p82-06": [
+      {
+        "sentenceOf": "p6-02",
+        "chunk": "tango2000-p6",
+        "forms": [
+          "dogs"
+        ]
+      },
+      {
+        "sentenceOf": "p20-44",
+        "chunk": "tango2000-p20",
+        "forms": [
+          "dog"
+        ]
+      },
+      {
+        "sentenceOf": "p30-28",
+        "chunk": "tango2000-p30",
+        "forms": [
+          "dog"
+        ]
+      },
+      {
+        "sentenceOf": "p83-18",
+        "chunk": "tango2000-p83",
+        "forms": [
+          "dog"
+        ]
+      },
+      {
+        "sentenceOf": "p83-20",
+        "chunk": "tango2000-p83",
+        "forms": [
+          "dog"
+        ]
+      },
+      {
+        "sentenceOf": "p84-38",
+        "chunk": "tango2000-p84",
+        "forms": [
+          "dog"
+        ]
+      },
+      {
+        "sentenceOf": "p95-27",
+        "chunk": "tango2000-p95",
+        "forms": [
+          "dog"
+        ]
+      },
+      {
+        "sentenceOf": "p119-06",
+        "chunk": "tango2000-p119",
+        "forms": [
+          "dog"
+        ]
+      },
+      {
+        "sentenceOf": "p119-17",
+        "chunk": "tango2000-p119",
+        "forms": [
+          "dog"
+        ]
+      }
+    ],
+    "p82-07": [
+      {
+        "sentenceOf": "p80-08",
+        "chunk": "tango2000-p80",
+        "forms": [
+          "duck"
+        ]
+      }
+    ],
+    "p82-08": [
+      {
+        "sentenceOf": "p7-25",
+        "chunk": "tango2000-p7",
+        "forms": [
+          "Elephants"
+        ]
+      },
+      {
+        "sentenceOf": "p11-01",
+        "chunk": "tango2000-p11",
+        "forms": [
+          "Elephants"
+        ]
+      }
+    ],
+    "p82-13": [
+      {
+        "sentenceOf": "p82-04",
+        "chunk": "tango2000-p82",
+        "forms": [
+          "hen"
+        ]
+      }
+    ],
+    "p82-14": [
+      {
+        "sentenceOf": "p32-62",
+        "chunk": "tango2000-p32",
+        "forms": [
+          "horse"
+        ]
+      },
+      {
+        "sentenceOf": "p59-39",
+        "chunk": "tango2000-p59",
+        "forms": [
+          "Horses"
+        ]
+      },
+      {
+        "sentenceOf": "p63-23",
+        "chunk": "tango2000-p63",
+        "forms": [
+          "horse"
+        ]
+      }
+    ],
+    "p82-15": [
+      {
+        "sentenceOf": "p4-09",
+        "chunk": "tango2000-p4",
+        "forms": [
+          "lion"
+        ]
+      },
+      {
+        "sentenceOf": "p7-25",
+        "chunk": "tango2000-p7",
+        "forms": [
+          "Lions"
+        ]
+      },
+      {
+        "sentenceOf": "p112-37",
+        "chunk": "tango2000-p112",
+        "forms": [
+          "lion"
+        ]
+      }
+    ],
+    "p82-16": [
+      {
+        "sentenceOf": "p29-03",
+        "chunk": "tango2000-p29",
+        "forms": [
+          "Monkeys"
+        ]
+      }
+    ],
+    "p83-17": [
+      {
+        "sentenceOf": "p82-15",
+        "chunk": "tango2000-p82",
+        "forms": [
+          "Mouse"
+        ]
+      }
+    ],
+    "p83-18": [
+      {
+        "sentenceOf": "p92-03",
+        "chunk": "tango2000-p92",
+        "forms": [
+          "Peter"
+        ]
+      },
+      {
+        "sentenceOf": "p101-46",
+        "chunk": "tango2000-p101",
+        "forms": [
+          "Peter"
+        ]
+      }
+    ],
+    "p83-19": [
+      {
+        "sentenceOf": "p59-39",
+        "chunk": "tango2000-p59",
+        "forms": [
+          "pigs"
+        ]
+      },
+      {
+        "sentenceOf": "p83-18",
+        "chunk": "tango2000-p83",
+        "forms": [
+          "pig"
+        ]
+      }
+    ],
+    "p83-21": [
+      {
+        "sentenceOf": "p83-18",
+        "chunk": "tango2000-p83",
+        "forms": [
+          "rabbits"
+        ]
+      },
+      {
+        "sentenceOf": "p112-37",
+        "chunk": "tango2000-p112",
+        "forms": [
+          "rabbit"
+        ]
+      }
+    ],
+    "p83-23": [
+      {
+        "sentenceOf": "p59-39",
+        "chunk": "tango2000-p59",
+        "forms": [
+          "sheep"
+        ]
+      },
+      {
+        "sentenceOf": "p72-11",
+        "chunk": "tango2000-p72",
+        "forms": [
+          "sheep"
+        ]
+      },
+      {
+        "sentenceOf": "p82-11",
+        "chunk": "tango2000-p82",
+        "forms": [
+          "sheep"
+        ]
+      }
+    ],
+    "p83-24": [
+      {
+        "sentenceOf": "p29-17",
+        "chunk": "tango2000-p29",
+        "forms": [
+          "Tigers"
+        ]
+      },
+      {
+        "sentenceOf": "p107-04",
+        "chunk": "tango2000-p107",
+        "forms": [
+          "tiger"
+        ]
+      }
+    ],
+    "p83-30": [
+      {
+        "sentenceOf": "p13-06",
+        "chunk": "tango2000-p13",
+        "forms": [
+          "bird"
+        ]
+      },
+      {
+        "sentenceOf": "p13-10",
+        "chunk": "tango2000-p13",
+        "forms": [
+          "bird"
+        ]
+      },
+      {
+        "sentenceOf": "p13-12",
+        "chunk": "tango2000-p13",
+        "forms": [
+          "Bird"
+        ]
+      },
+      {
+        "sentenceOf": "p18-02",
+        "chunk": "tango2000-p18",
+        "forms": [
+          "birds"
+        ]
+      },
+      {
+        "sentenceOf": "p24-48",
+        "chunk": "tango2000-p24",
+        "forms": [
+          "bird"
+        ]
+      },
+      {
+        "sentenceOf": "p77-27",
+        "chunk": "tango2000-p77",
+        "forms": [
+          "birds"
+        ]
+      },
+      {
+        "sentenceOf": "p82-12",
+        "chunk": "tango2000-p82",
+        "forms": [
+          "bird"
+        ]
+      },
+      {
+        "sentenceOf": "p103-77",
+        "chunk": "tango2000-p103",
+        "forms": [
+          "birds"
+        ]
+      },
+      {
+        "sentenceOf": "p107-05",
+        "chunk": "tango2000-p107",
+        "forms": [
+          "birds"
+        ]
+      },
+      {
+        "sentenceOf": "p120-26",
+        "chunk": "tango2000-p120",
+        "forms": [
+          "bird"
+        ]
+      }
+    ],
+    "p83-31": [
+      {
+        "sentenceOf": "p84-37",
+        "chunk": "tango2000-p84",
+        "forms": [
+          "bug"
+        ]
+      }
+    ],
+    "p84-35": [
+      {
+        "sentenceOf": "p16-03",
+        "chunk": "tango2000-p16",
+        "forms": [
+          "fishing"
+        ]
+      },
+      {
+        "sentenceOf": "p30-23",
+        "chunk": "tango2000-p30",
+        "forms": [
+          "fish"
+        ]
+      },
+      {
+        "sentenceOf": "p40-14",
+        "chunk": "tango2000-p40",
+        "forms": [
+          "fishing"
+        ]
+      },
+      {
+        "sentenceOf": "p101-44",
+        "chunk": "tango2000-p101",
+        "forms": [
+          "fishing"
+        ]
+      },
+      {
+        "sentenceOf": "p112-24",
+        "chunk": "tango2000-p112",
+        "forms": [
+          "fish"
+        ]
+      },
+      {
+        "sentenceOf": "p121-43",
+        "chunk": "tango2000-p121",
+        "forms": [
+          "Fish"
+        ]
+      }
+    ],
+    "p84-37": [
+      {
+        "sentenceOf": "p83-26",
+        "chunk": "tango2000-p83",
+        "forms": [
+          "bite"
+        ]
+      },
+      {
+        "sentenceOf": "p83-33",
+        "chunk": "tango2000-p83",
+        "forms": [
+          "bite"
+        ]
+      }
+    ],
+    "p87-02": [
+      {
+        "sentenceOf": "p11-11",
+        "chunk": "tango2000-p11",
+        "forms": [
+          "every"
+        ]
+      },
+      {
+        "sentenceOf": "p19-26",
+        "chunk": "tango2000-p19",
+        "forms": [
+          "every"
+        ]
+      },
+      {
+        "sentenceOf": "p30-33",
+        "chunk": "tango2000-p30",
+        "forms": [
+          "every"
+        ]
+      },
+      {
+        "sentenceOf": "p40-07",
+        "chunk": "tango2000-p40",
+        "forms": [
+          "every"
+        ]
+      },
+      {
+        "sentenceOf": "p40-14",
+        "chunk": "tango2000-p40",
+        "forms": [
+          "every"
+        ]
+      },
+      {
+        "sentenceOf": "p40-15",
+        "chunk": "tango2000-p40",
+        "forms": [
+          "every"
+        ]
+      },
+      {
+        "sentenceOf": "p41-23",
+        "chunk": "tango2000-p41",
+        "forms": [
+          "every"
+        ]
+      },
+      {
+        "sentenceOf": "p46-17",
+        "chunk": "tango2000-p46",
+        "forms": [
+          "every"
+        ]
+      },
+      {
+        "sentenceOf": "p47-47",
+        "chunk": "tango2000-p47",
+        "forms": [
+          "every"
+        ]
+      },
+      {
+        "sentenceOf": "p50-03",
+        "chunk": "tango2000-p50",
+        "forms": [
+          "every"
+        ]
+      },
+      {
+        "sentenceOf": "p50-05",
+        "chunk": "tango2000-p50",
+        "forms": [
+          "every"
+        ]
+      },
+      {
+        "sentenceOf": "p62-05",
+        "chunk": "tango2000-p62",
+        "forms": [
+          "every"
+        ]
+      },
+      {
+        "sentenceOf": "p62-07",
+        "chunk": "tango2000-p62",
+        "forms": [
+          "every"
+        ]
+      },
+      {
+        "sentenceOf": "p76-19",
+        "chunk": "tango2000-p76",
+        "forms": [
+          "every"
+        ]
+      },
+      {
+        "sentenceOf": "p95-16",
+        "chunk": "tango2000-p95",
+        "forms": [
+          "every"
+        ]
+      },
+      {
+        "sentenceOf": "p98-32-11",
+        "chunk": "tango2000-p98-u32",
+        "forms": [
+          "every"
+        ]
+      },
+      {
+        "sentenceOf": "p102-53",
+        "chunk": "tango2000-p102",
+        "forms": [
+          "every"
+        ]
+      },
+      {
+        "sentenceOf": "p102-64",
+        "chunk": "tango2000-p102",
+        "forms": [
+          "every"
+        ]
+      },
+      {
+        "sentenceOf": "p108-28",
+        "chunk": "tango2000-p108",
+        "forms": [
+          "every"
+        ]
+      },
+      {
+        "sentenceOf": "p111-02",
+        "chunk": "tango2000-p111",
+        "forms": [
+          "every"
+        ]
+      },
+      {
+        "sentenceOf": "p121-53",
+        "chunk": "tango2000-p121",
+        "forms": [
+          "every"
+        ]
+      },
+      {
+        "sentenceOf": "p124-20",
+        "chunk": "tango2000-p124",
+        "forms": [
+          "every"
+        ]
+      }
+    ],
+    "p87-03": [
+      {
+        "sentenceOf": "p4-01",
+        "chunk": "tango2000-p4",
+        "forms": [
+          "The"
+        ]
+      },
+      {
+        "sentenceOf": "p4-02",
+        "chunk": "tango2000-p4",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p4-03",
+        "chunk": "tango2000-p4",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p4-09",
+        "chunk": "tango2000-p4",
+        "forms": [
+          "The",
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p4-10",
+        "chunk": "tango2000-p4",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p4-14",
+        "chunk": "tango2000-p4",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p4-17",
+        "chunk": "tango2000-p4",
+        "forms": [
+          "The"
+        ]
+      },
+      {
+        "sentenceOf": "p6-01",
+        "chunk": "tango2000-p6",
+        "forms": [
+          "The"
+        ]
+      },
+      {
+        "sentenceOf": "p6-02",
+        "chunk": "tango2000-p6",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p6-03",
+        "chunk": "tango2000-p6",
+        "forms": [
+          "The",
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p6-08",
+        "chunk": "tango2000-p6",
+        "forms": [
+          "The"
+        ]
+      },
+      {
+        "sentenceOf": "p6-11",
+        "chunk": "tango2000-p6",
+        "forms": [
+          "The"
+        ]
+      },
+      {
+        "sentenceOf": "p7-17",
+        "chunk": "tango2000-p7",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p7-19",
+        "chunk": "tango2000-p7",
+        "forms": [
+          "The",
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p7-21",
+        "chunk": "tango2000-p7",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p7-24",
+        "chunk": "tango2000-p7",
+        "forms": [
+          "The"
+        ]
+      },
+      {
+        "sentenceOf": "p7-25",
+        "chunk": "tango2000-p7",
+        "forms": [
+          "The",
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p7-26",
+        "chunk": "tango2000-p7",
+        "forms": [
+          "The"
+        ]
+      },
+      {
+        "sentenceOf": "p7-28",
+        "chunk": "tango2000-p7",
+        "forms": [
+          "The"
+        ]
+      },
+      {
+        "sentenceOf": "p7-31",
+        "chunk": "tango2000-p7",
+        "forms": [
+          "The"
+        ]
+      },
+      {
+        "sentenceOf": "p7-33",
+        "chunk": "tango2000-p7",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p8-41",
+        "chunk": "tango2000-p8",
+        "forms": [
+          "The"
+        ]
+      },
+      {
+        "sentenceOf": "p8-43",
+        "chunk": "tango2000-p8",
+        "forms": [
+          "The"
+        ]
+      },
+      {
+        "sentenceOf": "p8-45",
+        "chunk": "tango2000-p8",
+        "forms": [
+          "The"
+        ]
+      },
+      {
+        "sentenceOf": "p8-47",
+        "chunk": "tango2000-p8",
+        "forms": [
+          "The",
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p8-48",
+        "chunk": "tango2000-p8",
+        "forms": [
+          "thing"
+        ]
+      },
+      {
+        "sentenceOf": "p11-09",
+        "chunk": "tango2000-p11",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p11-10",
+        "chunk": "tango2000-p11",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p11-15",
+        "chunk": "tango2000-p11",
+        "forms": [
+          "The",
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p13-02",
+        "chunk": "tango2000-p13",
+        "forms": [
+          "The"
+        ]
+      },
+      {
+        "sentenceOf": "p13-04",
+        "chunk": "tango2000-p13",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p13-05",
+        "chunk": "tango2000-p13",
+        "forms": [
+          "the",
+          "thing"
+        ]
+      },
+      {
+        "sentenceOf": "p13-06",
+        "chunk": "tango2000-p13",
+        "forms": [
+          "The"
+        ]
+      },
+      {
+        "sentenceOf": "p13-10",
+        "chunk": "tango2000-p13",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p13-13",
+        "chunk": "tango2000-p13",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p13-15",
+        "chunk": "tango2000-p13",
+        "forms": [
+          "The"
+        ]
+      },
+      {
+        "sentenceOf": "p14-02",
+        "chunk": "tango2000-p14",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p14-04",
+        "chunk": "tango2000-p14",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p14-05",
+        "chunk": "tango2000-p14",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p14-07",
+        "chunk": "tango2000-p14",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p16-09",
+        "chunk": "tango2000-p16",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p16-15",
+        "chunk": "tango2000-p16",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p16-18",
+        "chunk": "tango2000-p16",
+        "forms": [
+          "The"
+        ]
+      },
+      {
+        "sentenceOf": "p16-20",
+        "chunk": "tango2000-p16",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p18-04",
+        "chunk": "tango2000-p18",
+        "forms": [
+          "The"
+        ]
+      },
+      {
+        "sentenceOf": "p18-11",
+        "chunk": "tango2000-p18",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p18-12",
+        "chunk": "tango2000-p18",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p18-16",
+        "chunk": "tango2000-p18",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p18-18",
+        "chunk": "tango2000-p18",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p18-19",
+        "chunk": "tango2000-p18",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p19-28",
+        "chunk": "tango2000-p19",
+        "forms": [
+          "The"
+        ]
+      },
+      {
+        "sentenceOf": "p19-29",
+        "chunk": "tango2000-p19",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p19-30",
+        "chunk": "tango2000-p19",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p19-34",
+        "chunk": "tango2000-p19",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p19-36",
+        "chunk": "tango2000-p19",
+        "forms": [
+          "The",
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p19-37",
+        "chunk": "tango2000-p19",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p19-38",
+        "chunk": "tango2000-p19",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p20-44",
+        "chunk": "tango2000-p20",
+        "forms": [
+          "The"
+        ]
+      },
+      {
+        "sentenceOf": "p20-50",
+        "chunk": "tango2000-p20",
+        "forms": [
+          "The"
+        ]
+      },
+      {
+        "sentenceOf": "p22-02",
+        "chunk": "tango2000-p22",
+        "forms": [
+          "The"
+        ]
+      },
+      {
+        "sentenceOf": "p22-03",
+        "chunk": "tango2000-p22",
+        "forms": [
+          "The",
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p22-07",
+        "chunk": "tango2000-p22",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p22-09",
+        "chunk": "tango2000-p22",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p22-11",
+        "chunk": "tango2000-p22",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p22-13",
+        "chunk": "tango2000-p22",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p22-14",
+        "chunk": "tango2000-p22",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p22-15",
+        "chunk": "tango2000-p22",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p22-18",
+        "chunk": "tango2000-p22",
+        "forms": [
+          "The",
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p23-20",
+        "chunk": "tango2000-p23",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p23-22",
+        "chunk": "tango2000-p23",
+        "forms": [
+          "The"
+        ]
+      },
+      {
+        "sentenceOf": "p23-25",
+        "chunk": "tango2000-p23",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p23-27",
+        "chunk": "tango2000-p23",
+        "forms": [
+          "The"
+        ]
+      },
+      {
+        "sentenceOf": "p23-29",
+        "chunk": "tango2000-p23",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p23-30",
+        "chunk": "tango2000-p23",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p23-32",
+        "chunk": "tango2000-p23",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p23-33",
+        "chunk": "tango2000-p23",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p23-37",
+        "chunk": "tango2000-p23",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p24-41",
+        "chunk": "tango2000-p24",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p24-43",
+        "chunk": "tango2000-p24",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p24-44",
+        "chunk": "tango2000-p24",
+        "forms": [
+          "The"
+        ]
+      },
+      {
+        "sentenceOf": "p24-45",
+        "chunk": "tango2000-p24",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p24-48",
+        "chunk": "tango2000-p24",
+        "forms": [
+          "The",
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p24-49",
+        "chunk": "tango2000-p24",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p24-52",
+        "chunk": "tango2000-p24",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p24-55",
+        "chunk": "tango2000-p24",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p24-56",
+        "chunk": "tango2000-p24",
+        "forms": [
+          "The"
+        ]
+      },
+      {
+        "sentenceOf": "p24-59",
+        "chunk": "tango2000-p24",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p28-01",
+        "chunk": "tango2000-p28",
+        "forms": [
+          "The"
+        ]
+      },
+      {
+        "sentenceOf": "p28-02",
+        "chunk": "tango2000-p28",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p28-05",
+        "chunk": "tango2000-p28",
+        "forms": [
+          "The",
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p28-08",
+        "chunk": "tango2000-p28",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p28-12",
+        "chunk": "tango2000-p28",
+        "forms": [
+          "The"
+        ]
+      },
+      {
+        "sentenceOf": "p28-13",
+        "chunk": "tango2000-p28",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p29-06",
+        "chunk": "tango2000-p29",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p29-15",
+        "chunk": "tango2000-p29",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p30-21",
+        "chunk": "tango2000-p30",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p30-23",
+        "chunk": "tango2000-p30",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p30-24",
+        "chunk": "tango2000-p30",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p30-25",
+        "chunk": "tango2000-p30",
+        "forms": [
+          "The"
+        ]
+      },
+      {
+        "sentenceOf": "p30-30",
+        "chunk": "tango2000-p30",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p31-38",
+        "chunk": "tango2000-p31",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p31-40",
+        "chunk": "tango2000-p31",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p31-42",
+        "chunk": "tango2000-p31",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p31-49",
+        "chunk": "tango2000-p31",
+        "forms": [
+          "The"
+        ]
+      },
+      {
+        "sentenceOf": "p31-52",
+        "chunk": "tango2000-p31",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p32-56",
+        "chunk": "tango2000-p32",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p32-59",
+        "chunk": "tango2000-p32",
+        "forms": [
+          "The",
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p32-61",
+        "chunk": "tango2000-p32",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p32-65",
+        "chunk": "tango2000-p32",
+        "forms": [
+          "The"
+        ]
+      },
+      {
+        "sentenceOf": "p32-67",
+        "chunk": "tango2000-p32",
+        "forms": [
+          "The",
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p32-70",
+        "chunk": "tango2000-p32",
+        "forms": [
+          "The"
+        ]
+      },
+      {
+        "sentenceOf": "p32-71",
+        "chunk": "tango2000-p32",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p32-75",
+        "chunk": "tango2000-p32",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p35-11-05",
+        "chunk": "tango2000-p35-u11",
+        "forms": [
+          "The"
+        ]
+      },
+      {
+        "sentenceOf": "p35-11-08",
+        "chunk": "tango2000-p35-u11",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p35-11-09",
+        "chunk": "tango2000-p35-u11",
+        "forms": [
+          "The"
+        ]
+      },
+      {
+        "sentenceOf": "p35-12-02",
+        "chunk": "tango2000-p35-u12",
+        "forms": [
+          "The"
+        ]
+      },
+      {
+        "sentenceOf": "p36-04",
+        "chunk": "tango2000-p36",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p36-07",
+        "chunk": "tango2000-p36",
+        "forms": [
+          "The",
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p36-08",
+        "chunk": "tango2000-p36",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p36-09",
+        "chunk": "tango2000-p36",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p36-10",
+        "chunk": "tango2000-p36",
+        "forms": [
+          "The"
+        ]
+      },
+      {
+        "sentenceOf": "p36-12",
+        "chunk": "tango2000-p36",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p36-13",
+        "chunk": "tango2000-p36",
+        "forms": [
+          "The"
+        ]
+      },
+      {
+        "sentenceOf": "p36-15",
+        "chunk": "tango2000-p36",
+        "forms": [
+          "The"
+        ]
+      },
+      {
+        "sentenceOf": "p36-16",
+        "chunk": "tango2000-p36",
+        "forms": [
+          "The"
+        ]
+      },
+      {
+        "sentenceOf": "p36-17",
+        "chunk": "tango2000-p36",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p36-18",
+        "chunk": "tango2000-p36",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p36-21",
+        "chunk": "tango2000-p36",
+        "forms": [
+          "The",
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p36-22",
+        "chunk": "tango2000-p36",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p36-23",
+        "chunk": "tango2000-p36",
+        "forms": [
+          "The",
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p37-12-24",
+        "chunk": "tango2000-p37-u12",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p37-12-26",
+        "chunk": "tango2000-p37-u12",
+        "forms": [
+          "The",
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p37-12-27",
+        "chunk": "tango2000-p37-u12",
+        "forms": [
+          "The"
+        ]
+      },
+      {
+        "sentenceOf": "p37-12-28",
+        "chunk": "tango2000-p37-u12",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p37-13-01",
+        "chunk": "tango2000-p37-u13",
+        "forms": [
+          "The"
+        ]
+      },
+      {
+        "sentenceOf": "p37-13-02",
+        "chunk": "tango2000-p37-u13",
+        "forms": [
+          "The"
+        ]
+      },
+      {
+        "sentenceOf": "p37-13-06",
+        "chunk": "tango2000-p37-u13",
+        "forms": [
+          "The"
+        ]
+      },
+      {
+        "sentenceOf": "p37-13-08",
+        "chunk": "tango2000-p37-u13",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p37-13-10",
+        "chunk": "tango2000-p37-u13",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p40-01",
+        "chunk": "tango2000-p40",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p40-11",
+        "chunk": "tango2000-p40",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p40-13",
+        "chunk": "tango2000-p40",
+        "forms": [
+          "The"
+        ]
+      },
+      {
+        "sentenceOf": "p41-17",
+        "chunk": "tango2000-p41",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p41-18",
+        "chunk": "tango2000-p41",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p41-19",
+        "chunk": "tango2000-p41",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p41-20",
+        "chunk": "tango2000-p41",
+        "forms": [
+          "The"
+        ]
+      },
+      {
+        "sentenceOf": "p41-21",
+        "chunk": "tango2000-p41",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p41-22",
+        "chunk": "tango2000-p41",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p41-24",
+        "chunk": "tango2000-p41",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p41-27",
+        "chunk": "tango2000-p41",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p41-29",
+        "chunk": "tango2000-p41",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p41-30",
+        "chunk": "tango2000-p41",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p42-35",
+        "chunk": "tango2000-p42",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p42-36",
+        "chunk": "tango2000-p42",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p42-37",
+        "chunk": "tango2000-p42",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p42-39",
+        "chunk": "tango2000-p42",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p42-41",
+        "chunk": "tango2000-p42",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p42-42",
+        "chunk": "tango2000-p42",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p42-45",
+        "chunk": "tango2000-p42",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p45-01",
+        "chunk": "tango2000-p45",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p45-04",
+        "chunk": "tango2000-p45",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p45-07",
+        "chunk": "tango2000-p45",
+        "forms": [
+          "The"
+        ]
+      },
+      {
+        "sentenceOf": "p45-08",
+        "chunk": "tango2000-p45",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p45-10",
+        "chunk": "tango2000-p45",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p45-11",
+        "chunk": "tango2000-p45",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p45-12",
+        "chunk": "tango2000-p45",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p45-13",
+        "chunk": "tango2000-p45",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p45-14",
+        "chunk": "tango2000-p45",
+        "forms": [
+          "The",
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p45-15",
+        "chunk": "tango2000-p45",
+        "forms": [
+          "The",
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p45-16",
+        "chunk": "tango2000-p45",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p46-17",
+        "chunk": "tango2000-p46",
+        "forms": [
+          "The",
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p46-18",
+        "chunk": "tango2000-p46",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p46-22",
+        "chunk": "tango2000-p46",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p46-24",
+        "chunk": "tango2000-p46",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p46-25",
+        "chunk": "tango2000-p46",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p46-28",
+        "chunk": "tango2000-p46",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p46-29",
+        "chunk": "tango2000-p46",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p47-35",
+        "chunk": "tango2000-p47",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p47-36",
+        "chunk": "tango2000-p47",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p47-37",
+        "chunk": "tango2000-p47",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p47-38",
+        "chunk": "tango2000-p47",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p47-40",
+        "chunk": "tango2000-p47",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p47-41",
+        "chunk": "tango2000-p47",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p47-43",
+        "chunk": "tango2000-p47",
+        "forms": [
+          "The",
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p47-46",
+        "chunk": "tango2000-p47",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p47-50",
+        "chunk": "tango2000-p47",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p47-51",
+        "chunk": "tango2000-p47",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p50-06",
+        "chunk": "tango2000-p50",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p50-10",
+        "chunk": "tango2000-p50",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p50-11",
+        "chunk": "tango2000-p50",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p50-12",
+        "chunk": "tango2000-p50",
+        "forms": [
+          "The",
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p50-15",
+        "chunk": "tango2000-p50",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p50-16",
+        "chunk": "tango2000-p50",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p51-19",
+        "chunk": "tango2000-p51",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p51-24",
+        "chunk": "tango2000-p51",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p51-28",
+        "chunk": "tango2000-p51",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p51-32",
+        "chunk": "tango2000-p51",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p52-47",
+        "chunk": "tango2000-p52",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p52-50",
+        "chunk": "tango2000-p52",
+        "forms": [
+          "The"
+        ]
+      },
+      {
+        "sentenceOf": "p52-54",
+        "chunk": "tango2000-p52",
+        "forms": [
+          "The"
+        ]
+      },
+      {
+        "sentenceOf": "p52-55",
+        "chunk": "tango2000-p52",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p52-56",
+        "chunk": "tango2000-p52",
+        "forms": [
+          "The"
+        ]
+      },
+      {
+        "sentenceOf": "p52-57",
+        "chunk": "tango2000-p52",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p53-67",
+        "chunk": "tango2000-p53",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p53-76",
+        "chunk": "tango2000-p53",
+        "forms": [
+          "The"
+        ]
+      },
+      {
+        "sentenceOf": "p58-03",
+        "chunk": "tango2000-p58",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p58-04",
+        "chunk": "tango2000-p58",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p58-05",
+        "chunk": "tango2000-p58",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p58-06",
+        "chunk": "tango2000-p58",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p58-09",
+        "chunk": "tango2000-p58",
+        "forms": [
+          "The",
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p58-10",
+        "chunk": "tango2000-p58",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p58-11",
+        "chunk": "tango2000-p58",
+        "forms": [
+          "The",
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p58-12",
+        "chunk": "tango2000-p58",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p58-13",
+        "chunk": "tango2000-p58",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p58-14",
+        "chunk": "tango2000-p58",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p58-15",
+        "chunk": "tango2000-p58",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p58-17",
+        "chunk": "tango2000-p58",
+        "forms": [
+          "The"
+        ]
+      },
+      {
+        "sentenceOf": "p58-19",
+        "chunk": "tango2000-p58",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p59-22",
+        "chunk": "tango2000-p59",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p59-24",
+        "chunk": "tango2000-p59",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p59-25",
+        "chunk": "tango2000-p59",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p59-26",
+        "chunk": "tango2000-p59",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p59-27",
+        "chunk": "tango2000-p59",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p59-28",
+        "chunk": "tango2000-p59",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p59-29",
+        "chunk": "tango2000-p59",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p59-30",
+        "chunk": "tango2000-p59",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p59-31",
+        "chunk": "tango2000-p59",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p59-38",
+        "chunk": "tango2000-p59",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p59-41",
+        "chunk": "tango2000-p59",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p62-03",
+        "chunk": "tango2000-p62",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p62-04",
+        "chunk": "tango2000-p62",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p62-08",
+        "chunk": "tango2000-p62",
+        "forms": [
+          "The"
+        ]
+      },
+      {
+        "sentenceOf": "p62-09",
+        "chunk": "tango2000-p62",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p62-11",
+        "chunk": "tango2000-p62",
+        "forms": [
+          "The"
+        ]
+      },
+      {
+        "sentenceOf": "p62-12",
+        "chunk": "tango2000-p62",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p62-13",
+        "chunk": "tango2000-p62",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p62-15",
+        "chunk": "tango2000-p62",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p62-16",
+        "chunk": "tango2000-p62",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p63-18",
+        "chunk": "tango2000-p63",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p63-19",
+        "chunk": "tango2000-p63",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p63-24",
+        "chunk": "tango2000-p63",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p63-26",
+        "chunk": "tango2000-p63",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p65-04",
+        "chunk": "tango2000-p65",
+        "forms": [
+          "The"
+        ]
+      },
+      {
+        "sentenceOf": "p65-06",
+        "chunk": "tango2000-p65",
+        "forms": [
+          "The"
+        ]
+      },
+      {
+        "sentenceOf": "p65-11",
+        "chunk": "tango2000-p65",
+        "forms": [
+          "The",
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p65-12",
+        "chunk": "tango2000-p65",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p65-13",
+        "chunk": "tango2000-p65",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p65-19",
+        "chunk": "tango2000-p65",
+        "forms": [
+          "The",
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p65-20",
+        "chunk": "tango2000-p65",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p66-22",
+        "chunk": "tango2000-p66",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p66-33",
+        "chunk": "tango2000-p66",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p66-36",
+        "chunk": "tango2000-p66",
+        "forms": [
+          "The"
+        ]
+      },
+      {
+        "sentenceOf": "p66-40",
+        "chunk": "tango2000-p66",
+        "forms": [
+          "The"
+        ]
+      },
+      {
+        "sentenceOf": "p69-20-02",
+        "chunk": "tango2000-p69-u20",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p69-20-06",
+        "chunk": "tango2000-p69-u20",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p69-20-07",
+        "chunk": "tango2000-p69-u20",
+        "forms": [
+          "The",
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p70-02",
+        "chunk": "tango2000-p70",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p70-03",
+        "chunk": "tango2000-p70",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p72-01",
+        "chunk": "tango2000-p72",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p72-02",
+        "chunk": "tango2000-p72",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p72-05",
+        "chunk": "tango2000-p72",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p72-10",
+        "chunk": "tango2000-p72",
+        "forms": [
+          "The"
+        ]
+      },
+      {
+        "sentenceOf": "p72-12",
+        "chunk": "tango2000-p72",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p72-13",
+        "chunk": "tango2000-p72",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p73-23",
+        "chunk": "tango2000-p73",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p73-25",
+        "chunk": "tango2000-p73",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p73-26",
+        "chunk": "tango2000-p73",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p73-28",
+        "chunk": "tango2000-p73",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p76-01",
+        "chunk": "tango2000-p76",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p76-02",
+        "chunk": "tango2000-p76",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p76-06",
+        "chunk": "tango2000-p76",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p76-10",
+        "chunk": "tango2000-p76",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p76-12",
+        "chunk": "tango2000-p76",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p76-13",
+        "chunk": "tango2000-p76",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p76-14",
+        "chunk": "tango2000-p76",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p76-15",
+        "chunk": "tango2000-p76",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p76-16",
+        "chunk": "tango2000-p76",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p76-17",
+        "chunk": "tango2000-p76",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p76-19",
+        "chunk": "tango2000-p76",
+        "forms": [
+          "The"
+        ]
+      },
+      {
+        "sentenceOf": "p77-21",
+        "chunk": "tango2000-p77",
+        "forms": [
+          "The"
+        ]
+      },
+      {
+        "sentenceOf": "p77-24",
+        "chunk": "tango2000-p77",
+        "forms": [
+          "the",
+          "The"
+        ]
+      },
+      {
+        "sentenceOf": "p77-27",
+        "chunk": "tango2000-p77",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p77-28",
+        "chunk": "tango2000-p77",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p77-29",
+        "chunk": "tango2000-p77",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p80-02",
+        "chunk": "tango2000-p80",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p80-04",
+        "chunk": "tango2000-p80",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p80-05",
+        "chunk": "tango2000-p80",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p80-06",
+        "chunk": "tango2000-p80",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p80-09",
+        "chunk": "tango2000-p80",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p80-10",
+        "chunk": "tango2000-p80",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p80-11",
+        "chunk": "tango2000-p80",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p82-03",
+        "chunk": "tango2000-p82",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p82-13",
+        "chunk": "tango2000-p82",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p82-15",
+        "chunk": "tango2000-p82",
+        "forms": [
+          "the",
+          "The"
+        ]
+      },
+      {
+        "sentenceOf": "p83-17",
+        "chunk": "tango2000-p83",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p83-19",
+        "chunk": "tango2000-p83",
+        "forms": [
+          "The"
+        ]
+      },
+      {
+        "sentenceOf": "p83-23",
+        "chunk": "tango2000-p83",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p83-27",
+        "chunk": "tango2000-p83",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p83-28",
+        "chunk": "tango2000-p83",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p83-31",
+        "chunk": "tango2000-p83",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p83-33",
+        "chunk": "tango2000-p83",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p84-35",
+        "chunk": "tango2000-p84",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p84-37",
+        "chunk": "tango2000-p84",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p84-38",
+        "chunk": "tango2000-p84",
+        "forms": [
+          "The"
+        ]
+      },
+      {
+        "sentenceOf": "p88-01",
+        "chunk": "tango2000-p88",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p88-08",
+        "chunk": "tango2000-p88",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p88-12",
+        "chunk": "tango2000-p88",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p88-13",
+        "chunk": "tango2000-p88",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p88-16",
+        "chunk": "tango2000-p88",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p88-18",
+        "chunk": "tango2000-p88",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p89-21",
+        "chunk": "tango2000-p89",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p92-07",
+        "chunk": "tango2000-p92",
+        "forms": [
+          "The"
+        ]
+      },
+      {
+        "sentenceOf": "p92-16",
+        "chunk": "tango2000-p92",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p94-02",
+        "chunk": "tango2000-p94",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p94-03",
+        "chunk": "tango2000-p94",
+        "forms": [
+          "The",
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p94-05",
+        "chunk": "tango2000-p94",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p94-06",
+        "chunk": "tango2000-p94",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p94-07",
+        "chunk": "tango2000-p94",
+        "forms": [
+          "The"
+        ]
+      },
+      {
+        "sentenceOf": "p94-09",
+        "chunk": "tango2000-p94",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p94-13",
+        "chunk": "tango2000-p94",
+        "forms": [
+          "The"
+        ]
+      },
+      {
+        "sentenceOf": "p94-14",
+        "chunk": "tango2000-p94",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p94-15",
+        "chunk": "tango2000-p94",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p95-16",
+        "chunk": "tango2000-p95",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p95-17",
+        "chunk": "tango2000-p95",
+        "forms": [
+          "The"
+        ]
+      },
+      {
+        "sentenceOf": "p95-20",
+        "chunk": "tango2000-p95",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p95-22",
+        "chunk": "tango2000-p95",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p95-24",
+        "chunk": "tango2000-p95",
+        "forms": [
+          "The",
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p95-25",
+        "chunk": "tango2000-p95",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p95-26",
+        "chunk": "tango2000-p95",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p95-27",
+        "chunk": "tango2000-p95",
+        "forms": [
+          "The",
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p95-28",
+        "chunk": "tango2000-p95",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p95-29",
+        "chunk": "tango2000-p95",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p95-32",
+        "chunk": "tango2000-p95",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p95-34",
+        "chunk": "tango2000-p95",
+        "forms": [
+          "The",
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p98-32-02",
+        "chunk": "tango2000-p98-u32",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p98-32-04",
+        "chunk": "tango2000-p98-u32",
+        "forms": [
+          "The",
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p100-02",
+        "chunk": "tango2000-p100",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p100-05",
+        "chunk": "tango2000-p100",
+        "forms": [
+          "The"
+        ]
+      },
+      {
+        "sentenceOf": "p100-07",
+        "chunk": "tango2000-p100",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p100-08",
+        "chunk": "tango2000-p100",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p100-09",
+        "chunk": "tango2000-p100",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p100-10",
+        "chunk": "tango2000-p100",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p100-12",
+        "chunk": "tango2000-p100",
+        "forms": [
+          "The"
+        ]
+      },
+      {
+        "sentenceOf": "p100-13",
+        "chunk": "tango2000-p100",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p100-14",
+        "chunk": "tango2000-p100",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p100-16",
+        "chunk": "tango2000-p100",
+        "forms": [
+          "The",
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p100-19",
+        "chunk": "tango2000-p100",
+        "forms": [
+          "The",
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p101-26",
+        "chunk": "tango2000-p101",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p101-30",
+        "chunk": "tango2000-p101",
+        "forms": [
+          "The"
+        ]
+      },
+      {
+        "sentenceOf": "p101-32",
+        "chunk": "tango2000-p101",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p101-35",
+        "chunk": "tango2000-p101",
+        "forms": [
+          "The"
+        ]
+      },
+      {
+        "sentenceOf": "p101-37",
+        "chunk": "tango2000-p101",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p101-38",
+        "chunk": "tango2000-p101",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p101-41",
+        "chunk": "tango2000-p101",
+        "forms": [
+          "The"
+        ]
+      },
+      {
+        "sentenceOf": "p101-45",
+        "chunk": "tango2000-p101",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p101-46",
+        "chunk": "tango2000-p101",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p101-47",
+        "chunk": "tango2000-p101",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p102-50",
+        "chunk": "tango2000-p102",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p102-54",
+        "chunk": "tango2000-p102",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p102-63",
+        "chunk": "tango2000-p102",
+        "forms": [
+          "The"
+        ]
+      },
+      {
+        "sentenceOf": "p102-65",
+        "chunk": "tango2000-p102",
+        "forms": [
+          "The",
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p102-66",
+        "chunk": "tango2000-p102",
+        "forms": [
+          "The"
+        ]
+      },
+      {
+        "sentenceOf": "p102-67",
+        "chunk": "tango2000-p102",
+        "forms": [
+          "The",
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p102-68",
+        "chunk": "tango2000-p102",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p102-69",
+        "chunk": "tango2000-p102",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p102-70",
+        "chunk": "tango2000-p102",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p103-74",
+        "chunk": "tango2000-p103",
+        "forms": [
+          "The",
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p103-75",
+        "chunk": "tango2000-p103",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p103-78",
+        "chunk": "tango2000-p103",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p103-79",
+        "chunk": "tango2000-p103",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p103-80",
+        "chunk": "tango2000-p103",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p103-83",
+        "chunk": "tango2000-p103",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p103-91",
+        "chunk": "tango2000-p103",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p103-96",
+        "chunk": "tango2000-p103",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p104-98",
+        "chunk": "tango2000-p104",
+        "forms": [
+          "The",
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p104-99",
+        "chunk": "tango2000-p104",
+        "forms": [
+          "The",
+          "thing"
+        ]
+      },
+      {
+        "sentenceOf": "p104-103",
+        "chunk": "tango2000-p104",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p104-104",
+        "chunk": "tango2000-p104",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p104-107",
+        "chunk": "tango2000-p104",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p107-02",
+        "chunk": "tango2000-p107",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p107-04",
+        "chunk": "tango2000-p107",
+        "forms": [
+          "The"
+        ]
+      },
+      {
+        "sentenceOf": "p107-05",
+        "chunk": "tango2000-p107",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p107-06",
+        "chunk": "tango2000-p107",
+        "forms": [
+          "The"
+        ]
+      },
+      {
+        "sentenceOf": "p107-07",
+        "chunk": "tango2000-p107",
+        "forms": [
+          "The"
+        ]
+      },
+      {
+        "sentenceOf": "p107-08",
+        "chunk": "tango2000-p107",
+        "forms": [
+          "The"
+        ]
+      },
+      {
+        "sentenceOf": "p107-11",
+        "chunk": "tango2000-p107",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p107-12",
+        "chunk": "tango2000-p107",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p107-15",
+        "chunk": "tango2000-p107",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p108-21",
+        "chunk": "tango2000-p108",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p108-24",
+        "chunk": "tango2000-p108",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p108-25",
+        "chunk": "tango2000-p108",
+        "forms": [
+          "The"
+        ]
+      },
+      {
+        "sentenceOf": "p108-27",
+        "chunk": "tango2000-p108",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p108-30",
+        "chunk": "tango2000-p108",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p108-31",
+        "chunk": "tango2000-p108",
+        "forms": [
+          "The"
+        ]
+      },
+      {
+        "sentenceOf": "p108-32",
+        "chunk": "tango2000-p108",
+        "forms": [
+          "The"
+        ]
+      },
+      {
+        "sentenceOf": "p108-33",
+        "chunk": "tango2000-p108",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p111-03",
+        "chunk": "tango2000-p111",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p111-04",
+        "chunk": "tango2000-p111",
+        "forms": [
+          "The",
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p111-07",
+        "chunk": "tango2000-p111",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p111-11",
+        "chunk": "tango2000-p111",
+        "forms": [
+          "The",
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p111-14",
+        "chunk": "tango2000-p111",
+        "forms": [
+          "The"
+        ]
+      },
+      {
+        "sentenceOf": "p111-17",
+        "chunk": "tango2000-p111",
+        "forms": [
+          "The",
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p111-18",
+        "chunk": "tango2000-p111",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p111-19",
+        "chunk": "tango2000-p111",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p112-21",
+        "chunk": "tango2000-p112",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p112-23",
+        "chunk": "tango2000-p112",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p112-26",
+        "chunk": "tango2000-p112",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p112-28",
+        "chunk": "tango2000-p112",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p112-29",
+        "chunk": "tango2000-p112",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p112-30",
+        "chunk": "tango2000-p112",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p112-35",
+        "chunk": "tango2000-p112",
+        "forms": [
+          "The"
+        ]
+      },
+      {
+        "sentenceOf": "p112-36",
+        "chunk": "tango2000-p112",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p112-37",
+        "chunk": "tango2000-p112",
+        "forms": [
+          "The"
+        ]
+      },
+      {
+        "sentenceOf": "p115-01",
+        "chunk": "tango2000-p115",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p115-03",
+        "chunk": "tango2000-p115",
+        "forms": [
+          "The"
+        ]
+      },
+      {
+        "sentenceOf": "p115-07",
+        "chunk": "tango2000-p115",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p115-11",
+        "chunk": "tango2000-p115",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p115-12",
+        "chunk": "tango2000-p115",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p115-14",
+        "chunk": "tango2000-p115",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p115-15",
+        "chunk": "tango2000-p115",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p115-16",
+        "chunk": "tango2000-p115",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p115-18",
+        "chunk": "tango2000-p115",
+        "forms": [
+          "The",
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p116-23",
+        "chunk": "tango2000-p116",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p116-26",
+        "chunk": "tango2000-p116",
+        "forms": [
+          "The"
+        ]
+      },
+      {
+        "sentenceOf": "p116-27",
+        "chunk": "tango2000-p116",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p116-28",
+        "chunk": "tango2000-p116",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p116-29",
+        "chunk": "tango2000-p116",
+        "forms": [
+          "The",
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p116-30",
+        "chunk": "tango2000-p116",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p116-35",
+        "chunk": "tango2000-p116",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p116-38",
+        "chunk": "tango2000-p116",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p119-01",
+        "chunk": "tango2000-p119",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p119-02",
+        "chunk": "tango2000-p119",
+        "forms": [
+          "The"
+        ]
+      },
+      {
+        "sentenceOf": "p119-04",
+        "chunk": "tango2000-p119",
+        "forms": [
+          "The"
+        ]
+      },
+      {
+        "sentenceOf": "p119-06",
+        "chunk": "tango2000-p119",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p119-07",
+        "chunk": "tango2000-p119",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p119-09",
+        "chunk": "tango2000-p119",
+        "forms": [
+          "The",
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p119-12",
+        "chunk": "tango2000-p119",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p119-13",
+        "chunk": "tango2000-p119",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p119-15",
+        "chunk": "tango2000-p119",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p119-16",
+        "chunk": "tango2000-p119",
+        "forms": [
+          "The"
+        ]
+      },
+      {
+        "sentenceOf": "p119-18",
+        "chunk": "tango2000-p119",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p120-21",
+        "chunk": "tango2000-p120",
+        "forms": [
+          "The",
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p120-24",
+        "chunk": "tango2000-p120",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p120-25",
+        "chunk": "tango2000-p120",
+        "forms": [
+          "The"
+        ]
+      },
+      {
+        "sentenceOf": "p120-28",
+        "chunk": "tango2000-p120",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p120-33",
+        "chunk": "tango2000-p120",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p120-34",
+        "chunk": "tango2000-p120",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p120-35",
+        "chunk": "tango2000-p120",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p120-37",
+        "chunk": "tango2000-p120",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p121-44",
+        "chunk": "tango2000-p121",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p121-45",
+        "chunk": "tango2000-p121",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p121-48",
+        "chunk": "tango2000-p121",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p121-49",
+        "chunk": "tango2000-p121",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p121-50",
+        "chunk": "tango2000-p121",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p121-51",
+        "chunk": "tango2000-p121",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p121-54",
+        "chunk": "tango2000-p121",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p124-05",
+        "chunk": "tango2000-p124",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p124-06",
+        "chunk": "tango2000-p124",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p124-09",
+        "chunk": "tango2000-p124",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p124-19",
+        "chunk": "tango2000-p124",
+        "forms": [
+          "The"
+        ]
+      },
+      {
+        "sentenceOf": "p125-21",
+        "chunk": "tango2000-p125",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p125-22",
+        "chunk": "tango2000-p125",
+        "forms": [
+          "The",
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p125-28",
+        "chunk": "tango2000-p125",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p125-30",
+        "chunk": "tango2000-p125",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p125-32",
+        "chunk": "tango2000-p125",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p125-36",
+        "chunk": "tango2000-p125",
+        "forms": [
+          "The",
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p125-37",
+        "chunk": "tango2000-p125",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p125-38",
+        "chunk": "tango2000-p125",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p125-43",
+        "chunk": "tango2000-p125",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p126-46",
+        "chunk": "tango2000-p126",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p126-48",
+        "chunk": "tango2000-p126",
+        "forms": [
+          "The"
+        ]
+      },
+      {
+        "sentenceOf": "p126-51",
+        "chunk": "tango2000-p126",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p126-53",
+        "chunk": "tango2000-p126",
+        "forms": [
+          "The"
+        ]
+      },
+      {
+        "sentenceOf": "p126-54",
+        "chunk": "tango2000-p126",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p126-57",
+        "chunk": "tango2000-p126",
+        "forms": [
+          "The"
+        ]
+      },
+      {
+        "sentenceOf": "p126-59",
+        "chunk": "tango2000-p126",
+        "forms": [
+          "the"
+        ]
+      },
+      {
+        "sentenceOf": "p126-60",
+        "chunk": "tango2000-p126",
+        "forms": [
+          "The"
+        ]
+      },
+      {
+        "sentenceOf": "p126-66",
+        "chunk": "tango2000-p126",
+        "forms": [
+          "the"
+        ]
+      }
+    ],
+    "p87-04": [
+      {
+        "sentenceOf": "p4-06",
+        "chunk": "tango2000-p4",
+        "forms": [
+          "This"
+        ]
+      },
+      {
+        "sentenceOf": "p14-04",
+        "chunk": "tango2000-p14",
+        "forms": [
+          "this"
+        ]
+      },
+      {
+        "sentenceOf": "p19-35",
+        "chunk": "tango2000-p19",
+        "forms": [
+          "This"
+        ]
+      },
+      {
+        "sentenceOf": "p20-45",
+        "chunk": "tango2000-p20",
+        "forms": [
+          "this"
+        ]
+      },
+      {
+        "sentenceOf": "p22-04",
+        "chunk": "tango2000-p22",
+        "forms": [
+          "this"
+        ]
+      },
+      {
+        "sentenceOf": "p22-11",
+        "chunk": "tango2000-p22",
+        "forms": [
+          "this"
+        ]
+      },
+      {
+        "sentenceOf": "p28-05",
+        "chunk": "tango2000-p28",
+        "forms": [
+          "this"
+        ]
+      },
+      {
+        "sentenceOf": "p29-11",
+        "chunk": "tango2000-p29",
+        "forms": [
+          "this"
+        ]
+      },
+      {
+        "sentenceOf": "p41-24",
+        "chunk": "tango2000-p41",
+        "forms": [
+          "this"
+        ]
+      },
+      {
+        "sentenceOf": "p41-31",
+        "chunk": "tango2000-p41",
+        "forms": [
+          "this"
+        ]
+      },
+      {
+        "sentenceOf": "p42-38",
+        "chunk": "tango2000-p42",
+        "forms": [
+          "This"
+        ]
+      },
+      {
+        "sentenceOf": "p46-17",
+        "chunk": "tango2000-p46",
+        "forms": [
+          "this"
+        ]
+      },
+      {
+        "sentenceOf": "p46-19",
+        "chunk": "tango2000-p46",
+        "forms": [
+          "this"
+        ]
+      },
+      {
+        "sentenceOf": "p46-26",
+        "chunk": "tango2000-p46",
+        "forms": [
+          "this"
+        ]
+      },
+      {
+        "sentenceOf": "p50-07",
+        "chunk": "tango2000-p50",
+        "forms": [
+          "This"
+        ]
+      },
+      {
+        "sentenceOf": "p51-20",
+        "chunk": "tango2000-p51",
+        "forms": [
+          "this"
+        ]
+      },
+      {
+        "sentenceOf": "p51-29",
+        "chunk": "tango2000-p51",
+        "forms": [
+          "this"
+        ]
+      },
+      {
+        "sentenceOf": "p58-13",
+        "chunk": "tango2000-p58",
+        "forms": [
+          "this"
+        ]
+      },
+      {
+        "sentenceOf": "p59-34",
+        "chunk": "tango2000-p59",
+        "forms": [
+          "This"
+        ]
+      },
+      {
+        "sentenceOf": "p65-21",
+        "chunk": "tango2000-p65",
+        "forms": [
+          "This"
+        ]
+      },
+      {
+        "sentenceOf": "p66-24",
+        "chunk": "tango2000-p66",
+        "forms": [
+          "this"
+        ]
+      },
+      {
+        "sentenceOf": "p72-08",
+        "chunk": "tango2000-p72",
+        "forms": [
+          "this"
+        ]
+      },
+      {
+        "sentenceOf": "p76-09",
+        "chunk": "tango2000-p76",
+        "forms": [
+          "this"
+        ]
+      },
+      {
+        "sentenceOf": "p76-14",
+        "chunk": "tango2000-p76",
+        "forms": [
+          "This"
+        ]
+      },
+      {
+        "sentenceOf": "p87-01",
+        "chunk": "tango2000-p87",
+        "forms": [
+          "This"
+        ]
+      },
+      {
+        "sentenceOf": "p88-08",
+        "chunk": "tango2000-p88",
+        "forms": [
+          "this"
+        ]
+      },
+      {
+        "sentenceOf": "p88-13",
+        "chunk": "tango2000-p88",
+        "forms": [
+          "this"
+        ]
+      },
+      {
+        "sentenceOf": "p91-05",
+        "chunk": "tango2000-p91",
+        "forms": [
+          "this"
+        ]
+      },
+      {
+        "sentenceOf": "p92-10",
+        "chunk": "tango2000-p92",
+        "forms": [
+          "this"
+        ]
+      },
+      {
+        "sentenceOf": "p98-32-03",
+        "chunk": "tango2000-p98-u32",
+        "forms": [
+          "this"
+        ]
+      },
+      {
+        "sentenceOf": "p100-22",
+        "chunk": "tango2000-p100",
+        "forms": [
+          "this"
+        ]
+      },
+      {
+        "sentenceOf": "p101-24",
+        "chunk": "tango2000-p101",
+        "forms": [
+          "this"
+        ]
+      },
+      {
+        "sentenceOf": "p103-86",
+        "chunk": "tango2000-p103",
+        "forms": [
+          "this"
+        ]
+      },
+      {
+        "sentenceOf": "p107-14",
+        "chunk": "tango2000-p107",
+        "forms": [
+          "this"
+        ]
+      },
+      {
+        "sentenceOf": "p115-15",
+        "chunk": "tango2000-p115",
+        "forms": [
+          "this"
+        ]
+      },
+      {
+        "sentenceOf": "p120-24",
+        "chunk": "tango2000-p120",
+        "forms": [
+          "this"
+        ]
+      },
+      {
+        "sentenceOf": "p120-31",
+        "chunk": "tango2000-p120",
+        "forms": [
+          "this"
+        ]
+      },
+      {
+        "sentenceOf": "p124-01",
+        "chunk": "tango2000-p124",
+        "forms": [
+          "this"
+        ]
+      },
+      {
+        "sentenceOf": "p124-13",
+        "chunk": "tango2000-p124",
+        "forms": [
+          "This"
+        ]
+      }
+    ],
+    "p87-05": [
+      {
+        "sentenceOf": "p6-01",
+        "chunk": "tango2000-p6",
+        "forms": [
+          "that"
+        ]
+      },
+      {
+        "sentenceOf": "p6-05",
+        "chunk": "tango2000-p6",
+        "forms": [
+          "that"
+        ]
+      },
+      {
+        "sentenceOf": "p6-13",
+        "chunk": "tango2000-p6",
+        "forms": [
+          "that"
+        ]
+      },
+      {
+        "sentenceOf": "p8-45",
+        "chunk": "tango2000-p8",
+        "forms": [
+          "that"
+        ]
+      },
+      {
+        "sentenceOf": "p14-05",
+        "chunk": "tango2000-p14",
+        "forms": [
+          "that"
+        ]
+      },
+      {
+        "sentenceOf": "p16-04",
+        "chunk": "tango2000-p16",
+        "forms": [
+          "that"
+        ]
+      },
+      {
+        "sentenceOf": "p18-07",
+        "chunk": "tango2000-p18",
+        "forms": [
+          "That"
+        ]
+      },
+      {
+        "sentenceOf": "p28-12",
+        "chunk": "tango2000-p28",
+        "forms": [
+          "that"
+        ]
+      },
+      {
+        "sentenceOf": "p29-01",
+        "chunk": "tango2000-p29",
+        "forms": [
+          "that"
+        ]
+      },
+      {
+        "sentenceOf": "p32-62",
+        "chunk": "tango2000-p32",
+        "forms": [
+          "that"
+        ]
+      },
+      {
+        "sentenceOf": "p32-63",
+        "chunk": "tango2000-p32",
+        "forms": [
+          "that"
+        ]
+      },
+      {
+        "sentenceOf": "p36-06",
+        "chunk": "tango2000-p36",
+        "forms": [
+          "that"
+        ]
+      },
+      {
+        "sentenceOf": "p45-09",
+        "chunk": "tango2000-p45",
+        "forms": [
+          "that"
+        ]
+      },
+      {
+        "sentenceOf": "p46-17",
+        "chunk": "tango2000-p46",
+        "forms": [
+          "that"
+        ]
+      },
+      {
+        "sentenceOf": "p52-54",
+        "chunk": "tango2000-p52",
+        "forms": [
+          "that"
+        ]
+      },
+      {
+        "sentenceOf": "p72-09",
+        "chunk": "tango2000-p72",
+        "forms": [
+          "That"
+        ]
+      },
+      {
+        "sentenceOf": "p77-23",
+        "chunk": "tango2000-p77",
+        "forms": [
+          "that"
+        ]
+      },
+      {
+        "sentenceOf": "p77-24",
+        "chunk": "tango2000-p77",
+        "forms": [
+          "that"
+        ]
+      },
+      {
+        "sentenceOf": "p87-09",
+        "chunk": "tango2000-p87",
+        "forms": [
+          "That"
+        ]
+      },
+      {
+        "sentenceOf": "p88-17",
+        "chunk": "tango2000-p88",
+        "forms": [
+          "that"
+        ]
+      },
+      {
+        "sentenceOf": "p98-32-10",
+        "chunk": "tango2000-p98-u32",
+        "forms": [
+          "that"
+        ]
+      },
+      {
+        "sentenceOf": "p100-02",
+        "chunk": "tango2000-p100",
+        "forms": [
+          "that"
+        ]
+      },
+      {
+        "sentenceOf": "p102-65",
+        "chunk": "tango2000-p102",
+        "forms": [
+          "that"
+        ]
+      },
+      {
+        "sentenceOf": "p108-23",
+        "chunk": "tango2000-p108",
+        "forms": [
+          "that"
+        ]
+      }
+    ],
+    "p87-06": [
+      {
+        "sentenceOf": "p30-20",
+        "chunk": "tango2000-p30",
+        "forms": [
+          "These"
+        ]
+      },
+      {
+        "sentenceOf": "p41-18",
+        "chunk": "tango2000-p41",
+        "forms": [
+          "these"
+        ]
+      }
+    ],
+    "p87-07": [
+      {
+        "sentenceOf": "p77-27",
+        "chunk": "tango2000-p77",
+        "forms": [
+          "those"
+        ]
+      },
+      {
+        "sentenceOf": "p95-36",
+        "chunk": "tango2000-p95",
+        "forms": [
+          "those"
+        ]
+      },
+      {
+        "sentenceOf": "p107-04",
+        "chunk": "tango2000-p107",
+        "forms": [
+          "those"
+        ]
+      }
+    ],
+    "p87-08": [
+      {
+        "sentenceOf": "p6-09",
+        "chunk": "tango2000-p6",
+        "forms": [
+          "My"
+        ]
+      },
+      {
+        "sentenceOf": "p6-12",
+        "chunk": "tango2000-p6",
+        "forms": [
+          "My"
+        ]
+      },
+      {
+        "sentenceOf": "p6-15",
+        "chunk": "tango2000-p6",
+        "forms": [
+          "my"
+        ]
+      },
+      {
+        "sentenceOf": "p7-23",
+        "chunk": "tango2000-p7",
+        "forms": [
+          "My"
+        ]
+      },
+      {
+        "sentenceOf": "p7-33",
+        "chunk": "tango2000-p7",
+        "forms": [
+          "My"
+        ]
+      },
+      {
+        "sentenceOf": "p8-35",
+        "chunk": "tango2000-p8",
+        "forms": [
+          "my"
+        ]
+      },
+      {
+        "sentenceOf": "p8-36",
+        "chunk": "tango2000-p8",
+        "forms": [
+          "My"
+        ]
+      },
+      {
+        "sentenceOf": "p8-38",
+        "chunk": "tango2000-p8",
+        "forms": [
+          "My",
+          "my"
+        ]
+      },
+      {
+        "sentenceOf": "p8-46",
+        "chunk": "tango2000-p8",
+        "forms": [
+          "My"
+        ]
+      },
+      {
+        "sentenceOf": "p9-50",
+        "chunk": "tango2000-p9",
+        "forms": [
+          "My",
+          "my"
+        ]
+      },
+      {
+        "sentenceOf": "p11-02",
+        "chunk": "tango2000-p11",
+        "forms": [
+          "My"
+        ]
+      },
+      {
+        "sentenceOf": "p11-09",
+        "chunk": "tango2000-p11",
+        "forms": [
+          "my"
+        ]
+      },
+      {
+        "sentenceOf": "p11-10",
+        "chunk": "tango2000-p11",
+        "forms": [
+          "my"
+        ]
+      },
+      {
+        "sentenceOf": "p11-12",
+        "chunk": "tango2000-p11",
+        "forms": [
+          "my"
+        ]
+      },
+      {
+        "sentenceOf": "p11-20",
+        "chunk": "tango2000-p11",
+        "forms": [
+          "my"
+        ]
+      },
+      {
+        "sentenceOf": "p12-21",
+        "chunk": "tango2000-p12",
+        "forms": [
+          "My"
+        ]
+      },
+      {
+        "sentenceOf": "p12-22",
+        "chunk": "tango2000-p12",
+        "forms": [
+          "my"
+        ]
+      },
+      {
+        "sentenceOf": "p12-23",
+        "chunk": "tango2000-p12",
+        "forms": [
+          "my"
+        ]
+      },
+      {
+        "sentenceOf": "p13-03",
+        "chunk": "tango2000-p13",
+        "forms": [
+          "My"
+        ]
+      },
+      {
+        "sentenceOf": "p13-07",
+        "chunk": "tango2000-p13",
+        "forms": [
+          "My"
+        ]
+      },
+      {
+        "sentenceOf": "p16-01",
+        "chunk": "tango2000-p16",
+        "forms": [
+          "my"
+        ]
+      },
+      {
+        "sentenceOf": "p16-07",
+        "chunk": "tango2000-p16",
+        "forms": [
+          "My"
+        ]
+      },
+      {
+        "sentenceOf": "p16-11",
+        "chunk": "tango2000-p16",
+        "forms": [
+          "My",
+          "my"
+        ]
+      },
+      {
+        "sentenceOf": "p16-12",
+        "chunk": "tango2000-p16",
+        "forms": [
+          "my"
+        ]
+      },
+      {
+        "sentenceOf": "p16-13",
+        "chunk": "tango2000-p16",
+        "forms": [
+          "my"
+        ]
+      },
+      {
+        "sentenceOf": "p16-15",
+        "chunk": "tango2000-p16",
+        "forms": [
+          "My"
+        ]
+      },
+      {
+        "sentenceOf": "p16-16",
+        "chunk": "tango2000-p16",
+        "forms": [
+          "my"
+        ]
+      },
+      {
+        "sentenceOf": "p18-20",
+        "chunk": "tango2000-p18",
+        "forms": [
+          "My"
+        ]
+      },
+      {
+        "sentenceOf": "p19-23",
+        "chunk": "tango2000-p19",
+        "forms": [
+          "my"
+        ]
+      },
+      {
+        "sentenceOf": "p19-26",
+        "chunk": "tango2000-p19",
+        "forms": [
+          "My"
+        ]
+      },
+      {
+        "sentenceOf": "p19-32",
+        "chunk": "tango2000-p19",
+        "forms": [
+          "my"
+        ]
+      },
+      {
+        "sentenceOf": "p20-49",
+        "chunk": "tango2000-p20",
+        "forms": [
+          "My"
+        ]
+      },
+      {
+        "sentenceOf": "p22-13",
+        "chunk": "tango2000-p22",
+        "forms": [
+          "My"
+        ]
+      },
+      {
+        "sentenceOf": "p23-34",
+        "chunk": "tango2000-p23",
+        "forms": [
+          "my"
+        ]
+      },
+      {
+        "sentenceOf": "p24-47",
+        "chunk": "tango2000-p24",
+        "forms": [
+          "my"
+        ]
+      },
+      {
+        "sentenceOf": "p24-60",
+        "chunk": "tango2000-p24",
+        "forms": [
+          "my"
+        ]
+      },
+      {
+        "sentenceOf": "p25-62",
+        "chunk": "tango2000-p25",
+        "forms": [
+          "my"
+        ]
+      },
+      {
+        "sentenceOf": "p28-06",
+        "chunk": "tango2000-p28",
+        "forms": [
+          "my"
+        ]
+      },
+      {
+        "sentenceOf": "p28-11",
+        "chunk": "tango2000-p28",
+        "forms": [
+          "My"
+        ]
+      },
+      {
+        "sentenceOf": "p29-05",
+        "chunk": "tango2000-p29",
+        "forms": [
+          "my"
+        ]
+      },
+      {
+        "sentenceOf": "p30-33",
+        "chunk": "tango2000-p30",
+        "forms": [
+          "My"
+        ]
+      },
+      {
+        "sentenceOf": "p31-44",
+        "chunk": "tango2000-p31",
+        "forms": [
+          "my"
+        ]
+      },
+      {
+        "sentenceOf": "p32-71",
+        "chunk": "tango2000-p32",
+        "forms": [
+          "my"
+        ]
+      },
+      {
+        "sentenceOf": "p36-05",
+        "chunk": "tango2000-p36",
+        "forms": [
+          "my"
+        ]
+      },
+      {
+        "sentenceOf": "p36-10",
+        "chunk": "tango2000-p36",
+        "forms": [
+          "my"
+        ]
+      },
+      {
+        "sentenceOf": "p37-12-25",
+        "chunk": "tango2000-p37-u12",
+        "forms": [
+          "my"
+        ]
+      },
+      {
+        "sentenceOf": "p37-13-07",
+        "chunk": "tango2000-p37-u13",
+        "forms": [
+          "my"
+        ]
+      },
+      {
+        "sentenceOf": "p37-13-09",
+        "chunk": "tango2000-p37-u13",
+        "forms": [
+          "my"
+        ]
+      },
+      {
+        "sentenceOf": "p37-13-12",
+        "chunk": "tango2000-p37-u13",
+        "forms": [
+          "My"
+        ]
+      },
+      {
+        "sentenceOf": "p40-03",
+        "chunk": "tango2000-p40",
+        "forms": [
+          "My"
+        ]
+      },
+      {
+        "sentenceOf": "p41-28",
+        "chunk": "tango2000-p41",
+        "forms": [
+          "My"
+        ]
+      },
+      {
+        "sentenceOf": "p41-32",
+        "chunk": "tango2000-p41",
+        "forms": [
+          "My"
+        ]
+      },
+      {
+        "sentenceOf": "p41-34",
+        "chunk": "tango2000-p41",
+        "forms": [
+          "My"
+        ]
+      },
+      {
+        "sentenceOf": "p45-01",
+        "chunk": "tango2000-p45",
+        "forms": [
+          "my"
+        ]
+      },
+      {
+        "sentenceOf": "p46-25",
+        "chunk": "tango2000-p46",
+        "forms": [
+          "my"
+        ]
+      },
+      {
+        "sentenceOf": "p46-27",
+        "chunk": "tango2000-p46",
+        "forms": [
+          "My"
+        ]
+      },
+      {
+        "sentenceOf": "p46-32",
+        "chunk": "tango2000-p46",
+        "forms": [
+          "my"
+        ]
+      },
+      {
+        "sentenceOf": "p46-33",
+        "chunk": "tango2000-p46",
+        "forms": [
+          "my"
+        ]
+      },
+      {
+        "sentenceOf": "p47-48",
+        "chunk": "tango2000-p47",
+        "forms": [
+          "my"
+        ]
+      },
+      {
+        "sentenceOf": "p51-27",
+        "chunk": "tango2000-p51",
+        "forms": [
+          "my"
+        ]
+      },
+      {
+        "sentenceOf": "p52-41",
+        "chunk": "tango2000-p52",
+        "forms": [
+          "My"
+        ]
+      },
+      {
+        "sentenceOf": "p52-42",
+        "chunk": "tango2000-p52",
+        "forms": [
+          "My"
+        ]
+      },
+      {
+        "sentenceOf": "p52-43",
+        "chunk": "tango2000-p52",
+        "forms": [
+          "my"
+        ]
+      },
+      {
+        "sentenceOf": "p53-63",
+        "chunk": "tango2000-p53",
+        "forms": [
+          "My"
+        ]
+      },
+      {
+        "sentenceOf": "p53-73",
+        "chunk": "tango2000-p53",
+        "forms": [
+          "my"
+        ]
+      },
+      {
+        "sentenceOf": "p62-02",
+        "chunk": "tango2000-p62",
+        "forms": [
+          "My"
+        ]
+      },
+      {
+        "sentenceOf": "p65-17",
+        "chunk": "tango2000-p65",
+        "forms": [
+          "my"
+        ]
+      },
+      {
+        "sentenceOf": "p65-19",
+        "chunk": "tango2000-p65",
+        "forms": [
+          "my"
+        ]
+      },
+      {
+        "sentenceOf": "p69-20-01",
+        "chunk": "tango2000-p69-u20",
+        "forms": [
+          "my"
+        ]
+      },
+      {
+        "sentenceOf": "p69-20-04",
+        "chunk": "tango2000-p69-u20",
+        "forms": [
+          "My"
+        ]
+      },
+      {
+        "sentenceOf": "p70-01",
+        "chunk": "tango2000-p70",
+        "forms": [
+          "my"
+        ]
+      },
+      {
+        "sentenceOf": "p72-06",
+        "chunk": "tango2000-p72",
+        "forms": [
+          "My"
+        ]
+      },
+      {
+        "sentenceOf": "p72-12",
+        "chunk": "tango2000-p72",
+        "forms": [
+          "My"
+        ]
+      },
+      {
+        "sentenceOf": "p72-14",
+        "chunk": "tango2000-p72",
+        "forms": [
+          "my"
+        ]
+      },
+      {
+        "sentenceOf": "p73-20",
+        "chunk": "tango2000-p73",
+        "forms": [
+          "My"
+        ]
+      },
+      {
+        "sentenceOf": "p73-23",
+        "chunk": "tango2000-p73",
+        "forms": [
+          "My"
+        ]
+      },
+      {
+        "sentenceOf": "p73-24",
+        "chunk": "tango2000-p73",
+        "forms": [
+          "My"
+        ]
+      },
+      {
+        "sentenceOf": "p76-11",
+        "chunk": "tango2000-p76",
+        "forms": [
+          "my"
+        ]
+      },
+      {
+        "sentenceOf": "p76-12",
+        "chunk": "tango2000-p76",
+        "forms": [
+          "My"
+        ]
+      },
+      {
+        "sentenceOf": "p80-08",
+        "chunk": "tango2000-p80",
+        "forms": [
+          "my"
+        ]
+      },
+      {
+        "sentenceOf": "p80-09",
+        "chunk": "tango2000-p80",
+        "forms": [
+          "my"
+        ]
+      },
+      {
+        "sentenceOf": "p82-02",
+        "chunk": "tango2000-p82",
+        "forms": [
+          "my"
+        ]
+      },
+      {
+        "sentenceOf": "p83-26",
+        "chunk": "tango2000-p83",
+        "forms": [
+          "my"
+        ]
+      },
+      {
+        "sentenceOf": "p87-05",
+        "chunk": "tango2000-p87",
+        "forms": [
+          "my"
+        ]
+      },
+      {
+        "sentenceOf": "p88-07",
+        "chunk": "tango2000-p88",
+        "forms": [
+          "my"
+        ]
+      },
+      {
+        "sentenceOf": "p88-19",
+        "chunk": "tango2000-p88",
+        "forms": [
+          "my"
+        ]
+      },
+      {
+        "sentenceOf": "p100-06",
+        "chunk": "tango2000-p100",
+        "forms": [
+          "My"
+        ]
+      },
+      {
+        "sentenceOf": "p100-18",
+        "chunk": "tango2000-p100",
+        "forms": [
+          "my"
+        ]
+      },
+      {
+        "sentenceOf": "p101-35",
+        "chunk": "tango2000-p101",
+        "forms": [
+          "my"
+        ]
+      },
+      {
+        "sentenceOf": "p102-60",
+        "chunk": "tango2000-p102",
+        "forms": [
+          "My"
+        ]
+      },
+      {
+        "sentenceOf": "p103-72",
+        "chunk": "tango2000-p103",
+        "forms": [
+          "my"
+        ]
+      },
+      {
+        "sentenceOf": "p103-87",
+        "chunk": "tango2000-p103",
+        "forms": [
+          "my"
+        ]
+      },
+      {
+        "sentenceOf": "p104-97",
+        "chunk": "tango2000-p104",
+        "forms": [
+          "my"
+        ]
+      },
+      {
+        "sentenceOf": "p104-105",
+        "chunk": "tango2000-p104",
+        "forms": [
+          "my"
+        ]
+      },
+      {
+        "sentenceOf": "p107-14",
+        "chunk": "tango2000-p107",
+        "forms": [
+          "my"
+        ]
+      },
+      {
+        "sentenceOf": "p108-20",
+        "chunk": "tango2000-p108",
+        "forms": [
+          "My"
+        ]
+      },
+      {
+        "sentenceOf": "p111-13",
+        "chunk": "tango2000-p111",
+        "forms": [
+          "My"
+        ]
+      },
+      {
+        "sentenceOf": "p111-16",
+        "chunk": "tango2000-p111",
+        "forms": [
+          "my"
+        ]
+      },
+      {
+        "sentenceOf": "p115-02",
+        "chunk": "tango2000-p115",
+        "forms": [
+          "My"
+        ]
+      },
+      {
+        "sentenceOf": "p120-22",
+        "chunk": "tango2000-p120",
+        "forms": [
+          "My"
+        ]
+      },
+      {
+        "sentenceOf": "p121-48",
+        "chunk": "tango2000-p121",
+        "forms": [
+          "my"
+        ]
+      },
+      {
+        "sentenceOf": "p124-11",
+        "chunk": "tango2000-p124",
+        "forms": [
+          "My"
+        ]
+      },
+      {
+        "sentenceOf": "p124-18",
+        "chunk": "tango2000-p124",
+        "forms": [
+          "my"
+        ]
+      },
+      {
+        "sentenceOf": "p125-35",
+        "chunk": "tango2000-p125",
+        "forms": [
+          "My"
+        ]
+      },
+      {
+        "sentenceOf": "p125-39",
+        "chunk": "tango2000-p125",
+        "forms": [
+          "my"
+        ]
+      },
+      {
+        "sentenceOf": "p126-51",
+        "chunk": "tango2000-p126",
+        "forms": [
+          "My"
+        ]
+      },
+      {
+        "sentenceOf": "p126-54",
+        "chunk": "tango2000-p126",
+        "forms": [
+          "My"
+        ]
+      }
+    ],
+    "p87-09": [
+      {
+        "sentenceOf": "p7-27",
+        "chunk": "tango2000-p7",
+        "forms": [
+          "our"
+        ]
+      },
+      {
+        "sentenceOf": "p8-34",
+        "chunk": "tango2000-p8",
+        "forms": [
+          "Our"
+        ]
+      },
+      {
+        "sentenceOf": "p19-21",
+        "chunk": "tango2000-p19",
+        "forms": [
+          "our"
+        ]
+      },
+      {
+        "sentenceOf": "p22-07",
+        "chunk": "tango2000-p22",
+        "forms": [
+          "Our"
+        ]
+      },
+      {
+        "sentenceOf": "p22-10",
+        "chunk": "tango2000-p22",
+        "forms": [
+          "Our"
+        ]
+      },
+      {
+        "sentenceOf": "p23-33",
+        "chunk": "tango2000-p23",
+        "forms": [
+          "our"
+        ]
+      },
+      {
+        "sentenceOf": "p24-46",
+        "chunk": "tango2000-p24",
+        "forms": [
+          "Our"
+        ]
+      },
+      {
+        "sentenceOf": "p40-01",
+        "chunk": "tango2000-p40",
+        "forms": [
+          "our"
+        ]
+      },
+      {
+        "sentenceOf": "p45-05",
+        "chunk": "tango2000-p45",
+        "forms": [
+          "Our"
+        ]
+      },
+      {
+        "sentenceOf": "p45-11",
+        "chunk": "tango2000-p45",
+        "forms": [
+          "Our"
+        ]
+      },
+      {
+        "sentenceOf": "p62-13",
+        "chunk": "tango2000-p62",
+        "forms": [
+          "Our"
+        ]
+      },
+      {
+        "sentenceOf": "p70-07",
+        "chunk": "tango2000-p70",
+        "forms": [
+          "our"
+        ]
+      },
+      {
+        "sentenceOf": "p72-10",
+        "chunk": "tango2000-p72",
+        "forms": [
+          "our"
+        ]
+      },
+      {
+        "sentenceOf": "p83-20",
+        "chunk": "tango2000-p83",
+        "forms": [
+          "Our"
+        ]
+      },
+      {
+        "sentenceOf": "p95-36",
+        "chunk": "tango2000-p95",
+        "forms": [
+          "Our"
+        ]
+      },
+      {
+        "sentenceOf": "p101-27",
+        "chunk": "tango2000-p101",
+        "forms": [
+          "our"
+        ]
+      },
+      {
+        "sentenceOf": "p102-52",
+        "chunk": "tango2000-p102",
+        "forms": [
+          "Our"
+        ]
+      },
+      {
+        "sentenceOf": "p102-56",
+        "chunk": "tango2000-p102",
+        "forms": [
+          "our"
+        ]
+      },
+      {
+        "sentenceOf": "p104-106",
+        "chunk": "tango2000-p104",
+        "forms": [
+          "our"
+        ]
+      },
+      {
+        "sentenceOf": "p121-39",
+        "chunk": "tango2000-p121",
+        "forms": [
+          "our"
+        ]
+      }
+    ],
+    "p87-10": [
+      {
+        "sentenceOf": "p4-08",
+        "chunk": "tango2000-p4",
+        "forms": [
+          "your"
+        ]
+      },
+      {
+        "sentenceOf": "p4-12",
+        "chunk": "tango2000-p4",
+        "forms": [
+          "your"
+        ]
+      },
+      {
+        "sentenceOf": "p7-22",
+        "chunk": "tango2000-p7",
+        "forms": [
+          "Your"
+        ]
+      },
+      {
+        "sentenceOf": "p8-40",
+        "chunk": "tango2000-p8",
+        "forms": [
+          "your"
+        ]
+      },
+      {
+        "sentenceOf": "p11-04",
+        "chunk": "tango2000-p11",
+        "forms": [
+          "your"
+        ]
+      },
+      {
+        "sentenceOf": "p11-06",
+        "chunk": "tango2000-p11",
+        "forms": [
+          "your"
+        ]
+      },
+      {
+        "sentenceOf": "p11-08",
+        "chunk": "tango2000-p11",
+        "forms": [
+          "your"
+        ]
+      },
+      {
+        "sentenceOf": "p13-01",
+        "chunk": "tango2000-p13",
+        "forms": [
+          "Your"
+        ]
+      },
+      {
+        "sentenceOf": "p14-07",
+        "chunk": "tango2000-p14",
+        "forms": [
+          "your"
+        ]
+      },
+      {
+        "sentenceOf": "p16-04",
+        "chunk": "tango2000-p16",
+        "forms": [
+          "your"
+        ]
+      },
+      {
+        "sentenceOf": "p16-14",
+        "chunk": "tango2000-p16",
+        "forms": [
+          "your"
+        ]
+      },
+      {
+        "sentenceOf": "p19-31",
+        "chunk": "tango2000-p19",
+        "forms": [
+          "your"
+        ]
+      },
+      {
+        "sentenceOf": "p19-35",
+        "chunk": "tango2000-p19",
+        "forms": [
+          "your"
+        ]
+      },
+      {
+        "sentenceOf": "p20-48",
+        "chunk": "tango2000-p20",
+        "forms": [
+          "your"
+        ]
+      },
+      {
+        "sentenceOf": "p24-51",
+        "chunk": "tango2000-p24",
+        "forms": [
+          "your"
+        ]
+      },
+      {
+        "sentenceOf": "p28-06",
+        "chunk": "tango2000-p28",
+        "forms": [
+          "yours"
+        ]
+      },
+      {
+        "sentenceOf": "p28-09",
+        "chunk": "tango2000-p28",
+        "forms": [
+          "your"
+        ]
+      },
+      {
+        "sentenceOf": "p30-22",
+        "chunk": "tango2000-p30",
+        "forms": [
+          "your"
+        ]
+      },
+      {
+        "sentenceOf": "p31-36",
+        "chunk": "tango2000-p31",
+        "forms": [
+          "your"
+        ]
+      },
+      {
+        "sentenceOf": "p32-74",
+        "chunk": "tango2000-p32",
+        "forms": [
+          "your"
+        ]
+      },
+      {
+        "sentenceOf": "p36-13",
+        "chunk": "tango2000-p36",
+        "forms": [
+          "your"
+        ]
+      },
+      {
+        "sentenceOf": "p36-14",
+        "chunk": "tango2000-p36",
+        "forms": [
+          "your"
+        ]
+      },
+      {
+        "sentenceOf": "p36-20",
+        "chunk": "tango2000-p36",
+        "forms": [
+          "your"
+        ]
+      },
+      {
+        "sentenceOf": "p37-13-04",
+        "chunk": "tango2000-p37-u13",
+        "forms": [
+          "your"
+        ]
+      },
+      {
+        "sentenceOf": "p47-45",
+        "chunk": "tango2000-p47",
+        "forms": [
+          "your"
+        ]
+      },
+      {
+        "sentenceOf": "p47-47",
+        "chunk": "tango2000-p47",
+        "forms": [
+          "your"
+        ]
+      },
+      {
+        "sentenceOf": "p47-49",
+        "chunk": "tango2000-p47",
+        "forms": [
+          "your"
+        ]
+      },
+      {
+        "sentenceOf": "p50-17",
+        "chunk": "tango2000-p50",
+        "forms": [
+          "your"
+        ]
+      },
+      {
+        "sentenceOf": "p52-53",
+        "chunk": "tango2000-p52",
+        "forms": [
+          "your"
+        ]
+      },
+      {
+        "sentenceOf": "p53-69",
+        "chunk": "tango2000-p53",
+        "forms": [
+          "your"
+        ]
+      },
+      {
+        "sentenceOf": "p63-18",
+        "chunk": "tango2000-p63",
+        "forms": [
+          "your"
+        ]
+      },
+      {
+        "sentenceOf": "p63-24",
+        "chunk": "tango2000-p63",
+        "forms": [
+          "your"
+        ]
+      },
+      {
+        "sentenceOf": "p66-25",
+        "chunk": "tango2000-p66",
+        "forms": [
+          "your"
+        ]
+      },
+      {
+        "sentenceOf": "p72-07",
+        "chunk": "tango2000-p72",
+        "forms": [
+          "your"
+        ]
+      },
+      {
+        "sentenceOf": "p91-02",
+        "chunk": "tango2000-p91",
+        "forms": [
+          "your"
+        ]
+      },
+      {
+        "sentenceOf": "p91-06",
+        "chunk": "tango2000-p91",
+        "forms": [
+          "your"
+        ]
+      },
+      {
+        "sentenceOf": "p92-21",
+        "chunk": "tango2000-p92",
+        "forms": [
+          "your"
+        ]
+      },
+      {
+        "sentenceOf": "p98-32-05",
+        "chunk": "tango2000-p98-u32",
+        "forms": [
+          "your"
+        ]
+      },
+      {
+        "sentenceOf": "p100-07",
+        "chunk": "tango2000-p100",
+        "forms": [
+          "your"
+        ]
+      },
+      {
+        "sentenceOf": "p100-21",
+        "chunk": "tango2000-p100",
+        "forms": [
+          "your"
+        ]
+      },
+      {
+        "sentenceOf": "p107-10",
+        "chunk": "tango2000-p107",
+        "forms": [
+          "your"
+        ]
+      },
+      {
+        "sentenceOf": "p111-02",
+        "chunk": "tango2000-p111",
+        "forms": [
+          "your"
+        ]
+      },
+      {
+        "sentenceOf": "p111-08",
+        "chunk": "tango2000-p111",
+        "forms": [
+          "your"
+        ]
+      },
+      {
+        "sentenceOf": "p112-20",
+        "chunk": "tango2000-p112",
+        "forms": [
+          "your"
+        ]
+      },
+      {
+        "sentenceOf": "p112-27",
+        "chunk": "tango2000-p112",
+        "forms": [
+          "your"
+        ]
+      },
+      {
+        "sentenceOf": "p115-09",
+        "chunk": "tango2000-p115",
+        "forms": [
+          "your"
+        ]
+      },
+      {
+        "sentenceOf": "p115-10",
+        "chunk": "tango2000-p115",
+        "forms": [
+          "your"
+        ]
+      },
+      {
+        "sentenceOf": "p115-17",
+        "chunk": "tango2000-p115",
+        "forms": [
+          "your"
+        ]
+      },
+      {
+        "sentenceOf": "p116-19",
+        "chunk": "tango2000-p116",
+        "forms": [
+          "your"
+        ]
+      },
+      {
+        "sentenceOf": "p116-22",
+        "chunk": "tango2000-p116",
+        "forms": [
+          "your"
+        ]
+      },
+      {
+        "sentenceOf": "p116-25",
+        "chunk": "tango2000-p116",
+        "forms": [
+          "your"
+        ]
+      },
+      {
+        "sentenceOf": "p116-32",
+        "chunk": "tango2000-p116",
+        "forms": [
+          "your"
+        ]
+      },
+      {
+        "sentenceOf": "p119-17",
+        "chunk": "tango2000-p119",
+        "forms": [
+          "your"
+        ]
+      },
+      {
+        "sentenceOf": "p120-35",
+        "chunk": "tango2000-p120",
+        "forms": [
+          "your"
+        ]
+      },
+      {
+        "sentenceOf": "p121-47",
+        "chunk": "tango2000-p121",
+        "forms": [
+          "your"
+        ]
+      },
+      {
+        "sentenceOf": "p121-50",
+        "chunk": "tango2000-p121",
+        "forms": [
+          "your"
+        ]
+      },
+      {
+        "sentenceOf": "p124-02",
+        "chunk": "tango2000-p124",
+        "forms": [
+          "your"
+        ]
+      },
+      {
+        "sentenceOf": "p124-07",
+        "chunk": "tango2000-p124",
+        "forms": [
+          "your"
+        ]
+      },
+      {
+        "sentenceOf": "p124-11",
+        "chunk": "tango2000-p124",
+        "forms": [
+          "yours"
+        ]
+      },
+      {
+        "sentenceOf": "p125-24",
+        "chunk": "tango2000-p125",
+        "forms": [
+          "Your"
+        ]
+      },
+      {
+        "sentenceOf": "p126-62",
+        "chunk": "tango2000-p126",
+        "forms": [
+          "your"
+        ]
+      }
+    ],
+    "p87-11": [
+      {
+        "sentenceOf": "p11-03",
+        "chunk": "tango2000-p11",
+        "forms": [
+          "His"
+        ]
+      },
+      {
+        "sentenceOf": "p11-16",
+        "chunk": "tango2000-p11",
+        "forms": [
+          "his"
+        ]
+      },
+      {
+        "sentenceOf": "p16-03",
+        "chunk": "tango2000-p16",
+        "forms": [
+          "his"
+        ]
+      },
+      {
+        "sentenceOf": "p19-22",
+        "chunk": "tango2000-p19",
+        "forms": [
+          "his"
+        ]
+      },
+      {
+        "sentenceOf": "p19-36",
+        "chunk": "tango2000-p19",
+        "forms": [
+          "his"
+        ]
+      },
+      {
+        "sentenceOf": "p28-11",
+        "chunk": "tango2000-p28",
+        "forms": [
+          "his"
+        ]
+      },
+      {
+        "sentenceOf": "p40-03",
+        "chunk": "tango2000-p40",
+        "forms": [
+          "his"
+        ]
+      },
+      {
+        "sentenceOf": "p51-22",
+        "chunk": "tango2000-p51",
+        "forms": [
+          "his"
+        ]
+      },
+      {
+        "sentenceOf": "p53-62",
+        "chunk": "tango2000-p53",
+        "forms": [
+          "his"
+        ]
+      },
+      {
+        "sentenceOf": "p53-71",
+        "chunk": "tango2000-p53",
+        "forms": [
+          "His"
+        ]
+      },
+      {
+        "sentenceOf": "p59-26",
+        "chunk": "tango2000-p59",
+        "forms": [
+          "his"
+        ]
+      },
+      {
+        "sentenceOf": "p66-29",
+        "chunk": "tango2000-p66",
+        "forms": [
+          "His"
+        ]
+      },
+      {
+        "sentenceOf": "p88-09",
+        "chunk": "tango2000-p88",
+        "forms": [
+          "his"
+        ]
+      },
+      {
+        "sentenceOf": "p92-11",
+        "chunk": "tango2000-p92",
+        "forms": [
+          "his"
+        ]
+      },
+      {
+        "sentenceOf": "p92-13",
+        "chunk": "tango2000-p92",
+        "forms": [
+          "his"
+        ]
+      },
+      {
+        "sentenceOf": "p95-23",
+        "chunk": "tango2000-p95",
+        "forms": [
+          "his"
+        ]
+      },
+      {
+        "sentenceOf": "p96-37",
+        "chunk": "tango2000-p96",
+        "forms": [
+          "his"
+        ]
+      },
+      {
+        "sentenceOf": "p98-32-03",
+        "chunk": "tango2000-p98-u32",
+        "forms": [
+          "his"
+        ]
+      },
+      {
+        "sentenceOf": "p100-12",
+        "chunk": "tango2000-p100",
+        "forms": [
+          "his"
+        ]
+      },
+      {
+        "sentenceOf": "p102-58",
+        "chunk": "tango2000-p102",
+        "forms": [
+          "his"
+        ]
+      },
+      {
+        "sentenceOf": "p102-67",
+        "chunk": "tango2000-p102",
+        "forms": [
+          "his"
+        ]
+      },
+      {
+        "sentenceOf": "p111-05",
+        "chunk": "tango2000-p111",
+        "forms": [
+          "His",
+          "his"
+        ]
+      },
+      {
+        "sentenceOf": "p112-31",
+        "chunk": "tango2000-p112",
+        "forms": [
+          "his"
+        ]
+      },
+      {
+        "sentenceOf": "p116-36",
+        "chunk": "tango2000-p116",
+        "forms": [
+          "his"
+        ]
+      },
+      {
+        "sentenceOf": "p119-11",
+        "chunk": "tango2000-p119",
+        "forms": [
+          "his"
+        ]
+      },
+      {
+        "sentenceOf": "p120-19",
+        "chunk": "tango2000-p120",
+        "forms": [
+          "his"
+        ]
+      },
+      {
+        "sentenceOf": "p120-28",
+        "chunk": "tango2000-p120",
+        "forms": [
+          "his"
+        ]
+      },
+      {
+        "sentenceOf": "p121-42",
+        "chunk": "tango2000-p121",
+        "forms": [
+          "his"
+        ]
+      },
+      {
+        "sentenceOf": "p121-46",
+        "chunk": "tango2000-p121",
+        "forms": [
+          "his"
+        ]
+      },
+      {
+        "sentenceOf": "p124-10",
+        "chunk": "tango2000-p124",
+        "forms": [
+          "his"
+        ]
+      },
+      {
+        "sentenceOf": "p125-29",
+        "chunk": "tango2000-p125",
+        "forms": [
+          "His",
+          "his"
+        ]
+      },
+      {
+        "sentenceOf": "p126-49",
+        "chunk": "tango2000-p126",
+        "forms": [
+          "His"
+        ]
+      },
+      {
+        "sentenceOf": "p126-51",
+        "chunk": "tango2000-p126",
+        "forms": [
+          "his"
+        ]
+      }
+    ],
+    "p87-12": [
+      {
+        "sentenceOf": "p4-03",
+        "chunk": "tango2000-p4",
+        "forms": [
+          "her"
+        ]
+      },
+      {
+        "sentenceOf": "p6-01",
+        "chunk": "tango2000-p6",
+        "forms": [
+          "her"
+        ]
+      },
+      {
+        "sentenceOf": "p8-45",
+        "chunk": "tango2000-p8",
+        "forms": [
+          "her"
+        ]
+      },
+      {
+        "sentenceOf": "p13-06",
+        "chunk": "tango2000-p13",
+        "forms": [
+          "her"
+        ]
+      },
+      {
+        "sentenceOf": "p14-01",
+        "chunk": "tango2000-p14",
+        "forms": [
+          "Her"
+        ]
+      },
+      {
+        "sentenceOf": "p19-39",
+        "chunk": "tango2000-p19",
+        "forms": [
+          "her"
+        ]
+      },
+      {
+        "sentenceOf": "p20-42",
+        "chunk": "tango2000-p20",
+        "forms": [
+          "her"
+        ]
+      },
+      {
+        "sentenceOf": "p20-51",
+        "chunk": "tango2000-p20",
+        "forms": [
+          "Her"
+        ]
+      },
+      {
+        "sentenceOf": "p24-58",
+        "chunk": "tango2000-p24",
+        "forms": [
+          "her"
+        ]
+      },
+      {
+        "sentenceOf": "p29-02",
+        "chunk": "tango2000-p29",
+        "forms": [
+          "her"
+        ]
+      },
+      {
+        "sentenceOf": "p37-13-05",
+        "chunk": "tango2000-p37-u13",
+        "forms": [
+          "her"
+        ]
+      },
+      {
+        "sentenceOf": "p37-13-10",
+        "chunk": "tango2000-p37-u13",
+        "forms": [
+          "Her"
+        ]
+      },
+      {
+        "sentenceOf": "p37-13-12",
+        "chunk": "tango2000-p37-u13",
+        "forms": [
+          "her"
+        ]
+      },
+      {
+        "sentenceOf": "p45-10",
+        "chunk": "tango2000-p45",
+        "forms": [
+          "her"
+        ]
+      },
+      {
+        "sentenceOf": "p45-16",
+        "chunk": "tango2000-p45",
+        "forms": [
+          "her"
+        ]
+      },
+      {
+        "sentenceOf": "p46-21",
+        "chunk": "tango2000-p46",
+        "forms": [
+          "her"
+        ]
+      },
+      {
+        "sentenceOf": "p46-31",
+        "chunk": "tango2000-p46",
+        "forms": [
+          "Her",
+          "her"
+        ]
+      },
+      {
+        "sentenceOf": "p62-01",
+        "chunk": "tango2000-p62",
+        "forms": [
+          "her"
+        ]
+      },
+      {
+        "sentenceOf": "p65-09",
+        "chunk": "tango2000-p65",
+        "forms": [
+          "Her"
+        ]
+      },
+      {
+        "sentenceOf": "p66-26",
+        "chunk": "tango2000-p66",
+        "forms": [
+          "Her"
+        ]
+      },
+      {
+        "sentenceOf": "p77-22",
+        "chunk": "tango2000-p77",
+        "forms": [
+          "her"
+        ]
+      },
+      {
+        "sentenceOf": "p88-17",
+        "chunk": "tango2000-p88",
+        "forms": [
+          "her"
+        ]
+      },
+      {
+        "sentenceOf": "p92-04",
+        "chunk": "tango2000-p92",
+        "forms": [
+          "her"
+        ]
+      },
+      {
+        "sentenceOf": "p95-21",
+        "chunk": "tango2000-p95",
+        "forms": [
+          "her"
+        ]
+      },
+      {
+        "sentenceOf": "p98-32-04",
+        "chunk": "tango2000-p98-u32",
+        "forms": [
+          "her"
+        ]
+      },
+      {
+        "sentenceOf": "p103-93",
+        "chunk": "tango2000-p103",
+        "forms": [
+          "her"
+        ]
+      },
+      {
+        "sentenceOf": "p108-29",
+        "chunk": "tango2000-p108",
+        "forms": [
+          "her"
+        ]
+      },
+      {
+        "sentenceOf": "p108-32",
+        "chunk": "tango2000-p108",
+        "forms": [
+          "her"
+        ]
+      },
+      {
+        "sentenceOf": "p116-34",
+        "chunk": "tango2000-p116",
+        "forms": [
+          "her"
+        ]
+      },
+      {
+        "sentenceOf": "p120-19",
+        "chunk": "tango2000-p120",
+        "forms": [
+          "her"
+        ]
+      },
+      {
+        "sentenceOf": "p120-28",
+        "chunk": "tango2000-p120",
+        "forms": [
+          "her"
+        ]
+      },
+      {
+        "sentenceOf": "p120-32",
+        "chunk": "tango2000-p120",
+        "forms": [
+          "her"
+        ]
+      },
+      {
+        "sentenceOf": "p121-41",
+        "chunk": "tango2000-p121",
+        "forms": [
+          "her"
+        ]
+      },
+      {
+        "sentenceOf": "p124-03",
+        "chunk": "tango2000-p124",
+        "forms": [
+          "Her"
+        ]
+      },
+      {
+        "sentenceOf": "p125-37",
+        "chunk": "tango2000-p125",
+        "forms": [
+          "her"
+        ]
+      }
+    ],
+    "p87-13": [
+      {
+        "sentenceOf": "p7-26",
+        "chunk": "tango2000-p7",
+        "forms": [
+          "its"
+        ]
+      },
+      {
+        "sentenceOf": "p65-11",
+        "chunk": "tango2000-p65",
+        "forms": [
+          "its"
+        ]
+      },
+      {
+        "sentenceOf": "p84-38",
+        "chunk": "tango2000-p84",
+        "forms": [
+          "its"
+        ]
+      }
+    ],
+    "p87-14": [
+      {
+        "sentenceOf": "p4-16",
+        "chunk": "tango2000-p4",
+        "forms": [
+          "their"
+        ]
+      },
+      {
+        "sentenceOf": "p42-42",
+        "chunk": "tango2000-p42",
+        "forms": [
+          "their"
+        ]
+      },
+      {
+        "sentenceOf": "p51-28",
+        "chunk": "tango2000-p51",
+        "forms": [
+          "their"
+        ]
+      },
+      {
+        "sentenceOf": "p80-04",
+        "chunk": "tango2000-p80",
+        "forms": [
+          "Their"
+        ]
+      },
+      {
+        "sentenceOf": "p83-25",
+        "chunk": "tango2000-p83",
+        "forms": [
+          "their"
+        ]
+      },
+      {
+        "sentenceOf": "p84-36",
+        "chunk": "tango2000-p84",
+        "forms": [
+          "their"
+        ]
+      },
+      {
+        "sentenceOf": "p107-09",
+        "chunk": "tango2000-p107",
+        "forms": [
+          "their"
+        ]
+      },
+      {
+        "sentenceOf": "p115-05",
+        "chunk": "tango2000-p115",
+        "forms": [
+          "their"
+        ]
+      },
+      {
+        "sentenceOf": "p119-14",
+        "chunk": "tango2000-p119",
+        "forms": [
+          "their"
+        ]
+      },
+      {
+        "sentenceOf": "p121-43",
+        "chunk": "tango2000-p121",
+        "forms": [
+          "their"
+        ]
+      }
+    ],
+    "p88-01": [
+      {
+        "sentenceOf": "p8-47",
+        "chunk": "tango2000-p8",
+        "forms": [
+          "all"
+        ]
+      },
+      {
+        "sentenceOf": "p16-12",
+        "chunk": "tango2000-p16",
+        "forms": [
+          "All"
+        ]
+      },
+      {
+        "sentenceOf": "p19-36",
+        "chunk": "tango2000-p19",
+        "forms": [
+          "all"
+        ]
+      },
+      {
+        "sentenceOf": "p29-11",
+        "chunk": "tango2000-p29",
+        "forms": [
+          "All"
+        ]
+      },
+      {
+        "sentenceOf": "p30-22",
+        "chunk": "tango2000-p30",
+        "forms": [
+          "all"
+        ]
+      },
+      {
+        "sentenceOf": "p36-05",
+        "chunk": "tango2000-p36",
+        "forms": [
+          "All"
+        ]
+      },
+      {
+        "sentenceOf": "p41-29",
+        "chunk": "tango2000-p41",
+        "forms": [
+          "all"
+        ]
+      },
+      {
+        "sentenceOf": "p42-35",
+        "chunk": "tango2000-p42",
+        "forms": [
+          "all"
+        ]
+      },
+      {
+        "sentenceOf": "p46-18",
+        "chunk": "tango2000-p46",
+        "forms": [
+          "all"
+        ]
+      },
+      {
+        "sentenceOf": "p46-33",
+        "chunk": "tango2000-p46",
+        "forms": [
+          "All"
+        ]
+      },
+      {
+        "sentenceOf": "p76-14",
+        "chunk": "tango2000-p76",
+        "forms": [
+          "all"
+        ]
+      },
+      {
+        "sentenceOf": "p77-21",
+        "chunk": "tango2000-p77",
+        "forms": [
+          "all"
+        ]
+      },
+      {
+        "sentenceOf": "p83-31",
+        "chunk": "tango2000-p83",
+        "forms": [
+          "all"
+        ]
+      },
+      {
+        "sentenceOf": "p94-10",
+        "chunk": "tango2000-p94",
+        "forms": [
+          "all"
+        ]
+      },
+      {
+        "sentenceOf": "p95-33",
+        "chunk": "tango2000-p95",
+        "forms": [
+          "All"
+        ]
+      },
+      {
+        "sentenceOf": "p101-30",
+        "chunk": "tango2000-p101",
+        "forms": [
+          "all"
+        ]
+      },
+      {
+        "sentenceOf": "p102-50",
+        "chunk": "tango2000-p102",
+        "forms": [
+          "all"
+        ]
+      },
+      {
+        "sentenceOf": "p111-07",
+        "chunk": "tango2000-p111",
+        "forms": [
+          "All"
+        ]
+      },
+      {
+        "sentenceOf": "p115-14",
+        "chunk": "tango2000-p115",
+        "forms": [
+          "all"
+        ]
+      }
+    ],
+    "p88-02": [
+      {
+        "sentenceOf": "p35-11-09",
+        "chunk": "tango2000-p35-u11",
+        "forms": [
+          "another"
+        ]
+      },
+      {
+        "sentenceOf": "p65-15",
+        "chunk": "tango2000-p65",
+        "forms": [
+          "another"
+        ]
+      },
+      {
+        "sentenceOf": "p108-22",
+        "chunk": "tango2000-p108",
+        "forms": [
+          "another"
+        ]
+      },
+      {
+        "sentenceOf": "p124-13",
+        "chunk": "tango2000-p124",
+        "forms": [
+          "another"
+        ]
+      }
+    ],
+    "p88-03": [
+      {
+        "sentenceOf": "p12-24",
+        "chunk": "tango2000-p12",
+        "forms": [
+          "any"
+        ]
+      },
+      {
+        "sentenceOf": "p16-02",
+        "chunk": "tango2000-p16",
+        "forms": [
+          "any"
+        ]
+      },
+      {
+        "sentenceOf": "p20-40",
+        "chunk": "tango2000-p20",
+        "forms": [
+          "any"
+        ]
+      },
+      {
+        "sentenceOf": "p32-75",
+        "chunk": "tango2000-p32",
+        "forms": [
+          "any"
+        ]
+      },
+      {
+        "sentenceOf": "p46-32",
+        "chunk": "tango2000-p46",
+        "forms": [
+          "any"
+        ]
+      },
+      {
+        "sentenceOf": "p51-26",
+        "chunk": "tango2000-p51",
+        "forms": [
+          "any"
+        ]
+      },
+      {
+        "sentenceOf": "p52-38",
+        "chunk": "tango2000-p52",
+        "forms": [
+          "any"
+        ]
+      },
+      {
+        "sentenceOf": "p76-02",
+        "chunk": "tango2000-p76",
+        "forms": [
+          "any"
+        ]
+      },
+      {
+        "sentenceOf": "p100-17",
+        "chunk": "tango2000-p100",
+        "forms": [
+          "any"
+        ]
+      },
+      {
+        "sentenceOf": "p101-25",
+        "chunk": "tango2000-p101",
+        "forms": [
+          "any"
+        ]
+      }
+    ],
+    "p88-04": [
+      {
+        "sentenceOf": "p53-65",
+        "chunk": "tango2000-p53",
+        "forms": [
+          "anyone"
+        ]
+      }
+    ],
+    "p88-06": [
+      {
+        "sentenceOf": "p14-06",
+        "chunk": "tango2000-p14",
+        "forms": [
+          "Anything"
+        ]
+      },
+      {
+        "sentenceOf": "p52-49",
+        "chunk": "tango2000-p52",
+        "forms": [
+          "anything"
+        ]
+      },
+      {
+        "sentenceOf": "p72-14",
+        "chunk": "tango2000-p72",
+        "forms": [
+          "anything"
+        ]
+      },
+      {
+        "sentenceOf": "p77-23",
+        "chunk": "tango2000-p77",
+        "forms": [
+          "anything"
+        ]
+      }
+    ],
+    "p88-07": [
+      {
+        "sentenceOf": "p20-41",
+        "chunk": "tango2000-p20",
+        "forms": [
+          "Both"
+        ]
+      },
+      {
+        "sentenceOf": "p47-51",
+        "chunk": "tango2000-p47",
+        "forms": [
+          "both"
+        ]
+      },
+      {
+        "sentenceOf": "p52-57",
+        "chunk": "tango2000-p52",
+        "forms": [
+          "both"
+        ]
+      },
+      {
+        "sentenceOf": "p82-01",
+        "chunk": "tango2000-p82",
+        "forms": [
+          "Both"
+        ]
+      }
+    ],
+    "p88-08": [
+      {
+        "sentenceOf": "p103-91",
+        "chunk": "tango2000-p103",
+        "forms": [
+          "each"
+        ]
+      },
+      {
+        "sentenceOf": "p126-63",
+        "chunk": "tango2000-p126",
+        "forms": [
+          "each"
+        ]
+      }
+    ],
+    "p88-09": [
+      {
+        "sentenceOf": "p16-10",
+        "chunk": "tango2000-p16",
+        "forms": [
+          "everyone"
+        ]
+      },
+      {
+        "sentenceOf": "p94-15",
+        "chunk": "tango2000-p94",
+        "forms": [
+          "Everyone"
+        ]
+      },
+      {
+        "sentenceOf": "p108-25",
+        "chunk": "tango2000-p108",
+        "forms": [
+          "everyone"
+        ]
+      }
+    ],
+    "p88-11": [
+      {
+        "sentenceOf": "p91-01",
+        "chunk": "tango2000-p91",
+        "forms": [
+          "everything"
+        ]
+      }
+    ],
+    "p88-12": [
+      {
+        "sentenceOf": "p4-05",
+        "chunk": "tango2000-p4",
+        "forms": [
+          "many"
+        ]
+      },
+      {
+        "sentenceOf": "p4-12",
+        "chunk": "tango2000-p4",
+        "forms": [
+          "many"
+        ]
+      },
+      {
+        "sentenceOf": "p4-16",
+        "chunk": "tango2000-p4",
+        "forms": [
+          "Many"
+        ]
+      },
+      {
+        "sentenceOf": "p13-12",
+        "chunk": "tango2000-p13",
+        "forms": [
+          "many"
+        ]
+      },
+      {
+        "sentenceOf": "p14-01",
+        "chunk": "tango2000-p14",
+        "forms": [
+          "many"
+        ]
+      },
+      {
+        "sentenceOf": "p19-39",
+        "chunk": "tango2000-p19",
+        "forms": [
+          "many"
+        ]
+      },
+      {
+        "sentenceOf": "p20-45",
+        "chunk": "tango2000-p20",
+        "forms": [
+          "many"
+        ]
+      },
+      {
+        "sentenceOf": "p22-12",
+        "chunk": "tango2000-p22",
+        "forms": [
+          "Many"
+        ]
+      },
+      {
+        "sentenceOf": "p23-21",
+        "chunk": "tango2000-p23",
+        "forms": [
+          "Many"
+        ]
+      },
+      {
+        "sentenceOf": "p29-18",
+        "chunk": "tango2000-p29",
+        "forms": [
+          "Many"
+        ]
+      },
+      {
+        "sentenceOf": "p35-11-02",
+        "chunk": "tango2000-p35-u11",
+        "forms": [
+          "Many"
+        ]
+      },
+      {
+        "sentenceOf": "p41-29",
+        "chunk": "tango2000-p41",
+        "forms": [
+          "many"
+        ]
+      },
+      {
+        "sentenceOf": "p51-35",
+        "chunk": "tango2000-p51",
+        "forms": [
+          "Many"
+        ]
+      },
+      {
+        "sentenceOf": "p52-39",
+        "chunk": "tango2000-p52",
+        "forms": [
+          "many"
+        ]
+      },
+      {
+        "sentenceOf": "p58-12",
+        "chunk": "tango2000-p58",
+        "forms": [
+          "many"
+        ]
+      },
+      {
+        "sentenceOf": "p59-25",
+        "chunk": "tango2000-p59",
+        "forms": [
+          "many"
+        ]
+      },
+      {
+        "sentenceOf": "p83-31",
+        "chunk": "tango2000-p83",
+        "forms": [
+          "many"
+        ]
+      },
+      {
+        "sentenceOf": "p94-02",
+        "chunk": "tango2000-p94",
+        "forms": [
+          "many"
+        ]
+      },
+      {
+        "sentenceOf": "p94-06",
+        "chunk": "tango2000-p94",
+        "forms": [
+          "Many"
+        ]
+      },
+      {
+        "sentenceOf": "p100-15",
+        "chunk": "tango2000-p100",
+        "forms": [
+          "Many"
+        ]
+      },
+      {
+        "sentenceOf": "p100-18",
+        "chunk": "tango2000-p100",
+        "forms": [
+          "many"
+        ]
+      },
+      {
+        "sentenceOf": "p101-29",
+        "chunk": "tango2000-p101",
+        "forms": [
+          "Many"
+        ]
+      },
+      {
+        "sentenceOf": "p101-45",
+        "chunk": "tango2000-p101",
+        "forms": [
+          "Many"
+        ]
+      },
+      {
+        "sentenceOf": "p103-78",
+        "chunk": "tango2000-p103",
+        "forms": [
+          "Many"
+        ]
+      },
+      {
+        "sentenceOf": "p103-79",
+        "chunk": "tango2000-p103",
+        "forms": [
+          "many"
+        ]
+      },
+      {
+        "sentenceOf": "p104-98",
+        "chunk": "tango2000-p104",
+        "forms": [
+          "many"
+        ]
+      },
+      {
+        "sentenceOf": "p107-05",
+        "chunk": "tango2000-p107",
+        "forms": [
+          "many"
+        ]
+      },
+      {
+        "sentenceOf": "p107-09",
+        "chunk": "tango2000-p107",
+        "forms": [
+          "Many"
+        ]
+      },
+      {
+        "sentenceOf": "p112-28",
+        "chunk": "tango2000-p112",
+        "forms": [
+          "many"
+        ]
+      },
+      {
+        "sentenceOf": "p115-07",
+        "chunk": "tango2000-p115",
+        "forms": [
+          "Many"
+        ]
+      },
+      {
+        "sentenceOf": "p124-09",
+        "chunk": "tango2000-p124",
+        "forms": [
+          "Many"
+        ]
+      },
+      {
+        "sentenceOf": "p124-20",
+        "chunk": "tango2000-p124",
+        "forms": [
+          "Many"
+        ]
+      },
+      {
+        "sentenceOf": "p125-34",
+        "chunk": "tango2000-p125",
+        "forms": [
+          "many"
+        ]
+      },
+      {
+        "sentenceOf": "p126-52",
+        "chunk": "tango2000-p126",
+        "forms": [
+          "many"
+        ]
+      }
+    ],
+    "p88-13": [
+      {
+        "sentenceOf": "p4-02",
+        "chunk": "tango2000-p4",
+        "forms": [
+          "Most"
+        ]
+      },
+      {
+        "sentenceOf": "p14-05",
+        "chunk": "tango2000-p14",
+        "forms": [
+          "most"
+        ]
+      },
+      {
+        "sentenceOf": "p18-09",
+        "chunk": "tango2000-p18",
+        "forms": [
+          "Most"
+        ]
+      },
+      {
+        "sentenceOf": "p22-03",
+        "chunk": "tango2000-p22",
+        "forms": [
+          "most"
+        ]
+      },
+      {
+        "sentenceOf": "p28-11",
+        "chunk": "tango2000-p28",
+        "forms": [
+          "most"
+        ]
+      },
+      {
+        "sentenceOf": "p31-52",
+        "chunk": "tango2000-p31",
+        "forms": [
+          "most"
+        ]
+      },
+      {
+        "sentenceOf": "p76-13",
+        "chunk": "tango2000-p76",
+        "forms": [
+          "most"
+        ]
+      },
+      {
+        "sentenceOf": "p80-09",
+        "chunk": "tango2000-p80",
+        "forms": [
+          "most"
+        ]
+      },
+      {
+        "sentenceOf": "p98-32-07",
+        "chunk": "tango2000-p98-u32",
+        "forms": [
+          "Most"
+        ]
+      },
+      {
+        "sentenceOf": "p124-12",
+        "chunk": "tango2000-p124",
+        "forms": [
+          "most"
+        ]
+      },
+      {
+        "sentenceOf": "p125-41",
+        "chunk": "tango2000-p125",
+        "forms": [
+          "Most"
+        ]
+      }
+    ],
+    "p88-14": [
+      {
+        "sentenceOf": "p7-18",
+        "chunk": "tango2000-p7",
+        "forms": [
+          "Nobody"
+        ]
+      },
+      {
+        "sentenceOf": "p35-11-04",
+        "chunk": "tango2000-p35-u11",
+        "forms": [
+          "Nobody"
+        ]
+      }
+    ],
+    "p88-15": [
+      {
+        "sentenceOf": "p24-57",
+        "chunk": "tango2000-p24",
+        "forms": [
+          "nothing"
+        ]
+      },
+      {
+        "sentenceOf": "p101-26",
+        "chunk": "tango2000-p101",
+        "forms": [
+          "Nothing"
+        ]
+      }
+    ],
+    "p88-16": [
+      {
+        "sentenceOf": "p6-16",
+        "chunk": "tango2000-p6",
+        "forms": [
+          "others"
+        ]
+      },
+      {
+        "sentenceOf": "p41-27",
+        "chunk": "tango2000-p41",
+        "forms": [
+          "other"
+        ]
+      },
+      {
+        "sentenceOf": "p47-50",
+        "chunk": "tango2000-p47",
+        "forms": [
+          "other"
+        ]
+      },
+      {
+        "sentenceOf": "p100-17",
+        "chunk": "tango2000-p100",
+        "forms": [
+          "other"
+        ]
+      },
+      {
+        "sentenceOf": "p111-12",
+        "chunk": "tango2000-p111",
+        "forms": [
+          "others"
+        ]
+      },
+      {
+        "sentenceOf": "p116-28",
+        "chunk": "tango2000-p116",
+        "forms": [
+          "others"
+        ]
+      },
+      {
+        "sentenceOf": "p125-38",
+        "chunk": "tango2000-p125",
+        "forms": [
+          "other"
+        ]
+      },
+      {
+        "sentenceOf": "p126-63",
+        "chunk": "tango2000-p126",
+        "forms": [
+          "other"
+        ]
+      }
+    ],
+    "p88-17": [
+      {
+        "sentenceOf": "p73-24",
+        "chunk": "tango2000-p73",
+        "forms": [
+          "part"
+        ]
+      }
+    ],
+    "p88-18": [
+      {
+        "sentenceOf": "p16-06",
+        "chunk": "tango2000-p16",
+        "forms": [
+          "some"
+        ]
+      },
+      {
+        "sentenceOf": "p20-50",
+        "chunk": "tango2000-p20",
+        "forms": [
+          "some"
+        ]
+      },
+      {
+        "sentenceOf": "p29-01",
+        "chunk": "tango2000-p29",
+        "forms": [
+          "Some"
+        ]
+      },
+      {
+        "sentenceOf": "p30-34",
+        "chunk": "tango2000-p30",
+        "forms": [
+          "some"
+        ]
+      },
+      {
+        "sentenceOf": "p31-41",
+        "chunk": "tango2000-p31",
+        "forms": [
+          "some"
+        ]
+      },
+      {
+        "sentenceOf": "p31-44",
+        "chunk": "tango2000-p31",
+        "forms": [
+          "some"
+        ]
+      },
+      {
+        "sentenceOf": "p32-60",
+        "chunk": "tango2000-p32",
+        "forms": [
+          "Some"
+        ]
+      },
+      {
+        "sentenceOf": "p32-61",
+        "chunk": "tango2000-p32",
+        "forms": [
+          "some"
+        ]
+      },
+      {
+        "sentenceOf": "p32-66",
+        "chunk": "tango2000-p32",
+        "forms": [
+          "Some"
+        ]
+      },
+      {
+        "sentenceOf": "p35-12-01",
+        "chunk": "tango2000-p35-u12",
+        "forms": [
+          "Some"
+        ]
+      },
+      {
+        "sentenceOf": "p47-34",
+        "chunk": "tango2000-p47",
+        "forms": [
+          "some"
+        ]
+      },
+      {
+        "sentenceOf": "p51-19",
+        "chunk": "tango2000-p51",
+        "forms": [
+          "some"
+        ]
+      },
+      {
+        "sentenceOf": "p65-04",
+        "chunk": "tango2000-p65",
+        "forms": [
+          "some"
+        ]
+      },
+      {
+        "sentenceOf": "p66-34",
+        "chunk": "tango2000-p66",
+        "forms": [
+          "some"
+        ]
+      },
+      {
+        "sentenceOf": "p70-02",
+        "chunk": "tango2000-p70",
+        "forms": [
+          "Some"
+        ]
+      },
+      {
+        "sentenceOf": "p82-06",
+        "chunk": "tango2000-p82",
+        "forms": [
+          "some"
+        ]
+      },
+      {
+        "sentenceOf": "p83-26",
+        "chunk": "tango2000-p83",
+        "forms": [
+          "some"
+        ]
+      },
+      {
+        "sentenceOf": "p92-12",
+        "chunk": "tango2000-p92",
+        "forms": [
+          "some"
+        ]
+      },
+      {
+        "sentenceOf": "p92-20",
+        "chunk": "tango2000-p92",
+        "forms": [
+          "some"
+        ]
+      },
+      {
+        "sentenceOf": "p104-101",
+        "chunk": "tango2000-p104",
+        "forms": [
+          "some"
+        ]
+      },
+      {
+        "sentenceOf": "p116-22",
+        "chunk": "tango2000-p116",
+        "forms": [
+          "some"
+        ]
+      },
+      {
+        "sentenceOf": "p120-37",
+        "chunk": "tango2000-p120",
+        "forms": [
+          "some"
+        ]
+      },
+      {
+        "sentenceOf": "p121-46",
+        "chunk": "tango2000-p121",
+        "forms": [
+          "some"
+        ]
+      }
+    ],
+    "p88-19": [
+      {
+        "sentenceOf": "p107-02",
+        "chunk": "tango2000-p107",
+        "forms": [
+          "someone"
+        ]
+      },
+      {
+        "sentenceOf": "p112-20",
+        "chunk": "tango2000-p112",
+        "forms": [
+          "someone"
+        ]
+      },
+      {
+        "sentenceOf": "p115-16",
+        "chunk": "tango2000-p115",
+        "forms": [
+          "someone"
+        ]
+      }
+    ],
+    "p89-21": [
+      {
+        "sentenceOf": "p50-12",
+        "chunk": "tango2000-p50",
+        "forms": [
+          "something"
+        ]
+      },
+      {
+        "sentenceOf": "p124-15",
+        "chunk": "tango2000-p124",
+        "forms": [
+          "something"
+        ]
+      }
+    ],
+    "p91-01": [
+      {
+        "sentenceOf": "p4-12",
+        "chunk": "tango2000-p4",
+        "forms": [
+          "How"
+        ]
+      },
+      {
+        "sentenceOf": "p11-04",
+        "chunk": "tango2000-p11",
+        "forms": [
+          "How"
+        ]
+      },
+      {
+        "sentenceOf": "p16-15",
+        "chunk": "tango2000-p16",
+        "forms": [
+          "how"
+        ]
+      },
+      {
+        "sentenceOf": "p16-19",
+        "chunk": "tango2000-p16",
+        "forms": [
+          "How"
+        ]
+      },
+      {
+        "sentenceOf": "p22-14",
+        "chunk": "tango2000-p22",
+        "forms": [
+          "How"
+        ]
+      },
+      {
+        "sentenceOf": "p28-08",
+        "chunk": "tango2000-p28",
+        "forms": [
+          "How"
+        ]
+      },
+      {
+        "sentenceOf": "p30-35",
+        "chunk": "tango2000-p30",
+        "forms": [
+          "how"
+        ]
+      },
+      {
+        "sentenceOf": "p31-36",
+        "chunk": "tango2000-p31",
+        "forms": [
+          "How"
+        ]
+      },
+      {
+        "sentenceOf": "p40-04",
+        "chunk": "tango2000-p40",
+        "forms": [
+          "How"
+        ]
+      },
+      {
+        "sentenceOf": "p51-24",
+        "chunk": "tango2000-p51",
+        "forms": [
+          "how"
+        ]
+      },
+      {
+        "sentenceOf": "p53-61",
+        "chunk": "tango2000-p53",
+        "forms": [
+          "How"
+        ]
+      },
+      {
+        "sentenceOf": "p62-02",
+        "chunk": "tango2000-p62",
+        "forms": [
+          "how"
+        ]
+      },
+      {
+        "sentenceOf": "p82-14",
+        "chunk": "tango2000-p82",
+        "forms": [
+          "how"
+        ]
+      },
+      {
+        "sentenceOf": "p112-24",
+        "chunk": "tango2000-p112",
+        "forms": [
+          "how"
+        ]
+      },
+      {
+        "sentenceOf": "p119-18",
+        "chunk": "tango2000-p119",
+        "forms": [
+          "How"
+        ]
+      },
+      {
+        "sentenceOf": "p125-34",
+        "chunk": "tango2000-p125",
+        "forms": [
+          "How"
+        ]
+      }
+    ],
+    "p91-02": [
+      {
+        "sentenceOf": "p8-37",
+        "chunk": "tango2000-p8",
+        "forms": [
+          "What"
+        ]
+      },
+      {
+        "sentenceOf": "p13-09",
+        "chunk": "tango2000-p13",
+        "forms": [
+          "What"
+        ]
+      },
+      {
+        "sentenceOf": "p16-17",
+        "chunk": "tango2000-p16",
+        "forms": [
+          "What"
+        ]
+      },
+      {
+        "sentenceOf": "p20-48",
+        "chunk": "tango2000-p20",
+        "forms": [
+          "What"
+        ]
+      },
+      {
+        "sentenceOf": "p24-55",
+        "chunk": "tango2000-p24",
+        "forms": [
+          "What"
+        ]
+      },
+      {
+        "sentenceOf": "p29-10",
+        "chunk": "tango2000-p29",
+        "forms": [
+          "What"
+        ]
+      },
+      {
+        "sentenceOf": "p32-72",
+        "chunk": "tango2000-p32",
+        "forms": [
+          "What"
+        ]
+      },
+      {
+        "sentenceOf": "p37-12-28",
+        "chunk": "tango2000-p37-u12",
+        "forms": [
+          "what"
+        ]
+      },
+      {
+        "sentenceOf": "p37-13-04",
+        "chunk": "tango2000-p37-u13",
+        "forms": [
+          "What"
+        ]
+      },
+      {
+        "sentenceOf": "p52-52",
+        "chunk": "tango2000-p52",
+        "forms": [
+          "What"
+        ]
+      },
+      {
+        "sentenceOf": "p52-53",
+        "chunk": "tango2000-p52",
+        "forms": [
+          "What"
+        ]
+      },
+      {
+        "sentenceOf": "p52-58",
+        "chunk": "tango2000-p52",
+        "forms": [
+          "what"
+        ]
+      },
+      {
+        "sentenceOf": "p63-18",
+        "chunk": "tango2000-p63",
+        "forms": [
+          "What"
+        ]
+      },
+      {
+        "sentenceOf": "p66-39",
+        "chunk": "tango2000-p66",
+        "forms": [
+          "What"
+        ]
+      },
+      {
+        "sentenceOf": "p82-16",
+        "chunk": "tango2000-p82",
+        "forms": [
+          "What"
+        ]
+      },
+      {
+        "sentenceOf": "p87-07",
+        "chunk": "tango2000-p87",
+        "forms": [
+          "What"
+        ]
+      },
+      {
+        "sentenceOf": "p95-20",
+        "chunk": "tango2000-p95",
+        "forms": [
+          "What"
+        ]
+      },
+      {
+        "sentenceOf": "p95-22",
+        "chunk": "tango2000-p95",
+        "forms": [
+          "What"
+        ]
+      },
+      {
+        "sentenceOf": "p100-02",
+        "chunk": "tango2000-p100",
+        "forms": [
+          "What"
+        ]
+      },
+      {
+        "sentenceOf": "p102-54",
+        "chunk": "tango2000-p102",
+        "forms": [
+          "What"
+        ]
+      },
+      {
+        "sentenceOf": "p104-103",
+        "chunk": "tango2000-p104",
+        "forms": [
+          "What"
+        ]
+      },
+      {
+        "sentenceOf": "p107-11",
+        "chunk": "tango2000-p107",
+        "forms": [
+          "What"
+        ]
+      },
+      {
+        "sentenceOf": "p107-13",
+        "chunk": "tango2000-p107",
+        "forms": [
+          "what"
+        ]
+      },
+      {
+        "sentenceOf": "p107-15",
+        "chunk": "tango2000-p107",
+        "forms": [
+          "what"
+        ]
+      },
+      {
+        "sentenceOf": "p108-27",
+        "chunk": "tango2000-p108",
+        "forms": [
+          "What"
+        ]
+      },
+      {
+        "sentenceOf": "p111-06",
+        "chunk": "tango2000-p111",
+        "forms": [
+          "what"
+        ]
+      },
+      {
+        "sentenceOf": "p120-20",
+        "chunk": "tango2000-p120",
+        "forms": [
+          "What"
+        ]
+      },
+      {
+        "sentenceOf": "p121-40",
+        "chunk": "tango2000-p121",
+        "forms": [
+          "what"
+        ]
+      },
+      {
+        "sentenceOf": "p126-56",
+        "chunk": "tango2000-p126",
+        "forms": [
+          "What"
+        ]
+      },
+      {
+        "sentenceOf": "p126-65",
+        "chunk": "tango2000-p126",
+        "forms": [
+          "What"
+        ]
+      }
+    ],
+    "p91-03": [
+      {
+        "sentenceOf": "p30-19",
+        "chunk": "tango2000-p30",
+        "forms": [
+          "Which"
+        ]
+      },
+      {
+        "sentenceOf": "p30-28",
+        "chunk": "tango2000-p30",
+        "forms": [
+          "Which"
+        ]
+      },
+      {
+        "sentenceOf": "p45-06",
+        "chunk": "tango2000-p45",
+        "forms": [
+          "which"
+        ]
+      },
+      {
+        "sentenceOf": "p46-28",
+        "chunk": "tango2000-p46",
+        "forms": [
+          "which"
+        ]
+      },
+      {
+        "sentenceOf": "p58-08",
+        "chunk": "tango2000-p58",
+        "forms": [
+          "Which"
+        ]
+      },
+      {
+        "sentenceOf": "p102-70",
+        "chunk": "tango2000-p102",
+        "forms": [
+          "Which"
+        ]
+      },
+      {
+        "sentenceOf": "p107-19",
+        "chunk": "tango2000-p107",
+        "forms": [
+          "Which"
+        ]
+      }
+    ],
+    "p91-04": [
+      {
+        "sentenceOf": "p4-14",
+        "chunk": "tango2000-p4",
+        "forms": [
+          "Who"
+        ]
+      },
+      {
+        "sentenceOf": "p41-18",
+        "chunk": "tango2000-p41",
+        "forms": [
+          "Who"
+        ]
+      },
+      {
+        "sentenceOf": "p41-26",
+        "chunk": "tango2000-p41",
+        "forms": [
+          "who"
+        ]
+      },
+      {
+        "sentenceOf": "p53-64",
+        "chunk": "tango2000-p53",
+        "forms": [
+          "Who"
+        ]
+      },
+      {
+        "sentenceOf": "p53-65",
+        "chunk": "tango2000-p53",
+        "forms": [
+          "who"
+        ]
+      },
+      {
+        "sentenceOf": "p62-06",
+        "chunk": "tango2000-p62",
+        "forms": [
+          "who"
+        ]
+      },
+      {
+        "sentenceOf": "p83-28",
+        "chunk": "tango2000-p83",
+        "forms": [
+          "Who"
+        ]
+      },
+      {
+        "sentenceOf": "p108-33",
+        "chunk": "tango2000-p108",
+        "forms": [
+          "Who"
+        ]
+      },
+      {
+        "sentenceOf": "p116-26",
+        "chunk": "tango2000-p116",
+        "forms": [
+          "who"
+        ]
+      },
+      {
+        "sentenceOf": "p125-30",
+        "chunk": "tango2000-p125",
+        "forms": [
+          "who"
+        ]
+      }
+    ],
+    "p91-05": [
+      {
+        "sentenceOf": "p72-13",
+        "chunk": "tango2000-p72",
+        "forms": [
+          "whose"
+        ]
+      }
+    ],
+    "p91-06": [
+      {
+        "sentenceOf": "p7-21",
+        "chunk": "tango2000-p7",
+        "forms": [
+          "when"
+        ]
+      },
+      {
+        "sentenceOf": "p8-38",
+        "chunk": "tango2000-p8",
+        "forms": [
+          "when"
+        ]
+      },
+      {
+        "sentenceOf": "p11-10",
+        "chunk": "tango2000-p11",
+        "forms": [
+          "when"
+        ]
+      },
+      {
+        "sentenceOf": "p11-12",
+        "chunk": "tango2000-p11",
+        "forms": [
+          "when"
+        ]
+      },
+      {
+        "sentenceOf": "p11-20",
+        "chunk": "tango2000-p11",
+        "forms": [
+          "When"
+        ]
+      },
+      {
+        "sentenceOf": "p13-13",
+        "chunk": "tango2000-p13",
+        "forms": [
+          "when"
+        ]
+      },
+      {
+        "sentenceOf": "p16-18",
+        "chunk": "tango2000-p16",
+        "forms": [
+          "when"
+        ]
+      },
+      {
+        "sentenceOf": "p19-22",
+        "chunk": "tango2000-p19",
+        "forms": [
+          "when"
+        ]
+      },
+      {
+        "sentenceOf": "p19-32",
+        "chunk": "tango2000-p19",
+        "forms": [
+          "when"
+        ]
+      },
+      {
+        "sentenceOf": "p29-14",
+        "chunk": "tango2000-p29",
+        "forms": [
+          "when"
+        ]
+      },
+      {
+        "sentenceOf": "p30-29",
+        "chunk": "tango2000-p30",
+        "forms": [
+          "when"
+        ]
+      },
+      {
+        "sentenceOf": "p31-38",
+        "chunk": "tango2000-p31",
+        "forms": [
+          "When"
+        ]
+      },
+      {
+        "sentenceOf": "p32-56",
+        "chunk": "tango2000-p32",
+        "forms": [
+          "when"
+        ]
+      },
+      {
+        "sentenceOf": "p35-11-07",
+        "chunk": "tango2000-p35-u11",
+        "forms": [
+          "when"
+        ]
+      },
+      {
+        "sentenceOf": "p36-04",
+        "chunk": "tango2000-p36",
+        "forms": [
+          "When"
+        ]
+      },
+      {
+        "sentenceOf": "p36-17",
+        "chunk": "tango2000-p36",
+        "forms": [
+          "when"
+        ]
+      },
+      {
+        "sentenceOf": "p37-13-10",
+        "chunk": "tango2000-p37-u13",
+        "forms": [
+          "when"
+        ]
+      },
+      {
+        "sentenceOf": "p40-16",
+        "chunk": "tango2000-p40",
+        "forms": [
+          "when"
+        ]
+      },
+      {
+        "sentenceOf": "p45-03",
+        "chunk": "tango2000-p45",
+        "forms": [
+          "when"
+        ]
+      },
+      {
+        "sentenceOf": "p47-51",
+        "chunk": "tango2000-p47",
+        "forms": [
+          "when"
+        ]
+      },
+      {
+        "sentenceOf": "p51-33",
+        "chunk": "tango2000-p51",
+        "forms": [
+          "when"
+        ]
+      },
+      {
+        "sentenceOf": "p62-12",
+        "chunk": "tango2000-p62",
+        "forms": [
+          "When"
+        ]
+      },
+      {
+        "sentenceOf": "p66-33",
+        "chunk": "tango2000-p66",
+        "forms": [
+          "when"
+        ]
+      },
+      {
+        "sentenceOf": "p73-17",
+        "chunk": "tango2000-p73",
+        "forms": [
+          "when"
+        ]
+      },
+      {
+        "sentenceOf": "p73-29",
+        "chunk": "tango2000-p73",
+        "forms": [
+          "When"
+        ]
+      },
+      {
+        "sentenceOf": "p83-17",
+        "chunk": "tango2000-p83",
+        "forms": [
+          "When"
+        ]
+      },
+      {
+        "sentenceOf": "p103-75",
+        "chunk": "tango2000-p103",
+        "forms": [
+          "When"
+        ]
+      },
+      {
+        "sentenceOf": "p111-15",
+        "chunk": "tango2000-p111",
+        "forms": [
+          "when"
+        ]
+      },
+      {
+        "sentenceOf": "p115-02",
+        "chunk": "tango2000-p115",
+        "forms": [
+          "when"
+        ]
+      },
+      {
+        "sentenceOf": "p120-36",
+        "chunk": "tango2000-p120",
+        "forms": [
+          "When"
+        ]
+      },
+      {
+        "sentenceOf": "p121-44",
+        "chunk": "tango2000-p121",
+        "forms": [
+          "When"
+        ]
+      }
+    ],
+    "p91-07": [
+      {
+        "sentenceOf": "p58-16",
+        "chunk": "tango2000-p58",
+        "forms": [
+          "where"
+        ]
+      },
+      {
+        "sentenceOf": "p59-27",
+        "chunk": "tango2000-p59",
+        "forms": [
+          "Where"
+        ]
+      },
+      {
+        "sentenceOf": "p98-33-02",
+        "chunk": "tango2000-p98-u33",
+        "forms": [
+          "Where"
+        ]
+      }
+    ],
+    "p91-09": [
+      {
+        "sentenceOf": "p51-18",
+        "chunk": "tango2000-p51",
+        "forms": [
+          "Why"
+        ]
+      },
+      {
+        "sentenceOf": "p53-73",
+        "chunk": "tango2000-p53",
+        "forms": [
+          "Why"
+        ]
+      },
+      {
+        "sentenceOf": "p65-15",
+        "chunk": "tango2000-p65",
+        "forms": [
+          "Why"
+        ]
+      },
+      {
+        "sentenceOf": "p73-25",
+        "chunk": "tango2000-p73",
+        "forms": [
+          "Why"
+        ]
+      },
+      {
+        "sentenceOf": "p103-76",
+        "chunk": "tango2000-p103",
+        "forms": [
+          "why"
+        ]
+      },
+      {
+        "sentenceOf": "p121-49",
+        "chunk": "tango2000-p121",
+        "forms": [
+          "Why"
+        ]
+      }
+    ],
+    "p92-01": [
+      {
+        "sentenceOf": "p4-01",
+        "chunk": "tango2000-p4",
+        "forms": [
+          "Be"
+        ]
+      },
+      {
+        "sentenceOf": "p4-15",
+        "chunk": "tango2000-p4",
+        "forms": [
+          "be"
+        ]
+      },
+      {
+        "sentenceOf": "p6-10",
+        "chunk": "tango2000-p6",
+        "forms": [
+          "be"
+        ]
+      },
+      {
+        "sentenceOf": "p6-15",
+        "chunk": "tango2000-p6",
+        "forms": [
+          "be"
+        ]
+      },
+      {
+        "sentenceOf": "p7-21",
+        "chunk": "tango2000-p7",
+        "forms": [
+          "Be"
+        ]
+      },
+      {
+        "sentenceOf": "p7-27",
+        "chunk": "tango2000-p7",
+        "forms": [
+          "be"
+        ]
+      },
+      {
+        "sentenceOf": "p7-30",
+        "chunk": "tango2000-p7",
+        "forms": [
+          "Be"
+        ]
+      },
+      {
+        "sentenceOf": "p13-15",
+        "chunk": "tango2000-p13",
+        "forms": [
+          "be"
+        ]
+      },
+      {
+        "sentenceOf": "p16-18",
+        "chunk": "tango2000-p16",
+        "forms": [
+          "be"
+        ]
+      },
+      {
+        "sentenceOf": "p18-11",
+        "chunk": "tango2000-p18",
+        "forms": [
+          "Be"
+        ]
+      },
+      {
+        "sentenceOf": "p18-17",
+        "chunk": "tango2000-p18",
+        "forms": [
+          "be"
+        ]
+      },
+      {
+        "sentenceOf": "p23-39",
+        "chunk": "tango2000-p23",
+        "forms": [
+          "be"
+        ]
+      },
+      {
+        "sentenceOf": "p24-44",
+        "chunk": "tango2000-p24",
+        "forms": [
+          "be"
+        ]
+      },
+      {
+        "sentenceOf": "p24-50",
+        "chunk": "tango2000-p24",
+        "forms": [
+          "being"
+        ]
+      },
+      {
+        "sentenceOf": "p24-52",
+        "chunk": "tango2000-p24",
+        "forms": [
+          "be"
+        ]
+      },
+      {
+        "sentenceOf": "p24-55",
+        "chunk": "tango2000-p24",
+        "forms": [
+          "be"
+        ]
+      },
+      {
+        "sentenceOf": "p29-12",
+        "chunk": "tango2000-p29",
+        "forms": [
+          "be"
+        ]
+      },
+      {
+        "sentenceOf": "p31-53",
+        "chunk": "tango2000-p31",
+        "forms": [
+          "be"
+        ]
+      },
+      {
+        "sentenceOf": "p35-11-07",
+        "chunk": "tango2000-p35-u11",
+        "forms": [
+          "Be"
+        ]
+      },
+      {
+        "sentenceOf": "p47-51",
+        "chunk": "tango2000-p47",
+        "forms": [
+          "Be"
+        ]
+      },
+      {
+        "sentenceOf": "p50-11",
+        "chunk": "tango2000-p50",
+        "forms": [
+          "be"
+        ]
+      },
+      {
+        "sentenceOf": "p51-26",
+        "chunk": "tango2000-p51",
+        "forms": [
+          "be"
+        ]
+      },
+      {
+        "sentenceOf": "p52-41",
+        "chunk": "tango2000-p52",
+        "forms": [
+          "be"
+        ]
+      },
+      {
+        "sentenceOf": "p52-49",
+        "chunk": "tango2000-p52",
+        "forms": [
+          "be"
+        ]
+      },
+      {
+        "sentenceOf": "p66-26",
+        "chunk": "tango2000-p66",
+        "forms": [
+          "be"
+        ]
+      },
+      {
+        "sentenceOf": "p70-05",
+        "chunk": "tango2000-p70",
+        "forms": [
+          "be"
+        ]
+      },
+      {
+        "sentenceOf": "p72-12",
+        "chunk": "tango2000-p72",
+        "forms": [
+          "be"
+        ]
+      },
+      {
+        "sentenceOf": "p73-17",
+        "chunk": "tango2000-p73",
+        "forms": [
+          "be"
+        ]
+      },
+      {
+        "sentenceOf": "p76-03",
+        "chunk": "tango2000-p76",
+        "forms": [
+          "be"
+        ]
+      },
+      {
+        "sentenceOf": "p76-10",
+        "chunk": "tango2000-p76",
+        "forms": [
+          "be"
+        ]
+      },
+      {
+        "sentenceOf": "p82-03",
+        "chunk": "tango2000-p82",
+        "forms": [
+          "Be"
+        ]
+      },
+      {
+        "sentenceOf": "p82-04",
+        "chunk": "tango2000-p82",
+        "forms": [
+          "be",
+          "Be"
+        ]
+      },
+      {
+        "sentenceOf": "p82-08",
+        "chunk": "tango2000-p82",
+        "forms": [
+          "be"
+        ]
+      },
+      {
+        "sentenceOf": "p83-24",
+        "chunk": "tango2000-p83",
+        "forms": [
+          "be"
+        ]
+      },
+      {
+        "sentenceOf": "p83-33",
+        "chunk": "tango2000-p83",
+        "forms": [
+          "Be"
+        ]
+      },
+      {
+        "sentenceOf": "p92-17",
+        "chunk": "tango2000-p92",
+        "forms": [
+          "be"
+        ]
+      },
+      {
+        "sentenceOf": "p92-20",
+        "chunk": "tango2000-p92",
+        "forms": [
+          "be"
+        ]
+      },
+      {
+        "sentenceOf": "p94-07",
+        "chunk": "tango2000-p94",
+        "forms": [
+          "be"
+        ]
+      },
+      {
+        "sentenceOf": "p98-32-08",
+        "chunk": "tango2000-p98-u32",
+        "forms": [
+          "be"
+        ]
+      },
+      {
+        "sentenceOf": "p102-65",
+        "chunk": "tango2000-p102",
+        "forms": [
+          "be"
+        ]
+      },
+      {
+        "sentenceOf": "p103-76",
+        "chunk": "tango2000-p103",
+        "forms": [
+          "be"
+        ]
+      },
+      {
+        "sentenceOf": "p108-27",
+        "chunk": "tango2000-p108",
+        "forms": [
+          "be"
+        ]
+      },
+      {
+        "sentenceOf": "p116-27",
+        "chunk": "tango2000-p116",
+        "forms": [
+          "Be"
+        ]
+      },
+      {
+        "sentenceOf": "p119-14",
+        "chunk": "tango2000-p119",
+        "forms": [
+          "be"
+        ]
+      },
+      {
+        "sentenceOf": "p124-01",
+        "chunk": "tango2000-p124",
+        "forms": [
+          "be"
+        ]
+      },
+      {
+        "sentenceOf": "p124-02",
+        "chunk": "tango2000-p124",
+        "forms": [
+          "be"
+        ]
+      },
+      {
+        "sentenceOf": "p124-06",
+        "chunk": "tango2000-p124",
+        "forms": [
+          "be"
+        ]
+      },
+      {
+        "sentenceOf": "p124-07",
+        "chunk": "tango2000-p124",
+        "forms": [
+          "be"
+        ]
+      },
+      {
+        "sentenceOf": "p126-55",
+        "chunk": "tango2000-p126",
+        "forms": [
+          "be"
+        ]
+      },
+      {
+        "sentenceOf": "p126-62",
+        "chunk": "tango2000-p126",
+        "forms": [
+          "Be"
+        ]
+      }
+    ],
+    "p92-02": [
+      {
+        "sentenceOf": "p7-17",
+        "chunk": "tango2000-p7",
+        "forms": [
+          "am"
+        ]
+      },
+      {
+        "sentenceOf": "p8-35",
+        "chunk": "tango2000-p8",
+        "forms": [
+          "am"
+        ]
+      },
+      {
+        "sentenceOf": "p8-42",
+        "chunk": "tango2000-p8",
+        "forms": [
+          "am"
+        ]
+      },
+      {
+        "sentenceOf": "p13-05",
+        "chunk": "tango2000-p13",
+        "forms": [
+          "am"
+        ]
+      },
+      {
+        "sentenceOf": "p32-62",
+        "chunk": "tango2000-p32",
+        "forms": [
+          "am"
+        ]
+      },
+      {
+        "sentenceOf": "p32-63",
+        "chunk": "tango2000-p32",
+        "forms": [
+          "am"
+        ]
+      },
+      {
+        "sentenceOf": "p36-05",
+        "chunk": "tango2000-p36",
+        "forms": [
+          "am"
+        ]
+      },
+      {
+        "sentenceOf": "p77-22",
+        "chunk": "tango2000-p77",
+        "forms": [
+          "am"
+        ]
+      },
+      {
+        "sentenceOf": "p91-08",
+        "chunk": "tango2000-p91",
+        "forms": [
+          "am"
+        ]
+      }
+    ],
+    "p92-03": [
+      {
+        "sentenceOf": "p4-05",
+        "chunk": "tango2000-p4",
+        "forms": [
+          "are"
+        ]
+      },
+      {
+        "sentenceOf": "p4-12",
+        "chunk": "tango2000-p4",
+        "forms": [
+          "are"
+        ]
+      },
+      {
+        "sentenceOf": "p6-03",
+        "chunk": "tango2000-p6",
+        "forms": [
+          "are"
+        ]
+      },
+      {
+        "sentenceOf": "p6-14",
+        "chunk": "tango2000-p6",
+        "forms": [
+          "are"
+        ]
+      },
+      {
+        "sentenceOf": "p7-23",
+        "chunk": "tango2000-p7",
+        "forms": [
+          "are"
+        ]
+      },
+      {
+        "sentenceOf": "p7-24",
+        "chunk": "tango2000-p7",
+        "forms": [
+          "are"
+        ]
+      },
+      {
+        "sentenceOf": "p7-29",
+        "chunk": "tango2000-p7",
+        "forms": [
+          "are"
+        ]
+      },
+      {
+        "sentenceOf": "p8-36",
+        "chunk": "tango2000-p8",
+        "forms": [
+          "are"
+        ]
+      },
+      {
+        "sentenceOf": "p18-01",
+        "chunk": "tango2000-p18",
+        "forms": [
+          "are"
+        ]
+      },
+      {
+        "sentenceOf": "p18-05",
+        "chunk": "tango2000-p18",
+        "forms": [
+          "are"
+        ]
+      },
+      {
+        "sentenceOf": "p18-13",
+        "chunk": "tango2000-p18",
+        "forms": [
+          "are"
+        ]
+      },
+      {
+        "sentenceOf": "p18-19",
+        "chunk": "tango2000-p18",
+        "forms": [
+          "are"
+        ]
+      },
+      {
+        "sentenceOf": "p19-23",
+        "chunk": "tango2000-p19",
+        "forms": [
+          "are"
+        ]
+      },
+      {
+        "sentenceOf": "p19-25",
+        "chunk": "tango2000-p19",
+        "forms": [
+          "are"
+        ]
+      },
+      {
+        "sentenceOf": "p19-33",
+        "chunk": "tango2000-p19",
+        "forms": [
+          "are"
+        ]
+      },
+      {
+        "sentenceOf": "p20-45",
+        "chunk": "tango2000-p20",
+        "forms": [
+          "are"
+        ]
+      },
+      {
+        "sentenceOf": "p20-46",
+        "chunk": "tango2000-p20",
+        "forms": [
+          "are"
+        ]
+      },
+      {
+        "sentenceOf": "p23-23",
+        "chunk": "tango2000-p23",
+        "forms": [
+          "are"
+        ]
+      },
+      {
+        "sentenceOf": "p23-38",
+        "chunk": "tango2000-p23",
+        "forms": [
+          "are"
+        ]
+      },
+      {
+        "sentenceOf": "p28-03",
+        "chunk": "tango2000-p28",
+        "forms": [
+          "are"
+        ]
+      },
+      {
+        "sentenceOf": "p29-04",
+        "chunk": "tango2000-p29",
+        "forms": [
+          "are"
+        ]
+      },
+      {
+        "sentenceOf": "p29-05",
+        "chunk": "tango2000-p29",
+        "forms": [
+          "are"
+        ]
+      },
+      {
+        "sentenceOf": "p29-07",
+        "chunk": "tango2000-p29",
+        "forms": [
+          "are"
+        ]
+      },
+      {
+        "sentenceOf": "p29-09",
+        "chunk": "tango2000-p29",
+        "forms": [
+          "are"
+        ]
+      },
+      {
+        "sentenceOf": "p29-11",
+        "chunk": "tango2000-p29",
+        "forms": [
+          "are"
+        ]
+      },
+      {
+        "sentenceOf": "p29-14",
+        "chunk": "tango2000-p29",
+        "forms": [
+          "are"
+        ]
+      },
+      {
+        "sentenceOf": "p29-17",
+        "chunk": "tango2000-p29",
+        "forms": [
+          "are"
+        ]
+      },
+      {
+        "sentenceOf": "p30-20",
+        "chunk": "tango2000-p30",
+        "forms": [
+          "are"
+        ]
+      },
+      {
+        "sentenceOf": "p30-25",
+        "chunk": "tango2000-p30",
+        "forms": [
+          "are"
+        ]
+      },
+      {
+        "sentenceOf": "p30-30",
+        "chunk": "tango2000-p30",
+        "forms": [
+          "are"
+        ]
+      },
+      {
+        "sentenceOf": "p31-43",
+        "chunk": "tango2000-p31",
+        "forms": [
+          "are"
+        ]
+      },
+      {
+        "sentenceOf": "p31-55",
+        "chunk": "tango2000-p31",
+        "forms": [
+          "are"
+        ]
+      },
+      {
+        "sentenceOf": "p32-72",
+        "chunk": "tango2000-p32",
+        "forms": [
+          "are"
+        ]
+      },
+      {
+        "sentenceOf": "p35-11-02",
+        "chunk": "tango2000-p35-u11",
+        "forms": [
+          "are"
+        ]
+      },
+      {
+        "sentenceOf": "p36-05",
+        "chunk": "tango2000-p36",
+        "forms": [
+          "are"
+        ]
+      },
+      {
+        "sentenceOf": "p36-23",
+        "chunk": "tango2000-p36",
+        "forms": [
+          "are"
+        ]
+      },
+      {
+        "sentenceOf": "p37-13-06",
+        "chunk": "tango2000-p37-u13",
+        "forms": [
+          "are"
+        ]
+      },
+      {
+        "sentenceOf": "p41-18",
+        "chunk": "tango2000-p41",
+        "forms": [
+          "are"
+        ]
+      },
+      {
+        "sentenceOf": "p45-06",
+        "chunk": "tango2000-p45",
+        "forms": [
+          "are"
+        ]
+      },
+      {
+        "sentenceOf": "p45-11",
+        "chunk": "tango2000-p45",
+        "forms": [
+          "are"
+        ]
+      },
+      {
+        "sentenceOf": "p46-17",
+        "chunk": "tango2000-p46",
+        "forms": [
+          "are"
+        ]
+      },
+      {
+        "sentenceOf": "p46-21",
+        "chunk": "tango2000-p46",
+        "forms": [
+          "are"
+        ]
+      },
+      {
+        "sentenceOf": "p47-47",
+        "chunk": "tango2000-p47",
+        "forms": [
+          "are"
+        ]
+      },
+      {
+        "sentenceOf": "p50-10",
+        "chunk": "tango2000-p50",
+        "forms": [
+          "are"
+        ]
+      },
+      {
+        "sentenceOf": "p51-18",
+        "chunk": "tango2000-p51",
+        "forms": [
+          "are",
+          "Are"
+        ]
+      },
+      {
+        "sentenceOf": "p51-25",
+        "chunk": "tango2000-p51",
+        "forms": [
+          "are"
+        ]
+      },
+      {
+        "sentenceOf": "p51-35",
+        "chunk": "tango2000-p51",
+        "forms": [
+          "are"
+        ]
+      },
+      {
+        "sentenceOf": "p53-71",
+        "chunk": "tango2000-p53",
+        "forms": [
+          "are"
+        ]
+      },
+      {
+        "sentenceOf": "p53-76",
+        "chunk": "tango2000-p53",
+        "forms": [
+          "are"
+        ]
+      },
+      {
+        "sentenceOf": "p58-11",
+        "chunk": "tango2000-p58",
+        "forms": [
+          "are"
+        ]
+      },
+      {
+        "sentenceOf": "p58-16",
+        "chunk": "tango2000-p58",
+        "forms": [
+          "are"
+        ]
+      },
+      {
+        "sentenceOf": "p59-25",
+        "chunk": "tango2000-p59",
+        "forms": [
+          "are"
+        ]
+      },
+      {
+        "sentenceOf": "p59-32",
+        "chunk": "tango2000-p59",
+        "forms": [
+          "are"
+        ]
+      },
+      {
+        "sentenceOf": "p59-36",
+        "chunk": "tango2000-p59",
+        "forms": [
+          "are"
+        ]
+      },
+      {
+        "sentenceOf": "p59-39",
+        "chunk": "tango2000-p59",
+        "forms": [
+          "are"
+        ]
+      },
+      {
+        "sentenceOf": "p63-20",
+        "chunk": "tango2000-p63",
+        "forms": [
+          "are"
+        ]
+      },
+      {
+        "sentenceOf": "p66-24",
+        "chunk": "tango2000-p66",
+        "forms": [
+          "are"
+        ]
+      },
+      {
+        "sentenceOf": "p66-30",
+        "chunk": "tango2000-p66",
+        "forms": [
+          "are"
+        ]
+      },
+      {
+        "sentenceOf": "p66-31",
+        "chunk": "tango2000-p66",
+        "forms": [
+          "are"
+        ]
+      },
+      {
+        "sentenceOf": "p69-20-02",
+        "chunk": "tango2000-p69-u20",
+        "forms": [
+          "are"
+        ]
+      },
+      {
+        "sentenceOf": "p72-15",
+        "chunk": "tango2000-p72",
+        "forms": [
+          "are"
+        ]
+      },
+      {
+        "sentenceOf": "p77-25",
+        "chunk": "tango2000-p77",
+        "forms": [
+          "are"
+        ]
+      },
+      {
+        "sentenceOf": "p80-01",
+        "chunk": "tango2000-p80",
+        "forms": [
+          "are"
+        ]
+      },
+      {
+        "sentenceOf": "p80-02",
+        "chunk": "tango2000-p80",
+        "forms": [
+          "are"
+        ]
+      },
+      {
+        "sentenceOf": "p82-01",
+        "chunk": "tango2000-p82",
+        "forms": [
+          "are"
+        ]
+      },
+      {
+        "sentenceOf": "p82-11",
+        "chunk": "tango2000-p82",
+        "forms": [
+          "are"
+        ]
+      },
+      {
+        "sentenceOf": "p82-13",
+        "chunk": "tango2000-p82",
+        "forms": [
+          "are"
+        ]
+      },
+      {
+        "sentenceOf": "p82-16",
+        "chunk": "tango2000-p82",
+        "forms": [
+          "are"
+        ]
+      },
+      {
+        "sentenceOf": "p83-30",
+        "chunk": "tango2000-p83",
+        "forms": [
+          "are"
+        ]
+      },
+      {
+        "sentenceOf": "p83-31",
+        "chunk": "tango2000-p83",
+        "forms": [
+          "are"
+        ]
+      },
+      {
+        "sentenceOf": "p83-32",
+        "chunk": "tango2000-p83",
+        "forms": [
+          "are"
+        ]
+      },
+      {
+        "sentenceOf": "p84-35",
+        "chunk": "tango2000-p84",
+        "forms": [
+          "are"
+        ]
+      },
+      {
+        "sentenceOf": "p87-02",
+        "chunk": "tango2000-p87",
+        "forms": [
+          "are"
+        ]
+      },
+      {
+        "sentenceOf": "p87-06",
+        "chunk": "tango2000-p87",
+        "forms": [
+          "are"
+        ]
+      },
+      {
+        "sentenceOf": "p87-07",
+        "chunk": "tango2000-p87",
+        "forms": [
+          "are"
+        ]
+      },
+      {
+        "sentenceOf": "p88-07",
+        "chunk": "tango2000-p88",
+        "forms": [
+          "are"
+        ]
+      },
+      {
+        "sentenceOf": "p88-12",
+        "chunk": "tango2000-p88",
+        "forms": [
+          "are"
+        ]
+      },
+      {
+        "sentenceOf": "p88-13",
+        "chunk": "tango2000-p88",
+        "forms": [
+          "are"
+        ]
+      },
+      {
+        "sentenceOf": "p91-03",
+        "chunk": "tango2000-p91",
+        "forms": [
+          "are"
+        ]
+      },
+      {
+        "sentenceOf": "p91-04",
+        "chunk": "tango2000-p91",
+        "forms": [
+          "are"
+        ]
+      },
+      {
+        "sentenceOf": "p94-02",
+        "chunk": "tango2000-p94",
+        "forms": [
+          "are"
+        ]
+      },
+      {
+        "sentenceOf": "p94-10",
+        "chunk": "tango2000-p94",
+        "forms": [
+          "are"
+        ]
+      },
+      {
+        "sentenceOf": "p95-26",
+        "chunk": "tango2000-p95",
+        "forms": [
+          "are"
+        ]
+      },
+      {
+        "sentenceOf": "p98-32-09",
+        "chunk": "tango2000-p98-u32",
+        "forms": [
+          "are"
+        ]
+      },
+      {
+        "sentenceOf": "p100-18",
+        "chunk": "tango2000-p100",
+        "forms": [
+          "are"
+        ]
+      },
+      {
+        "sentenceOf": "p100-22",
+        "chunk": "tango2000-p100",
+        "forms": [
+          "are"
+        ]
+      },
+      {
+        "sentenceOf": "p102-60",
+        "chunk": "tango2000-p102",
+        "forms": [
+          "are"
+        ]
+      },
+      {
+        "sentenceOf": "p102-69",
+        "chunk": "tango2000-p102",
+        "forms": [
+          "are"
+        ]
+      },
+      {
+        "sentenceOf": "p103-78",
+        "chunk": "tango2000-p103",
+        "forms": [
+          "are"
+        ]
+      },
+      {
+        "sentenceOf": "p103-79",
+        "chunk": "tango2000-p103",
+        "forms": [
+          "are"
+        ]
+      },
+      {
+        "sentenceOf": "p103-84",
+        "chunk": "tango2000-p103",
+        "forms": [
+          "are"
+        ]
+      },
+      {
+        "sentenceOf": "p103-87",
+        "chunk": "tango2000-p103",
+        "forms": [
+          "are"
+        ]
+      },
+      {
+        "sentenceOf": "p103-91",
+        "chunk": "tango2000-p103",
+        "forms": [
+          "are"
+        ]
+      },
+      {
+        "sentenceOf": "p104-101",
+        "chunk": "tango2000-p104",
+        "forms": [
+          "are"
+        ]
+      },
+      {
+        "sentenceOf": "p104-102",
+        "chunk": "tango2000-p104",
+        "forms": [
+          "are"
+        ]
+      },
+      {
+        "sentenceOf": "p104-106",
+        "chunk": "tango2000-p104",
+        "forms": [
+          "are"
+        ]
+      },
+      {
+        "sentenceOf": "p111-15",
+        "chunk": "tango2000-p111",
+        "forms": [
+          "are"
+        ]
+      },
+      {
+        "sentenceOf": "p111-17",
+        "chunk": "tango2000-p111",
+        "forms": [
+          "are"
+        ]
+      },
+      {
+        "sentenceOf": "p116-30",
+        "chunk": "tango2000-p116",
+        "forms": [
+          "are"
+        ]
+      },
+      {
+        "sentenceOf": "p124-03",
+        "chunk": "tango2000-p124",
+        "forms": [
+          "are"
+        ]
+      },
+      {
+        "sentenceOf": "p125-34",
+        "chunk": "tango2000-p125",
+        "forms": [
+          "are"
+        ]
+      },
+      {
+        "sentenceOf": "p125-40",
+        "chunk": "tango2000-p125",
+        "forms": [
+          "Are"
+        ]
+      },
+      {
+        "sentenceOf": "p126-47",
+        "chunk": "tango2000-p126",
+        "forms": [
+          "Are"
+        ]
+      },
+      {
+        "sentenceOf": "p126-58",
+        "chunk": "tango2000-p126",
+        "forms": [
+          "Are"
+        ]
+      },
+      {
+        "sentenceOf": "p126-64",
+        "chunk": "tango2000-p126",
+        "forms": [
+          "are"
+        ]
+      }
+    ],
+    "p92-04": [
+      {
+        "sentenceOf": "p4-01",
+        "chunk": "tango2000-p4",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p4-03",
+        "chunk": "tango2000-p4",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p4-04",
+        "chunk": "tango2000-p4",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p4-06",
+        "chunk": "tango2000-p4",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p4-07",
+        "chunk": "tango2000-p4",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p4-09",
+        "chunk": "tango2000-p4",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p4-11",
+        "chunk": "tango2000-p4",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p4-13",
+        "chunk": "tango2000-p4",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p4-14",
+        "chunk": "tango2000-p4",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p6-01",
+        "chunk": "tango2000-p6",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p6-09",
+        "chunk": "tango2000-p6",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p6-11",
+        "chunk": "tango2000-p6",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p7-18",
+        "chunk": "tango2000-p7",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p7-20",
+        "chunk": "tango2000-p7",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p7-22",
+        "chunk": "tango2000-p7",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p7-25",
+        "chunk": "tango2000-p7",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p7-26",
+        "chunk": "tango2000-p7",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p7-33",
+        "chunk": "tango2000-p7",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p8-34",
+        "chunk": "tango2000-p8",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p8-41",
+        "chunk": "tango2000-p8",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p8-46",
+        "chunk": "tango2000-p8",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p9-50",
+        "chunk": "tango2000-p9",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p11-18",
+        "chunk": "tango2000-p11",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p13-03",
+        "chunk": "tango2000-p13",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p13-06",
+        "chunk": "tango2000-p13",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p13-09",
+        "chunk": "tango2000-p13",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p13-10",
+        "chunk": "tango2000-p13",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p13-14",
+        "chunk": "tango2000-p13",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p14-01",
+        "chunk": "tango2000-p14",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p14-03",
+        "chunk": "tango2000-p14",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p14-05",
+        "chunk": "tango2000-p14",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p16-01",
+        "chunk": "tango2000-p16",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p16-04",
+        "chunk": "tango2000-p16",
+        "forms": [
+          "Is"
+        ]
+      },
+      {
+        "sentenceOf": "p16-06",
+        "chunk": "tango2000-p16",
+        "forms": [
+          "Is"
+        ]
+      },
+      {
+        "sentenceOf": "p16-14",
+        "chunk": "tango2000-p16",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p16-16",
+        "chunk": "tango2000-p16",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p16-20",
+        "chunk": "tango2000-p16",
+        "forms": [
+          "Is"
+        ]
+      },
+      {
+        "sentenceOf": "p18-07",
+        "chunk": "tango2000-p18",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p18-14",
+        "chunk": "tango2000-p18",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p19-24",
+        "chunk": "tango2000-p19",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p19-26",
+        "chunk": "tango2000-p19",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p19-27",
+        "chunk": "tango2000-p19",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p19-28",
+        "chunk": "tango2000-p19",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p19-31",
+        "chunk": "tango2000-p19",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p19-35",
+        "chunk": "tango2000-p19",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p19-38",
+        "chunk": "tango2000-p19",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p20-50",
+        "chunk": "tango2000-p20",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p20-51",
+        "chunk": "tango2000-p20",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p22-02",
+        "chunk": "tango2000-p22",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p22-03",
+        "chunk": "tango2000-p22",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p22-09",
+        "chunk": "tango2000-p22",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p22-17",
+        "chunk": "tango2000-p22",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p23-20",
+        "chunk": "tango2000-p23",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p23-22",
+        "chunk": "tango2000-p23",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p23-25",
+        "chunk": "tango2000-p23",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p23-28",
+        "chunk": "tango2000-p23",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p23-29",
+        "chunk": "tango2000-p23",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p23-33",
+        "chunk": "tango2000-p23",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p24-49",
+        "chunk": "tango2000-p24",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p28-01",
+        "chunk": "tango2000-p28",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p28-05",
+        "chunk": "tango2000-p28",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p28-12",
+        "chunk": "tango2000-p28",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p29-02",
+        "chunk": "tango2000-p29",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p29-10",
+        "chunk": "tango2000-p29",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p29-15",
+        "chunk": "tango2000-p29",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p29-16",
+        "chunk": "tango2000-p29",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p30-24",
+        "chunk": "tango2000-p30",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p30-32",
+        "chunk": "tango2000-p30",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p31-39",
+        "chunk": "tango2000-p31",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p31-47",
+        "chunk": "tango2000-p31",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p31-50",
+        "chunk": "tango2000-p31",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p31-52",
+        "chunk": "tango2000-p31",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p32-59",
+        "chunk": "tango2000-p32",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p32-68",
+        "chunk": "tango2000-p32",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p32-70",
+        "chunk": "tango2000-p32",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p32-75",
+        "chunk": "tango2000-p32",
+        "forms": [
+          "Is"
+        ]
+      },
+      {
+        "sentenceOf": "p35-11-09",
+        "chunk": "tango2000-p35-u11",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p36-07",
+        "chunk": "tango2000-p36",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p36-08",
+        "chunk": "tango2000-p36",
+        "forms": [
+          "Is"
+        ]
+      },
+      {
+        "sentenceOf": "p36-15",
+        "chunk": "tango2000-p36",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p36-16",
+        "chunk": "tango2000-p36",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p36-21",
+        "chunk": "tango2000-p36",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p37-12-27",
+        "chunk": "tango2000-p37-u12",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p37-13-02",
+        "chunk": "tango2000-p37-u13",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p37-13-05",
+        "chunk": "tango2000-p37-u13",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p37-13-08",
+        "chunk": "tango2000-p37-u13",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p37-13-09",
+        "chunk": "tango2000-p37-u13",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p40-01",
+        "chunk": "tango2000-p40",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p40-02",
+        "chunk": "tango2000-p40",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p40-05",
+        "chunk": "tango2000-p40",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p40-06",
+        "chunk": "tango2000-p40",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p40-10",
+        "chunk": "tango2000-p40",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p40-15",
+        "chunk": "tango2000-p40",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p41-20",
+        "chunk": "tango2000-p41",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p41-26",
+        "chunk": "tango2000-p41",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p41-29",
+        "chunk": "tango2000-p41",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p41-32",
+        "chunk": "tango2000-p41",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p41-33",
+        "chunk": "tango2000-p41",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p41-34",
+        "chunk": "tango2000-p41",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p42-41",
+        "chunk": "tango2000-p42",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p45-06",
+        "chunk": "tango2000-p45",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p45-09",
+        "chunk": "tango2000-p45",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p45-10",
+        "chunk": "tango2000-p45",
+        "forms": [
+          "is",
+          "Is"
+        ]
+      },
+      {
+        "sentenceOf": "p45-16",
+        "chunk": "tango2000-p45",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p46-18",
+        "chunk": "tango2000-p46",
+        "forms": [
+          "Is"
+        ]
+      },
+      {
+        "sentenceOf": "p46-23",
+        "chunk": "tango2000-p46",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p46-28",
+        "chunk": "tango2000-p46",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p46-33",
+        "chunk": "tango2000-p46",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p47-43",
+        "chunk": "tango2000-p47",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p50-01",
+        "chunk": "tango2000-p50",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p50-07",
+        "chunk": "tango2000-p50",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p50-12",
+        "chunk": "tango2000-p50",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p50-14",
+        "chunk": "tango2000-p50",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p51-34",
+        "chunk": "tango2000-p51",
+        "forms": [
+          "Is"
+        ]
+      },
+      {
+        "sentenceOf": "p52-39",
+        "chunk": "tango2000-p52",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p52-45",
+        "chunk": "tango2000-p52",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p53-65",
+        "chunk": "tango2000-p53",
+        "forms": [
+          "Is"
+        ]
+      },
+      {
+        "sentenceOf": "p58-08",
+        "chunk": "tango2000-p58",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p58-16",
+        "chunk": "tango2000-p58",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p59-23",
+        "chunk": "tango2000-p59",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p59-33",
+        "chunk": "tango2000-p59",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p59-34",
+        "chunk": "tango2000-p59",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p59-40",
+        "chunk": "tango2000-p59",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p62-02",
+        "chunk": "tango2000-p62",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p62-06",
+        "chunk": "tango2000-p62",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p62-13",
+        "chunk": "tango2000-p62",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p62-16",
+        "chunk": "tango2000-p62",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p63-21",
+        "chunk": "tango2000-p63",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p63-25",
+        "chunk": "tango2000-p63",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p63-27",
+        "chunk": "tango2000-p63",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p65-03",
+        "chunk": "tango2000-p65",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p65-06",
+        "chunk": "tango2000-p65",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p65-07",
+        "chunk": "tango2000-p65",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p65-17",
+        "chunk": "tango2000-p65",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p65-20",
+        "chunk": "tango2000-p65",
+        "forms": [
+          "Is"
+        ]
+      },
+      {
+        "sentenceOf": "p65-21",
+        "chunk": "tango2000-p65",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p66-26",
+        "chunk": "tango2000-p66",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p66-40",
+        "chunk": "tango2000-p66",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p69-20-01",
+        "chunk": "tango2000-p69-u20",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p69-20-06",
+        "chunk": "tango2000-p69-u20",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p69-20-07",
+        "chunk": "tango2000-p69-u20",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p70-03",
+        "chunk": "tango2000-p70",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p70-04",
+        "chunk": "tango2000-p70",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p72-01",
+        "chunk": "tango2000-p72",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p72-06",
+        "chunk": "tango2000-p72",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p72-09",
+        "chunk": "tango2000-p72",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p72-10",
+        "chunk": "tango2000-p72",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p72-11",
+        "chunk": "tango2000-p72",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p72-13",
+        "chunk": "tango2000-p72",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p73-18",
+        "chunk": "tango2000-p73",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p73-19",
+        "chunk": "tango2000-p73",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p73-21",
+        "chunk": "tango2000-p73",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p73-22",
+        "chunk": "tango2000-p73",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p73-23",
+        "chunk": "tango2000-p73",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p73-26",
+        "chunk": "tango2000-p73",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p73-27",
+        "chunk": "tango2000-p73",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p73-28",
+        "chunk": "tango2000-p73",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p76-01",
+        "chunk": "tango2000-p76",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p76-05",
+        "chunk": "tango2000-p76",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p76-07",
+        "chunk": "tango2000-p76",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p80-04",
+        "chunk": "tango2000-p80",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p80-08",
+        "chunk": "tango2000-p80",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p82-04",
+        "chunk": "tango2000-p82",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p82-12",
+        "chunk": "tango2000-p82",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p83-17",
+        "chunk": "tango2000-p83",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p83-21",
+        "chunk": "tango2000-p83",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p83-24",
+        "chunk": "tango2000-p83",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p83-31",
+        "chunk": "tango2000-p83",
+        "forms": [
+          "Is"
+        ]
+      },
+      {
+        "sentenceOf": "p87-01",
+        "chunk": "tango2000-p87",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p87-04",
+        "chunk": "tango2000-p87",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p87-05",
+        "chunk": "tango2000-p87",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p87-09",
+        "chunk": "tango2000-p87",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p87-14",
+        "chunk": "tango2000-p87",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p88-14",
+        "chunk": "tango2000-p88",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p88-17",
+        "chunk": "tango2000-p88",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p91-01",
+        "chunk": "tango2000-p91",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p91-02",
+        "chunk": "tango2000-p91",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p91-05",
+        "chunk": "tango2000-p91",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p91-06",
+        "chunk": "tango2000-p91",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p91-07",
+        "chunk": "tango2000-p91",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p94-03",
+        "chunk": "tango2000-p94",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p94-09",
+        "chunk": "tango2000-p94",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p94-15",
+        "chunk": "tango2000-p94",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p95-17",
+        "chunk": "tango2000-p95",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p95-24",
+        "chunk": "tango2000-p95",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p95-31",
+        "chunk": "tango2000-p95",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p95-34",
+        "chunk": "tango2000-p95",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p95-36",
+        "chunk": "tango2000-p95",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p98-32-04",
+        "chunk": "tango2000-p98-u32",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p98-32-05",
+        "chunk": "tango2000-p98-u32",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p98-32-09",
+        "chunk": "tango2000-p98-u32",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p98-32-11",
+        "chunk": "tango2000-p98-u32",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p100-03",
+        "chunk": "tango2000-p100",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p100-04",
+        "chunk": "tango2000-p100",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p100-05",
+        "chunk": "tango2000-p100",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p100-06",
+        "chunk": "tango2000-p100",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p100-10",
+        "chunk": "tango2000-p100",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p100-11",
+        "chunk": "tango2000-p100",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p100-14",
+        "chunk": "tango2000-p100",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p100-19",
+        "chunk": "tango2000-p100",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p100-23",
+        "chunk": "tango2000-p100",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p101-24",
+        "chunk": "tango2000-p101",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p101-30",
+        "chunk": "tango2000-p101",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p101-33",
+        "chunk": "tango2000-p101",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p101-35",
+        "chunk": "tango2000-p101",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p101-39",
+        "chunk": "tango2000-p101",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p101-40",
+        "chunk": "tango2000-p101",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p101-43",
+        "chunk": "tango2000-p101",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p102-49",
+        "chunk": "tango2000-p102",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p102-51",
+        "chunk": "tango2000-p102",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p102-55",
+        "chunk": "tango2000-p102",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p102-61",
+        "chunk": "tango2000-p102",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p102-66",
+        "chunk": "tango2000-p102",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p102-70",
+        "chunk": "tango2000-p102",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p102-71",
+        "chunk": "tango2000-p102",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p103-73",
+        "chunk": "tango2000-p103",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p103-74",
+        "chunk": "tango2000-p103",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p103-76",
+        "chunk": "tango2000-p103",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p103-83",
+        "chunk": "tango2000-p103",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p103-86",
+        "chunk": "tango2000-p103",
+        "forms": [
+          "Is"
+        ]
+      },
+      {
+        "sentenceOf": "p104-97",
+        "chunk": "tango2000-p104",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p104-99",
+        "chunk": "tango2000-p104",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p104-110",
+        "chunk": "tango2000-p104",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p108-23",
+        "chunk": "tango2000-p108",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p108-29",
+        "chunk": "tango2000-p108",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p111-10",
+        "chunk": "tango2000-p111",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p112-31",
+        "chunk": "tango2000-p112",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p112-35",
+        "chunk": "tango2000-p112",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p116-26",
+        "chunk": "tango2000-p116",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p116-37",
+        "chunk": "tango2000-p116",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p120-25",
+        "chunk": "tango2000-p120",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p120-28",
+        "chunk": "tango2000-p120",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p120-32",
+        "chunk": "tango2000-p120",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p124-04",
+        "chunk": "tango2000-p124",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p124-11",
+        "chunk": "tango2000-p124",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p124-12",
+        "chunk": "tango2000-p124",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p124-13",
+        "chunk": "tango2000-p124",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p124-18",
+        "chunk": "tango2000-p124",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p124-19",
+        "chunk": "tango2000-p124",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p125-22",
+        "chunk": "tango2000-p125",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p125-24",
+        "chunk": "tango2000-p125",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p125-25",
+        "chunk": "tango2000-p125",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p125-26",
+        "chunk": "tango2000-p125",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p125-27",
+        "chunk": "tango2000-p125",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p125-28",
+        "chunk": "tango2000-p125",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p125-29",
+        "chunk": "tango2000-p125",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p125-37",
+        "chunk": "tango2000-p125",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p125-42",
+        "chunk": "tango2000-p125",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p125-43",
+        "chunk": "tango2000-p125",
+        "forms": [
+          "Is"
+        ]
+      },
+      {
+        "sentenceOf": "p126-46",
+        "chunk": "tango2000-p126",
+        "forms": [
+          "Is"
+        ]
+      },
+      {
+        "sentenceOf": "p126-48",
+        "chunk": "tango2000-p126",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p126-49",
+        "chunk": "tango2000-p126",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p126-51",
+        "chunk": "tango2000-p126",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p126-52",
+        "chunk": "tango2000-p126",
+        "forms": [
+          "is"
+        ]
+      },
+      {
+        "sentenceOf": "p126-53",
+        "chunk": "tango2000-p126",
+        "forms": [
+          "is"
+        ]
+      }
+    ],
+    "p92-05": [
+      {
+        "sentenceOf": "p8-49",
+        "chunk": "tango2000-p8",
+        "forms": [
+          "was"
+        ]
+      },
+      {
+        "sentenceOf": "p11-16",
+        "chunk": "tango2000-p11",
+        "forms": [
+          "was"
+        ]
+      },
+      {
+        "sentenceOf": "p11-20",
+        "chunk": "tango2000-p11",
+        "forms": [
+          "was"
+        ]
+      },
+      {
+        "sentenceOf": "p19-22",
+        "chunk": "tango2000-p19",
+        "forms": [
+          "was"
+        ]
+      },
+      {
+        "sentenceOf": "p19-32",
+        "chunk": "tango2000-p19",
+        "forms": [
+          "was"
+        ]
+      },
+      {
+        "sentenceOf": "p22-16",
+        "chunk": "tango2000-p22",
+        "forms": [
+          "was"
+        ]
+      },
+      {
+        "sentenceOf": "p25-61",
+        "chunk": "tango2000-p25",
+        "forms": [
+          "was"
+        ]
+      },
+      {
+        "sentenceOf": "p31-38",
+        "chunk": "tango2000-p31",
+        "forms": [
+          "was"
+        ]
+      },
+      {
+        "sentenceOf": "p36-10",
+        "chunk": "tango2000-p36",
+        "forms": [
+          "was"
+        ]
+      },
+      {
+        "sentenceOf": "p45-03",
+        "chunk": "tango2000-p45",
+        "forms": [
+          "was"
+        ]
+      },
+      {
+        "sentenceOf": "p51-23",
+        "chunk": "tango2000-p51",
+        "forms": [
+          "was"
+        ]
+      },
+      {
+        "sentenceOf": "p52-43",
+        "chunk": "tango2000-p52",
+        "forms": [
+          "was"
+        ]
+      },
+      {
+        "sentenceOf": "p52-54",
+        "chunk": "tango2000-p52",
+        "forms": [
+          "was"
+        ]
+      },
+      {
+        "sentenceOf": "p53-74",
+        "chunk": "tango2000-p53",
+        "forms": [
+          "was"
+        ]
+      },
+      {
+        "sentenceOf": "p59-28",
+        "chunk": "tango2000-p59",
+        "forms": [
+          "was"
+        ]
+      },
+      {
+        "sentenceOf": "p59-29",
+        "chunk": "tango2000-p59",
+        "forms": [
+          "was"
+        ]
+      },
+      {
+        "sentenceOf": "p59-37",
+        "chunk": "tango2000-p59",
+        "forms": [
+          "was"
+        ]
+      },
+      {
+        "sentenceOf": "p62-08",
+        "chunk": "tango2000-p62",
+        "forms": [
+          "was"
+        ]
+      },
+      {
+        "sentenceOf": "p62-11",
+        "chunk": "tango2000-p62",
+        "forms": [
+          "was"
+        ]
+      },
+      {
+        "sentenceOf": "p65-04",
+        "chunk": "tango2000-p65",
+        "forms": [
+          "was"
+        ]
+      },
+      {
+        "sentenceOf": "p65-09",
+        "chunk": "tango2000-p65",
+        "forms": [
+          "was"
+        ]
+      },
+      {
+        "sentenceOf": "p65-13",
+        "chunk": "tango2000-p65",
+        "forms": [
+          "was"
+        ]
+      },
+      {
+        "sentenceOf": "p66-29",
+        "chunk": "tango2000-p66",
+        "forms": [
+          "was"
+        ]
+      },
+      {
+        "sentenceOf": "p72-03",
+        "chunk": "tango2000-p72",
+        "forms": [
+          "was"
+        ]
+      },
+      {
+        "sentenceOf": "p72-04",
+        "chunk": "tango2000-p72",
+        "forms": [
+          "was"
+        ]
+      },
+      {
+        "sentenceOf": "p76-19",
+        "chunk": "tango2000-p76",
+        "forms": [
+          "was"
+        ]
+      },
+      {
+        "sentenceOf": "p77-23",
+        "chunk": "tango2000-p77",
+        "forms": [
+          "was"
+        ]
+      },
+      {
+        "sentenceOf": "p87-03",
+        "chunk": "tango2000-p87",
+        "forms": [
+          "was"
+        ]
+      },
+      {
+        "sentenceOf": "p88-08",
+        "chunk": "tango2000-p88",
+        "forms": [
+          "was"
+        ]
+      },
+      {
+        "sentenceOf": "p94-13",
+        "chunk": "tango2000-p94",
+        "forms": [
+          "was"
+        ]
+      },
+      {
+        "sentenceOf": "p95-28",
+        "chunk": "tango2000-p95",
+        "forms": [
+          "was"
+        ]
+      },
+      {
+        "sentenceOf": "p98-32-03",
+        "chunk": "tango2000-p98-u32",
+        "forms": [
+          "was"
+        ]
+      },
+      {
+        "sentenceOf": "p104-104",
+        "chunk": "tango2000-p104",
+        "forms": [
+          "was"
+        ]
+      },
+      {
+        "sentenceOf": "p104-111",
+        "chunk": "tango2000-p104",
+        "forms": [
+          "was"
+        ]
+      },
+      {
+        "sentenceOf": "p111-04",
+        "chunk": "tango2000-p111",
+        "forms": [
+          "was"
+        ]
+      },
+      {
+        "sentenceOf": "p111-14",
+        "chunk": "tango2000-p111",
+        "forms": [
+          "was"
+        ]
+      },
+      {
+        "sentenceOf": "p115-12",
+        "chunk": "tango2000-p115",
+        "forms": [
+          "was"
+        ]
+      },
+      {
+        "sentenceOf": "p116-35",
+        "chunk": "tango2000-p116",
+        "forms": [
+          "was"
+        ]
+      },
+      {
+        "sentenceOf": "p120-22",
+        "chunk": "tango2000-p120",
+        "forms": [
+          "was"
+        ]
+      },
+      {
+        "sentenceOf": "p121-46",
+        "chunk": "tango2000-p121",
+        "forms": [
+          "was"
+        ]
+      },
+      {
+        "sentenceOf": "p124-10",
+        "chunk": "tango2000-p124",
+        "forms": [
+          "was"
+        ]
+      },
+      {
+        "sentenceOf": "p126-60",
+        "chunk": "tango2000-p126",
+        "forms": [
+          "was"
+        ]
+      }
+    ],
+    "p92-06": [
+      {
+        "sentenceOf": "p16-17",
+        "chunk": "tango2000-p16",
+        "forms": [
+          "were"
+        ]
+      },
+      {
+        "sentenceOf": "p36-09",
+        "chunk": "tango2000-p36",
+        "forms": [
+          "were"
+        ]
+      },
+      {
+        "sentenceOf": "p58-12",
+        "chunk": "tango2000-p58",
+        "forms": [
+          "were"
+        ]
+      },
+      {
+        "sentenceOf": "p87-01",
+        "chunk": "tango2000-p87",
+        "forms": [
+          "were"
+        ]
+      },
+      {
+        "sentenceOf": "p98-32-12",
+        "chunk": "tango2000-p98-u32",
+        "forms": [
+          "were"
+        ]
+      },
+      {
+        "sentenceOf": "p98-33-02",
+        "chunk": "tango2000-p98-u33",
+        "forms": [
+          "were"
+        ]
+      },
+      {
+        "sentenceOf": "p124-09",
+        "chunk": "tango2000-p124",
+        "forms": [
+          "were"
+        ]
+      }
+    ],
+    "p92-07": [
+      {
+        "sentenceOf": "p24-54",
+        "chunk": "tango2000-p24",
+        "forms": [
+          "been"
+        ]
+      },
+      {
+        "sentenceOf": "p50-02",
+        "chunk": "tango2000-p50",
+        "forms": [
+          "been"
+        ]
+      },
+      {
+        "sentenceOf": "p52-44",
+        "chunk": "tango2000-p52",
+        "forms": [
+          "been"
+        ]
+      },
+      {
+        "sentenceOf": "p53-62",
+        "chunk": "tango2000-p53",
+        "forms": [
+          "been"
+        ]
+      },
+      {
+        "sentenceOf": "p58-20",
+        "chunk": "tango2000-p58",
+        "forms": [
+          "been"
+        ]
+      },
+      {
+        "sentenceOf": "p66-23",
+        "chunk": "tango2000-p66",
+        "forms": [
+          "been"
+        ]
+      },
+      {
+        "sentenceOf": "p69-20-03",
+        "chunk": "tango2000-p69-u20",
+        "forms": [
+          "been"
+        ]
+      },
+      {
+        "sentenceOf": "p76-13",
+        "chunk": "tango2000-p76",
+        "forms": [
+          "been"
+        ]
+      },
+      {
+        "sentenceOf": "p77-24",
+        "chunk": "tango2000-p77",
+        "forms": [
+          "been"
+        ]
+      },
+      {
+        "sentenceOf": "p83-31",
+        "chunk": "tango2000-p83",
+        "forms": [
+          "been"
+        ]
+      },
+      {
+        "sentenceOf": "p119-08",
+        "chunk": "tango2000-p119",
+        "forms": [
+          "been"
+        ]
+      }
+    ],
+    "p92-08": [
+      {
+        "sentenceOf": "p8-48",
+        "chunk": "tango2000-p8",
+        "forms": [
+          "do"
+        ]
+      },
+      {
+        "sentenceOf": "p11-04",
+        "chunk": "tango2000-p11",
+        "forms": [
+          "do"
+        ]
+      },
+      {
+        "sentenceOf": "p11-11",
+        "chunk": "tango2000-p11",
+        "forms": [
+          "Doing"
+        ]
+      },
+      {
+        "sentenceOf": "p13-05",
+        "chunk": "tango2000-p13",
+        "forms": [
+          "doing"
+        ]
+      },
+      {
+        "sentenceOf": "p16-02",
+        "chunk": "tango2000-p16",
+        "forms": [
+          "Do"
+        ]
+      },
+      {
+        "sentenceOf": "p19-35",
+        "chunk": "tango2000-p19",
+        "forms": [
+          "do"
+        ]
+      },
+      {
+        "sentenceOf": "p20-40",
+        "chunk": "tango2000-p20",
+        "forms": [
+          "Do"
+        ]
+      },
+      {
+        "sentenceOf": "p20-50",
+        "chunk": "tango2000-p20",
+        "forms": [
+          "Do"
+        ]
+      },
+      {
+        "sentenceOf": "p22-11",
+        "chunk": "tango2000-p22",
+        "forms": [
+          "Do"
+        ]
+      },
+      {
+        "sentenceOf": "p23-30",
+        "chunk": "tango2000-p23",
+        "forms": [
+          "do"
+        ]
+      },
+      {
+        "sentenceOf": "p24-45",
+        "chunk": "tango2000-p24",
+        "forms": [
+          "Do"
+        ]
+      },
+      {
+        "sentenceOf": "p24-53",
+        "chunk": "tango2000-p24",
+        "forms": [
+          "Do",
+          "do"
+        ]
+      },
+      {
+        "sentenceOf": "p24-55",
+        "chunk": "tango2000-p24",
+        "forms": [
+          "do"
+        ]
+      },
+      {
+        "sentenceOf": "p24-57",
+        "chunk": "tango2000-p24",
+        "forms": [
+          "do"
+        ]
+      },
+      {
+        "sentenceOf": "p25-61",
+        "chunk": "tango2000-p25",
+        "forms": [
+          "Do"
+        ]
+      },
+      {
+        "sentenceOf": "p30-19",
+        "chunk": "tango2000-p30",
+        "forms": [
+          "do"
+        ]
+      },
+      {
+        "sentenceOf": "p30-28",
+        "chunk": "tango2000-p30",
+        "forms": [
+          "do"
+        ]
+      },
+      {
+        "sentenceOf": "p41-33",
+        "chunk": "tango2000-p41",
+        "forms": [
+          "Do"
+        ]
+      },
+      {
+        "sentenceOf": "p42-43",
+        "chunk": "tango2000-p42",
+        "forms": [
+          "Do"
+        ]
+      },
+      {
+        "sentenceOf": "p52-38",
+        "chunk": "tango2000-p52",
+        "forms": [
+          "Do"
+        ]
+      },
+      {
+        "sentenceOf": "p52-52",
+        "chunk": "tango2000-p52",
+        "forms": [
+          "do"
+        ]
+      },
+      {
+        "sentenceOf": "p53-61",
+        "chunk": "tango2000-p53",
+        "forms": [
+          "do"
+        ]
+      },
+      {
+        "sentenceOf": "p63-24",
+        "chunk": "tango2000-p63",
+        "forms": [
+          "do"
+        ]
+      },
+      {
+        "sentenceOf": "p66-39",
+        "chunk": "tango2000-p66",
+        "forms": [
+          "do"
+        ]
+      },
+      {
+        "sentenceOf": "p69-21-01",
+        "chunk": "tango2000-p69-u21",
+        "forms": [
+          "Do"
+        ]
+      },
+      {
+        "sentenceOf": "p72-13",
+        "chunk": "tango2000-p72",
+        "forms": [
+          "doing"
+        ]
+      },
+      {
+        "sentenceOf": "p73-30",
+        "chunk": "tango2000-p73",
+        "forms": [
+          "do"
+        ]
+      },
+      {
+        "sentenceOf": "p77-28",
+        "chunk": "tango2000-p77",
+        "forms": [
+          "Do"
+        ]
+      },
+      {
+        "sentenceOf": "p82-02",
+        "chunk": "tango2000-p82",
+        "forms": [
+          "do"
+        ]
+      },
+      {
+        "sentenceOf": "p82-07",
+        "chunk": "tango2000-p82",
+        "forms": [
+          "Do"
+        ]
+      },
+      {
+        "sentenceOf": "p82-14",
+        "chunk": "tango2000-p82",
+        "forms": [
+          "Do"
+        ]
+      },
+      {
+        "sentenceOf": "p82-16",
+        "chunk": "tango2000-p82",
+        "forms": [
+          "doing"
+        ]
+      },
+      {
+        "sentenceOf": "p88-03",
+        "chunk": "tango2000-p88",
+        "forms": [
+          "Do"
+        ]
+      },
+      {
+        "sentenceOf": "p92-15",
+        "chunk": "tango2000-p92",
+        "forms": [
+          "do"
+        ]
+      },
+      {
+        "sentenceOf": "p100-17",
+        "chunk": "tango2000-p100",
+        "forms": [
+          "Do"
+        ]
+      },
+      {
+        "sentenceOf": "p101-25",
+        "chunk": "tango2000-p101",
+        "forms": [
+          "Do"
+        ]
+      },
+      {
+        "sentenceOf": "p101-36",
+        "chunk": "tango2000-p101",
+        "forms": [
+          "Do"
+        ]
+      },
+      {
+        "sentenceOf": "p104-99",
+        "chunk": "tango2000-p104",
+        "forms": [
+          "do"
+        ]
+      },
+      {
+        "sentenceOf": "p107-19",
+        "chunk": "tango2000-p107",
+        "forms": [
+          "do"
+        ]
+      },
+      {
+        "sentenceOf": "p108-22",
+        "chunk": "tango2000-p108",
+        "forms": [
+          "Do"
+        ]
+      },
+      {
+        "sentenceOf": "p108-23",
+        "chunk": "tango2000-p108",
+        "forms": [
+          "Do"
+        ]
+      },
+      {
+        "sentenceOf": "p108-27",
+        "chunk": "tango2000-p108",
+        "forms": [
+          "do"
+        ]
+      },
+      {
+        "sentenceOf": "p116-36",
+        "chunk": "tango2000-p116",
+        "forms": [
+          "Do"
+        ]
+      },
+      {
+        "sentenceOf": "p124-15",
+        "chunk": "tango2000-p124",
+        "forms": [
+          "Do"
+        ]
+      }
+    ],
+    "p92-09": [
+      {
+        "sentenceOf": "p88-09",
+        "chunk": "tango2000-p88",
+        "forms": [
+          "Does"
+        ]
+      },
+      {
+        "sentenceOf": "p92-12",
+        "chunk": "tango2000-p92",
+        "forms": [
+          "Does"
+        ]
+      },
+      {
+        "sentenceOf": "p121-44",
+        "chunk": "tango2000-p121",
+        "forms": [
+          "does"
+        ]
+      }
+    ],
+    "p92-10": [
+      {
+        "sentenceOf": "p19-39",
+        "chunk": "tango2000-p19",
+        "forms": [
+          "did"
+        ]
+      },
+      {
+        "sentenceOf": "p28-08",
+        "chunk": "tango2000-p28",
+        "forms": [
+          "did"
+        ]
+      },
+      {
+        "sentenceOf": "p52-53",
+        "chunk": "tango2000-p52",
+        "forms": [
+          "did"
+        ]
+      },
+      {
+        "sentenceOf": "p62-10",
+        "chunk": "tango2000-p62",
+        "forms": [
+          "Did"
+        ]
+      },
+      {
+        "sentenceOf": "p76-15",
+        "chunk": "tango2000-p76",
+        "forms": [
+          "Did"
+        ]
+      },
+      {
+        "sentenceOf": "p88-01",
+        "chunk": "tango2000-p88",
+        "forms": [
+          "Did"
+        ]
+      },
+      {
+        "sentenceOf": "p88-04",
+        "chunk": "tango2000-p88",
+        "forms": [
+          "Did"
+        ]
+      },
+      {
+        "sentenceOf": "p91-09",
+        "chunk": "tango2000-p91",
+        "forms": [
+          "did"
+        ]
+      },
+      {
+        "sentenceOf": "p112-27",
+        "chunk": "tango2000-p112",
+        "forms": [
+          "Did"
+        ]
+      },
+      {
+        "sentenceOf": "p119-05",
+        "chunk": "tango2000-p119",
+        "forms": [
+          "Did"
+        ]
+      },
+      {
+        "sentenceOf": "p119-17",
+        "chunk": "tango2000-p119",
+        "forms": [
+          "Did"
+        ]
+      },
+      {
+        "sentenceOf": "p124-17",
+        "chunk": "tango2000-p124",
+        "forms": [
+          "did"
+        ]
+      }
+    ],
+    "p92-11": [
+      {
+        "sentenceOf": "p46-33",
+        "chunk": "tango2000-p46",
+        "forms": [
+          "done"
+        ]
+      },
+      {
+        "sentenceOf": "p53-69",
+        "chunk": "tango2000-p53",
+        "forms": [
+          "done"
+        ]
+      },
+      {
+        "sentenceOf": "p66-25",
+        "chunk": "tango2000-p66",
+        "forms": [
+          "done"
+        ]
+      },
+      {
+        "sentenceOf": "p102-65",
+        "chunk": "tango2000-p102",
+        "forms": [
+          "done"
+        ]
+      }
+    ],
+    "p92-12": [
+      {
+        "sentenceOf": "p4-11",
+        "chunk": "tango2000-p4",
+        "forms": [
+          "have"
+        ]
+      },
+      {
+        "sentenceOf": "p11-01",
+        "chunk": "tango2000-p11",
+        "forms": [
+          "have"
+        ]
+      },
+      {
+        "sentenceOf": "p11-04",
+        "chunk": "tango2000-p11",
+        "forms": [
+          "have"
+        ]
+      },
+      {
+        "sentenceOf": "p11-07",
+        "chunk": "tango2000-p11",
+        "forms": [
+          "have"
+        ]
+      },
+      {
+        "sentenceOf": "p11-19",
+        "chunk": "tango2000-p11",
+        "forms": [
+          "have"
+        ]
+      },
+      {
+        "sentenceOf": "p12-24",
+        "chunk": "tango2000-p12",
+        "forms": [
+          "have"
+        ]
+      },
+      {
+        "sentenceOf": "p13-08",
+        "chunk": "tango2000-p13",
+        "forms": [
+          "have"
+        ]
+      },
+      {
+        "sentenceOf": "p14-05",
+        "chunk": "tango2000-p14",
+        "forms": [
+          "have"
+        ]
+      },
+      {
+        "sentenceOf": "p16-02",
+        "chunk": "tango2000-p16",
+        "forms": [
+          "have"
+        ]
+      },
+      {
+        "sentenceOf": "p16-05",
+        "chunk": "tango2000-p16",
+        "forms": [
+          "have"
+        ]
+      },
+      {
+        "sentenceOf": "p16-19",
+        "chunk": "tango2000-p16",
+        "forms": [
+          "have"
+        ]
+      },
+      {
+        "sentenceOf": "p18-06",
+        "chunk": "tango2000-p18",
+        "forms": [
+          "have"
+        ]
+      },
+      {
+        "sentenceOf": "p20-40",
+        "chunk": "tango2000-p20",
+        "forms": [
+          "have"
+        ]
+      },
+      {
+        "sentenceOf": "p22-08",
+        "chunk": "tango2000-p22",
+        "forms": [
+          "have"
+        ]
+      },
+      {
+        "sentenceOf": "p23-21",
+        "chunk": "tango2000-p23",
+        "forms": [
+          "have"
+        ]
+      },
+      {
+        "sentenceOf": "p23-27",
+        "chunk": "tango2000-p23",
+        "forms": [
+          "have"
+        ]
+      },
+      {
+        "sentenceOf": "p24-45",
+        "chunk": "tango2000-p24",
+        "forms": [
+          "have"
+        ]
+      },
+      {
+        "sentenceOf": "p24-47",
+        "chunk": "tango2000-p24",
+        "forms": [
+          "have"
+        ]
+      },
+      {
+        "sentenceOf": "p24-54",
+        "chunk": "tango2000-p24",
+        "forms": [
+          "have"
+        ]
+      },
+      {
+        "sentenceOf": "p24-57",
+        "chunk": "tango2000-p24",
+        "forms": [
+          "have"
+        ]
+      },
+      {
+        "sentenceOf": "p29-06",
+        "chunk": "tango2000-p29",
+        "forms": [
+          "Have"
+        ]
+      },
+      {
+        "sentenceOf": "p30-21",
+        "chunk": "tango2000-p30",
+        "forms": [
+          "have"
+        ]
+      },
+      {
+        "sentenceOf": "p30-27",
+        "chunk": "tango2000-p30",
+        "forms": [
+          "have"
+        ]
+      },
+      {
+        "sentenceOf": "p31-45",
+        "chunk": "tango2000-p31",
+        "forms": [
+          "have"
+        ]
+      },
+      {
+        "sentenceOf": "p31-54",
+        "chunk": "tango2000-p31",
+        "forms": [
+          "Have"
+        ]
+      },
+      {
+        "sentenceOf": "p32-57",
+        "chunk": "tango2000-p32",
+        "forms": [
+          "have"
+        ]
+      },
+      {
+        "sentenceOf": "p35-11-09",
+        "chunk": "tango2000-p35-u11",
+        "forms": [
+          "have"
+        ]
+      },
+      {
+        "sentenceOf": "p37-13-11",
+        "chunk": "tango2000-p37-u13",
+        "forms": [
+          "have"
+        ]
+      },
+      {
+        "sentenceOf": "p41-23",
+        "chunk": "tango2000-p41",
+        "forms": [
+          "have"
+        ]
+      },
+      {
+        "sentenceOf": "p46-17",
+        "chunk": "tango2000-p46",
+        "forms": [
+          "have"
+        ]
+      },
+      {
+        "sentenceOf": "p47-47",
+        "chunk": "tango2000-p47",
+        "forms": [
+          "have"
+        ]
+      },
+      {
+        "sentenceOf": "p50-09",
+        "chunk": "tango2000-p50",
+        "forms": [
+          "have"
+        ]
+      },
+      {
+        "sentenceOf": "p53-76",
+        "chunk": "tango2000-p53",
+        "forms": [
+          "having"
+        ]
+      },
+      {
+        "sentenceOf": "p69-20-03",
+        "chunk": "tango2000-p69-u20",
+        "forms": [
+          "Have"
+        ]
+      },
+      {
+        "sentenceOf": "p72-07",
+        "chunk": "tango2000-p72",
+        "forms": [
+          "have"
+        ]
+      },
+      {
+        "sentenceOf": "p73-30",
+        "chunk": "tango2000-p73",
+        "forms": [
+          "have"
+        ]
+      },
+      {
+        "sentenceOf": "p76-01",
+        "chunk": "tango2000-p76",
+        "forms": [
+          "have"
+        ]
+      },
+      {
+        "sentenceOf": "p76-10",
+        "chunk": "tango2000-p76",
+        "forms": [
+          "having"
+        ]
+      },
+      {
+        "sentenceOf": "p82-05",
+        "chunk": "tango2000-p82",
+        "forms": [
+          "Have"
+        ]
+      },
+      {
+        "sentenceOf": "p82-07",
+        "chunk": "tango2000-p82",
+        "forms": [
+          "have"
+        ]
+      },
+      {
+        "sentenceOf": "p83-18",
+        "chunk": "tango2000-p83",
+        "forms": [
+          "have"
+        ]
+      },
+      {
+        "sentenceOf": "p83-25",
+        "chunk": "tango2000-p83",
+        "forms": [
+          "have"
+        ]
+      },
+      {
+        "sentenceOf": "p83-28",
+        "chunk": "tango2000-p83",
+        "forms": [
+          "have"
+        ]
+      },
+      {
+        "sentenceOf": "p83-34",
+        "chunk": "tango2000-p83",
+        "forms": [
+          "Have"
+        ]
+      },
+      {
+        "sentenceOf": "p84-36",
+        "chunk": "tango2000-p84",
+        "forms": [
+          "have"
+        ]
+      },
+      {
+        "sentenceOf": "p88-09",
+        "chunk": "tango2000-p88",
+        "forms": [
+          "have"
+        ]
+      },
+      {
+        "sentenceOf": "p95-30",
+        "chunk": "tango2000-p95",
+        "forms": [
+          "have"
+        ]
+      },
+      {
+        "sentenceOf": "p98-32-01",
+        "chunk": "tango2000-p98-u32",
+        "forms": [
+          "have"
+        ]
+      },
+      {
+        "sentenceOf": "p100-15",
+        "chunk": "tango2000-p100",
+        "forms": [
+          "have"
+        ]
+      },
+      {
+        "sentenceOf": "p100-17",
+        "chunk": "tango2000-p100",
+        "forms": [
+          "have"
+        ]
+      },
+      {
+        "sentenceOf": "p101-25",
+        "chunk": "tango2000-p101",
+        "forms": [
+          "have"
+        ]
+      },
+      {
+        "sentenceOf": "p101-44",
+        "chunk": "tango2000-p101",
+        "forms": [
+          "have"
+        ]
+      },
+      {
+        "sentenceOf": "p102-66",
+        "chunk": "tango2000-p102",
+        "forms": [
+          "have"
+        ]
+      },
+      {
+        "sentenceOf": "p103-89",
+        "chunk": "tango2000-p103",
+        "forms": [
+          "have"
+        ]
+      },
+      {
+        "sentenceOf": "p108-28",
+        "chunk": "tango2000-p108",
+        "forms": [
+          "have"
+        ]
+      },
+      {
+        "sentenceOf": "p111-18",
+        "chunk": "tango2000-p111",
+        "forms": [
+          "have"
+        ]
+      },
+      {
+        "sentenceOf": "p112-24",
+        "chunk": "tango2000-p112",
+        "forms": [
+          "have"
+        ]
+      },
+      {
+        "sentenceOf": "p119-08",
+        "chunk": "tango2000-p119",
+        "forms": [
+          "have"
+        ]
+      },
+      {
+        "sentenceOf": "p121-40",
+        "chunk": "tango2000-p121",
+        "forms": [
+          "have"
+        ]
+      },
+      {
+        "sentenceOf": "p124-13",
+        "chunk": "tango2000-p124",
+        "forms": [
+          "have"
+        ]
+      },
+      {
+        "sentenceOf": "p124-16",
+        "chunk": "tango2000-p124",
+        "forms": [
+          "have"
+        ]
+      },
+      {
+        "sentenceOf": "p125-21",
+        "chunk": "tango2000-p125",
+        "forms": [
+          "have"
+        ]
+      },
+      {
+        "sentenceOf": "p125-39",
+        "chunk": "tango2000-p125",
+        "forms": [
+          "have"
+        ]
+      },
+      {
+        "sentenceOf": "p126-66",
+        "chunk": "tango2000-p126",
+        "forms": [
+          "have"
+        ]
+      }
+    ],
+    "p92-13": [
+      {
+        "sentenceOf": "p4-17",
+        "chunk": "tango2000-p4",
+        "forms": [
+          "has"
+        ]
+      },
+      {
+        "sentenceOf": "p4-18",
+        "chunk": "tango2000-p4",
+        "forms": [
+          "has"
+        ]
+      },
+      {
+        "sentenceOf": "p11-02",
+        "chunk": "tango2000-p11",
+        "forms": [
+          "has"
+        ]
+      },
+      {
+        "sentenceOf": "p13-12",
+        "chunk": "tango2000-p13",
+        "forms": [
+          "has"
+        ]
+      },
+      {
+        "sentenceOf": "p14-01",
+        "chunk": "tango2000-p14",
+        "forms": [
+          "has"
+        ]
+      },
+      {
+        "sentenceOf": "p16-07",
+        "chunk": "tango2000-p16",
+        "forms": [
+          "has"
+        ]
+      },
+      {
+        "sentenceOf": "p18-04",
+        "chunk": "tango2000-p18",
+        "forms": [
+          "has"
+        ]
+      },
+      {
+        "sentenceOf": "p18-08",
+        "chunk": "tango2000-p18",
+        "forms": [
+          "has"
+        ]
+      },
+      {
+        "sentenceOf": "p19-21",
+        "chunk": "tango2000-p19",
+        "forms": [
+          "has"
+        ]
+      },
+      {
+        "sentenceOf": "p20-42",
+        "chunk": "tango2000-p20",
+        "forms": [
+          "has"
+        ]
+      },
+      {
+        "sentenceOf": "p22-06",
+        "chunk": "tango2000-p22",
+        "forms": [
+          "has"
+        ]
+      },
+      {
+        "sentenceOf": "p37-13-03",
+        "chunk": "tango2000-p37-u13",
+        "forms": [
+          "has"
+        ]
+      },
+      {
+        "sentenceOf": "p40-16",
+        "chunk": "tango2000-p40",
+        "forms": [
+          "has"
+        ]
+      },
+      {
+        "sentenceOf": "p42-38",
+        "chunk": "tango2000-p42",
+        "forms": [
+          "has"
+        ]
+      },
+      {
+        "sentenceOf": "p45-05",
+        "chunk": "tango2000-p45",
+        "forms": [
+          "has"
+        ]
+      },
+      {
+        "sentenceOf": "p45-07",
+        "chunk": "tango2000-p45",
+        "forms": [
+          "has"
+        ]
+      },
+      {
+        "sentenceOf": "p50-02",
+        "chunk": "tango2000-p50",
+        "forms": [
+          "has"
+        ]
+      },
+      {
+        "sentenceOf": "p51-22",
+        "chunk": "tango2000-p51",
+        "forms": [
+          "has"
+        ]
+      },
+      {
+        "sentenceOf": "p51-36",
+        "chunk": "tango2000-p51",
+        "forms": [
+          "has"
+        ]
+      },
+      {
+        "sentenceOf": "p53-63",
+        "chunk": "tango2000-p53",
+        "forms": [
+          "has"
+        ]
+      },
+      {
+        "sentenceOf": "p53-68",
+        "chunk": "tango2000-p53",
+        "forms": [
+          "has"
+        ]
+      },
+      {
+        "sentenceOf": "p53-70",
+        "chunk": "tango2000-p53",
+        "forms": [
+          "has"
+        ]
+      },
+      {
+        "sentenceOf": "p53-72",
+        "chunk": "tango2000-p53",
+        "forms": [
+          "has"
+        ]
+      },
+      {
+        "sentenceOf": "p58-17",
+        "chunk": "tango2000-p58",
+        "forms": [
+          "has"
+        ]
+      },
+      {
+        "sentenceOf": "p58-20",
+        "chunk": "tango2000-p58",
+        "forms": [
+          "has"
+        ]
+      },
+      {
+        "sentenceOf": "p62-01",
+        "chunk": "tango2000-p62",
+        "forms": [
+          "has"
+        ]
+      },
+      {
+        "sentenceOf": "p65-16",
+        "chunk": "tango2000-p65",
+        "forms": [
+          "has"
+        ]
+      },
+      {
+        "sentenceOf": "p66-27",
+        "chunk": "tango2000-p66",
+        "forms": [
+          "has"
+        ]
+      },
+      {
+        "sentenceOf": "p66-28",
+        "chunk": "tango2000-p66",
+        "forms": [
+          "has"
+        ]
+      },
+      {
+        "sentenceOf": "p66-36",
+        "chunk": "tango2000-p66",
+        "forms": [
+          "has"
+        ]
+      },
+      {
+        "sentenceOf": "p76-13",
+        "chunk": "tango2000-p76",
+        "forms": [
+          "has"
+        ]
+      },
+      {
+        "sentenceOf": "p76-14",
+        "chunk": "tango2000-p76",
+        "forms": [
+          "has"
+        ]
+      },
+      {
+        "sentenceOf": "p77-24",
+        "chunk": "tango2000-p77",
+        "forms": [
+          "has"
+        ]
+      },
+      {
+        "sentenceOf": "p83-19",
+        "chunk": "tango2000-p83",
+        "forms": [
+          "has"
+        ]
+      },
+      {
+        "sentenceOf": "p83-20",
+        "chunk": "tango2000-p83",
+        "forms": [
+          "has"
+        ]
+      },
+      {
+        "sentenceOf": "p88-19",
+        "chunk": "tango2000-p88",
+        "forms": [
+          "has"
+        ]
+      },
+      {
+        "sentenceOf": "p92-11",
+        "chunk": "tango2000-p92",
+        "forms": [
+          "Has"
+        ]
+      },
+      {
+        "sentenceOf": "p92-14",
+        "chunk": "tango2000-p92",
+        "forms": [
+          "has"
+        ]
+      },
+      {
+        "sentenceOf": "p103-77",
+        "chunk": "tango2000-p103",
+        "forms": [
+          "has"
+        ]
+      },
+      {
+        "sentenceOf": "p103-93",
+        "chunk": "tango2000-p103",
+        "forms": [
+          "has"
+        ]
+      },
+      {
+        "sentenceOf": "p104-109",
+        "chunk": "tango2000-p104",
+        "forms": [
+          "has"
+        ]
+      },
+      {
+        "sentenceOf": "p107-12",
+        "chunk": "tango2000-p107",
+        "forms": [
+          "has"
+        ]
+      },
+      {
+        "sentenceOf": "p125-31",
+        "chunk": "tango2000-p125",
+        "forms": [
+          "has"
+        ]
+      }
+    ],
+    "p92-14": [
+      {
+        "sentenceOf": "p12-21",
+        "chunk": "tango2000-p12",
+        "forms": [
+          "had"
+        ]
+      },
+      {
+        "sentenceOf": "p13-11",
+        "chunk": "tango2000-p13",
+        "forms": [
+          "had"
+        ]
+      },
+      {
+        "sentenceOf": "p30-26",
+        "chunk": "tango2000-p30",
+        "forms": [
+          "had"
+        ]
+      },
+      {
+        "sentenceOf": "p45-12",
+        "chunk": "tango2000-p45",
+        "forms": [
+          "had"
+        ]
+      },
+      {
+        "sentenceOf": "p63-26",
+        "chunk": "tango2000-p63",
+        "forms": [
+          "had"
+        ]
+      },
+      {
+        "sentenceOf": "p65-12",
+        "chunk": "tango2000-p65",
+        "forms": [
+          "had"
+        ]
+      },
+      {
+        "sentenceOf": "p76-09",
+        "chunk": "tango2000-p76",
+        "forms": [
+          "had"
+        ]
+      },
+      {
+        "sentenceOf": "p83-20",
+        "chunk": "tango2000-p83",
+        "forms": [
+          "had"
+        ]
+      },
+      {
+        "sentenceOf": "p100-20",
+        "chunk": "tango2000-p100",
+        "forms": [
+          "had"
+        ]
+      },
+      {
+        "sentenceOf": "p101-32",
+        "chunk": "tango2000-p101",
+        "forms": [
+          "had"
+        ]
+      },
+      {
+        "sentenceOf": "p102-65",
+        "chunk": "tango2000-p102",
+        "forms": [
+          "had"
+        ]
+      },
+      {
+        "sentenceOf": "p116-27",
+        "chunk": "tango2000-p116",
+        "forms": [
+          "had"
+        ]
+      },
+      {
+        "sentenceOf": "p120-21",
+        "chunk": "tango2000-p120",
+        "forms": [
+          "had"
+        ]
+      }
+    ],
+    "p92-15": [
+      {
+        "sentenceOf": "p6-01",
+        "chunk": "tango2000-p6",
+        "forms": [
+          "can"
+        ]
+      },
+      {
+        "sentenceOf": "p6-02",
+        "chunk": "tango2000-p6",
+        "forms": [
+          "can"
+        ]
+      },
+      {
+        "sentenceOf": "p7-20",
+        "chunk": "tango2000-p7",
+        "forms": [
+          "Can"
+        ]
+      },
+      {
+        "sentenceOf": "p8-47",
+        "chunk": "tango2000-p8",
+        "forms": [
+          "can"
+        ]
+      },
+      {
+        "sentenceOf": "p11-11",
+        "chunk": "tango2000-p11",
+        "forms": [
+          "can"
+        ]
+      },
+      {
+        "sentenceOf": "p11-19",
+        "chunk": "tango2000-p11",
+        "forms": [
+          "can"
+        ]
+      },
+      {
+        "sentenceOf": "p16-10",
+        "chunk": "tango2000-p16",
+        "forms": [
+          "can"
+        ]
+      },
+      {
+        "sentenceOf": "p16-14",
+        "chunk": "tango2000-p16",
+        "forms": [
+          "can"
+        ]
+      },
+      {
+        "sentenceOf": "p18-12",
+        "chunk": "tango2000-p18",
+        "forms": [
+          "Can"
+        ]
+      },
+      {
+        "sentenceOf": "p20-47",
+        "chunk": "tango2000-p20",
+        "forms": [
+          "can"
+        ]
+      },
+      {
+        "sentenceOf": "p22-15",
+        "chunk": "tango2000-p22",
+        "forms": [
+          "Can"
+        ]
+      },
+      {
+        "sentenceOf": "p23-30",
+        "chunk": "tango2000-p23",
+        "forms": [
+          "can"
+        ]
+      },
+      {
+        "sentenceOf": "p23-35",
+        "chunk": "tango2000-p23",
+        "forms": [
+          "Can"
+        ]
+      },
+      {
+        "sentenceOf": "p23-37",
+        "chunk": "tango2000-p23",
+        "forms": [
+          "can"
+        ]
+      },
+      {
+        "sentenceOf": "p24-51",
+        "chunk": "tango2000-p24",
+        "forms": [
+          "Can"
+        ]
+      },
+      {
+        "sentenceOf": "p24-59",
+        "chunk": "tango2000-p24",
+        "forms": [
+          "Can"
+        ]
+      },
+      {
+        "sentenceOf": "p28-04",
+        "chunk": "tango2000-p28",
+        "forms": [
+          "can"
+        ]
+      },
+      {
+        "sentenceOf": "p28-06",
+        "chunk": "tango2000-p28",
+        "forms": [
+          "Can"
+        ]
+      },
+      {
+        "sentenceOf": "p28-10",
+        "chunk": "tango2000-p28",
+        "forms": [
+          "can"
+        ]
+      },
+      {
+        "sentenceOf": "p29-12",
+        "chunk": "tango2000-p29",
+        "forms": [
+          "can"
+        ]
+      },
+      {
+        "sentenceOf": "p30-27",
+        "chunk": "tango2000-p30",
+        "forms": [
+          "Can"
+        ]
+      },
+      {
+        "sentenceOf": "p31-41",
+        "chunk": "tango2000-p31",
+        "forms": [
+          "can"
+        ]
+      },
+      {
+        "sentenceOf": "p31-42",
+        "chunk": "tango2000-p31",
+        "forms": [
+          "can"
+        ]
+      },
+      {
+        "sentenceOf": "p31-45",
+        "chunk": "tango2000-p31",
+        "forms": [
+          "Can"
+        ]
+      },
+      {
+        "sentenceOf": "p31-48",
+        "chunk": "tango2000-p31",
+        "forms": [
+          "can"
+        ]
+      },
+      {
+        "sentenceOf": "p32-62",
+        "chunk": "tango2000-p32",
+        "forms": [
+          "can"
+        ]
+      },
+      {
+        "sentenceOf": "p32-63",
+        "chunk": "tango2000-p32",
+        "forms": [
+          "can"
+        ]
+      },
+      {
+        "sentenceOf": "p32-74",
+        "chunk": "tango2000-p32",
+        "forms": [
+          "Can"
+        ]
+      },
+      {
+        "sentenceOf": "p35-11-05",
+        "chunk": "tango2000-p35-u11",
+        "forms": [
+          "can"
+        ]
+      },
+      {
+        "sentenceOf": "p35-11-06",
+        "chunk": "tango2000-p35-u11",
+        "forms": [
+          "can"
+        ]
+      },
+      {
+        "sentenceOf": "p35-11-09",
+        "chunk": "tango2000-p35-u11",
+        "forms": [
+          "Can"
+        ]
+      },
+      {
+        "sentenceOf": "p37-12-27",
+        "chunk": "tango2000-p37-u12",
+        "forms": [
+          "can"
+        ]
+      },
+      {
+        "sentenceOf": "p40-09",
+        "chunk": "tango2000-p40",
+        "forms": [
+          "Can"
+        ]
+      },
+      {
+        "sentenceOf": "p40-12",
+        "chunk": "tango2000-p40",
+        "forms": [
+          "can"
+        ]
+      },
+      {
+        "sentenceOf": "p41-30",
+        "chunk": "tango2000-p41",
+        "forms": [
+          "Can"
+        ]
+      },
+      {
+        "sentenceOf": "p42-41",
+        "chunk": "tango2000-p42",
+        "forms": [
+          "can"
+        ]
+      },
+      {
+        "sentenceOf": "p46-17",
+        "chunk": "tango2000-p46",
+        "forms": [
+          "can"
+        ]
+      },
+      {
+        "sentenceOf": "p46-28",
+        "chunk": "tango2000-p46",
+        "forms": [
+          "can"
+        ]
+      },
+      {
+        "sentenceOf": "p47-38",
+        "chunk": "tango2000-p47",
+        "forms": [
+          "Can"
+        ]
+      },
+      {
+        "sentenceOf": "p47-41",
+        "chunk": "tango2000-p47",
+        "forms": [
+          "Can"
+        ]
+      },
+      {
+        "sentenceOf": "p50-11",
+        "chunk": "tango2000-p50",
+        "forms": [
+          "can"
+        ]
+      },
+      {
+        "sentenceOf": "p50-17",
+        "chunk": "tango2000-p50",
+        "forms": [
+          "can"
+        ]
+      },
+      {
+        "sentenceOf": "p52-58",
+        "chunk": "tango2000-p52",
+        "forms": [
+          "Can"
+        ]
+      },
+      {
+        "sentenceOf": "p53-69",
+        "chunk": "tango2000-p53",
+        "forms": [
+          "can"
+        ]
+      },
+      {
+        "sentenceOf": "p58-18",
+        "chunk": "tango2000-p58",
+        "forms": [
+          "can"
+        ]
+      },
+      {
+        "sentenceOf": "p63-23",
+        "chunk": "tango2000-p63",
+        "forms": [
+          "Can"
+        ]
+      },
+      {
+        "sentenceOf": "p69-21-02",
+        "chunk": "tango2000-p69-u21",
+        "forms": [
+          "Can"
+        ]
+      },
+      {
+        "sentenceOf": "p76-02",
+        "chunk": "tango2000-p76",
+        "forms": [
+          "Can"
+        ]
+      },
+      {
+        "sentenceOf": "p77-27",
+        "chunk": "tango2000-p77",
+        "forms": [
+          "Can"
+        ]
+      },
+      {
+        "sentenceOf": "p77-29",
+        "chunk": "tango2000-p77",
+        "forms": [
+          "Can"
+        ]
+      },
+      {
+        "sentenceOf": "p80-03",
+        "chunk": "tango2000-p80",
+        "forms": [
+          "can"
+        ]
+      },
+      {
+        "sentenceOf": "p82-08",
+        "chunk": "tango2000-p82",
+        "forms": [
+          "can"
+        ]
+      },
+      {
+        "sentenceOf": "p87-13",
+        "chunk": "tango2000-p87",
+        "forms": [
+          "can"
+        ]
+      },
+      {
+        "sentenceOf": "p96-38",
+        "chunk": "tango2000-p96",
+        "forms": [
+          "can"
+        ]
+      },
+      {
+        "sentenceOf": "p98-32-06",
+        "chunk": "tango2000-p98-u32",
+        "forms": [
+          "can"
+        ]
+      },
+      {
+        "sentenceOf": "p98-32-11",
+        "chunk": "tango2000-p98-u32",
+        "forms": [
+          "can"
+        ]
+      },
+      {
+        "sentenceOf": "p100-10",
+        "chunk": "tango2000-p100",
+        "forms": [
+          "can"
+        ]
+      },
+      {
+        "sentenceOf": "p100-21",
+        "chunk": "tango2000-p100",
+        "forms": [
+          "Can"
+        ]
+      },
+      {
+        "sentenceOf": "p101-26",
+        "chunk": "tango2000-p101",
+        "forms": [
+          "can"
+        ]
+      },
+      {
+        "sentenceOf": "p101-28",
+        "chunk": "tango2000-p101",
+        "forms": [
+          "Can"
+        ]
+      },
+      {
+        "sentenceOf": "p102-50",
+        "chunk": "tango2000-p102",
+        "forms": [
+          "can"
+        ]
+      },
+      {
+        "sentenceOf": "p102-57",
+        "chunk": "tango2000-p102",
+        "forms": [
+          "can"
+        ]
+      },
+      {
+        "sentenceOf": "p103-88",
+        "chunk": "tango2000-p103",
+        "forms": [
+          "can"
+        ]
+      },
+      {
+        "sentenceOf": "p104-99",
+        "chunk": "tango2000-p104",
+        "forms": [
+          "can"
+        ]
+      },
+      {
+        "sentenceOf": "p104-100",
+        "chunk": "tango2000-p104",
+        "forms": [
+          "can"
+        ]
+      },
+      {
+        "sentenceOf": "p107-13",
+        "chunk": "tango2000-p107",
+        "forms": [
+          "can"
+        ]
+      },
+      {
+        "sentenceOf": "p107-15",
+        "chunk": "tango2000-p107",
+        "forms": [
+          "Can"
+        ]
+      },
+      {
+        "sentenceOf": "p111-03",
+        "chunk": "tango2000-p111",
+        "forms": [
+          "Can"
+        ]
+      },
+      {
+        "sentenceOf": "p111-04",
+        "chunk": "tango2000-p111",
+        "forms": [
+          "can"
+        ]
+      },
+      {
+        "sentenceOf": "p111-13",
+        "chunk": "tango2000-p111",
+        "forms": [
+          "can"
+        ]
+      },
+      {
+        "sentenceOf": "p112-34",
+        "chunk": "tango2000-p112",
+        "forms": [
+          "can"
+        ]
+      },
+      {
+        "sentenceOf": "p116-22",
+        "chunk": "tango2000-p116",
+        "forms": [
+          "can"
+        ]
+      },
+      {
+        "sentenceOf": "p119-18",
+        "chunk": "tango2000-p119",
+        "forms": [
+          "can"
+        ]
+      },
+      {
+        "sentenceOf": "p121-50",
+        "chunk": "tango2000-p121",
+        "forms": [
+          "can"
+        ]
+      },
+      {
+        "sentenceOf": "p121-52",
+        "chunk": "tango2000-p121",
+        "forms": [
+          "can"
+        ]
+      },
+      {
+        "sentenceOf": "p124-06",
+        "chunk": "tango2000-p124",
+        "forms": [
+          "can"
+        ]
+      },
+      {
+        "sentenceOf": "p125-33",
+        "chunk": "tango2000-p125",
+        "forms": [
+          "can"
+        ]
+      },
+      {
+        "sentenceOf": "p125-38",
+        "chunk": "tango2000-p125",
+        "forms": [
+          "Can"
+        ]
+      }
+    ],
+    "p92-16": [
+      {
+        "sentenceOf": "p66-33",
+        "chunk": "tango2000-p66",
+        "forms": [
+          "Could"
+        ]
+      },
+      {
+        "sentenceOf": "p119-09",
+        "chunk": "tango2000-p119",
+        "forms": [
+          "could"
+        ]
+      }
+    ],
+    "p92-17": [
+      {
+        "sentenceOf": "p11-10",
+        "chunk": "tango2000-p11",
+        "forms": [
+          "will"
+        ]
+      },
+      {
+        "sentenceOf": "p16-08",
+        "chunk": "tango2000-p16",
+        "forms": [
+          "will"
+        ]
+      },
+      {
+        "sentenceOf": "p16-12",
+        "chunk": "tango2000-p16",
+        "forms": [
+          "will"
+        ]
+      },
+      {
+        "sentenceOf": "p18-17",
+        "chunk": "tango2000-p18",
+        "forms": [
+          "will"
+        ]
+      },
+      {
+        "sentenceOf": "p19-29",
+        "chunk": "tango2000-p19",
+        "forms": [
+          "will"
+        ]
+      },
+      {
+        "sentenceOf": "p22-04",
+        "chunk": "tango2000-p22",
+        "forms": [
+          "will"
+        ]
+      },
+      {
+        "sentenceOf": "p23-39",
+        "chunk": "tango2000-p23",
+        "forms": [
+          "will"
+        ]
+      },
+      {
+        "sentenceOf": "p24-44",
+        "chunk": "tango2000-p24",
+        "forms": [
+          "will"
+        ]
+      },
+      {
+        "sentenceOf": "p24-52",
+        "chunk": "tango2000-p24",
+        "forms": [
+          "will"
+        ]
+      },
+      {
+        "sentenceOf": "p24-56",
+        "chunk": "tango2000-p24",
+        "forms": [
+          "will"
+        ]
+      },
+      {
+        "sentenceOf": "p31-53",
+        "chunk": "tango2000-p31",
+        "forms": [
+          "will"
+        ]
+      },
+      {
+        "sentenceOf": "p32-69",
+        "chunk": "tango2000-p32",
+        "forms": [
+          "will"
+        ]
+      },
+      {
+        "sentenceOf": "p36-14",
+        "chunk": "tango2000-p36",
+        "forms": [
+          "will"
+        ]
+      },
+      {
+        "sentenceOf": "p42-42",
+        "chunk": "tango2000-p42",
+        "forms": [
+          "will"
+        ]
+      },
+      {
+        "sentenceOf": "p47-49",
+        "chunk": "tango2000-p47",
+        "forms": [
+          "will"
+        ]
+      },
+      {
+        "sentenceOf": "p53-75",
+        "chunk": "tango2000-p53",
+        "forms": [
+          "Will"
+        ]
+      },
+      {
+        "sentenceOf": "p63-18",
+        "chunk": "tango2000-p63",
+        "forms": [
+          "will"
+        ]
+      },
+      {
+        "sentenceOf": "p73-20",
+        "chunk": "tango2000-p73",
+        "forms": [
+          "will"
+        ]
+      },
+      {
+        "sentenceOf": "p76-03",
+        "chunk": "tango2000-p76",
+        "forms": [
+          "will"
+        ]
+      },
+      {
+        "sentenceOf": "p80-12",
+        "chunk": "tango2000-p80",
+        "forms": [
+          "will"
+        ]
+      },
+      {
+        "sentenceOf": "p83-17",
+        "chunk": "tango2000-p83",
+        "forms": [
+          "will"
+        ]
+      },
+      {
+        "sentenceOf": "p88-11",
+        "chunk": "tango2000-p88",
+        "forms": [
+          "will"
+        ]
+      },
+      {
+        "sentenceOf": "p94-07",
+        "chunk": "tango2000-p94",
+        "forms": [
+          "will"
+        ]
+      },
+      {
+        "sentenceOf": "p95-25",
+        "chunk": "tango2000-p95",
+        "forms": [
+          "will"
+        ]
+      },
+      {
+        "sentenceOf": "p101-31",
+        "chunk": "tango2000-p101",
+        "forms": [
+          "will"
+        ]
+      },
+      {
+        "sentenceOf": "p103-75",
+        "chunk": "tango2000-p103",
+        "forms": [
+          "will"
+        ]
+      },
+      {
+        "sentenceOf": "p104-108",
+        "chunk": "tango2000-p104",
+        "forms": [
+          "will"
+        ]
+      },
+      {
+        "sentenceOf": "p107-11",
+        "chunk": "tango2000-p107",
+        "forms": [
+          "will"
+        ]
+      },
+      {
+        "sentenceOf": "p115-13",
+        "chunk": "tango2000-p115",
+        "forms": [
+          "will"
+        ]
+      },
+      {
+        "sentenceOf": "p120-36",
+        "chunk": "tango2000-p120",
+        "forms": [
+          "will"
+        ]
+      },
+      {
+        "sentenceOf": "p120-37",
+        "chunk": "tango2000-p120",
+        "forms": [
+          "will"
+        ]
+      },
+      {
+        "sentenceOf": "p124-06",
+        "chunk": "tango2000-p124",
+        "forms": [
+          "will"
+        ]
+      }
+    ],
+    "p92-18": [
+      {
+        "sentenceOf": "p11-14",
+        "chunk": "tango2000-p11",
+        "forms": [
+          "Would"
+        ]
+      },
+      {
+        "sentenceOf": "p16-06",
+        "chunk": "tango2000-p16",
+        "forms": [
+          "Would"
+        ]
+      },
+      {
+        "sentenceOf": "p28-09",
+        "chunk": "tango2000-p28",
+        "forms": [
+          "Would"
+        ]
+      },
+      {
+        "sentenceOf": "p31-36",
+        "chunk": "tango2000-p31",
+        "forms": [
+          "would"
+        ]
+      },
+      {
+        "sentenceOf": "p32-61",
+        "chunk": "tango2000-p32",
+        "forms": [
+          "would"
+        ]
+      },
+      {
+        "sentenceOf": "p35-11-03",
+        "chunk": "tango2000-p35-u11",
+        "forms": [
+          "Would"
+        ]
+      },
+      {
+        "sentenceOf": "p58-04",
+        "chunk": "tango2000-p58",
+        "forms": [
+          "Would"
+        ]
+      },
+      {
+        "sentenceOf": "p66-25",
+        "chunk": "tango2000-p66",
+        "forms": [
+          "Would"
+        ]
+      },
+      {
+        "sentenceOf": "p66-32",
+        "chunk": "tango2000-p66",
+        "forms": [
+          "Would"
+        ]
+      },
+      {
+        "sentenceOf": "p88-02",
+        "chunk": "tango2000-p88",
+        "forms": [
+          "Would"
+        ]
+      },
+      {
+        "sentenceOf": "p88-06",
+        "chunk": "tango2000-p88",
+        "forms": [
+          "Would"
+        ]
+      },
+      {
+        "sentenceOf": "p108-21",
+        "chunk": "tango2000-p108",
+        "forms": [
+          "Would"
+        ]
+      },
+      {
+        "sentenceOf": "p111-18",
+        "chunk": "tango2000-p111",
+        "forms": [
+          "Would"
+        ]
+      }
+    ],
+    "p92-19": [
+      {
+        "sentenceOf": "p23-19",
+        "chunk": "tango2000-p23",
+        "forms": [
+          "May"
+        ]
+      },
+      {
+        "sentenceOf": "p23-20",
+        "chunk": "tango2000-p23",
+        "forms": [
+          "May"
+        ]
+      },
+      {
+        "sentenceOf": "p45-04",
+        "chunk": "tango2000-p45",
+        "forms": [
+          "May"
+        ]
+      },
+      {
+        "sentenceOf": "p53-60",
+        "chunk": "tango2000-p53",
+        "forms": [
+          "May"
+        ]
+      },
+      {
+        "sentenceOf": "p98-33-01",
+        "chunk": "tango2000-p98-u33",
+        "forms": [
+          "May"
+        ]
+      },
+      {
+        "sentenceOf": "p100-04",
+        "chunk": "tango2000-p100",
+        "forms": [
+          "May"
+        ]
+      },
+      {
+        "sentenceOf": "p102-62",
+        "chunk": "tango2000-p102",
+        "forms": [
+          "May"
+        ]
+      },
+      {
+        "sentenceOf": "p108-30",
+        "chunk": "tango2000-p108",
+        "forms": [
+          "may"
+        ]
+      },
+      {
+        "sentenceOf": "p112-29",
+        "chunk": "tango2000-p112",
+        "forms": [
+          "May"
+        ]
+      },
+      {
+        "sentenceOf": "p115-16",
+        "chunk": "tango2000-p115",
+        "forms": [
+          "may"
+        ]
+      },
+      {
+        "sentenceOf": "p124-13",
+        "chunk": "tango2000-p124",
+        "forms": [
+          "May"
+        ]
+      }
+    ],
+    "p92-20": [
+      {
+        "sentenceOf": "p98-32-05",
+        "chunk": "tango2000-p98-u32",
+        "forms": [
+          "might"
+        ]
+      },
+      {
+        "sentenceOf": "p124-07",
+        "chunk": "tango2000-p124",
+        "forms": [
+          "might"
+        ]
+      }
+    ],
+    "p92-21": [
+      {
+        "sentenceOf": "p103-76",
+        "chunk": "tango2000-p103",
+        "forms": [
+          "must"
+        ]
+      },
+      {
+        "sentenceOf": "p112-33",
+        "chunk": "tango2000-p112",
+        "forms": [
+          "must"
+        ]
+      }
+    ],
+    "p92-22": [
+      {
+        "sentenceOf": "p4-10",
+        "chunk": "tango2000-p4",
+        "forms": [
+          "should"
+        ]
+      },
+      {
+        "sentenceOf": "p6-06",
+        "chunk": "tango2000-p6",
+        "forms": [
+          "should"
+        ]
+      },
+      {
+        "sentenceOf": "p7-27",
+        "chunk": "tango2000-p7",
+        "forms": [
+          "should"
+        ]
+      },
+      {
+        "sentenceOf": "p13-08",
+        "chunk": "tango2000-p13",
+        "forms": [
+          "should"
+        ]
+      },
+      {
+        "sentenceOf": "p13-15",
+        "chunk": "tango2000-p13",
+        "forms": [
+          "should"
+        ]
+      },
+      {
+        "sentenceOf": "p16-09",
+        "chunk": "tango2000-p16",
+        "forms": [
+          "should"
+        ]
+      },
+      {
+        "sentenceOf": "p19-39",
+        "chunk": "tango2000-p19",
+        "forms": [
+          "should"
+        ]
+      },
+      {
+        "sentenceOf": "p20-43",
+        "chunk": "tango2000-p20",
+        "forms": [
+          "should"
+        ]
+      },
+      {
+        "sentenceOf": "p28-07",
+        "chunk": "tango2000-p28",
+        "forms": [
+          "should"
+        ]
+      },
+      {
+        "sentenceOf": "p29-09",
+        "chunk": "tango2000-p29",
+        "forms": [
+          "should"
+        ]
+      },
+      {
+        "sentenceOf": "p37-12-28",
+        "chunk": "tango2000-p37-u12",
+        "forms": [
+          "should"
+        ]
+      },
+      {
+        "sentenceOf": "p50-08",
+        "chunk": "tango2000-p50",
+        "forms": [
+          "should"
+        ]
+      },
+      {
+        "sentenceOf": "p62-04",
+        "chunk": "tango2000-p62",
+        "forms": [
+          "should"
+        ]
+      },
+      {
+        "sentenceOf": "p63-22",
+        "chunk": "tango2000-p63",
+        "forms": [
+          "should"
+        ]
+      },
+      {
+        "sentenceOf": "p72-07",
+        "chunk": "tango2000-p72",
+        "forms": [
+          "should"
+        ]
+      },
+      {
+        "sentenceOf": "p108-30",
+        "chunk": "tango2000-p108",
+        "forms": [
+          "should"
+        ]
+      },
+      {
+        "sentenceOf": "p112-20",
+        "chunk": "tango2000-p112",
+        "forms": [
+          "should"
+        ]
+      }
+    ],
+    "p94-01": [
+      {
+        "sentenceOf": "p4-05",
+        "chunk": "tango2000-p4",
+        "forms": [
+          "about"
+        ]
+      },
+      {
+        "sentenceOf": "p7-23",
+        "chunk": "tango2000-p7",
+        "forms": [
+          "about"
+        ]
+      },
+      {
+        "sentenceOf": "p7-24",
+        "chunk": "tango2000-p7",
+        "forms": [
+          "about"
+        ]
+      },
+      {
+        "sentenceOf": "p9-50",
+        "chunk": "tango2000-p9",
+        "forms": [
+          "about"
+        ]
+      },
+      {
+        "sentenceOf": "p19-31",
+        "chunk": "tango2000-p19",
+        "forms": [
+          "about"
+        ]
+      },
+      {
+        "sentenceOf": "p20-46",
+        "chunk": "tango2000-p20",
+        "forms": [
+          "about"
+        ]
+      },
+      {
+        "sentenceOf": "p22-14",
+        "chunk": "tango2000-p22",
+        "forms": [
+          "about"
+        ]
+      },
+      {
+        "sentenceOf": "p37-13-05",
+        "chunk": "tango2000-p37-u13",
+        "forms": [
+          "about"
+        ]
+      },
+      {
+        "sentenceOf": "p40-04",
+        "chunk": "tango2000-p40",
+        "forms": [
+          "about"
+        ]
+      },
+      {
+        "sentenceOf": "p46-17",
+        "chunk": "tango2000-p46",
+        "forms": [
+          "about"
+        ]
+      },
+      {
+        "sentenceOf": "p52-48",
+        "chunk": "tango2000-p52",
+        "forms": [
+          "about"
+        ]
+      },
+      {
+        "sentenceOf": "p65-02",
+        "chunk": "tango2000-p65",
+        "forms": [
+          "about"
+        ]
+      },
+      {
+        "sentenceOf": "p65-07",
+        "chunk": "tango2000-p65",
+        "forms": [
+          "about"
+        ]
+      },
+      {
+        "sentenceOf": "p66-40",
+        "chunk": "tango2000-p66",
+        "forms": [
+          "about"
+        ]
+      },
+      {
+        "sentenceOf": "p77-24",
+        "chunk": "tango2000-p77",
+        "forms": [
+          "about"
+        ]
+      },
+      {
+        "sentenceOf": "p82-08",
+        "chunk": "tango2000-p82",
+        "forms": [
+          "about"
+        ]
+      },
+      {
+        "sentenceOf": "p101-48",
+        "chunk": "tango2000-p101",
+        "forms": [
+          "about"
+        ]
+      },
+      {
+        "sentenceOf": "p108-29",
+        "chunk": "tango2000-p108",
+        "forms": [
+          "about"
+        ]
+      },
+      {
+        "sentenceOf": "p119-06",
+        "chunk": "tango2000-p119",
+        "forms": [
+          "about"
+        ]
+      },
+      {
+        "sentenceOf": "p120-28",
+        "chunk": "tango2000-p120",
+        "forms": [
+          "about"
+        ]
+      }
+    ],
+    "p94-03": [
+      {
+        "sentenceOf": "p62-15",
+        "chunk": "tango2000-p62",
+        "forms": [
+          "across"
+        ]
+      }
+    ],
+    "p94-04": [
+      {
+        "sentenceOf": "p13-11",
+        "chunk": "tango2000-p13",
+        "forms": [
+          "After"
+        ]
+      },
+      {
+        "sentenceOf": "p19-36",
+        "chunk": "tango2000-p19",
+        "forms": [
+          "after"
+        ]
+      },
+      {
+        "sentenceOf": "p32-64",
+        "chunk": "tango2000-p32",
+        "forms": [
+          "After"
+        ]
+      },
+      {
+        "sentenceOf": "p35-11-03",
+        "chunk": "tango2000-p35-u11",
+        "forms": [
+          "after"
+        ]
+      },
+      {
+        "sentenceOf": "p35-11-04",
+        "chunk": "tango2000-p35-u11",
+        "forms": [
+          "after"
+        ]
+      },
+      {
+        "sentenceOf": "p40-03",
+        "chunk": "tango2000-p40",
+        "forms": [
+          "after"
+        ]
+      },
+      {
+        "sentenceOf": "p46-29",
+        "chunk": "tango2000-p46",
+        "forms": [
+          "after"
+        ]
+      },
+      {
+        "sentenceOf": "p101-46",
+        "chunk": "tango2000-p101",
+        "forms": [
+          "after"
+        ]
+      },
+      {
+        "sentenceOf": "p104-104",
+        "chunk": "tango2000-p104",
+        "forms": [
+          "after"
+        ]
+      },
+      {
+        "sentenceOf": "p107-01",
+        "chunk": "tango2000-p107",
+        "forms": [
+          "After"
+        ]
+      },
+      {
+        "sentenceOf": "p111-02",
+        "chunk": "tango2000-p111",
+        "forms": [
+          "after"
+        ]
+      },
+      {
+        "sentenceOf": "p115-07",
+        "chunk": "tango2000-p115",
+        "forms": [
+          "after"
+        ]
+      },
+      {
+        "sentenceOf": "p120-27",
+        "chunk": "tango2000-p120",
+        "forms": [
+          "after"
+        ]
+      }
+    ],
+    "p94-06": [
+      {
+        "sentenceOf": "p37-12-24",
+        "chunk": "tango2000-p37-u12",
+        "forms": [
+          "around"
+        ]
+      },
+      {
+        "sentenceOf": "p41-18",
+        "chunk": "tango2000-p41",
+        "forms": [
+          "around"
+        ]
+      },
+      {
+        "sentenceOf": "p69-20-02",
+        "chunk": "tango2000-p69-u20",
+        "forms": [
+          "around"
+        ]
+      }
+    ],
+    "p94-07": [
+      {
+        "sentenceOf": "p4-13",
+        "chunk": "tango2000-p4",
+        "forms": [
+          "at"
+        ]
+      },
+      {
+        "sentenceOf": "p6-01",
+        "chunk": "tango2000-p6",
+        "forms": [
+          "at"
+        ]
+      },
+      {
+        "sentenceOf": "p6-14",
+        "chunk": "tango2000-p6",
+        "forms": [
+          "at"
+        ]
+      },
+      {
+        "sentenceOf": "p8-36",
+        "chunk": "tango2000-p8",
+        "forms": [
+          "at"
+        ]
+      },
+      {
+        "sentenceOf": "p14-03",
+        "chunk": "tango2000-p14",
+        "forms": [
+          "at"
+        ]
+      },
+      {
+        "sentenceOf": "p14-04",
+        "chunk": "tango2000-p14",
+        "forms": [
+          "at"
+        ]
+      },
+      {
+        "sentenceOf": "p18-12",
+        "chunk": "tango2000-p18",
+        "forms": [
+          "at"
+        ]
+      },
+      {
+        "sentenceOf": "p19-21",
+        "chunk": "tango2000-p19",
+        "forms": [
+          "at"
+        ]
+      },
+      {
+        "sentenceOf": "p22-02",
+        "chunk": "tango2000-p22",
+        "forms": [
+          "at"
+        ]
+      },
+      {
+        "sentenceOf": "p22-05",
+        "chunk": "tango2000-p22",
+        "forms": [
+          "at"
+        ]
+      },
+      {
+        "sentenceOf": "p23-29",
+        "chunk": "tango2000-p23",
+        "forms": [
+          "at"
+        ]
+      },
+      {
+        "sentenceOf": "p23-30",
+        "chunk": "tango2000-p23",
+        "forms": [
+          "at"
+        ]
+      },
+      {
+        "sentenceOf": "p23-34",
+        "chunk": "tango2000-p23",
+        "forms": [
+          "at"
+        ]
+      },
+      {
+        "sentenceOf": "p23-35",
+        "chunk": "tango2000-p23",
+        "forms": [
+          "at"
+        ]
+      },
+      {
+        "sentenceOf": "p23-36",
+        "chunk": "tango2000-p23",
+        "forms": [
+          "at"
+        ]
+      },
+      {
+        "sentenceOf": "p28-12",
+        "chunk": "tango2000-p28",
+        "forms": [
+          "at"
+        ]
+      },
+      {
+        "sentenceOf": "p28-13",
+        "chunk": "tango2000-p28",
+        "forms": [
+          "at"
+        ]
+      },
+      {
+        "sentenceOf": "p35-11-02",
+        "chunk": "tango2000-p35-u11",
+        "forms": [
+          "at"
+        ]
+      },
+      {
+        "sentenceOf": "p35-11-08",
+        "chunk": "tango2000-p35-u11",
+        "forms": [
+          "at"
+        ]
+      },
+      {
+        "sentenceOf": "p40-01",
+        "chunk": "tango2000-p40",
+        "forms": [
+          "at"
+        ]
+      },
+      {
+        "sentenceOf": "p40-10",
+        "chunk": "tango2000-p40",
+        "forms": [
+          "at"
+        ]
+      },
+      {
+        "sentenceOf": "p45-14",
+        "chunk": "tango2000-p45",
+        "forms": [
+          "at"
+        ]
+      },
+      {
+        "sentenceOf": "p46-24",
+        "chunk": "tango2000-p46",
+        "forms": [
+          "at"
+        ]
+      },
+      {
+        "sentenceOf": "p46-26",
+        "chunk": "tango2000-p46",
+        "forms": [
+          "at"
+        ]
+      },
+      {
+        "sentenceOf": "p46-28",
+        "chunk": "tango2000-p46",
+        "forms": [
+          "at"
+        ]
+      },
+      {
+        "sentenceOf": "p50-11",
+        "chunk": "tango2000-p50",
+        "forms": [
+          "at"
+        ]
+      },
+      {
+        "sentenceOf": "p52-40",
+        "chunk": "tango2000-p52",
+        "forms": [
+          "at"
+        ]
+      },
+      {
+        "sentenceOf": "p52-45",
+        "chunk": "tango2000-p52",
+        "forms": [
+          "at"
+        ]
+      },
+      {
+        "sentenceOf": "p52-51",
+        "chunk": "tango2000-p52",
+        "forms": [
+          "at"
+        ]
+      },
+      {
+        "sentenceOf": "p53-74",
+        "chunk": "tango2000-p53",
+        "forms": [
+          "at"
+        ]
+      },
+      {
+        "sentenceOf": "p58-05",
+        "chunk": "tango2000-p58",
+        "forms": [
+          "at"
+        ]
+      },
+      {
+        "sentenceOf": "p58-13",
+        "chunk": "tango2000-p58",
+        "forms": [
+          "at"
+        ]
+      },
+      {
+        "sentenceOf": "p58-14",
+        "chunk": "tango2000-p58",
+        "forms": [
+          "at"
+        ]
+      },
+      {
+        "sentenceOf": "p59-21",
+        "chunk": "tango2000-p59",
+        "forms": [
+          "at"
+        ]
+      },
+      {
+        "sentenceOf": "p59-22",
+        "chunk": "tango2000-p59",
+        "forms": [
+          "at"
+        ]
+      },
+      {
+        "sentenceOf": "p59-25",
+        "chunk": "tango2000-p59",
+        "forms": [
+          "at"
+        ]
+      },
+      {
+        "sentenceOf": "p59-30",
+        "chunk": "tango2000-p59",
+        "forms": [
+          "at"
+        ]
+      },
+      {
+        "sentenceOf": "p59-35",
+        "chunk": "tango2000-p59",
+        "forms": [
+          "at"
+        ]
+      },
+      {
+        "sentenceOf": "p59-41",
+        "chunk": "tango2000-p59",
+        "forms": [
+          "at"
+        ]
+      },
+      {
+        "sentenceOf": "p63-18",
+        "chunk": "tango2000-p63",
+        "forms": [
+          "at"
+        ]
+      },
+      {
+        "sentenceOf": "p63-22",
+        "chunk": "tango2000-p63",
+        "forms": [
+          "at"
+        ]
+      },
+      {
+        "sentenceOf": "p65-12",
+        "chunk": "tango2000-p65",
+        "forms": [
+          "at"
+        ]
+      },
+      {
+        "sentenceOf": "p65-15",
+        "chunk": "tango2000-p65",
+        "forms": [
+          "at"
+        ]
+      },
+      {
+        "sentenceOf": "p66-24",
+        "chunk": "tango2000-p66",
+        "forms": [
+          "at"
+        ]
+      },
+      {
+        "sentenceOf": "p70-02",
+        "chunk": "tango2000-p70",
+        "forms": [
+          "at"
+        ]
+      },
+      {
+        "sentenceOf": "p72-07",
+        "chunk": "tango2000-p72",
+        "forms": [
+          "at"
+        ]
+      },
+      {
+        "sentenceOf": "p73-24",
+        "chunk": "tango2000-p73",
+        "forms": [
+          "at"
+        ]
+      },
+      {
+        "sentenceOf": "p83-28",
+        "chunk": "tango2000-p83",
+        "forms": [
+          "at"
+        ]
+      },
+      {
+        "sentenceOf": "p95-25",
+        "chunk": "tango2000-p95",
+        "forms": [
+          "at"
+        ]
+      },
+      {
+        "sentenceOf": "p100-08",
+        "chunk": "tango2000-p100",
+        "forms": [
+          "at"
+        ]
+      },
+      {
+        "sentenceOf": "p100-18",
+        "chunk": "tango2000-p100",
+        "forms": [
+          "at"
+        ]
+      },
+      {
+        "sentenceOf": "p100-19",
+        "chunk": "tango2000-p100",
+        "forms": [
+          "at"
+        ]
+      },
+      {
+        "sentenceOf": "p101-37",
+        "chunk": "tango2000-p101",
+        "forms": [
+          "at"
+        ]
+      },
+      {
+        "sentenceOf": "p101-47",
+        "chunk": "tango2000-p101",
+        "forms": [
+          "at"
+        ]
+      },
+      {
+        "sentenceOf": "p102-55",
+        "chunk": "tango2000-p102",
+        "forms": [
+          "at"
+        ]
+      },
+      {
+        "sentenceOf": "p107-04",
+        "chunk": "tango2000-p107",
+        "forms": [
+          "at"
+        ]
+      },
+      {
+        "sentenceOf": "p107-05",
+        "chunk": "tango2000-p107",
+        "forms": [
+          "at"
+        ]
+      },
+      {
+        "sentenceOf": "p115-13",
+        "chunk": "tango2000-p115",
+        "forms": [
+          "at"
+        ]
+      },
+      {
+        "sentenceOf": "p116-37",
+        "chunk": "tango2000-p116",
+        "forms": [
+          "at"
+        ]
+      },
+      {
+        "sentenceOf": "p121-42",
+        "chunk": "tango2000-p121",
+        "forms": [
+          "at"
+        ]
+      },
+      {
+        "sentenceOf": "p121-45",
+        "chunk": "tango2000-p121",
+        "forms": [
+          "at"
+        ]
+      },
+      {
+        "sentenceOf": "p126-46",
+        "chunk": "tango2000-p126",
+        "forms": [
+          "at"
+        ]
+      },
+      {
+        "sentenceOf": "p126-59",
+        "chunk": "tango2000-p126",
+        "forms": [
+          "at"
+        ]
+      }
+    ],
+    "p94-08": [
+      {
+        "sentenceOf": "p4-08",
+        "chunk": "tango2000-p4",
+        "forms": [
+          "before"
+        ]
+      },
+      {
+        "sentenceOf": "p6-04",
+        "chunk": "tango2000-p6",
+        "forms": [
+          "before"
+        ]
+      },
+      {
+        "sentenceOf": "p6-12",
+        "chunk": "tango2000-p6",
+        "forms": [
+          "before"
+        ]
+      },
+      {
+        "sentenceOf": "p8-40",
+        "chunk": "tango2000-p8",
+        "forms": [
+          "before"
+        ]
+      },
+      {
+        "sentenceOf": "p11-08",
+        "chunk": "tango2000-p11",
+        "forms": [
+          "before"
+        ]
+      },
+      {
+        "sentenceOf": "p18-11",
+        "chunk": "tango2000-p18",
+        "forms": [
+          "before"
+        ]
+      },
+      {
+        "sentenceOf": "p28-07",
+        "chunk": "tango2000-p28",
+        "forms": [
+          "before"
+        ]
+      },
+      {
+        "sentenceOf": "p29-01",
+        "chunk": "tango2000-p29",
+        "forms": [
+          "before"
+        ]
+      },
+      {
+        "sentenceOf": "p35-11-06",
+        "chunk": "tango2000-p35-u11",
+        "forms": [
+          "before"
+        ]
+      },
+      {
+        "sentenceOf": "p47-47",
+        "chunk": "tango2000-p47",
+        "forms": [
+          "before"
+        ]
+      },
+      {
+        "sentenceOf": "p50-16",
+        "chunk": "tango2000-p50",
+        "forms": [
+          "before"
+        ]
+      },
+      {
+        "sentenceOf": "p72-04",
+        "chunk": "tango2000-p72",
+        "forms": [
+          "before"
+        ]
+      },
+      {
+        "sentenceOf": "p72-12",
+        "chunk": "tango2000-p72",
+        "forms": [
+          "before"
+        ]
+      },
+      {
+        "sentenceOf": "p72-14",
+        "chunk": "tango2000-p72",
+        "forms": [
+          "before"
+        ]
+      },
+      {
+        "sentenceOf": "p92-05",
+        "chunk": "tango2000-p92",
+        "forms": [
+          "before"
+        ]
+      },
+      {
+        "sentenceOf": "p92-21",
+        "chunk": "tango2000-p92",
+        "forms": [
+          "before"
+        ]
+      },
+      {
+        "sentenceOf": "p101-43",
+        "chunk": "tango2000-p101",
+        "forms": [
+          "before"
+        ]
+      },
+      {
+        "sentenceOf": "p107-10",
+        "chunk": "tango2000-p107",
+        "forms": [
+          "before"
+        ]
+      },
+      {
+        "sentenceOf": "p108-24",
+        "chunk": "tango2000-p108",
+        "forms": [
+          "before"
+        ]
+      },
+      {
+        "sentenceOf": "p111-09",
+        "chunk": "tango2000-p111",
+        "forms": [
+          "before"
+        ]
+      },
+      {
+        "sentenceOf": "p112-20",
+        "chunk": "tango2000-p112",
+        "forms": [
+          "before"
+        ]
+      },
+      {
+        "sentenceOf": "p112-33",
+        "chunk": "tango2000-p112",
+        "forms": [
+          "before"
+        ]
+      }
+    ],
+    "p94-12": [
+      {
+        "sentenceOf": "p7-25",
+        "chunk": "tango2000-p7",
+        "forms": [
+          "between"
+        ]
+      },
+      {
+        "sentenceOf": "p31-41",
+        "chunk": "tango2000-p31",
+        "forms": [
+          "between"
+        ]
+      }
+    ],
+    "p94-13": [
+      {
+        "sentenceOf": "p7-17",
+        "chunk": "tango2000-p7",
+        "forms": [
+          "by"
+        ]
+      },
+      {
+        "sentenceOf": "p19-27",
+        "chunk": "tango2000-p19",
+        "forms": [
+          "by"
+        ]
+      },
+      {
+        "sentenceOf": "p22-04",
+        "chunk": "tango2000-p22",
+        "forms": [
+          "by"
+        ]
+      },
+      {
+        "sentenceOf": "p24-53",
+        "chunk": "tango2000-p24",
+        "forms": [
+          "by"
+        ]
+      },
+      {
+        "sentenceOf": "p36-10",
+        "chunk": "tango2000-p36",
+        "forms": [
+          "by"
+        ]
+      },
+      {
+        "sentenceOf": "p46-22",
+        "chunk": "tango2000-p46",
+        "forms": [
+          "by"
+        ]
+      },
+      {
+        "sentenceOf": "p46-33",
+        "chunk": "tango2000-p46",
+        "forms": [
+          "by"
+        ]
+      },
+      {
+        "sentenceOf": "p47-46",
+        "chunk": "tango2000-p47",
+        "forms": [
+          "by"
+        ]
+      },
+      {
+        "sentenceOf": "p59-26",
+        "chunk": "tango2000-p59",
+        "forms": [
+          "by"
+        ]
+      },
+      {
+        "sentenceOf": "p62-05",
+        "chunk": "tango2000-p62",
+        "forms": [
+          "by"
+        ]
+      },
+      {
+        "sentenceOf": "p62-07",
+        "chunk": "tango2000-p62",
+        "forms": [
+          "by"
+        ]
+      },
+      {
+        "sentenceOf": "p62-10",
+        "chunk": "tango2000-p62",
+        "forms": [
+          "by"
+        ]
+      },
+      {
+        "sentenceOf": "p62-11",
+        "chunk": "tango2000-p62",
+        "forms": [
+          "by"
+        ]
+      },
+      {
+        "sentenceOf": "p70-07",
+        "chunk": "tango2000-p70",
+        "forms": [
+          "by"
+        ]
+      },
+      {
+        "sentenceOf": "p72-07",
+        "chunk": "tango2000-p72",
+        "forms": [
+          "by"
+        ]
+      },
+      {
+        "sentenceOf": "p77-22",
+        "chunk": "tango2000-p77",
+        "forms": [
+          "by"
+        ]
+      },
+      {
+        "sentenceOf": "p80-09",
+        "chunk": "tango2000-p80",
+        "forms": [
+          "by"
+        ]
+      },
+      {
+        "sentenceOf": "p87-13",
+        "chunk": "tango2000-p87",
+        "forms": [
+          "by"
+        ]
+      },
+      {
+        "sentenceOf": "p98-32-07",
+        "chunk": "tango2000-p98-u32",
+        "forms": [
+          "by"
+        ]
+      },
+      {
+        "sentenceOf": "p102-57",
+        "chunk": "tango2000-p102",
+        "forms": [
+          "by"
+        ]
+      },
+      {
+        "sentenceOf": "p111-04",
+        "chunk": "tango2000-p111",
+        "forms": [
+          "by"
+        ]
+      },
+      {
+        "sentenceOf": "p112-25",
+        "chunk": "tango2000-p112",
+        "forms": [
+          "by"
+        ]
+      }
+    ],
+    "p94-14": [
+      {
+        "sentenceOf": "p50-10",
+        "chunk": "tango2000-p50",
+        "forms": [
+          "down"
+        ]
+      },
+      {
+        "sentenceOf": "p51-23",
+        "chunk": "tango2000-p51",
+        "forms": [
+          "down"
+        ]
+      },
+      {
+        "sentenceOf": "p80-10",
+        "chunk": "tango2000-p80",
+        "forms": [
+          "down"
+        ]
+      },
+      {
+        "sentenceOf": "p94-11",
+        "chunk": "tango2000-p94",
+        "forms": [
+          "down"
+        ]
+      },
+      {
+        "sentenceOf": "p100-21",
+        "chunk": "tango2000-p100",
+        "forms": [
+          "down"
+        ]
+      },
+      {
+        "sentenceOf": "p115-17",
+        "chunk": "tango2000-p115",
+        "forms": [
+          "down"
+        ]
+      },
+      {
+        "sentenceOf": "p125-32",
+        "chunk": "tango2000-p125",
+        "forms": [
+          "down"
+        ]
+      }
+    ],
+    "p94-15": [
+      {
+        "sentenceOf": "p121-45",
+        "chunk": "tango2000-p121",
+        "forms": [
+          "during"
+        ]
+      },
+      {
+        "sentenceOf": "p125-36",
+        "chunk": "tango2000-p125",
+        "forms": [
+          "during"
+        ]
+      }
+    ],
+    "p95-17": [
+      {
+        "sentenceOf": "p4-06",
+        "chunk": "tango2000-p4",
+        "forms": [
+          "for"
+        ]
+      },
+      {
+        "sentenceOf": "p6-15",
+        "chunk": "tango2000-p6",
+        "forms": [
+          "for"
+        ]
+      },
+      {
+        "sentenceOf": "p7-26",
+        "chunk": "tango2000-p7",
+        "forms": [
+          "for"
+        ]
+      },
+      {
+        "sentenceOf": "p7-29",
+        "chunk": "tango2000-p7",
+        "forms": [
+          "for"
+        ]
+      },
+      {
+        "sentenceOf": "p11-16",
+        "chunk": "tango2000-p11",
+        "forms": [
+          "for"
+        ]
+      },
+      {
+        "sentenceOf": "p12-24",
+        "chunk": "tango2000-p12",
+        "forms": [
+          "for"
+        ]
+      },
+      {
+        "sentenceOf": "p13-09",
+        "chunk": "tango2000-p13",
+        "forms": [
+          "for"
+        ]
+      },
+      {
+        "sentenceOf": "p13-11",
+        "chunk": "tango2000-p13",
+        "forms": [
+          "for"
+        ]
+      },
+      {
+        "sentenceOf": "p14-01",
+        "chunk": "tango2000-p14",
+        "forms": [
+          "for"
+        ]
+      },
+      {
+        "sentenceOf": "p18-14",
+        "chunk": "tango2000-p18",
+        "forms": [
+          "for"
+        ]
+      },
+      {
+        "sentenceOf": "p18-18",
+        "chunk": "tango2000-p18",
+        "forms": [
+          "for"
+        ]
+      },
+      {
+        "sentenceOf": "p19-21",
+        "chunk": "tango2000-p19",
+        "forms": [
+          "for"
+        ]
+      },
+      {
+        "sentenceOf": "p19-39",
+        "chunk": "tango2000-p19",
+        "forms": [
+          "for"
+        ]
+      },
+      {
+        "sentenceOf": "p22-04",
+        "chunk": "tango2000-p22",
+        "forms": [
+          "for"
+        ]
+      },
+      {
+        "sentenceOf": "p22-14",
+        "chunk": "tango2000-p22",
+        "forms": [
+          "for"
+        ]
+      },
+      {
+        "sentenceOf": "p23-22",
+        "chunk": "tango2000-p23",
+        "forms": [
+          "for"
+        ]
+      },
+      {
+        "sentenceOf": "p24-50",
+        "chunk": "tango2000-p24",
+        "forms": [
+          "for"
+        ]
+      },
+      {
+        "sentenceOf": "p24-60",
+        "chunk": "tango2000-p24",
+        "forms": [
+          "for"
+        ]
+      },
+      {
+        "sentenceOf": "p29-04",
+        "chunk": "tango2000-p29",
+        "forms": [
+          "for"
+        ]
+      },
+      {
+        "sentenceOf": "p29-15",
+        "chunk": "tango2000-p29",
+        "forms": [
+          "for"
+        ]
+      },
+      {
+        "sentenceOf": "p30-19",
+        "chunk": "tango2000-p30",
+        "forms": [
+          "for"
+        ]
+      },
+      {
+        "sentenceOf": "p30-20",
+        "chunk": "tango2000-p30",
+        "forms": [
+          "for"
+        ]
+      },
+      {
+        "sentenceOf": "p30-21",
+        "chunk": "tango2000-p30",
+        "forms": [
+          "for"
+        ]
+      },
+      {
+        "sentenceOf": "p30-23",
+        "chunk": "tango2000-p30",
+        "forms": [
+          "for"
+        ]
+      },
+      {
+        "sentenceOf": "p30-24",
+        "chunk": "tango2000-p30",
+        "forms": [
+          "for"
+        ]
+      },
+      {
+        "sentenceOf": "p30-26",
+        "chunk": "tango2000-p30",
+        "forms": [
+          "for"
+        ]
+      },
+      {
+        "sentenceOf": "p30-27",
+        "chunk": "tango2000-p30",
+        "forms": [
+          "for"
+        ]
+      },
+      {
+        "sentenceOf": "p31-40",
+        "chunk": "tango2000-p31",
+        "forms": [
+          "for"
+        ]
+      },
+      {
+        "sentenceOf": "p32-57",
+        "chunk": "tango2000-p32",
+        "forms": [
+          "for"
+        ]
+      },
+      {
+        "sentenceOf": "p32-64",
+        "chunk": "tango2000-p32",
+        "forms": [
+          "for"
+        ]
+      },
+      {
+        "sentenceOf": "p32-69",
+        "chunk": "tango2000-p32",
+        "forms": [
+          "for"
+        ]
+      },
+      {
+        "sentenceOf": "p36-22",
+        "chunk": "tango2000-p36",
+        "forms": [
+          "for"
+        ]
+      },
+      {
+        "sentenceOf": "p37-12-27",
+        "chunk": "tango2000-p37-u12",
+        "forms": [
+          "for"
+        ]
+      },
+      {
+        "sentenceOf": "p37-13-08",
+        "chunk": "tango2000-p37-u13",
+        "forms": [
+          "for"
+        ]
+      },
+      {
+        "sentenceOf": "p40-12",
+        "chunk": "tango2000-p40",
+        "forms": [
+          "for"
+        ]
+      },
+      {
+        "sentenceOf": "p40-15",
+        "chunk": "tango2000-p40",
+        "forms": [
+          "for"
+        ]
+      },
+      {
+        "sentenceOf": "p41-23",
+        "chunk": "tango2000-p41",
+        "forms": [
+          "for"
+        ]
+      },
+      {
+        "sentenceOf": "p45-09",
+        "chunk": "tango2000-p45",
+        "forms": [
+          "for"
+        ]
+      },
+      {
+        "sentenceOf": "p45-10",
+        "chunk": "tango2000-p45",
+        "forms": [
+          "for"
+        ]
+      },
+      {
+        "sentenceOf": "p47-38",
+        "chunk": "tango2000-p47",
+        "forms": [
+          "for"
+        ]
+      },
+      {
+        "sentenceOf": "p50-02",
+        "chunk": "tango2000-p50",
+        "forms": [
+          "for"
+        ]
+      },
+      {
+        "sentenceOf": "p50-07",
+        "chunk": "tango2000-p50",
+        "forms": [
+          "for"
+        ]
+      },
+      {
+        "sentenceOf": "p52-39",
+        "chunk": "tango2000-p52",
+        "forms": [
+          "for"
+        ]
+      },
+      {
+        "sentenceOf": "p52-44",
+        "chunk": "tango2000-p52",
+        "forms": [
+          "for"
+        ]
+      },
+      {
+        "sentenceOf": "p53-62",
+        "chunk": "tango2000-p53",
+        "forms": [
+          "for"
+        ]
+      },
+      {
+        "sentenceOf": "p58-20",
+        "chunk": "tango2000-p58",
+        "forms": [
+          "for"
+        ]
+      },
+      {
+        "sentenceOf": "p59-28",
+        "chunk": "tango2000-p59",
+        "forms": [
+          "for"
+        ]
+      },
+      {
+        "sentenceOf": "p62-17",
+        "chunk": "tango2000-p62",
+        "forms": [
+          "for"
+        ]
+      },
+      {
+        "sentenceOf": "p66-23",
+        "chunk": "tango2000-p66",
+        "forms": [
+          "for"
+        ]
+      },
+      {
+        "sentenceOf": "p69-20-06",
+        "chunk": "tango2000-p69-u20",
+        "forms": [
+          "for"
+        ]
+      },
+      {
+        "sentenceOf": "p70-01",
+        "chunk": "tango2000-p70",
+        "forms": [
+          "for"
+        ]
+      },
+      {
+        "sentenceOf": "p70-07",
+        "chunk": "tango2000-p70",
+        "forms": [
+          "for"
+        ]
+      },
+      {
+        "sentenceOf": "p72-15",
+        "chunk": "tango2000-p72",
+        "forms": [
+          "for"
+        ]
+      },
+      {
+        "sentenceOf": "p73-27",
+        "chunk": "tango2000-p73",
+        "forms": [
+          "for"
+        ]
+      },
+      {
+        "sentenceOf": "p76-13",
+        "chunk": "tango2000-p76",
+        "forms": [
+          "for"
+        ]
+      },
+      {
+        "sentenceOf": "p77-22",
+        "chunk": "tango2000-p77",
+        "forms": [
+          "for"
+        ]
+      },
+      {
+        "sentenceOf": "p82-06",
+        "chunk": "tango2000-p82",
+        "forms": [
+          "for"
+        ]
+      },
+      {
+        "sentenceOf": "p87-04",
+        "chunk": "tango2000-p87",
+        "forms": [
+          "for"
+        ]
+      },
+      {
+        "sentenceOf": "p100-12",
+        "chunk": "tango2000-p100",
+        "forms": [
+          "for"
+        ]
+      },
+      {
+        "sentenceOf": "p101-24",
+        "chunk": "tango2000-p101",
+        "forms": [
+          "for"
+        ]
+      },
+      {
+        "sentenceOf": "p101-30",
+        "chunk": "tango2000-p101",
+        "forms": [
+          "for"
+        ]
+      },
+      {
+        "sentenceOf": "p102-52",
+        "chunk": "tango2000-p102",
+        "forms": [
+          "for"
+        ]
+      },
+      {
+        "sentenceOf": "p104-101",
+        "chunk": "tango2000-p104",
+        "forms": [
+          "for"
+        ]
+      },
+      {
+        "sentenceOf": "p104-102",
+        "chunk": "tango2000-p104",
+        "forms": [
+          "for"
+        ]
+      },
+      {
+        "sentenceOf": "p107-18",
+        "chunk": "tango2000-p107",
+        "forms": [
+          "for"
+        ]
+      },
+      {
+        "sentenceOf": "p112-22",
+        "chunk": "tango2000-p112",
+        "forms": [
+          "for"
+        ]
+      },
+      {
+        "sentenceOf": "p115-03",
+        "chunk": "tango2000-p115",
+        "forms": [
+          "for"
+        ]
+      },
+      {
+        "sentenceOf": "p119-08",
+        "chunk": "tango2000-p119",
+        "forms": [
+          "for"
+        ]
+      },
+      {
+        "sentenceOf": "p119-11",
+        "chunk": "tango2000-p119",
+        "forms": [
+          "for"
+        ]
+      },
+      {
+        "sentenceOf": "p120-33",
+        "chunk": "tango2000-p120",
+        "forms": [
+          "for"
+        ]
+      },
+      {
+        "sentenceOf": "p120-34",
+        "chunk": "tango2000-p120",
+        "forms": [
+          "for"
+        ]
+      },
+      {
+        "sentenceOf": "p121-38",
+        "chunk": "tango2000-p121",
+        "forms": [
+          "for"
+        ]
+      },
+      {
+        "sentenceOf": "p121-47",
+        "chunk": "tango2000-p121",
+        "forms": [
+          "for"
+        ]
+      },
+      {
+        "sentenceOf": "p124-12",
+        "chunk": "tango2000-p124",
+        "forms": [
+          "for"
+        ]
+      },
+      {
+        "sentenceOf": "p124-14",
+        "chunk": "tango2000-p124",
+        "forms": [
+          "for"
+        ]
+      },
+      {
+        "sentenceOf": "p125-22",
+        "chunk": "tango2000-p125",
+        "forms": [
+          "forest"
+        ]
+      },
+      {
+        "sentenceOf": "p125-26",
+        "chunk": "tango2000-p125",
+        "forms": [
+          "for"
+        ]
+      }
+    ],
+    "p95-18": [
+      {
+        "sentenceOf": "p4-10",
+        "chunk": "tango2000-p4",
+        "forms": [
+          "from"
+        ]
+      },
+      {
+        "sentenceOf": "p7-19",
+        "chunk": "tango2000-p7",
+        "forms": [
+          "from"
+        ]
+      },
+      {
+        "sentenceOf": "p12-23",
+        "chunk": "tango2000-p12",
+        "forms": [
+          "from"
+        ]
+      },
+      {
+        "sentenceOf": "p23-34",
+        "chunk": "tango2000-p23",
+        "forms": [
+          "from"
+        ]
+      },
+      {
+        "sentenceOf": "p31-39",
+        "chunk": "tango2000-p31",
+        "forms": [
+          "from"
+        ]
+      },
+      {
+        "sentenceOf": "p47-34",
+        "chunk": "tango2000-p47",
+        "forms": [
+          "from"
+        ]
+      },
+      {
+        "sentenceOf": "p51-20",
+        "chunk": "tango2000-p51",
+        "forms": [
+          "from"
+        ]
+      },
+      {
+        "sentenceOf": "p51-29",
+        "chunk": "tango2000-p51",
+        "forms": [
+          "from"
+        ]
+      },
+      {
+        "sentenceOf": "p62-09",
+        "chunk": "tango2000-p62",
+        "forms": [
+          "from"
+        ]
+      },
+      {
+        "sentenceOf": "p65-15",
+        "chunk": "tango2000-p65",
+        "forms": [
+          "from"
+        ]
+      },
+      {
+        "sentenceOf": "p65-18",
+        "chunk": "tango2000-p65",
+        "forms": [
+          "from"
+        ]
+      },
+      {
+        "sentenceOf": "p69-20-05",
+        "chunk": "tango2000-p69-u20",
+        "forms": [
+          "from"
+        ]
+      },
+      {
+        "sentenceOf": "p73-22",
+        "chunk": "tango2000-p73",
+        "forms": [
+          "from"
+        ]
+      },
+      {
+        "sentenceOf": "p73-29",
+        "chunk": "tango2000-p73",
+        "forms": [
+          "from"
+        ]
+      },
+      {
+        "sentenceOf": "p83-29",
+        "chunk": "tango2000-p83",
+        "forms": [
+          "from"
+        ]
+      },
+      {
+        "sentenceOf": "p91-03",
+        "chunk": "tango2000-p91",
+        "forms": [
+          "from"
+        ]
+      },
+      {
+        "sentenceOf": "p91-07",
+        "chunk": "tango2000-p91",
+        "forms": [
+          "from"
+        ]
+      },
+      {
+        "sentenceOf": "p94-03",
+        "chunk": "tango2000-p94",
+        "forms": [
+          "from"
+        ]
+      },
+      {
+        "sentenceOf": "p100-08",
+        "chunk": "tango2000-p100",
+        "forms": [
+          "from"
+        ]
+      },
+      {
+        "sentenceOf": "p101-38",
+        "chunk": "tango2000-p101",
+        "forms": [
+          "from"
+        ]
+      },
+      {
+        "sentenceOf": "p111-13",
+        "chunk": "tango2000-p111",
+        "forms": [
+          "from"
+        ]
+      },
+      {
+        "sentenceOf": "p111-19",
+        "chunk": "tango2000-p111",
+        "forms": [
+          "from"
+        ]
+      },
+      {
+        "sentenceOf": "p119-10",
+        "chunk": "tango2000-p119",
+        "forms": [
+          "from"
+        ]
+      },
+      {
+        "sentenceOf": "p119-15",
+        "chunk": "tango2000-p119",
+        "forms": [
+          "from"
+        ]
+      },
+      {
+        "sentenceOf": "p124-10",
+        "chunk": "tango2000-p124",
+        "forms": [
+          "from"
+        ]
+      },
+      {
+        "sentenceOf": "p124-11",
+        "chunk": "tango2000-p124",
+        "forms": [
+          "from"
+        ]
+      },
+      {
+        "sentenceOf": "p125-35",
+        "chunk": "tango2000-p125",
+        "forms": [
+          "from"
+        ]
+      }
+    ],
+    "p95-19": [
+      {
+        "sentenceOf": "p4-03",
+        "chunk": "tango2000-p4",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p4-12",
+        "chunk": "tango2000-p4",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p6-03",
+        "chunk": "tango2000-p6",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p6-05",
+        "chunk": "tango2000-p6",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p7-33",
+        "chunk": "tango2000-p7",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p8-47",
+        "chunk": "tango2000-p8",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p11-06",
+        "chunk": "tango2000-p11",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p11-09",
+        "chunk": "tango2000-p11",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p11-19",
+        "chunk": "tango2000-p11",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p16-17",
+        "chunk": "tango2000-p16",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p18-01",
+        "chunk": "tango2000-p18",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p18-05",
+        "chunk": "tango2000-p18",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p18-10",
+        "chunk": "tango2000-p18",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p18-11",
+        "chunk": "tango2000-p18",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p18-13",
+        "chunk": "tango2000-p18",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p18-16",
+        "chunk": "tango2000-p18",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p19-23",
+        "chunk": "tango2000-p19",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p19-25",
+        "chunk": "tango2000-p19",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p19-31",
+        "chunk": "tango2000-p19",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p19-33",
+        "chunk": "tango2000-p19",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p19-34",
+        "chunk": "tango2000-p19",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p19-37",
+        "chunk": "tango2000-p19",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p19-38",
+        "chunk": "tango2000-p19",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p20-42",
+        "chunk": "tango2000-p20",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p20-45",
+        "chunk": "tango2000-p20",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p22-01",
+        "chunk": "tango2000-p22",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p22-03",
+        "chunk": "tango2000-p22",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p22-15",
+        "chunk": "tango2000-p22",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p22-16",
+        "chunk": "tango2000-p22",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p22-18",
+        "chunk": "tango2000-p22",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p23-21",
+        "chunk": "tango2000-p23",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p23-23",
+        "chunk": "tango2000-p23",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p23-24",
+        "chunk": "tango2000-p23",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p23-26",
+        "chunk": "tango2000-p23",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p23-27",
+        "chunk": "tango2000-p23",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p23-29",
+        "chunk": "tango2000-p23",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p23-30",
+        "chunk": "tango2000-p23",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p23-31",
+        "chunk": "tango2000-p23",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p23-32",
+        "chunk": "tango2000-p23",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p23-33",
+        "chunk": "tango2000-p23",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p23-38",
+        "chunk": "tango2000-p23",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p23-39",
+        "chunk": "tango2000-p23",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p24-41",
+        "chunk": "tango2000-p24",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p24-44",
+        "chunk": "tango2000-p24",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p24-52",
+        "chunk": "tango2000-p24",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p24-55",
+        "chunk": "tango2000-p24",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p28-10",
+        "chunk": "tango2000-p28",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p29-02",
+        "chunk": "tango2000-p29",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p29-07",
+        "chunk": "tango2000-p29",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p29-11",
+        "chunk": "tango2000-p29",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p29-13",
+        "chunk": "tango2000-p29",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p29-18",
+        "chunk": "tango2000-p29",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p30-22",
+        "chunk": "tango2000-p30",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p30-23",
+        "chunk": "tango2000-p30",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p30-32",
+        "chunk": "tango2000-p30",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p31-38",
+        "chunk": "tango2000-p31",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p31-42",
+        "chunk": "tango2000-p31",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p31-44",
+        "chunk": "tango2000-p31",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p31-47",
+        "chunk": "tango2000-p31",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p32-59",
+        "chunk": "tango2000-p32",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p32-61",
+        "chunk": "tango2000-p32",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p32-67",
+        "chunk": "tango2000-p32",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p36-04",
+        "chunk": "tango2000-p36",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p36-06",
+        "chunk": "tango2000-p36",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p36-09",
+        "chunk": "tango2000-p36",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p36-11",
+        "chunk": "tango2000-p36",
+        "forms": [
+          "In"
+        ]
+      },
+      {
+        "sentenceOf": "p36-23",
+        "chunk": "tango2000-p36",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p37-13-01",
+        "chunk": "tango2000-p37-u13",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p37-13-06",
+        "chunk": "tango2000-p37-u13",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p40-02",
+        "chunk": "tango2000-p40",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p41-18",
+        "chunk": "tango2000-p41",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p45-02",
+        "chunk": "tango2000-p45",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p45-06",
+        "chunk": "tango2000-p45",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p45-08",
+        "chunk": "tango2000-p45",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p45-09",
+        "chunk": "tango2000-p45",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p45-10",
+        "chunk": "tango2000-p45",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p45-11",
+        "chunk": "tango2000-p45",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p46-17",
+        "chunk": "tango2000-p46",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p46-20",
+        "chunk": "tango2000-p46",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p46-22",
+        "chunk": "tango2000-p46",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p46-25",
+        "chunk": "tango2000-p46",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p46-30",
+        "chunk": "tango2000-p46",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p47-36",
+        "chunk": "tango2000-p47",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p47-41",
+        "chunk": "tango2000-p47",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p50-02",
+        "chunk": "tango2000-p50",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p50-05",
+        "chunk": "tango2000-p50",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p50-08",
+        "chunk": "tango2000-p50",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p50-15",
+        "chunk": "tango2000-p50",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p50-17",
+        "chunk": "tango2000-p50",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p51-22",
+        "chunk": "tango2000-p51",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p51-23",
+        "chunk": "tango2000-p51",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p51-29",
+        "chunk": "tango2000-p51",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p51-35",
+        "chunk": "tango2000-p51",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p51-37",
+        "chunk": "tango2000-p51",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p52-43",
+        "chunk": "tango2000-p52",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p52-57",
+        "chunk": "tango2000-p52",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p53-62",
+        "chunk": "tango2000-p53",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p53-66",
+        "chunk": "tango2000-p53",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p53-68",
+        "chunk": "tango2000-p53",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p58-04",
+        "chunk": "tango2000-p58",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p58-06",
+        "chunk": "tango2000-p58",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p58-09",
+        "chunk": "tango2000-p58",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p58-18",
+        "chunk": "tango2000-p58",
+        "forms": [
+          "In"
+        ]
+      },
+      {
+        "sentenceOf": "p58-20",
+        "chunk": "tango2000-p58",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p59-21",
+        "chunk": "tango2000-p59",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p59-23",
+        "chunk": "tango2000-p59",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p59-29",
+        "chunk": "tango2000-p59",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p59-41",
+        "chunk": "tango2000-p59",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p62-16",
+        "chunk": "tango2000-p62",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p62-17",
+        "chunk": "tango2000-p62",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p63-22",
+        "chunk": "tango2000-p63",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p65-04",
+        "chunk": "tango2000-p65",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p65-08",
+        "chunk": "tango2000-p65",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p65-10",
+        "chunk": "tango2000-p65",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p65-12",
+        "chunk": "tango2000-p65",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p65-13",
+        "chunk": "tango2000-p65",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p65-17",
+        "chunk": "tango2000-p65",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p69-20-01",
+        "chunk": "tango2000-p69-u20",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p69-21-02",
+        "chunk": "tango2000-p69-u21",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p70-02",
+        "chunk": "tango2000-p70",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p70-06",
+        "chunk": "tango2000-p70",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p72-01",
+        "chunk": "tango2000-p72",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p72-02",
+        "chunk": "tango2000-p72",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p72-03",
+        "chunk": "tango2000-p72",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p72-12",
+        "chunk": "tango2000-p72",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p72-16",
+        "chunk": "tango2000-p72",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p73-18",
+        "chunk": "tango2000-p73",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p73-23",
+        "chunk": "tango2000-p73",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p73-26",
+        "chunk": "tango2000-p73",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p73-28",
+        "chunk": "tango2000-p73",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p73-29",
+        "chunk": "tango2000-p73",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p76-03",
+        "chunk": "tango2000-p76",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p76-10",
+        "chunk": "tango2000-p76",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p76-11",
+        "chunk": "tango2000-p76",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p76-12",
+        "chunk": "tango2000-p76",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p76-15",
+        "chunk": "tango2000-p76",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p76-16",
+        "chunk": "tango2000-p76",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p76-17",
+        "chunk": "tango2000-p76",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p77-24",
+        "chunk": "tango2000-p77",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p77-27",
+        "chunk": "tango2000-p77",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p77-28",
+        "chunk": "tango2000-p77",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p77-29",
+        "chunk": "tango2000-p77",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p80-01",
+        "chunk": "tango2000-p80",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p80-08",
+        "chunk": "tango2000-p80",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p80-11",
+        "chunk": "tango2000-p80",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p82-13",
+        "chunk": "tango2000-p82",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p82-15",
+        "chunk": "tango2000-p82",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p83-23",
+        "chunk": "tango2000-p83",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p83-27",
+        "chunk": "tango2000-p83",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p83-33",
+        "chunk": "tango2000-p83",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p84-35",
+        "chunk": "tango2000-p84",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p87-12",
+        "chunk": "tango2000-p87",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p88-13",
+        "chunk": "tango2000-p88",
+        "forms": [
+          "In"
+        ]
+      },
+      {
+        "sentenceOf": "p88-18",
+        "chunk": "tango2000-p88",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p95-22",
+        "chunk": "tango2000-p95",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p98-32-08",
+        "chunk": "tango2000-p98-u32",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p100-06",
+        "chunk": "tango2000-p100",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p100-07",
+        "chunk": "tango2000-p100",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p100-09",
+        "chunk": "tango2000-p100",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p100-10",
+        "chunk": "tango2000-p100",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p100-11",
+        "chunk": "tango2000-p100",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p100-12",
+        "chunk": "tango2000-p100",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p100-14",
+        "chunk": "tango2000-p100",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p100-15",
+        "chunk": "tango2000-p100",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p100-22",
+        "chunk": "tango2000-p100",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p101-34",
+        "chunk": "tango2000-p101",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p101-36",
+        "chunk": "tango2000-p101",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p101-44",
+        "chunk": "tango2000-p101",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p102-50",
+        "chunk": "tango2000-p102",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p102-64",
+        "chunk": "tango2000-p102",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p102-65",
+        "chunk": "tango2000-p102",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p104-108",
+        "chunk": "tango2000-p104",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p107-09",
+        "chunk": "tango2000-p107",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p107-15",
+        "chunk": "tango2000-p107",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p108-23",
+        "chunk": "tango2000-p108",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p108-27",
+        "chunk": "tango2000-p108",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p111-19",
+        "chunk": "tango2000-p111",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p112-20",
+        "chunk": "tango2000-p112",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p112-21",
+        "chunk": "tango2000-p112",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p112-27",
+        "chunk": "tango2000-p112",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p112-31",
+        "chunk": "tango2000-p112",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p115-07",
+        "chunk": "tango2000-p115",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p115-11",
+        "chunk": "tango2000-p115",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p115-14",
+        "chunk": "tango2000-p115",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p115-18",
+        "chunk": "tango2000-p115",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p116-38",
+        "chunk": "tango2000-p116",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p119-01",
+        "chunk": "tango2000-p119",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p119-03",
+        "chunk": "tango2000-p119",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p120-33",
+        "chunk": "tango2000-p120",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p121-51",
+        "chunk": "tango2000-p121",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p124-09",
+        "chunk": "tango2000-p124",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p125-21",
+        "chunk": "tango2000-p125",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p125-22",
+        "chunk": "tango2000-p125",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p125-33",
+        "chunk": "tango2000-p125",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p125-34",
+        "chunk": "tango2000-p125",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p125-37",
+        "chunk": "tango2000-p125",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p125-42",
+        "chunk": "tango2000-p125",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p126-45",
+        "chunk": "tango2000-p126",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p126-52",
+        "chunk": "tango2000-p126",
+        "forms": [
+          "in"
+        ]
+      },
+      {
+        "sentenceOf": "p126-54",
+        "chunk": "tango2000-p126",
+        "forms": [
+          "in"
+        ]
+      }
+    ],
+    "p95-20": [
+      {
+        "sentenceOf": "p72-13",
+        "chunk": "tango2000-p72",
+        "forms": [
+          "inside"
+        ]
+      }
+    ],
+    "p95-21": [
+      {
+        "sentenceOf": "p24-43",
+        "chunk": "tango2000-p24",
+        "forms": [
+          "into"
+        ]
+      },
+      {
+        "sentenceOf": "p65-11",
+        "chunk": "tango2000-p65",
+        "forms": [
+          "into"
+        ]
+      },
+      {
+        "sentenceOf": "p66-34",
+        "chunk": "tango2000-p66",
+        "forms": [
+          "into"
+        ]
+      },
+      {
+        "sentenceOf": "p103-80",
+        "chunk": "tango2000-p103",
+        "forms": [
+          "into"
+        ]
+      },
+      {
+        "sentenceOf": "p115-16",
+        "chunk": "tango2000-p115",
+        "forms": [
+          "into"
+        ]
+      }
+    ],
+    "p95-22": [
+      {
+        "sentenceOf": "p4-02",
+        "chunk": "tango2000-p4",
+        "forms": [
+          "like"
+        ]
+      },
+      {
+        "sentenceOf": "p4-16",
+        "chunk": "tango2000-p4",
+        "forms": [
+          "like"
+        ]
+      },
+      {
+        "sentenceOf": "p16-06",
+        "chunk": "tango2000-p16",
+        "forms": [
+          "like"
+        ]
+      },
+      {
+        "sentenceOf": "p16-13",
+        "chunk": "tango2000-p16",
+        "forms": [
+          "like"
+        ]
+      },
+      {
+        "sentenceOf": "p29-18",
+        "chunk": "tango2000-p29",
+        "forms": [
+          "like"
+        ]
+      },
+      {
+        "sentenceOf": "p30-28",
+        "chunk": "tango2000-p30",
+        "forms": [
+          "like"
+        ]
+      },
+      {
+        "sentenceOf": "p31-36",
+        "chunk": "tango2000-p31",
+        "forms": [
+          "like"
+        ]
+      },
+      {
+        "sentenceOf": "p32-56",
+        "chunk": "tango2000-p32",
+        "forms": [
+          "like"
+        ]
+      },
+      {
+        "sentenceOf": "p32-66",
+        "chunk": "tango2000-p32",
+        "forms": [
+          "like"
+        ]
+      },
+      {
+        "sentenceOf": "p35-11-03",
+        "chunk": "tango2000-p35-u11",
+        "forms": [
+          "like"
+        ]
+      },
+      {
+        "sentenceOf": "p37-13-12",
+        "chunk": "tango2000-p37-u13",
+        "forms": [
+          "likes"
+        ]
+      },
+      {
+        "sentenceOf": "p40-11",
+        "chunk": "tango2000-p40",
+        "forms": [
+          "like"
+        ]
+      },
+      {
+        "sentenceOf": "p40-14",
+        "chunk": "tango2000-p40",
+        "forms": [
+          "likes"
+        ]
+      },
+      {
+        "sentenceOf": "p40-16",
+        "chunk": "tango2000-p40",
+        "forms": [
+          "likes"
+        ]
+      },
+      {
+        "sentenceOf": "p41-22",
+        "chunk": "tango2000-p41",
+        "forms": [
+          "like"
+        ]
+      },
+      {
+        "sentenceOf": "p51-33",
+        "chunk": "tango2000-p51",
+        "forms": [
+          "like"
+        ]
+      },
+      {
+        "sentenceOf": "p58-04",
+        "chunk": "tango2000-p58",
+        "forms": [
+          "like"
+        ]
+      },
+      {
+        "sentenceOf": "p58-13",
+        "chunk": "tango2000-p58",
+        "forms": [
+          "like"
+        ]
+      },
+      {
+        "sentenceOf": "p58-19",
+        "chunk": "tango2000-p58",
+        "forms": [
+          "like"
+        ]
+      },
+      {
+        "sentenceOf": "p59-22",
+        "chunk": "tango2000-p59",
+        "forms": [
+          "like"
+        ]
+      },
+      {
+        "sentenceOf": "p59-35",
+        "chunk": "tango2000-p59",
+        "forms": [
+          "like"
+        ]
+      },
+      {
+        "sentenceOf": "p66-25",
+        "chunk": "tango2000-p66",
+        "forms": [
+          "like"
+        ]
+      },
+      {
+        "sentenceOf": "p66-32",
+        "chunk": "tango2000-p66",
+        "forms": [
+          "like"
+        ]
+      },
+      {
+        "sentenceOf": "p82-04",
+        "chunk": "tango2000-p82",
+        "forms": [
+          "like"
+        ]
+      },
+      {
+        "sentenceOf": "p82-07",
+        "chunk": "tango2000-p82",
+        "forms": [
+          "like"
+        ]
+      },
+      {
+        "sentenceOf": "p82-15",
+        "chunk": "tango2000-p82",
+        "forms": [
+          "like"
+        ]
+      },
+      {
+        "sentenceOf": "p88-02",
+        "chunk": "tango2000-p88",
+        "forms": [
+          "like"
+        ]
+      },
+      {
+        "sentenceOf": "p88-03",
+        "chunk": "tango2000-p88",
+        "forms": [
+          "like"
+        ]
+      },
+      {
+        "sentenceOf": "p88-06",
+        "chunk": "tango2000-p88",
+        "forms": [
+          "like"
+        ]
+      },
+      {
+        "sentenceOf": "p91-08",
+        "chunk": "tango2000-p91",
+        "forms": [
+          "like"
+        ]
+      },
+      {
+        "sentenceOf": "p92-08",
+        "chunk": "tango2000-p92",
+        "forms": [
+          "like"
+        ]
+      },
+      {
+        "sentenceOf": "p94-04",
+        "chunk": "tango2000-p94",
+        "forms": [
+          "likes"
+        ]
+      },
+      {
+        "sentenceOf": "p101-42",
+        "chunk": "tango2000-p101",
+        "forms": [
+          "like"
+        ]
+      },
+      {
+        "sentenceOf": "p102-52",
+        "chunk": "tango2000-p102",
+        "forms": [
+          "like"
+        ]
+      },
+      {
+        "sentenceOf": "p103-95",
+        "chunk": "tango2000-p103",
+        "forms": [
+          "like"
+        ]
+      },
+      {
+        "sentenceOf": "p107-03",
+        "chunk": "tango2000-p107",
+        "forms": [
+          "like"
+        ]
+      },
+      {
+        "sentenceOf": "p107-04",
+        "chunk": "tango2000-p107",
+        "forms": [
+          "like"
+        ]
+      },
+      {
+        "sentenceOf": "p107-19",
+        "chunk": "tango2000-p107",
+        "forms": [
+          "like"
+        ]
+      },
+      {
+        "sentenceOf": "p125-41",
+        "chunk": "tango2000-p125",
+        "forms": [
+          "like"
+        ]
+      },
+      {
+        "sentenceOf": "p126-61",
+        "chunk": "tango2000-p126",
+        "forms": [
+          "like"
+        ]
+      }
+    ],
+    "p95-23": [
+      {
+        "sentenceOf": "p41-17",
+        "chunk": "tango2000-p41",
+        "forms": [
+          "near"
+        ]
+      },
+      {
+        "sentenceOf": "p51-18",
+        "chunk": "tango2000-p51",
+        "forms": [
+          "near"
+        ]
+      },
+      {
+        "sentenceOf": "p59-27",
+        "chunk": "tango2000-p59",
+        "forms": [
+          "nearest"
+        ]
+      },
+      {
+        "sentenceOf": "p62-13",
+        "chunk": "tango2000-p62",
+        "forms": [
+          "near"
+        ]
+      },
+      {
+        "sentenceOf": "p65-06",
+        "chunk": "tango2000-p65",
+        "forms": [
+          "nearest"
+        ]
+      },
+      {
+        "sentenceOf": "p102-70",
+        "chunk": "tango2000-p102",
+        "forms": [
+          "nearest"
+        ]
+      },
+      {
+        "sentenceOf": "p103-94",
+        "chunk": "tango2000-p103",
+        "forms": [
+          "near"
+        ]
+      },
+      {
+        "sentenceOf": "p119-01",
+        "chunk": "tango2000-p119",
+        "forms": [
+          "near"
+        ]
+      }
+    ],
+    "p95-24": [
+      {
+        "sentenceOf": "p4-02",
+        "chunk": "tango2000-p4",
+        "forms": [
+          "Most of"
+        ]
+      },
+      {
+        "sentenceOf": "p4-09",
+        "chunk": "tango2000-p4",
+        "forms": [
+          "of"
+        ]
+      },
+      {
+        "sentenceOf": "p4-14",
+        "chunk": "tango2000-p4",
+        "forms": [
+          "of"
+        ]
+      },
+      {
+        "sentenceOf": "p8-42",
+        "chunk": "tango2000-p8",
+        "forms": [
+          "of"
+        ]
+      },
+      {
+        "sentenceOf": "p13-05",
+        "chunk": "tango2000-p13",
+        "forms": [
+          "of"
+        ]
+      },
+      {
+        "sentenceOf": "p13-09",
+        "chunk": "tango2000-p13",
+        "forms": [
+          "of"
+        ]
+      },
+      {
+        "sentenceOf": "p13-10",
+        "chunk": "tango2000-p13",
+        "forms": [
+          "of"
+        ]
+      },
+      {
+        "sentenceOf": "p16-10",
+        "chunk": "tango2000-p16",
+        "forms": [
+          "of"
+        ]
+      },
+      {
+        "sentenceOf": "p19-24",
+        "chunk": "tango2000-p19",
+        "forms": [
+          "of"
+        ]
+      },
+      {
+        "sentenceOf": "p22-09",
+        "chunk": "tango2000-p22",
+        "forms": [
+          "of"
+        ]
+      },
+      {
+        "sentenceOf": "p23-20",
+        "chunk": "tango2000-p23",
+        "forms": [
+          "of"
+        ]
+      },
+      {
+        "sentenceOf": "p23-22",
+        "chunk": "tango2000-p23",
+        "forms": [
+          "of"
+        ]
+      },
+      {
+        "sentenceOf": "p23-23",
+        "chunk": "tango2000-p23",
+        "forms": [
+          "of"
+        ]
+      },
+      {
+        "sentenceOf": "p23-25",
+        "chunk": "tango2000-p23",
+        "forms": [
+          "of"
+        ]
+      },
+      {
+        "sentenceOf": "p23-37",
+        "chunk": "tango2000-p23",
+        "forms": [
+          "of"
+        ]
+      },
+      {
+        "sentenceOf": "p24-58",
+        "chunk": "tango2000-p24",
+        "forms": [
+          "of"
+        ]
+      },
+      {
+        "sentenceOf": "p28-05",
+        "chunk": "tango2000-p28",
+        "forms": [
+          "of"
+        ]
+      },
+      {
+        "sentenceOf": "p28-11",
+        "chunk": "tango2000-p28",
+        "forms": [
+          "most of"
+        ]
+      },
+      {
+        "sentenceOf": "p29-06",
+        "chunk": "tango2000-p29",
+        "forms": [
+          "of"
+        ]
+      },
+      {
+        "sentenceOf": "p29-11",
+        "chunk": "tango2000-p29",
+        "forms": [
+          "of"
+        ]
+      },
+      {
+        "sentenceOf": "p29-16",
+        "chunk": "tango2000-p29",
+        "forms": [
+          "of"
+        ]
+      },
+      {
+        "sentenceOf": "p30-25",
+        "chunk": "tango2000-p30",
+        "forms": [
+          "of"
+        ]
+      },
+      {
+        "sentenceOf": "p30-32",
+        "chunk": "tango2000-p30",
+        "forms": [
+          "of"
+        ]
+      },
+      {
+        "sentenceOf": "p31-45",
+        "chunk": "tango2000-p31",
+        "forms": [
+          "of"
+        ]
+      },
+      {
+        "sentenceOf": "p35-11-01",
+        "chunk": "tango2000-p35-u11",
+        "forms": [
+          "of"
+        ]
+      },
+      {
+        "sentenceOf": "p35-11-03",
+        "chunk": "tango2000-p35-u11",
+        "forms": [
+          "of"
+        ]
+      },
+      {
+        "sentenceOf": "p35-11-06",
+        "chunk": "tango2000-p35-u11",
+        "forms": [
+          "of"
+        ]
+      },
+      {
+        "sentenceOf": "p35-11-08",
+        "chunk": "tango2000-p35-u11",
+        "forms": [
+          "of"
+        ]
+      },
+      {
+        "sentenceOf": "p36-12",
+        "chunk": "tango2000-p36",
+        "forms": [
+          "of"
+        ]
+      },
+      {
+        "sentenceOf": "p36-16",
+        "chunk": "tango2000-p36",
+        "forms": [
+          "of"
+        ]
+      },
+      {
+        "sentenceOf": "p36-21",
+        "chunk": "tango2000-p36",
+        "forms": [
+          "of"
+        ]
+      },
+      {
+        "sentenceOf": "p36-22",
+        "chunk": "tango2000-p36",
+        "forms": [
+          "of"
+        ]
+      },
+      {
+        "sentenceOf": "p37-12-27",
+        "chunk": "tango2000-p37-u12",
+        "forms": [
+          "of"
+        ]
+      },
+      {
+        "sentenceOf": "p40-06",
+        "chunk": "tango2000-p40",
+        "forms": [
+          "of"
+        ]
+      },
+      {
+        "sentenceOf": "p41-26",
+        "chunk": "tango2000-p41",
+        "forms": [
+          "of"
+        ]
+      },
+      {
+        "sentenceOf": "p42-45",
+        "chunk": "tango2000-p42",
+        "forms": [
+          "of"
+        ]
+      },
+      {
+        "sentenceOf": "p47-40",
+        "chunk": "tango2000-p47",
+        "forms": [
+          "of"
+        ]
+      },
+      {
+        "sentenceOf": "p47-44",
+        "chunk": "tango2000-p47",
+        "forms": [
+          "of"
+        ]
+      },
+      {
+        "sentenceOf": "p47-50",
+        "chunk": "tango2000-p47",
+        "forms": [
+          "of"
+        ]
+      },
+      {
+        "sentenceOf": "p50-15",
+        "chunk": "tango2000-p50",
+        "forms": [
+          "of"
+        ]
+      },
+      {
+        "sentenceOf": "p51-19",
+        "chunk": "tango2000-p51",
+        "forms": [
+          "of"
+        ]
+      },
+      {
+        "sentenceOf": "p51-21",
+        "chunk": "tango2000-p51",
+        "forms": [
+          "of"
+        ]
+      },
+      {
+        "sentenceOf": "p51-28",
+        "chunk": "tango2000-p51",
+        "forms": [
+          "of"
+        ]
+      },
+      {
+        "sentenceOf": "p52-52",
+        "chunk": "tango2000-p52",
+        "forms": [
+          "of"
+        ]
+      },
+      {
+        "sentenceOf": "p53-70",
+        "chunk": "tango2000-p53",
+        "forms": [
+          "of"
+        ]
+      },
+      {
+        "sentenceOf": "p58-06",
+        "chunk": "tango2000-p58",
+        "forms": [
+          "of"
+        ]
+      },
+      {
+        "sentenceOf": "p58-10",
+        "chunk": "tango2000-p58",
+        "forms": [
+          "of"
+        ]
+      },
+      {
+        "sentenceOf": "p58-11",
+        "chunk": "tango2000-p58",
+        "forms": [
+          "of"
+        ]
+      },
+      {
+        "sentenceOf": "p58-12",
+        "chunk": "tango2000-p58",
+        "forms": [
+          "of"
+        ]
+      },
+      {
+        "sentenceOf": "p65-13",
+        "chunk": "tango2000-p65",
+        "forms": [
+          "of"
+        ]
+      },
+      {
+        "sentenceOf": "p66-24",
+        "chunk": "tango2000-p66",
+        "forms": [
+          "of"
+        ]
+      },
+      {
+        "sentenceOf": "p66-32",
+        "chunk": "tango2000-p66",
+        "forms": [
+          "of"
+        ]
+      },
+      {
+        "sentenceOf": "p66-37",
+        "chunk": "tango2000-p66",
+        "forms": [
+          "of"
+        ]
+      },
+      {
+        "sentenceOf": "p66-38",
+        "chunk": "tango2000-p66",
+        "forms": [
+          "of"
+        ]
+      },
+      {
+        "sentenceOf": "p69-20-06",
+        "chunk": "tango2000-p69-u20",
+        "forms": [
+          "of"
+        ]
+      },
+      {
+        "sentenceOf": "p69-20-07",
+        "chunk": "tango2000-p69-u20",
+        "forms": [
+          "of"
+        ]
+      },
+      {
+        "sentenceOf": "p70-03",
+        "chunk": "tango2000-p70",
+        "forms": [
+          "of"
+        ]
+      },
+      {
+        "sentenceOf": "p73-25",
+        "chunk": "tango2000-p73",
+        "forms": [
+          "of"
+        ]
+      },
+      {
+        "sentenceOf": "p76-13",
+        "chunk": "tango2000-p76",
+        "forms": [
+          "most of"
+        ]
+      },
+      {
+        "sentenceOf": "p76-14",
+        "chunk": "tango2000-p76",
+        "forms": [
+          "of"
+        ]
+      },
+      {
+        "sentenceOf": "p80-04",
+        "chunk": "tango2000-p80",
+        "forms": [
+          "of"
+        ]
+      },
+      {
+        "sentenceOf": "p80-09",
+        "chunk": "tango2000-p80",
+        "forms": [
+          "most of"
+        ]
+      },
+      {
+        "sentenceOf": "p82-05",
+        "chunk": "tango2000-p82",
+        "forms": [
+          "of"
+        ]
+      },
+      {
+        "sentenceOf": "p83-26",
+        "chunk": "tango2000-p83",
+        "forms": [
+          "of"
+        ]
+      },
+      {
+        "sentenceOf": "p84-35",
+        "chunk": "tango2000-p84",
+        "forms": [
+          "of"
+        ]
+      },
+      {
+        "sentenceOf": "p88-08",
+        "chunk": "tango2000-p88",
+        "forms": [
+          "of"
+        ]
+      },
+      {
+        "sentenceOf": "p88-13",
+        "chunk": "tango2000-p88",
+        "forms": [
+          "most of"
+        ]
+      },
+      {
+        "sentenceOf": "p88-17",
+        "chunk": "tango2000-p88",
+        "forms": [
+          "of"
+        ]
+      },
+      {
+        "sentenceOf": "p100-02",
+        "chunk": "tango2000-p100",
+        "forms": [
+          "of"
+        ]
+      },
+      {
+        "sentenceOf": "p100-14",
+        "chunk": "tango2000-p100",
+        "forms": [
+          "of"
+        ]
+      },
+      {
+        "sentenceOf": "p100-16",
+        "chunk": "tango2000-p100",
+        "forms": [
+          "of"
+        ]
+      },
+      {
+        "sentenceOf": "p101-30",
+        "chunk": "tango2000-p101",
+        "forms": [
+          "of"
+        ]
+      },
+      {
+        "sentenceOf": "p101-31",
+        "chunk": "tango2000-p101",
+        "forms": [
+          "of"
+        ]
+      },
+      {
+        "sentenceOf": "p102-50",
+        "chunk": "tango2000-p102",
+        "forms": [
+          "of"
+        ]
+      },
+      {
+        "sentenceOf": "p102-56",
+        "chunk": "tango2000-p102",
+        "forms": [
+          "of"
+        ]
+      },
+      {
+        "sentenceOf": "p103-74",
+        "chunk": "tango2000-p103",
+        "forms": [
+          "of"
+        ]
+      },
+      {
+        "sentenceOf": "p103-78",
+        "chunk": "tango2000-p103",
+        "forms": [
+          "of"
+        ]
+      },
+      {
+        "sentenceOf": "p103-87",
+        "chunk": "tango2000-p103",
+        "forms": [
+          "of"
+        ]
+      },
+      {
+        "sentenceOf": "p103-91",
+        "chunk": "tango2000-p103",
+        "forms": [
+          "of"
+        ]
+      },
+      {
+        "sentenceOf": "p103-92",
+        "chunk": "tango2000-p103",
+        "forms": [
+          "of"
+        ]
+      },
+      {
+        "sentenceOf": "p104-98",
+        "chunk": "tango2000-p104",
+        "forms": [
+          "of"
+        ]
+      },
+      {
+        "sentenceOf": "p108-22",
+        "chunk": "tango2000-p108",
+        "forms": [
+          "of"
+        ]
+      },
+      {
+        "sentenceOf": "p111-01",
+        "chunk": "tango2000-p111",
+        "forms": [
+          "of"
+        ]
+      },
+      {
+        "sentenceOf": "p111-05",
+        "chunk": "tango2000-p111",
+        "forms": [
+          "of"
+        ]
+      },
+      {
+        "sentenceOf": "p111-08",
+        "chunk": "tango2000-p111",
+        "forms": [
+          "of"
+        ]
+      },
+      {
+        "sentenceOf": "p111-18",
+        "chunk": "tango2000-p111",
+        "forms": [
+          "of"
+        ]
+      },
+      {
+        "sentenceOf": "p115-11",
+        "chunk": "tango2000-p115",
+        "forms": [
+          "of"
+        ]
+      },
+      {
+        "sentenceOf": "p120-37",
+        "chunk": "tango2000-p120",
+        "forms": [
+          "of"
+        ]
+      },
+      {
+        "sentenceOf": "p124-02",
+        "chunk": "tango2000-p124",
+        "forms": [
+          "of"
+        ]
+      },
+      {
+        "sentenceOf": "p125-32",
+        "chunk": "tango2000-p125",
+        "forms": [
+          "of"
+        ]
+      },
+      {
+        "sentenceOf": "p125-41",
+        "chunk": "tango2000-p125",
+        "forms": [
+          "Most of"
+        ]
+      }
+    ],
+    "p95-25": [
+      {
+        "sentenceOf": "p4-11",
+        "chunk": "tango2000-p4",
+        "forms": [
+          "off"
+        ]
+      },
+      {
+        "sentenceOf": "p42-45",
+        "chunk": "tango2000-p42",
+        "forms": [
+          "off"
+        ]
+      },
+      {
+        "sentenceOf": "p70-02",
+        "chunk": "tango2000-p70",
+        "forms": [
+          "off"
+        ]
+      },
+      {
+        "sentenceOf": "p98-32-02",
+        "chunk": "tango2000-p98-u32",
+        "forms": [
+          "off"
+        ]
+      },
+      {
+        "sentenceOf": "p101-41",
+        "chunk": "tango2000-p101",
+        "forms": [
+          "off"
+        ]
+      },
+      {
+        "sentenceOf": "p108-24",
+        "chunk": "tango2000-p108",
+        "forms": [
+          "off"
+        ]
+      },
+      {
+        "sentenceOf": "p112-20",
+        "chunk": "tango2000-p112",
+        "forms": [
+          "off"
+        ]
+      },
+      {
+        "sentenceOf": "p120-28",
+        "chunk": "tango2000-p120",
+        "forms": [
+          "off"
+        ]
+      }
+    ],
+    "p95-26": [
+      {
+        "sentenceOf": "p4-03",
+        "chunk": "tango2000-p4",
+        "forms": [
+          "only"
+        ]
+      },
+      {
+        "sentenceOf": "p4-04",
+        "chunk": "tango2000-p4",
+        "forms": [
+          "on"
+        ]
+      },
+      {
+        "sentenceOf": "p4-06",
+        "chunk": "tango2000-p4",
+        "forms": [
+          "only"
+        ]
+      },
+      {
+        "sentenceOf": "p6-02",
+        "chunk": "tango2000-p6",
+        "forms": [
+          "on"
+        ]
+      },
+      {
+        "sentenceOf": "p6-10",
+        "chunk": "tango2000-p6",
+        "forms": [
+          "on"
+        ]
+      },
+      {
+        "sentenceOf": "p7-24",
+        "chunk": "tango2000-p7",
+        "forms": [
+          "on"
+        ]
+      },
+      {
+        "sentenceOf": "p8-38",
+        "chunk": "tango2000-p8",
+        "forms": [
+          "on"
+        ]
+      },
+      {
+        "sentenceOf": "p11-13",
+        "chunk": "tango2000-p11",
+        "forms": [
+          "on"
+        ]
+      },
+      {
+        "sentenceOf": "p11-15",
+        "chunk": "tango2000-p11",
+        "forms": [
+          "on"
+        ]
+      },
+      {
+        "sentenceOf": "p11-16",
+        "chunk": "tango2000-p11",
+        "forms": [
+          "on"
+        ]
+      },
+      {
+        "sentenceOf": "p11-20",
+        "chunk": "tango2000-p11",
+        "forms": [
+          "on"
+        ]
+      },
+      {
+        "sentenceOf": "p12-22",
+        "chunk": "tango2000-p12",
+        "forms": [
+          "on"
+        ]
+      },
+      {
+        "sentenceOf": "p12-23",
+        "chunk": "tango2000-p12",
+        "forms": [
+          "on"
+        ]
+      },
+      {
+        "sentenceOf": "p14-07",
+        "chunk": "tango2000-p14",
+        "forms": [
+          "on"
+        ]
+      },
+      {
+        "sentenceOf": "p18-20",
+        "chunk": "tango2000-p18",
+        "forms": [
+          "on"
+        ]
+      },
+      {
+        "sentenceOf": "p19-28",
+        "chunk": "tango2000-p19",
+        "forms": [
+          "on",
+          "only"
+        ]
+      },
+      {
+        "sentenceOf": "p19-29",
+        "chunk": "tango2000-p19",
+        "forms": [
+          "on"
+        ]
+      },
+      {
+        "sentenceOf": "p19-30",
+        "chunk": "tango2000-p19",
+        "forms": [
+          "on"
+        ]
+      },
+      {
+        "sentenceOf": "p20-46",
+        "chunk": "tango2000-p20",
+        "forms": [
+          "on"
+        ]
+      },
+      {
+        "sentenceOf": "p20-49",
+        "chunk": "tango2000-p20",
+        "forms": [
+          "on"
+        ]
+      },
+      {
+        "sentenceOf": "p22-01",
+        "chunk": "tango2000-p22",
+        "forms": [
+          "on"
+        ]
+      },
+      {
+        "sentenceOf": "p22-05",
+        "chunk": "tango2000-p22",
+        "forms": [
+          "on"
+        ]
+      },
+      {
+        "sentenceOf": "p22-06",
+        "chunk": "tango2000-p22",
+        "forms": [
+          "on"
+        ]
+      },
+      {
+        "sentenceOf": "p22-08",
+        "chunk": "tango2000-p22",
+        "forms": [
+          "on"
+        ]
+      },
+      {
+        "sentenceOf": "p22-10",
+        "chunk": "tango2000-p22",
+        "forms": [
+          "on"
+        ]
+      },
+      {
+        "sentenceOf": "p22-12",
+        "chunk": "tango2000-p22",
+        "forms": [
+          "on"
+        ]
+      },
+      {
+        "sentenceOf": "p23-20",
+        "chunk": "tango2000-p23",
+        "forms": [
+          "on"
+        ]
+      },
+      {
+        "sentenceOf": "p23-33",
+        "chunk": "tango2000-p23",
+        "forms": [
+          "on"
+        ]
+      },
+      {
+        "sentenceOf": "p23-37",
+        "chunk": "tango2000-p23",
+        "forms": [
+          "only"
+        ]
+      },
+      {
+        "sentenceOf": "p28-07",
+        "chunk": "tango2000-p28",
+        "forms": [
+          "on"
+        ]
+      },
+      {
+        "sentenceOf": "p29-09",
+        "chunk": "tango2000-p29",
+        "forms": [
+          "on"
+        ]
+      },
+      {
+        "sentenceOf": "p30-21",
+        "chunk": "tango2000-p30",
+        "forms": [
+          "on"
+        ]
+      },
+      {
+        "sentenceOf": "p30-30",
+        "chunk": "tango2000-p30",
+        "forms": [
+          "on"
+        ]
+      },
+      {
+        "sentenceOf": "p31-52",
+        "chunk": "tango2000-p31",
+        "forms": [
+          "on"
+        ]
+      },
+      {
+        "sentenceOf": "p32-75",
+        "chunk": "tango2000-p32",
+        "forms": [
+          "on"
+        ]
+      },
+      {
+        "sentenceOf": "p35-12-02",
+        "chunk": "tango2000-p35-u12",
+        "forms": [
+          "on"
+        ]
+      },
+      {
+        "sentenceOf": "p36-07",
+        "chunk": "tango2000-p36",
+        "forms": [
+          "on"
+        ]
+      },
+      {
+        "sentenceOf": "p36-19",
+        "chunk": "tango2000-p36",
+        "forms": [
+          "on"
+        ]
+      },
+      {
+        "sentenceOf": "p37-12-26",
+        "chunk": "tango2000-p37-u12",
+        "forms": [
+          "on"
+        ]
+      },
+      {
+        "sentenceOf": "p40-08",
+        "chunk": "tango2000-p40",
+        "forms": [
+          "on"
+        ]
+      },
+      {
+        "sentenceOf": "p40-09",
+        "chunk": "tango2000-p40",
+        "forms": [
+          "on"
+        ]
+      },
+      {
+        "sentenceOf": "p40-11",
+        "chunk": "tango2000-p40",
+        "forms": [
+          "on"
+        ]
+      },
+      {
+        "sentenceOf": "p41-17",
+        "chunk": "tango2000-p41",
+        "forms": [
+          "on"
+        ]
+      },
+      {
+        "sentenceOf": "p41-19",
+        "chunk": "tango2000-p41",
+        "forms": [
+          "on"
+        ]
+      },
+      {
+        "sentenceOf": "p41-21",
+        "chunk": "tango2000-p41",
+        "forms": [
+          "on"
+        ]
+      },
+      {
+        "sentenceOf": "p42-39",
+        "chunk": "tango2000-p42",
+        "forms": [
+          "on"
+        ]
+      },
+      {
+        "sentenceOf": "p45-12",
+        "chunk": "tango2000-p45",
+        "forms": [
+          "on"
+        ]
+      },
+      {
+        "sentenceOf": "p45-14",
+        "chunk": "tango2000-p45",
+        "forms": [
+          "on"
+        ]
+      },
+      {
+        "sentenceOf": "p45-16",
+        "chunk": "tango2000-p45",
+        "forms": [
+          "on"
+        ]
+      },
+      {
+        "sentenceOf": "p46-20",
+        "chunk": "tango2000-p46",
+        "forms": [
+          "only"
+        ]
+      },
+      {
+        "sentenceOf": "p46-21",
+        "chunk": "tango2000-p46",
+        "forms": [
+          "on"
+        ]
+      },
+      {
+        "sentenceOf": "p46-24",
+        "chunk": "tango2000-p46",
+        "forms": [
+          "on"
+        ]
+      },
+      {
+        "sentenceOf": "p46-28",
+        "chunk": "tango2000-p46",
+        "forms": [
+          "on"
+        ]
+      },
+      {
+        "sentenceOf": "p47-39",
+        "chunk": "tango2000-p47",
+        "forms": [
+          "on"
+        ]
+      },
+      {
+        "sentenceOf": "p47-50",
+        "chunk": "tango2000-p47",
+        "forms": [
+          "on"
+        ]
+      },
+      {
+        "sentenceOf": "p50-10",
+        "chunk": "tango2000-p50",
+        "forms": [
+          "on"
+        ]
+      },
+      {
+        "sentenceOf": "p50-12",
+        "chunk": "tango2000-p50",
+        "forms": [
+          "on"
+        ]
+      },
+      {
+        "sentenceOf": "p50-13",
+        "chunk": "tango2000-p50",
+        "forms": [
+          "on"
+        ]
+      },
+      {
+        "sentenceOf": "p50-14",
+        "chunk": "tango2000-p50",
+        "forms": [
+          "on"
+        ]
+      },
+      {
+        "sentenceOf": "p50-16",
+        "chunk": "tango2000-p50",
+        "forms": [
+          "on"
+        ]
+      },
+      {
+        "sentenceOf": "p51-25",
+        "chunk": "tango2000-p51",
+        "forms": [
+          "on"
+        ]
+      },
+      {
+        "sentenceOf": "p51-28",
+        "chunk": "tango2000-p51",
+        "forms": [
+          "on"
+        ]
+      },
+      {
+        "sentenceOf": "p52-46",
+        "chunk": "tango2000-p52",
+        "forms": [
+          "on"
+        ]
+      },
+      {
+        "sentenceOf": "p52-53",
+        "chunk": "tango2000-p52",
+        "forms": [
+          "on"
+        ]
+      },
+      {
+        "sentenceOf": "p52-54",
+        "chunk": "tango2000-p52",
+        "forms": [
+          "only"
+        ]
+      },
+      {
+        "sentenceOf": "p58-12",
+        "chunk": "tango2000-p58",
+        "forms": [
+          "on"
+        ]
+      },
+      {
+        "sentenceOf": "p58-15",
+        "chunk": "tango2000-p58",
+        "forms": [
+          "on"
+        ]
+      },
+      {
+        "sentenceOf": "p63-20",
+        "chunk": "tango2000-p63",
+        "forms": [
+          "on"
+        ]
+      },
+      {
+        "sentenceOf": "p65-19",
+        "chunk": "tango2000-p65",
+        "forms": [
+          "on"
+        ]
+      },
+      {
+        "sentenceOf": "p66-22",
+        "chunk": "tango2000-p66",
+        "forms": [
+          "only"
+        ]
+      },
+      {
+        "sentenceOf": "p70-03",
+        "chunk": "tango2000-p70",
+        "forms": [
+          "on"
+        ]
+      },
+      {
+        "sentenceOf": "p70-05",
+        "chunk": "tango2000-p70",
+        "forms": [
+          "on"
+        ]
+      },
+      {
+        "sentenceOf": "p76-06",
+        "chunk": "tango2000-p76",
+        "forms": [
+          "on"
+        ]
+      },
+      {
+        "sentenceOf": "p76-08",
+        "chunk": "tango2000-p76",
+        "forms": [
+          "on"
+        ]
+      },
+      {
+        "sentenceOf": "p77-24",
+        "chunk": "tango2000-p77",
+        "forms": [
+          "on"
+        ]
+      },
+      {
+        "sentenceOf": "p80-02",
+        "chunk": "tango2000-p80",
+        "forms": [
+          "on"
+        ]
+      },
+      {
+        "sentenceOf": "p80-04",
+        "chunk": "tango2000-p80",
+        "forms": [
+          "on"
+        ]
+      },
+      {
+        "sentenceOf": "p80-05",
+        "chunk": "tango2000-p80",
+        "forms": [
+          "on"
+        ]
+      },
+      {
+        "sentenceOf": "p80-06",
+        "chunk": "tango2000-p80",
+        "forms": [
+          "on"
+        ]
+      },
+      {
+        "sentenceOf": "p82-08",
+        "chunk": "tango2000-p82",
+        "forms": [
+          "on"
+        ]
+      },
+      {
+        "sentenceOf": "p83-24",
+        "chunk": "tango2000-p83",
+        "forms": [
+          "only"
+        ]
+      },
+      {
+        "sentenceOf": "p83-25",
+        "chunk": "tango2000-p83",
+        "forms": [
+          "on"
+        ]
+      },
+      {
+        "sentenceOf": "p83-26",
+        "chunk": "tango2000-p83",
+        "forms": [
+          "on"
+        ]
+      },
+      {
+        "sentenceOf": "p83-31",
+        "chunk": "tango2000-p83",
+        "forms": [
+          "on"
+        ]
+      },
+      {
+        "sentenceOf": "p84-37",
+        "chunk": "tango2000-p84",
+        "forms": [
+          "on"
+        ]
+      },
+      {
+        "sentenceOf": "p88-12",
+        "chunk": "tango2000-p88",
+        "forms": [
+          "on"
+        ]
+      },
+      {
+        "sentenceOf": "p88-16",
+        "chunk": "tango2000-p88",
+        "forms": [
+          "on"
+        ]
+      },
+      {
+        "sentenceOf": "p89-21",
+        "chunk": "tango2000-p89",
+        "forms": [
+          "on"
+        ]
+      },
+      {
+        "sentenceOf": "p98-32-04",
+        "chunk": "tango2000-p98-u32",
+        "forms": [
+          "on"
+        ]
+      },
+      {
+        "sentenceOf": "p98-32-06",
+        "chunk": "tango2000-p98-u32",
+        "forms": [
+          "on"
+        ]
+      },
+      {
+        "sentenceOf": "p98-32-07",
+        "chunk": "tango2000-p98-u32",
+        "forms": [
+          "on"
+        ]
+      },
+      {
+        "sentenceOf": "p100-13",
+        "chunk": "tango2000-p100",
+        "forms": [
+          "on"
+        ]
+      },
+      {
+        "sentenceOf": "p101-27",
+        "chunk": "tango2000-p101",
+        "forms": [
+          "on"
+        ]
+      },
+      {
+        "sentenceOf": "p101-37",
+        "chunk": "tango2000-p101",
+        "forms": [
+          "on"
+        ]
+      },
+      {
+        "sentenceOf": "p101-45",
+        "chunk": "tango2000-p101",
+        "forms": [
+          "on"
+        ]
+      },
+      {
+        "sentenceOf": "p101-47",
+        "chunk": "tango2000-p101",
+        "forms": [
+          "on"
+        ]
+      },
+      {
+        "sentenceOf": "p102-49",
+        "chunk": "tango2000-p102",
+        "forms": [
+          "On"
+        ]
+      },
+      {
+        "sentenceOf": "p102-67",
+        "chunk": "tango2000-p102",
+        "forms": [
+          "on"
+        ]
+      },
+      {
+        "sentenceOf": "p102-68",
+        "chunk": "tango2000-p102",
+        "forms": [
+          "on"
+        ]
+      },
+      {
+        "sentenceOf": "p103-77",
+        "chunk": "tango2000-p103",
+        "forms": [
+          "on"
+        ]
+      },
+      {
+        "sentenceOf": "p103-79",
+        "chunk": "tango2000-p103",
+        "forms": [
+          "On"
+        ]
+      },
+      {
+        "sentenceOf": "p103-81",
+        "chunk": "tango2000-p103",
+        "forms": [
+          "on"
+        ]
+      },
+      {
+        "sentenceOf": "p103-84",
+        "chunk": "tango2000-p103",
+        "forms": [
+          "on"
+        ]
+      },
+      {
+        "sentenceOf": "p103-91",
+        "chunk": "tango2000-p103",
+        "forms": [
+          "on"
+        ]
+      },
+      {
+        "sentenceOf": "p103-93",
+        "chunk": "tango2000-p103",
+        "forms": [
+          "on"
+        ]
+      },
+      {
+        "sentenceOf": "p103-96",
+        "chunk": "tango2000-p103",
+        "forms": [
+          "on"
+        ]
+      },
+      {
+        "sentenceOf": "p104-99",
+        "chunk": "tango2000-p104",
+        "forms": [
+          "only"
+        ]
+      },
+      {
+        "sentenceOf": "p104-107",
+        "chunk": "tango2000-p104",
+        "forms": [
+          "on"
+        ]
+      },
+      {
+        "sentenceOf": "p104-108",
+        "chunk": "tango2000-p104",
+        "forms": [
+          "on"
+        ]
+      },
+      {
+        "sentenceOf": "p107-16",
+        "chunk": "tango2000-p107",
+        "forms": [
+          "on"
+        ]
+      },
+      {
+        "sentenceOf": "p108-26",
+        "chunk": "tango2000-p108",
+        "forms": [
+          "on"
+        ]
+      },
+      {
+        "sentenceOf": "p112-26",
+        "chunk": "tango2000-p112",
+        "forms": [
+          "on"
+        ]
+      },
+      {
+        "sentenceOf": "p112-28",
+        "chunk": "tango2000-p112",
+        "forms": [
+          "on"
+        ]
+      },
+      {
+        "sentenceOf": "p112-36",
+        "chunk": "tango2000-p112",
+        "forms": [
+          "on"
+        ]
+      },
+      {
+        "sentenceOf": "p115-01",
+        "chunk": "tango2000-p115",
+        "forms": [
+          "on"
+        ]
+      },
+      {
+        "sentenceOf": "p115-12",
+        "chunk": "tango2000-p115",
+        "forms": [
+          "on"
+        ]
+      },
+      {
+        "sentenceOf": "p116-29",
+        "chunk": "tango2000-p116",
+        "forms": [
+          "on"
+        ]
+      },
+      {
+        "sentenceOf": "p119-10",
+        "chunk": "tango2000-p119",
+        "forms": [
+          "on"
+        ]
+      },
+      {
+        "sentenceOf": "p119-13",
+        "chunk": "tango2000-p119",
+        "forms": [
+          "on"
+        ]
+      },
+      {
+        "sentenceOf": "p119-15",
+        "chunk": "tango2000-p119",
+        "forms": [
+          "on"
+        ]
+      },
+      {
+        "sentenceOf": "p120-19",
+        "chunk": "tango2000-p120",
+        "forms": [
+          "on"
+        ]
+      },
+      {
+        "sentenceOf": "p120-28",
+        "chunk": "tango2000-p120",
+        "forms": [
+          "on"
+        ]
+      },
+      {
+        "sentenceOf": "p124-05",
+        "chunk": "tango2000-p124",
+        "forms": [
+          "on"
+        ]
+      },
+      {
+        "sentenceOf": "p125-37",
+        "chunk": "tango2000-p125",
+        "forms": [
+          "only"
+        ]
+      },
+      {
+        "sentenceOf": "p125-38",
+        "chunk": "tango2000-p125",
+        "forms": [
+          "on"
+        ]
+      },
+      {
+        "sentenceOf": "p126-49",
+        "chunk": "tango2000-p126",
+        "forms": [
+          "Only"
+        ]
+      },
+      {
+        "sentenceOf": "p126-57",
+        "chunk": "tango2000-p126",
+        "forms": [
+          "on"
+        ]
+      }
+    ],
+    "p95-27": [
+      {
+        "sentenceOf": "p7-28",
+        "chunk": "tango2000-p7",
+        "forms": [
+          "out"
+        ]
+      },
+      {
+        "sentenceOf": "p22-10",
+        "chunk": "tango2000-p22",
+        "forms": [
+          "out"
+        ]
+      },
+      {
+        "sentenceOf": "p32-71",
+        "chunk": "tango2000-p32",
+        "forms": [
+          "out"
+        ]
+      },
+      {
+        "sentenceOf": "p36-12",
+        "chunk": "tango2000-p36",
+        "forms": [
+          "out"
+        ]
+      },
+      {
+        "sentenceOf": "p36-20",
+        "chunk": "tango2000-p36",
+        "forms": [
+          "out"
+        ]
+      },
+      {
+        "sentenceOf": "p50-17",
+        "chunk": "tango2000-p50",
+        "forms": [
+          "out"
+        ]
+      },
+      {
+        "sentenceOf": "p51-26",
+        "chunk": "tango2000-p51",
+        "forms": [
+          "out"
+        ]
+      },
+      {
+        "sentenceOf": "p70-07",
+        "chunk": "tango2000-p70",
+        "forms": [
+          "out"
+        ]
+      },
+      {
+        "sentenceOf": "p77-28",
+        "chunk": "tango2000-p77",
+        "forms": [
+          "out"
+        ]
+      },
+      {
+        "sentenceOf": "p101-32",
+        "chunk": "tango2000-p101",
+        "forms": [
+          "out"
+        ]
+      },
+      {
+        "sentenceOf": "p102-68",
+        "chunk": "tango2000-p102",
+        "forms": [
+          "out"
+        ]
+      },
+      {
+        "sentenceOf": "p104-101",
+        "chunk": "tango2000-p104",
+        "forms": [
+          "out"
+        ]
+      },
+      {
+        "sentenceOf": "p111-08",
+        "chunk": "tango2000-p111",
+        "forms": [
+          "out"
+        ]
+      }
+    ],
+    "p95-28": [
+      {
+        "sentenceOf": "p22-02",
+        "chunk": "tango2000-p22",
+        "forms": [
+          "outside"
+        ]
+      },
+      {
+        "sentenceOf": "p36-03",
+        "chunk": "tango2000-p36",
+        "forms": [
+          "outside"
+        ]
+      },
+      {
+        "sentenceOf": "p107-02",
+        "chunk": "tango2000-p107",
+        "forms": [
+          "outside"
+        ]
+      }
+    ],
+    "p95-29": [
+      {
+        "sentenceOf": "p19-26",
+        "chunk": "tango2000-p19",
+        "forms": [
+          "over"
+        ]
+      },
+      {
+        "sentenceOf": "p30-23",
+        "chunk": "tango2000-p30",
+        "forms": [
+          "over"
+        ]
+      },
+      {
+        "sentenceOf": "p41-29",
+        "chunk": "tango2000-p41",
+        "forms": [
+          "over"
+        ]
+      }
+    ],
+    "p95-30": [
+      {
+        "sentenceOf": "p98-32-08",
+        "chunk": "tango2000-p98-u32",
+        "forms": [
+          "since"
+        ]
+      }
+    ],
+    "p95-31": [
+      {
+        "sentenceOf": "p4-11",
+        "chunk": "tango2000-p4",
+        "forms": [
+          "than"
+        ]
+      },
+      {
+        "sentenceOf": "p6-04",
+        "chunk": "tango2000-p6",
+        "forms": [
+          "than"
+        ]
+      },
+      {
+        "sentenceOf": "p6-09",
+        "chunk": "tango2000-p6",
+        "forms": [
+          "than"
+        ]
+      },
+      {
+        "sentenceOf": "p6-12",
+        "chunk": "tango2000-p6",
+        "forms": [
+          "than"
+        ]
+      },
+      {
+        "sentenceOf": "p23-28",
+        "chunk": "tango2000-p23",
+        "forms": [
+          "than"
+        ]
+      },
+      {
+        "sentenceOf": "p28-12",
+        "chunk": "tango2000-p28",
+        "forms": [
+          "than"
+        ]
+      },
+      {
+        "sentenceOf": "p46-28",
+        "chunk": "tango2000-p46",
+        "forms": [
+          "more than"
+        ]
+      },
+      {
+        "sentenceOf": "p50-02",
+        "chunk": "tango2000-p50",
+        "forms": [
+          "more than"
+        ]
+      },
+      {
+        "sentenceOf": "p50-05",
+        "chunk": "tango2000-p50",
+        "forms": [
+          "more than"
+        ]
+      },
+      {
+        "sentenceOf": "p51-22",
+        "chunk": "tango2000-p51",
+        "forms": [
+          "more than"
+        ]
+      },
+      {
+        "sentenceOf": "p66-26",
+        "chunk": "tango2000-p66",
+        "forms": [
+          "than"
+        ]
+      },
+      {
+        "sentenceOf": "p66-31",
+        "chunk": "tango2000-p66",
+        "forms": [
+          "than"
+        ]
+      },
+      {
+        "sentenceOf": "p82-04",
+        "chunk": "tango2000-p82",
+        "forms": [
+          "than"
+        ]
+      },
+      {
+        "sentenceOf": "p98-32-09",
+        "chunk": "tango2000-p98-u32",
+        "forms": [
+          "than"
+        ]
+      },
+      {
+        "sentenceOf": "p100-01",
+        "chunk": "tango2000-p100",
+        "forms": [
+          "than"
+        ]
+      },
+      {
+        "sentenceOf": "p116-20",
+        "chunk": "tango2000-p116",
+        "forms": [
+          "than"
+        ]
+      }
+    ],
+    "p95-33": [
+      {
+        "sentenceOf": "p4-02",
+        "chunk": "tango2000-p4",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p4-11",
+        "chunk": "tango2000-p4",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p4-16",
+        "chunk": "tango2000-p4",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p6-07",
+        "chunk": "tango2000-p6",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p6-10",
+        "chunk": "tango2000-p6",
+        "forms": [
+          "To",
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p6-14",
+        "chunk": "tango2000-p6",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p6-16",
+        "chunk": "tango2000-p6",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p7-18",
+        "chunk": "tango2000-p7",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p7-27",
+        "chunk": "tango2000-p7",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p8-34",
+        "chunk": "tango2000-p8",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p8-35",
+        "chunk": "tango2000-p8",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p8-38",
+        "chunk": "tango2000-p8",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p8-40",
+        "chunk": "tango2000-p8",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p8-48",
+        "chunk": "tango2000-p8",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p9-51",
+        "chunk": "tango2000-p9",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p11-02",
+        "chunk": "tango2000-p11",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p11-08",
+        "chunk": "tango2000-p11",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p11-13",
+        "chunk": "tango2000-p11",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p11-17",
+        "chunk": "tango2000-p11",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p11-20",
+        "chunk": "tango2000-p11",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p13-03",
+        "chunk": "tango2000-p13",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p13-04",
+        "chunk": "tango2000-p13",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p13-06",
+        "chunk": "tango2000-p13",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p13-13",
+        "chunk": "tango2000-p13",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p14-02",
+        "chunk": "tango2000-p14",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p14-06",
+        "chunk": "tango2000-p14",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p16-08",
+        "chunk": "tango2000-p16",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p16-11",
+        "chunk": "tango2000-p16",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p16-12",
+        "chunk": "tango2000-p16",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p16-13",
+        "chunk": "tango2000-p16",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p16-15",
+        "chunk": "tango2000-p16",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p16-18",
+        "chunk": "tango2000-p16",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p18-11",
+        "chunk": "tango2000-p18",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p18-12",
+        "chunk": "tango2000-p18",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p18-16",
+        "chunk": "tango2000-p18",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p18-19",
+        "chunk": "tango2000-p18",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p19-35",
+        "chunk": "tango2000-p19",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p19-36",
+        "chunk": "tango2000-p19",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p20-49",
+        "chunk": "tango2000-p20",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p22-05",
+        "chunk": "tango2000-p22",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p22-11",
+        "chunk": "tango2000-p22",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p22-12",
+        "chunk": "tango2000-p22",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p22-13",
+        "chunk": "tango2000-p22",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p23-21",
+        "chunk": "tango2000-p23",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p23-29",
+        "chunk": "tango2000-p23",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p24-49",
+        "chunk": "tango2000-p24",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p24-54",
+        "chunk": "tango2000-p24",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p24-55",
+        "chunk": "tango2000-p24",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p24-57",
+        "chunk": "tango2000-p24",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p24-58",
+        "chunk": "tango2000-p24",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p24-59",
+        "chunk": "tango2000-p24",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p28-13",
+        "chunk": "tango2000-p28",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p29-01",
+        "chunk": "tango2000-p29",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p29-13",
+        "chunk": "tango2000-p29",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p29-18",
+        "chunk": "tango2000-p29",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p30-21",
+        "chunk": "tango2000-p30",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p30-23",
+        "chunk": "tango2000-p30",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p30-35",
+        "chunk": "tango2000-p30",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p31-37",
+        "chunk": "tango2000-p31",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p31-39",
+        "chunk": "tango2000-p31",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p31-50",
+        "chunk": "tango2000-p31",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p32-56",
+        "chunk": "tango2000-p32",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p32-58",
+        "chunk": "tango2000-p32",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p32-60",
+        "chunk": "tango2000-p32",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p35-11-04",
+        "chunk": "tango2000-p35-u11",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p35-11-06",
+        "chunk": "tango2000-p35-u11",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p36-08",
+        "chunk": "tango2000-p36",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p36-11",
+        "chunk": "tango2000-p36",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p36-18",
+        "chunk": "tango2000-p36",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p37-12-24",
+        "chunk": "tango2000-p37-u12",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p37-12-28",
+        "chunk": "tango2000-p37-u12",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p37-13-11",
+        "chunk": "tango2000-p37-u13",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p40-08",
+        "chunk": "tango2000-p40",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p40-11",
+        "chunk": "tango2000-p40",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p40-14",
+        "chunk": "tango2000-p40",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p40-16",
+        "chunk": "tango2000-p40",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p41-22",
+        "chunk": "tango2000-p41",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p41-23",
+        "chunk": "tango2000-p41",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p41-24",
+        "chunk": "tango2000-p41",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p41-28",
+        "chunk": "tango2000-p41",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p41-31",
+        "chunk": "tango2000-p41",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p42-35",
+        "chunk": "tango2000-p42",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p42-43",
+        "chunk": "tango2000-p42",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p45-01",
+        "chunk": "tango2000-p45",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p45-04",
+        "chunk": "tango2000-p45",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p45-13",
+        "chunk": "tango2000-p45",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p46-24",
+        "chunk": "tango2000-p46",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p46-31",
+        "chunk": "tango2000-p46",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p46-32",
+        "chunk": "tango2000-p46",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p47-35",
+        "chunk": "tango2000-p47",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p47-36",
+        "chunk": "tango2000-p47",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p47-43",
+        "chunk": "tango2000-p47",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p47-51",
+        "chunk": "tango2000-p47",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p50-01",
+        "chunk": "tango2000-p50",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p50-03",
+        "chunk": "tango2000-p50",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p50-04",
+        "chunk": "tango2000-p50",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p50-06",
+        "chunk": "tango2000-p50",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p50-15",
+        "chunk": "tango2000-p50",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p50-16",
+        "chunk": "tango2000-p50",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p51-19",
+        "chunk": "tango2000-p51",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p51-24",
+        "chunk": "tango2000-p51",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p51-26",
+        "chunk": "tango2000-p51",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p51-27",
+        "chunk": "tango2000-p51",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p51-32",
+        "chunk": "tango2000-p51",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p51-33",
+        "chunk": "tango2000-p51",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p52-41",
+        "chunk": "tango2000-p52",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p52-42",
+        "chunk": "tango2000-p52",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p52-47",
+        "chunk": "tango2000-p52",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p52-49",
+        "chunk": "tango2000-p52",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p52-52",
+        "chunk": "tango2000-p52",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p52-56",
+        "chunk": "tango2000-p52",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p53-59",
+        "chunk": "tango2000-p53",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p53-60",
+        "chunk": "tango2000-p53",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p53-63",
+        "chunk": "tango2000-p53",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p53-64",
+        "chunk": "tango2000-p53",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p58-03",
+        "chunk": "tango2000-p58",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p58-04",
+        "chunk": "tango2000-p58",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p58-10",
+        "chunk": "tango2000-p58",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p58-14",
+        "chunk": "tango2000-p58",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p59-22",
+        "chunk": "tango2000-p59",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p59-28",
+        "chunk": "tango2000-p59",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p59-31",
+        "chunk": "tango2000-p59",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p59-35",
+        "chunk": "tango2000-p59",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p62-02",
+        "chunk": "tango2000-p62",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p62-03",
+        "chunk": "tango2000-p62",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p62-04",
+        "chunk": "tango2000-p62",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p62-05",
+        "chunk": "tango2000-p62",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p62-07",
+        "chunk": "tango2000-p62",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p62-09",
+        "chunk": "tango2000-p62",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p62-15",
+        "chunk": "tango2000-p62",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p63-19",
+        "chunk": "tango2000-p63",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p63-20",
+        "chunk": "tango2000-p63",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p63-21",
+        "chunk": "tango2000-p63",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p63-24",
+        "chunk": "tango2000-p63",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p66-22",
+        "chunk": "tango2000-p66",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p66-26",
+        "chunk": "tango2000-p66",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p66-33",
+        "chunk": "tango2000-p66",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p66-36",
+        "chunk": "tango2000-p66",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p69-20-03",
+        "chunk": "tango2000-p69-u20",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p69-20-04",
+        "chunk": "tango2000-p69-u20",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p70-01",
+        "chunk": "tango2000-p70",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p72-08",
+        "chunk": "tango2000-p72",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p72-10",
+        "chunk": "tango2000-p72",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p72-12",
+        "chunk": "tango2000-p72",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p72-14",
+        "chunk": "tango2000-p72",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p73-17",
+        "chunk": "tango2000-p73",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p73-20",
+        "chunk": "tango2000-p73",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p73-25",
+        "chunk": "tango2000-p73",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p73-30",
+        "chunk": "tango2000-p73",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p76-01",
+        "chunk": "tango2000-p76",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p76-08",
+        "chunk": "tango2000-p76",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p76-11",
+        "chunk": "tango2000-p76",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p76-17",
+        "chunk": "tango2000-p76",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p76-18",
+        "chunk": "tango2000-p76",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p77-20",
+        "chunk": "tango2000-p77",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p77-24",
+        "chunk": "tango2000-p77",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p77-25",
+        "chunk": "tango2000-p77",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p77-28",
+        "chunk": "tango2000-p77",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p80-07",
+        "chunk": "tango2000-p80",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p80-12",
+        "chunk": "tango2000-p80",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p82-07",
+        "chunk": "tango2000-p82",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p82-14",
+        "chunk": "tango2000-p82",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p83-33",
+        "chunk": "tango2000-p83",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p84-38",
+        "chunk": "tango2000-p84",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p87-04",
+        "chunk": "tango2000-p87",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p92-09",
+        "chunk": "tango2000-p92",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p94-01",
+        "chunk": "tango2000-p94",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p94-04",
+        "chunk": "tango2000-p94",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p94-06",
+        "chunk": "tango2000-p94",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p95-23",
+        "chunk": "tango2000-p95",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p98-32-01",
+        "chunk": "tango2000-p98-u32",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p98-32-07",
+        "chunk": "tango2000-p98-u32",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p98-32-08",
+        "chunk": "tango2000-p98-u32",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p98-33-01",
+        "chunk": "tango2000-p98-u33",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p98-33-04",
+        "chunk": "tango2000-p98-u33",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p100-15",
+        "chunk": "tango2000-p100",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p101-29",
+        "chunk": "tango2000-p101",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p101-37",
+        "chunk": "tango2000-p101",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p101-42",
+        "chunk": "tango2000-p101",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p102-58",
+        "chunk": "tango2000-p102",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p102-62",
+        "chunk": "tango2000-p102",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p102-65",
+        "chunk": "tango2000-p102",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p102-66",
+        "chunk": "tango2000-p102",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p102-67",
+        "chunk": "tango2000-p102",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p102-70",
+        "chunk": "tango2000-p102",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p103-77",
+        "chunk": "tango2000-p103",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p103-81",
+        "chunk": "tango2000-p103",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p103-94",
+        "chunk": "tango2000-p103",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p103-95",
+        "chunk": "tango2000-p103",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p104-99",
+        "chunk": "tango2000-p104",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p104-106",
+        "chunk": "tango2000-p104",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p104-110",
+        "chunk": "tango2000-p104",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p104-111",
+        "chunk": "tango2000-p104",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p107-03",
+        "chunk": "tango2000-p107",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p107-10",
+        "chunk": "tango2000-p107",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p107-14",
+        "chunk": "tango2000-p107",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p107-16",
+        "chunk": "tango2000-p107",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p108-24",
+        "chunk": "tango2000-p108",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p108-26",
+        "chunk": "tango2000-p108",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p108-27",
+        "chunk": "tango2000-p108",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p108-32",
+        "chunk": "tango2000-p108",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p111-07",
+        "chunk": "tango2000-p111",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p111-10",
+        "chunk": "tango2000-p111",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p111-11",
+        "chunk": "tango2000-p111",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p111-13",
+        "chunk": "tango2000-p111",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p112-23",
+        "chunk": "tango2000-p112",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p112-24",
+        "chunk": "tango2000-p112",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p112-25",
+        "chunk": "tango2000-p112",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p112-33",
+        "chunk": "tango2000-p112",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p115-04",
+        "chunk": "tango2000-p115",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p115-05",
+        "chunk": "tango2000-p115",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p115-06",
+        "chunk": "tango2000-p115",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p115-08",
+        "chunk": "tango2000-p115",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p115-09",
+        "chunk": "tango2000-p115",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p115-10",
+        "chunk": "tango2000-p115",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p115-13",
+        "chunk": "tango2000-p115",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p116-24",
+        "chunk": "tango2000-p116",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p116-27",
+        "chunk": "tango2000-p116",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p116-28",
+        "chunk": "tango2000-p116",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p116-30",
+        "chunk": "tango2000-p116",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p116-33",
+        "chunk": "tango2000-p116",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p116-35",
+        "chunk": "tango2000-p116",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p119-04",
+        "chunk": "tango2000-p119",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p119-10",
+        "chunk": "tango2000-p119",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p119-12",
+        "chunk": "tango2000-p119",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p119-13",
+        "chunk": "tango2000-p119",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p119-14",
+        "chunk": "tango2000-p119",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p119-18",
+        "chunk": "tango2000-p119",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p120-19",
+        "chunk": "tango2000-p120",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p120-20",
+        "chunk": "tango2000-p120",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p120-23",
+        "chunk": "tango2000-p120",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p120-25",
+        "chunk": "tango2000-p120",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p120-26",
+        "chunk": "tango2000-p120",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p120-29",
+        "chunk": "tango2000-p120",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p120-31",
+        "chunk": "tango2000-p120",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p120-32",
+        "chunk": "tango2000-p120",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p121-39",
+        "chunk": "tango2000-p121",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p121-42",
+        "chunk": "tango2000-p121",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p121-45",
+        "chunk": "tango2000-p121",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p121-46",
+        "chunk": "tango2000-p121",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p121-49",
+        "chunk": "tango2000-p121",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p121-50",
+        "chunk": "tango2000-p121",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p121-52",
+        "chunk": "tango2000-p121",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p124-01",
+        "chunk": "tango2000-p124",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p124-05",
+        "chunk": "tango2000-p124",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p124-14",
+        "chunk": "tango2000-p124",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p124-16",
+        "chunk": "tango2000-p124",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p124-20",
+        "chunk": "tango2000-p124",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p125-23",
+        "chunk": "tango2000-p125",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p125-43",
+        "chunk": "tango2000-p125",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p126-47",
+        "chunk": "tango2000-p126",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p126-50",
+        "chunk": "tango2000-p126",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p126-55",
+        "chunk": "tango2000-p126",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p126-61",
+        "chunk": "tango2000-p126",
+        "forms": [
+          "to"
+        ]
+      },
+      {
+        "sentenceOf": "p126-62",
+        "chunk": "tango2000-p126",
+        "forms": [
+          "to"
+        ]
+      }
+    ],
+    "p95-34": [
+      {
+        "sentenceOf": "p18-19",
+        "chunk": "tango2000-p18",
+        "forms": [
+          "under"
+        ]
+      },
+      {
+        "sentenceOf": "p83-27",
+        "chunk": "tango2000-p83",
+        "forms": [
+          "under"
+        ]
+      },
+      {
+        "sentenceOf": "p102-69",
+        "chunk": "tango2000-p102",
+        "forms": [
+          "under"
+        ]
+      }
+    ],
+    "p95-35": [
+      {
+        "sentenceOf": "p53-69",
+        "chunk": "tango2000-p53",
+        "forms": [
+          "until"
+        ]
+      },
+      {
+        "sentenceOf": "p59-24",
+        "chunk": "tango2000-p59",
+        "forms": [
+          "until"
+        ]
+      }
+    ],
+    "p95-36": [
+      {
+        "sentenceOf": "p11-10",
+        "chunk": "tango2000-p11",
+        "forms": [
+          "up"
+        ]
+      },
+      {
+        "sentenceOf": "p16-18",
+        "chunk": "tango2000-p16",
+        "forms": [
+          "up"
+        ]
+      },
+      {
+        "sentenceOf": "p45-16",
+        "chunk": "tango2000-p45",
+        "forms": [
+          "up"
+        ]
+      },
+      {
+        "sentenceOf": "p47-45",
+        "chunk": "tango2000-p47",
+        "forms": [
+          "up"
+        ]
+      },
+      {
+        "sentenceOf": "p50-10",
+        "chunk": "tango2000-p50",
+        "forms": [
+          "up"
+        ]
+      },
+      {
+        "sentenceOf": "p50-15",
+        "chunk": "tango2000-p50",
+        "forms": [
+          "up"
+        ]
+      },
+      {
+        "sentenceOf": "p62-03",
+        "chunk": "tango2000-p62",
+        "forms": [
+          "up"
+        ]
+      },
+      {
+        "sentenceOf": "p66-22",
+        "chunk": "tango2000-p66",
+        "forms": [
+          "up"
+        ]
+      },
+      {
+        "sentenceOf": "p73-17",
+        "chunk": "tango2000-p73",
+        "forms": [
+          "up"
+        ]
+      },
+      {
+        "sentenceOf": "p77-27",
+        "chunk": "tango2000-p77",
+        "forms": [
+          "up"
+        ]
+      },
+      {
+        "sentenceOf": "p101-38",
+        "chunk": "tango2000-p101",
+        "forms": [
+          "up"
+        ]
+      },
+      {
+        "sentenceOf": "p101-40",
+        "chunk": "tango2000-p101",
+        "forms": [
+          "up"
+        ]
+      },
+      {
+        "sentenceOf": "p102-58",
+        "chunk": "tango2000-p102",
+        "forms": [
+          "up"
+        ]
+      },
+      {
+        "sentenceOf": "p103-95",
+        "chunk": "tango2000-p103",
+        "forms": [
+          "up"
+        ]
+      },
+      {
+        "sentenceOf": "p107-16",
+        "chunk": "tango2000-p107",
+        "forms": [
+          "up"
+        ]
+      },
+      {
+        "sentenceOf": "p111-04",
+        "chunk": "tango2000-p111",
+        "forms": [
+          "up"
+        ]
+      },
+      {
+        "sentenceOf": "p115-13",
+        "chunk": "tango2000-p115",
+        "forms": [
+          "up"
+        ]
+      },
+      {
+        "sentenceOf": "p116-19",
+        "chunk": "tango2000-p116",
+        "forms": [
+          "up"
+        ]
+      },
+      {
+        "sentenceOf": "p119-16",
+        "chunk": "tango2000-p119",
+        "forms": [
+          "up"
+        ]
+      },
+      {
+        "sentenceOf": "p121-53",
+        "chunk": "tango2000-p121",
+        "forms": [
+          "up"
+        ]
+      }
+    ],
+    "p96-37": [
+      {
+        "sentenceOf": "p6-08",
+        "chunk": "tango2000-p6",
+        "forms": [
+          "with"
+        ]
+      },
+      {
+        "sentenceOf": "p6-15",
+        "chunk": "tango2000-p6",
+        "forms": [
+          "with"
+        ]
+      },
+      {
+        "sentenceOf": "p8-46",
+        "chunk": "tango2000-p8",
+        "forms": [
+          "with"
+        ]
+      },
+      {
+        "sentenceOf": "p11-05",
+        "chunk": "tango2000-p11",
+        "forms": [
+          "with"
+        ]
+      },
+      {
+        "sentenceOf": "p11-06",
+        "chunk": "tango2000-p11",
+        "forms": [
+          "with"
+        ]
+      },
+      {
+        "sentenceOf": "p11-17",
+        "chunk": "tango2000-p11",
+        "forms": [
+          "with"
+        ]
+      },
+      {
+        "sentenceOf": "p12-23",
+        "chunk": "tango2000-p12",
+        "forms": [
+          "with"
+        ]
+      },
+      {
+        "sentenceOf": "p13-13",
+        "chunk": "tango2000-p13",
+        "forms": [
+          "with"
+        ]
+      },
+      {
+        "sentenceOf": "p16-03",
+        "chunk": "tango2000-p16",
+        "forms": [
+          "with"
+        ]
+      },
+      {
+        "sentenceOf": "p16-13",
+        "chunk": "tango2000-p16",
+        "forms": [
+          "with"
+        ]
+      },
+      {
+        "sentenceOf": "p18-02",
+        "chunk": "tango2000-p18",
+        "forms": [
+          "with"
+        ]
+      },
+      {
+        "sentenceOf": "p22-11",
+        "chunk": "tango2000-p22",
+        "forms": [
+          "with"
+        ]
+      },
+      {
+        "sentenceOf": "p24-59",
+        "chunk": "tango2000-p24",
+        "forms": [
+          "with"
+        ]
+      },
+      {
+        "sentenceOf": "p28-10",
+        "chunk": "tango2000-p28",
+        "forms": [
+          "with"
+        ]
+      },
+      {
+        "sentenceOf": "p30-29",
+        "chunk": "tango2000-p30",
+        "forms": [
+          "with"
+        ]
+      },
+      {
+        "sentenceOf": "p31-51",
+        "chunk": "tango2000-p31",
+        "forms": [
+          "with"
+        ]
+      },
+      {
+        "sentenceOf": "p36-03",
+        "chunk": "tango2000-p36",
+        "forms": [
+          "with"
+        ]
+      },
+      {
+        "sentenceOf": "p36-13",
+        "chunk": "tango2000-p36",
+        "forms": [
+          "with"
+        ]
+      },
+      {
+        "sentenceOf": "p40-03",
+        "chunk": "tango2000-p40",
+        "forms": [
+          "with"
+        ]
+      },
+      {
+        "sentenceOf": "p40-04",
+        "chunk": "tango2000-p40",
+        "forms": [
+          "with"
+        ]
+      },
+      {
+        "sentenceOf": "p41-27",
+        "chunk": "tango2000-p41",
+        "forms": [
+          "with"
+        ]
+      },
+      {
+        "sentenceOf": "p41-29",
+        "chunk": "tango2000-p41",
+        "forms": [
+          "with"
+        ]
+      },
+      {
+        "sentenceOf": "p42-43",
+        "chunk": "tango2000-p42",
+        "forms": [
+          "with"
+        ]
+      },
+      {
+        "sentenceOf": "p46-20",
+        "chunk": "tango2000-p46",
+        "forms": [
+          "with"
+        ]
+      },
+      {
+        "sentenceOf": "p46-28",
+        "chunk": "tango2000-p46",
+        "forms": [
+          "with"
+        ]
+      },
+      {
+        "sentenceOf": "p46-30",
+        "chunk": "tango2000-p46",
+        "forms": [
+          "with"
+        ]
+      },
+      {
+        "sentenceOf": "p46-32",
+        "chunk": "tango2000-p46",
+        "forms": [
+          "with"
+        ]
+      },
+      {
+        "sentenceOf": "p47-37",
+        "chunk": "tango2000-p47",
+        "forms": [
+          "with"
+        ]
+      },
+      {
+        "sentenceOf": "p47-40",
+        "chunk": "tango2000-p47",
+        "forms": [
+          "with"
+        ]
+      },
+      {
+        "sentenceOf": "p50-12",
+        "chunk": "tango2000-p50",
+        "forms": [
+          "with"
+        ]
+      },
+      {
+        "sentenceOf": "p50-14",
+        "chunk": "tango2000-p50",
+        "forms": [
+          "with"
+        ]
+      },
+      {
+        "sentenceOf": "p50-17",
+        "chunk": "tango2000-p50",
+        "forms": [
+          "with"
+        ]
+      },
+      {
+        "sentenceOf": "p51-31",
+        "chunk": "tango2000-p51",
+        "forms": [
+          "with"
+        ]
+      },
+      {
+        "sentenceOf": "p65-09",
+        "chunk": "tango2000-p65",
+        "forms": [
+          "with"
+        ]
+      },
+      {
+        "sentenceOf": "p65-11",
+        "chunk": "tango2000-p65",
+        "forms": [
+          "with"
+        ]
+      },
+      {
+        "sentenceOf": "p66-29",
+        "chunk": "tango2000-p66",
+        "forms": [
+          "with"
+        ]
+      },
+      {
+        "sentenceOf": "p76-08",
+        "chunk": "tango2000-p76",
+        "forms": [
+          "with"
+        ]
+      },
+      {
+        "sentenceOf": "p82-03",
+        "chunk": "tango2000-p82",
+        "forms": [
+          "with"
+        ]
+      },
+      {
+        "sentenceOf": "p83-28",
+        "chunk": "tango2000-p83",
+        "forms": [
+          "with"
+        ]
+      },
+      {
+        "sentenceOf": "p102-54",
+        "chunk": "tango2000-p102",
+        "forms": [
+          "with"
+        ]
+      },
+      {
+        "sentenceOf": "p102-60",
+        "chunk": "tango2000-p102",
+        "forms": [
+          "with"
+        ]
+      },
+      {
+        "sentenceOf": "p103-85",
+        "chunk": "tango2000-p103",
+        "forms": [
+          "with"
+        ]
+      },
+      {
+        "sentenceOf": "p108-23",
+        "chunk": "tango2000-p108",
+        "forms": [
+          "with"
+        ]
+      },
+      {
+        "sentenceOf": "p111-14",
+        "chunk": "tango2000-p111",
+        "forms": [
+          "with"
+        ]
+      },
+      {
+        "sentenceOf": "p116-36",
+        "chunk": "tango2000-p116",
+        "forms": [
+          "with"
+        ]
+      },
+      {
+        "sentenceOf": "p119-09",
+        "chunk": "tango2000-p119",
+        "forms": [
+          "with"
+        ]
+      },
+      {
+        "sentenceOf": "p119-16",
+        "chunk": "tango2000-p119",
+        "forms": [
+          "with"
+        ]
+      },
+      {
+        "sentenceOf": "p121-50",
+        "chunk": "tango2000-p121",
+        "forms": [
+          "With"
+        ]
+      },
+      {
+        "sentenceOf": "p124-07",
+        "chunk": "tango2000-p124",
+        "forms": [
+          "with"
+        ]
+      }
+    ],
+    "p96-38": [
+      {
+        "sentenceOf": "p31-37",
+        "chunk": "tango2000-p31",
+        "forms": [
+          "without"
+        ]
+      },
+      {
+        "sentenceOf": "p31-43",
+        "chunk": "tango2000-p31",
+        "forms": [
+          "without"
+        ]
+      },
+      {
+        "sentenceOf": "p31-48",
+        "chunk": "tango2000-p31",
+        "forms": [
+          "without"
+        ]
+      },
+      {
+        "sentenceOf": "p104-100",
+        "chunk": "tango2000-p104",
+        "forms": [
+          "without"
+        ]
+      },
+      {
+        "sentenceOf": "p120-28",
+        "chunk": "tango2000-p120",
+        "forms": [
+          "without"
+        ]
+      },
+      {
+        "sentenceOf": "p121-43",
+        "chunk": "tango2000-p121",
+        "forms": [
+          "without"
+        ]
+      },
+      {
+        "sentenceOf": "p125-33",
+        "chunk": "tango2000-p125",
+        "forms": [
+          "without"
+        ]
+      }
+    ],
+    "p98-32-01": [
+      {
+        "sentenceOf": "p4-15",
+        "chunk": "tango2000-p4",
+        "forms": [
+          "and"
+        ]
+      },
+      {
+        "sentenceOf": "p6-11",
+        "chunk": "tango2000-p6",
+        "forms": [
+          "and"
+        ]
+      },
+      {
+        "sentenceOf": "p7-25",
+        "chunk": "tango2000-p7",
+        "forms": [
+          "and"
+        ]
+      },
+      {
+        "sentenceOf": "p13-08",
+        "chunk": "tango2000-p13",
+        "forms": [
+          "and"
+        ]
+      },
+      {
+        "sentenceOf": "p20-41",
+        "chunk": "tango2000-p20",
+        "forms": [
+          "and"
+        ]
+      },
+      {
+        "sentenceOf": "p20-43",
+        "chunk": "tango2000-p20",
+        "forms": [
+          "and"
+        ]
+      },
+      {
+        "sentenceOf": "p20-46",
+        "chunk": "tango2000-p20",
+        "forms": [
+          "More and"
+        ]
+      },
+      {
+        "sentenceOf": "p24-53",
+        "chunk": "tango2000-p24",
+        "forms": [
+          "and"
+        ]
+      },
+      {
+        "sentenceOf": "p28-01",
+        "chunk": "tango2000-p28",
+        "forms": [
+          "and"
+        ]
+      },
+      {
+        "sentenceOf": "p28-03",
+        "chunk": "tango2000-p28",
+        "forms": [
+          "more and"
+        ]
+      },
+      {
+        "sentenceOf": "p30-26",
+        "chunk": "tango2000-p30",
+        "forms": [
+          "and"
+        ]
+      },
+      {
+        "sentenceOf": "p30-30",
+        "chunk": "tango2000-p30",
+        "forms": [
+          "and"
+        ]
+      },
+      {
+        "sentenceOf": "p32-57",
+        "chunk": "tango2000-p32",
+        "forms": [
+          "and"
+        ]
+      },
+      {
+        "sentenceOf": "p41-25",
+        "chunk": "tango2000-p41",
+        "forms": [
+          "and"
+        ]
+      },
+      {
+        "sentenceOf": "p41-27",
+        "chunk": "tango2000-p41",
+        "forms": [
+          "and"
+        ]
+      },
+      {
+        "sentenceOf": "p45-07",
+        "chunk": "tango2000-p45",
+        "forms": [
+          "and"
+        ]
+      },
+      {
+        "sentenceOf": "p45-09",
+        "chunk": "tango2000-p45",
+        "forms": [
+          "and"
+        ]
+      },
+      {
+        "sentenceOf": "p45-16",
+        "chunk": "tango2000-p45",
+        "forms": [
+          "and"
+        ]
+      },
+      {
+        "sentenceOf": "p46-20",
+        "chunk": "tango2000-p46",
+        "forms": [
+          "and"
+        ]
+      },
+      {
+        "sentenceOf": "p46-21",
+        "chunk": "tango2000-p46",
+        "forms": [
+          "and"
+        ]
+      },
+      {
+        "sentenceOf": "p46-28",
+        "chunk": "tango2000-p46",
+        "forms": [
+          "and"
+        ]
+      },
+      {
+        "sentenceOf": "p47-40",
+        "chunk": "tango2000-p47",
+        "forms": [
+          "and"
+        ]
+      },
+      {
+        "sentenceOf": "p50-10",
+        "chunk": "tango2000-p50",
+        "forms": [
+          "and"
+        ]
+      },
+      {
+        "sentenceOf": "p52-46",
+        "chunk": "tango2000-p52",
+        "forms": [
+          "and"
+        ]
+      },
+      {
+        "sentenceOf": "p53-59",
+        "chunk": "tango2000-p53",
+        "forms": [
+          "and"
+        ]
+      },
+      {
+        "sentenceOf": "p53-67",
+        "chunk": "tango2000-p53",
+        "forms": [
+          "and"
+        ]
+      },
+      {
+        "sentenceOf": "p58-09",
+        "chunk": "tango2000-p58",
+        "forms": [
+          "and"
+        ]
+      },
+      {
+        "sentenceOf": "p58-11",
+        "chunk": "tango2000-p58",
+        "forms": [
+          "and"
+        ]
+      },
+      {
+        "sentenceOf": "p58-19",
+        "chunk": "tango2000-p58",
+        "forms": [
+          "and"
+        ]
+      },
+      {
+        "sentenceOf": "p59-36",
+        "chunk": "tango2000-p59",
+        "forms": [
+          "and"
+        ]
+      },
+      {
+        "sentenceOf": "p59-39",
+        "chunk": "tango2000-p59",
+        "forms": [
+          "and"
+        ]
+      },
+      {
+        "sentenceOf": "p62-14",
+        "chunk": "tango2000-p62",
+        "forms": [
+          "and"
+        ]
+      },
+      {
+        "sentenceOf": "p63-26",
+        "chunk": "tango2000-p63",
+        "forms": [
+          "and"
+        ]
+      },
+      {
+        "sentenceOf": "p66-30",
+        "chunk": "tango2000-p66",
+        "forms": [
+          "and"
+        ]
+      },
+      {
+        "sentenceOf": "p72-13",
+        "chunk": "tango2000-p72",
+        "forms": [
+          "and"
+        ]
+      },
+      {
+        "sentenceOf": "p73-21",
+        "chunk": "tango2000-p73",
+        "forms": [
+          "and"
+        ]
+      },
+      {
+        "sentenceOf": "p76-03",
+        "chunk": "tango2000-p76",
+        "forms": [
+          "and"
+        ]
+      },
+      {
+        "sentenceOf": "p76-13",
+        "chunk": "tango2000-p76",
+        "forms": [
+          "and"
+        ]
+      },
+      {
+        "sentenceOf": "p76-16",
+        "chunk": "tango2000-p76",
+        "forms": [
+          "and"
+        ]
+      },
+      {
+        "sentenceOf": "p77-28",
+        "chunk": "tango2000-p77",
+        "forms": [
+          "and"
+        ]
+      },
+      {
+        "sentenceOf": "p82-01",
+        "chunk": "tango2000-p82",
+        "forms": [
+          "and"
+        ]
+      },
+      {
+        "sentenceOf": "p82-04",
+        "chunk": "tango2000-p82",
+        "forms": [
+          "and"
+        ]
+      },
+      {
+        "sentenceOf": "p82-11",
+        "chunk": "tango2000-p82",
+        "forms": [
+          "and"
+        ]
+      },
+      {
+        "sentenceOf": "p82-15",
+        "chunk": "tango2000-p82",
+        "forms": [
+          "and"
+        ]
+      },
+      {
+        "sentenceOf": "p83-18",
+        "chunk": "tango2000-p83",
+        "forms": [
+          "and"
+        ]
+      },
+      {
+        "sentenceOf": "p83-28",
+        "chunk": "tango2000-p83",
+        "forms": [
+          "and"
+        ]
+      },
+      {
+        "sentenceOf": "p83-29",
+        "chunk": "tango2000-p83",
+        "forms": [
+          "and"
+        ]
+      },
+      {
+        "sentenceOf": "p83-30",
+        "chunk": "tango2000-p83",
+        "forms": [
+          "and"
+        ]
+      },
+      {
+        "sentenceOf": "p83-32",
+        "chunk": "tango2000-p83",
+        "forms": [
+          "and"
+        ]
+      },
+      {
+        "sentenceOf": "p87-01",
+        "chunk": "tango2000-p87",
+        "forms": [
+          "and"
+        ]
+      },
+      {
+        "sentenceOf": "p88-07",
+        "chunk": "tango2000-p88",
+        "forms": [
+          "and"
+        ]
+      },
+      {
+        "sentenceOf": "p88-16",
+        "chunk": "tango2000-p88",
+        "forms": [
+          "and"
+        ]
+      },
+      {
+        "sentenceOf": "p94-05",
+        "chunk": "tango2000-p94",
+        "forms": [
+          "and"
+        ]
+      },
+      {
+        "sentenceOf": "p94-12",
+        "chunk": "tango2000-p94",
+        "forms": [
+          "and"
+        ]
+      },
+      {
+        "sentenceOf": "p101-33",
+        "chunk": "tango2000-p101",
+        "forms": [
+          "more and"
+        ]
+      },
+      {
+        "sentenceOf": "p104-107",
+        "chunk": "tango2000-p104",
+        "forms": [
+          "and"
+        ]
+      },
+      {
+        "sentenceOf": "p111-08",
+        "chunk": "tango2000-p111",
+        "forms": [
+          "and"
+        ]
+      },
+      {
+        "sentenceOf": "p112-23",
+        "chunk": "tango2000-p112",
+        "forms": [
+          "and"
+        ]
+      },
+      {
+        "sentenceOf": "p112-26",
+        "chunk": "tango2000-p112",
+        "forms": [
+          "and"
+        ]
+      },
+      {
+        "sentenceOf": "p112-35",
+        "chunk": "tango2000-p112",
+        "forms": [
+          "and"
+        ]
+      },
+      {
+        "sentenceOf": "p115-09",
+        "chunk": "tango2000-p115",
+        "forms": [
+          "and"
+        ]
+      },
+      {
+        "sentenceOf": "p115-10",
+        "chunk": "tango2000-p115",
+        "forms": [
+          "and"
+        ]
+      },
+      {
+        "sentenceOf": "p115-15",
+        "chunk": "tango2000-p115",
+        "forms": [
+          "and"
+        ]
+      },
+      {
+        "sentenceOf": "p116-22",
+        "chunk": "tango2000-p116",
+        "forms": [
+          "and"
+        ]
+      },
+      {
+        "sentenceOf": "p116-32",
+        "chunk": "tango2000-p116",
+        "forms": [
+          "and"
+        ]
+      },
+      {
+        "sentenceOf": "p116-34",
+        "chunk": "tango2000-p116",
+        "forms": [
+          "and"
+        ]
+      },
+      {
+        "sentenceOf": "p119-02",
+        "chunk": "tango2000-p119",
+        "forms": [
+          "and"
+        ]
+      },
+      {
+        "sentenceOf": "p119-07",
+        "chunk": "tango2000-p119",
+        "forms": [
+          "and"
+        ]
+      },
+      {
+        "sentenceOf": "p119-08",
+        "chunk": "tango2000-p119",
+        "forms": [
+          "and"
+        ]
+      },
+      {
+        "sentenceOf": "p119-15",
+        "chunk": "tango2000-p119",
+        "forms": [
+          "and"
+        ]
+      },
+      {
+        "sentenceOf": "p121-42",
+        "chunk": "tango2000-p121",
+        "forms": [
+          "and"
+        ]
+      },
+      {
+        "sentenceOf": "p121-54",
+        "chunk": "tango2000-p121",
+        "forms": [
+          "and"
+        ]
+      },
+      {
+        "sentenceOf": "p124-02",
+        "chunk": "tango2000-p124",
+        "forms": [
+          "and"
+        ]
+      },
+      {
+        "sentenceOf": "p124-03",
+        "chunk": "tango2000-p124",
+        "forms": [
+          "and"
+        ]
+      },
+      {
+        "sentenceOf": "p125-21",
+        "chunk": "tango2000-p125",
+        "forms": [
+          "and"
+        ]
+      }
+    ],
+    "p98-32-02": [
+      {
+        "sentenceOf": "p51-30",
+        "chunk": "tango2000-p51",
+        "forms": [
+          "as"
+        ]
+      },
+      {
+        "sentenceOf": "p65-19",
+        "chunk": "tango2000-p65",
+        "forms": [
+          "as"
+        ]
+      },
+      {
+        "sentenceOf": "p72-16",
+        "chunk": "tango2000-p72",
+        "forms": [
+          "as"
+        ]
+      },
+      {
+        "sentenceOf": "p73-24",
+        "chunk": "tango2000-p73",
+        "forms": [
+          "as"
+        ]
+      },
+      {
+        "sentenceOf": "p73-29",
+        "chunk": "tango2000-p73",
+        "forms": [
+          "as"
+        ]
+      },
+      {
+        "sentenceOf": "p100-12",
+        "chunk": "tango2000-p100",
+        "forms": [
+          "as"
+        ]
+      },
+      {
+        "sentenceOf": "p121-48",
+        "chunk": "tango2000-p121",
+        "forms": [
+          "as"
+        ]
+      },
+      {
+        "sentenceOf": "p125-29",
+        "chunk": "tango2000-p125",
+        "forms": [
+          "as"
+        ]
+      },
+      {
+        "sentenceOf": "p126-51",
+        "chunk": "tango2000-p126",
+        "forms": [
+          "as"
+        ]
+      }
+    ],
+    "p98-32-03": [
+      {
+        "sentenceOf": "p12-21",
+        "chunk": "tango2000-p12",
+        "forms": [
+          "because"
+        ]
+      },
+      {
+        "sentenceOf": "p32-66",
+        "chunk": "tango2000-p32",
+        "forms": [
+          "because"
+        ]
+      },
+      {
+        "sentenceOf": "p32-71",
+        "chunk": "tango2000-p32",
+        "forms": [
+          "because"
+        ]
+      },
+      {
+        "sentenceOf": "p50-14",
+        "chunk": "tango2000-p50",
+        "forms": [
+          "because"
+        ]
+      },
+      {
+        "sentenceOf": "p92-20",
+        "chunk": "tango2000-p92",
+        "forms": [
+          "because"
+        ]
+      },
+      {
+        "sentenceOf": "p108-29",
+        "chunk": "tango2000-p108",
+        "forms": [
+          "because"
+        ]
+      },
+      {
+        "sentenceOf": "p116-29",
+        "chunk": "tango2000-p116",
+        "forms": [
+          "because"
+        ]
+      },
+      {
+        "sentenceOf": "p124-10",
+        "chunk": "tango2000-p124",
+        "forms": [
+          "because"
+        ]
+      }
+    ],
+    "p98-32-04": [
+      {
+        "sentenceOf": "p8-41",
+        "chunk": "tango2000-p8",
+        "forms": [
+          "but"
+        ]
+      },
+      {
+        "sentenceOf": "p14-02",
+        "chunk": "tango2000-p14",
+        "forms": [
+          "but"
+        ]
+      },
+      {
+        "sentenceOf": "p19-26",
+        "chunk": "tango2000-p19",
+        "forms": [
+          "but"
+        ]
+      },
+      {
+        "sentenceOf": "p28-04",
+        "chunk": "tango2000-p28",
+        "forms": [
+          "but"
+        ]
+      },
+      {
+        "sentenceOf": "p32-58",
+        "chunk": "tango2000-p32",
+        "forms": [
+          "butter"
+        ]
+      },
+      {
+        "sentenceOf": "p69-20-01",
+        "chunk": "tango2000-p69-u20",
+        "forms": [
+          "but"
+        ]
+      },
+      {
+        "sentenceOf": "p77-25",
+        "chunk": "tango2000-p77",
+        "forms": [
+          "but"
+        ]
+      },
+      {
+        "sentenceOf": "p112-36",
+        "chunk": "tango2000-p112",
+        "forms": [
+          "but"
+        ]
+      }
+    ],
+    "p98-32-06": [
+      {
+        "sentenceOf": "p19-29",
+        "chunk": "tango2000-p19",
+        "forms": [
+          "If"
+        ]
+      },
+      {
+        "sentenceOf": "p31-41",
+        "chunk": "tango2000-p31",
+        "forms": [
+          "If"
+        ]
+      },
+      {
+        "sentenceOf": "p42-42",
+        "chunk": "tango2000-p42",
+        "forms": [
+          "if"
+        ]
+      },
+      {
+        "sentenceOf": "p45-15",
+        "chunk": "tango2000-p45",
+        "forms": [
+          "if"
+        ]
+      },
+      {
+        "sentenceOf": "p46-18",
+        "chunk": "tango2000-p46",
+        "forms": [
+          "if"
+        ]
+      },
+      {
+        "sentenceOf": "p50-04",
+        "chunk": "tango2000-p50",
+        "forms": [
+          "If"
+        ]
+      },
+      {
+        "sentenceOf": "p50-15",
+        "chunk": "tango2000-p50",
+        "forms": [
+          "If"
+        ]
+      },
+      {
+        "sentenceOf": "p50-17",
+        "chunk": "tango2000-p50",
+        "forms": [
+          "If"
+        ]
+      },
+      {
+        "sentenceOf": "p51-24",
+        "chunk": "tango2000-p51",
+        "forms": [
+          "If"
+        ]
+      },
+      {
+        "sentenceOf": "p52-49",
+        "chunk": "tango2000-p52",
+        "forms": [
+          "If"
+        ]
+      },
+      {
+        "sentenceOf": "p62-04",
+        "chunk": "tango2000-p62",
+        "forms": [
+          "If"
+        ]
+      },
+      {
+        "sentenceOf": "p76-01",
+        "chunk": "tango2000-p76",
+        "forms": [
+          "if"
+        ]
+      },
+      {
+        "sentenceOf": "p76-04",
+        "chunk": "tango2000-p76",
+        "forms": [
+          "if"
+        ]
+      },
+      {
+        "sentenceOf": "p120-35",
+        "chunk": "tango2000-p120",
+        "forms": [
+          "If"
+        ]
+      },
+      {
+        "sentenceOf": "p124-06",
+        "chunk": "tango2000-p124",
+        "forms": [
+          "If"
+        ]
+      }
+    ],
+    "p98-32-07": [
+      {
+        "sentenceOf": "p28-10",
+        "chunk": "tango2000-p28",
+        "forms": [
+          "or"
+        ]
+      },
+      {
+        "sentenceOf": "p29-12",
+        "chunk": "tango2000-p29",
+        "forms": [
+          "or"
+        ]
+      },
+      {
+        "sentenceOf": "p30-19",
+        "chunk": "tango2000-p30",
+        "forms": [
+          "or"
+        ]
+      },
+      {
+        "sentenceOf": "p30-28",
+        "chunk": "tango2000-p30",
+        "forms": [
+          "or"
+        ]
+      },
+      {
+        "sentenceOf": "p36-14",
+        "chunk": "tango2000-p36",
+        "forms": [
+          "or"
+        ]
+      },
+      {
+        "sentenceOf": "p45-09",
+        "chunk": "tango2000-p45",
+        "forms": [
+          "or"
+        ]
+      },
+      {
+        "sentenceOf": "p50-17",
+        "chunk": "tango2000-p50",
+        "forms": [
+          "or"
+        ]
+      },
+      {
+        "sentenceOf": "p51-26",
+        "chunk": "tango2000-p51",
+        "forms": [
+          "or"
+        ]
+      },
+      {
+        "sentenceOf": "p66-25",
+        "chunk": "tango2000-p66",
+        "forms": [
+          "or"
+        ]
+      },
+      {
+        "sentenceOf": "p84-38",
+        "chunk": "tango2000-p84",
+        "forms": [
+          "or"
+        ]
+      },
+      {
+        "sentenceOf": "p104-107",
+        "chunk": "tango2000-p104",
+        "forms": [
+          "or"
+        ]
+      },
+      {
+        "sentenceOf": "p107-19",
+        "chunk": "tango2000-p107",
+        "forms": [
+          "or"
+        ]
+      },
+      {
+        "sentenceOf": "p108-30",
+        "chunk": "tango2000-p108",
+        "forms": [
+          "or"
+        ]
+      },
+      {
+        "sentenceOf": "p111-04",
+        "chunk": "tango2000-p111",
+        "forms": [
+          "or"
+        ]
+      },
+      {
+        "sentenceOf": "p115-16",
+        "chunk": "tango2000-p115",
+        "forms": [
+          "or"
+        ]
+      },
+      {
+        "sentenceOf": "p116-19",
+        "chunk": "tango2000-p116",
+        "forms": [
+          "or"
+        ]
+      }
+    ],
+    "p98-32-08": [
+      {
+        "sentenceOf": "p95-30",
+        "chunk": "tango2000-p95",
+        "forms": [
+          "since"
+        ]
+      }
+    ],
+    "p98-32-09": [
+      {
+        "sentenceOf": "p4-11",
+        "chunk": "tango2000-p4",
+        "forms": [
+          "than"
+        ]
+      },
+      {
+        "sentenceOf": "p6-04",
+        "chunk": "tango2000-p6",
+        "forms": [
+          "than"
+        ]
+      },
+      {
+        "sentenceOf": "p6-09",
+        "chunk": "tango2000-p6",
+        "forms": [
+          "than"
+        ]
+      },
+      {
+        "sentenceOf": "p6-12",
+        "chunk": "tango2000-p6",
+        "forms": [
+          "than"
+        ]
+      },
+      {
+        "sentenceOf": "p23-28",
+        "chunk": "tango2000-p23",
+        "forms": [
+          "than"
+        ]
+      },
+      {
+        "sentenceOf": "p28-12",
+        "chunk": "tango2000-p28",
+        "forms": [
+          "than"
+        ]
+      },
+      {
+        "sentenceOf": "p46-28",
+        "chunk": "tango2000-p46",
+        "forms": [
+          "more than"
+        ]
+      },
+      {
+        "sentenceOf": "p50-02",
+        "chunk": "tango2000-p50",
+        "forms": [
+          "more than"
+        ]
+      },
+      {
+        "sentenceOf": "p50-05",
+        "chunk": "tango2000-p50",
+        "forms": [
+          "more than"
+        ]
+      },
+      {
+        "sentenceOf": "p51-22",
+        "chunk": "tango2000-p51",
+        "forms": [
+          "more than"
+        ]
+      },
+      {
+        "sentenceOf": "p66-26",
+        "chunk": "tango2000-p66",
+        "forms": [
+          "than"
+        ]
+      },
+      {
+        "sentenceOf": "p66-31",
+        "chunk": "tango2000-p66",
+        "forms": [
+          "than"
+        ]
+      },
+      {
+        "sentenceOf": "p82-04",
+        "chunk": "tango2000-p82",
+        "forms": [
+          "than"
+        ]
+      },
+      {
+        "sentenceOf": "p95-31",
+        "chunk": "tango2000-p95",
+        "forms": [
+          "than"
+        ]
+      },
+      {
+        "sentenceOf": "p100-01",
+        "chunk": "tango2000-p100",
+        "forms": [
+          "than"
+        ]
+      },
+      {
+        "sentenceOf": "p116-20",
+        "chunk": "tango2000-p116",
+        "forms": [
+          "than"
+        ]
+      }
+    ],
+    "p98-32-10": [
+      {
+        "sentenceOf": "p6-01",
+        "chunk": "tango2000-p6",
+        "forms": [
+          "that"
+        ]
+      },
+      {
+        "sentenceOf": "p6-05",
+        "chunk": "tango2000-p6",
+        "forms": [
+          "that"
+        ]
+      },
+      {
+        "sentenceOf": "p6-13",
+        "chunk": "tango2000-p6",
+        "forms": [
+          "that"
+        ]
+      },
+      {
+        "sentenceOf": "p8-45",
+        "chunk": "tango2000-p8",
+        "forms": [
+          "that"
+        ]
+      },
+      {
+        "sentenceOf": "p14-05",
+        "chunk": "tango2000-p14",
+        "forms": [
+          "that"
+        ]
+      },
+      {
+        "sentenceOf": "p16-04",
+        "chunk": "tango2000-p16",
+        "forms": [
+          "that"
+        ]
+      },
+      {
+        "sentenceOf": "p18-07",
+        "chunk": "tango2000-p18",
+        "forms": [
+          "That"
+        ]
+      },
+      {
+        "sentenceOf": "p28-12",
+        "chunk": "tango2000-p28",
+        "forms": [
+          "that"
+        ]
+      },
+      {
+        "sentenceOf": "p29-01",
+        "chunk": "tango2000-p29",
+        "forms": [
+          "that"
+        ]
+      },
+      {
+        "sentenceOf": "p32-62",
+        "chunk": "tango2000-p32",
+        "forms": [
+          "that"
+        ]
+      },
+      {
+        "sentenceOf": "p32-63",
+        "chunk": "tango2000-p32",
+        "forms": [
+          "that"
+        ]
+      },
+      {
+        "sentenceOf": "p36-06",
+        "chunk": "tango2000-p36",
+        "forms": [
+          "that"
+        ]
+      },
+      {
+        "sentenceOf": "p45-09",
+        "chunk": "tango2000-p45",
+        "forms": [
+          "that"
+        ]
+      },
+      {
+        "sentenceOf": "p46-17",
+        "chunk": "tango2000-p46",
+        "forms": [
+          "that"
+        ]
+      },
+      {
+        "sentenceOf": "p52-54",
+        "chunk": "tango2000-p52",
+        "forms": [
+          "that"
+        ]
+      },
+      {
+        "sentenceOf": "p72-09",
+        "chunk": "tango2000-p72",
+        "forms": [
+          "That"
+        ]
+      },
+      {
+        "sentenceOf": "p77-23",
+        "chunk": "tango2000-p77",
+        "forms": [
+          "that"
+        ]
+      },
+      {
+        "sentenceOf": "p77-24",
+        "chunk": "tango2000-p77",
+        "forms": [
+          "that"
+        ]
+      },
+      {
+        "sentenceOf": "p87-05",
+        "chunk": "tango2000-p87",
+        "forms": [
+          "That"
+        ]
+      },
+      {
+        "sentenceOf": "p87-09",
+        "chunk": "tango2000-p87",
+        "forms": [
+          "That"
+        ]
+      },
+      {
+        "sentenceOf": "p88-17",
+        "chunk": "tango2000-p88",
+        "forms": [
+          "that"
+        ]
+      },
+      {
+        "sentenceOf": "p100-02",
+        "chunk": "tango2000-p100",
+        "forms": [
+          "that"
+        ]
+      },
+      {
+        "sentenceOf": "p102-65",
+        "chunk": "tango2000-p102",
+        "forms": [
+          "that"
+        ]
+      },
+      {
+        "sentenceOf": "p108-23",
+        "chunk": "tango2000-p108",
+        "forms": [
+          "that"
+        ]
+      }
+    ],
+    "p98-32-12": [
+      {
+        "sentenceOf": "p66-22",
+        "chunk": "tango2000-p66",
+        "forms": [
+          "while"
+        ]
+      }
+    ],
+    "p98-33-01": [
+      {
+        "sentenceOf": "p53-60",
+        "chunk": "tango2000-p53",
+        "forms": [
+          "Hello"
+        ]
+      }
+    ],
+    "p98-33-03": [
+      {
+        "sentenceOf": "p11-03",
+        "chunk": "tango2000-p11",
+        "forms": [
+          "His"
+        ]
+      },
+      {
+        "sentenceOf": "p11-16",
+        "chunk": "tango2000-p11",
+        "forms": [
+          "his"
+        ]
+      },
+      {
+        "sentenceOf": "p16-03",
+        "chunk": "tango2000-p16",
+        "forms": [
+          "his"
+        ]
+      },
+      {
+        "sentenceOf": "p19-22",
+        "chunk": "tango2000-p19",
+        "forms": [
+          "his"
+        ]
+      },
+      {
+        "sentenceOf": "p19-36",
+        "chunk": "tango2000-p19",
+        "forms": [
+          "his"
+        ]
+      },
+      {
+        "sentenceOf": "p28-11",
+        "chunk": "tango2000-p28",
+        "forms": [
+          "his"
+        ]
+      },
+      {
+        "sentenceOf": "p40-03",
+        "chunk": "tango2000-p40",
+        "forms": [
+          "his"
+        ]
+      },
+      {
+        "sentenceOf": "p51-22",
+        "chunk": "tango2000-p51",
+        "forms": [
+          "his"
+        ]
+      },
+      {
+        "sentenceOf": "p53-62",
+        "chunk": "tango2000-p53",
+        "forms": [
+          "his"
+        ]
+      },
+      {
+        "sentenceOf": "p53-71",
+        "chunk": "tango2000-p53",
+        "forms": [
+          "His"
+        ]
+      },
+      {
+        "sentenceOf": "p59-26",
+        "chunk": "tango2000-p59",
+        "forms": [
+          "his"
+        ]
+      },
+      {
+        "sentenceOf": "p66-29",
+        "chunk": "tango2000-p66",
+        "forms": [
+          "His"
+        ]
+      },
+      {
+        "sentenceOf": "p87-11",
+        "chunk": "tango2000-p87",
+        "forms": [
+          "his"
+        ]
+      },
+      {
+        "sentenceOf": "p88-09",
+        "chunk": "tango2000-p88",
+        "forms": [
+          "his"
+        ]
+      },
+      {
+        "sentenceOf": "p92-11",
+        "chunk": "tango2000-p92",
+        "forms": [
+          "his"
+        ]
+      },
+      {
+        "sentenceOf": "p92-13",
+        "chunk": "tango2000-p92",
+        "forms": [
+          "his"
+        ]
+      },
+      {
+        "sentenceOf": "p95-23",
+        "chunk": "tango2000-p95",
+        "forms": [
+          "his"
+        ]
+      },
+      {
+        "sentenceOf": "p96-37",
+        "chunk": "tango2000-p96",
+        "forms": [
+          "his"
+        ]
+      },
+      {
+        "sentenceOf": "p98-32-03",
+        "chunk": "tango2000-p98-u32",
+        "forms": [
+          "his"
+        ]
+      },
+      {
+        "sentenceOf": "p100-12",
+        "chunk": "tango2000-p100",
+        "forms": [
+          "his"
+        ]
+      },
+      {
+        "sentenceOf": "p102-58",
+        "chunk": "tango2000-p102",
+        "forms": [
+          "his"
+        ]
+      },
+      {
+        "sentenceOf": "p102-67",
+        "chunk": "tango2000-p102",
+        "forms": [
+          "his"
+        ]
+      },
+      {
+        "sentenceOf": "p111-05",
+        "chunk": "tango2000-p111",
+        "forms": [
+          "His",
+          "his"
+        ]
+      },
+      {
+        "sentenceOf": "p112-31",
+        "chunk": "tango2000-p112",
+        "forms": [
+          "his"
+        ]
+      },
+      {
+        "sentenceOf": "p116-36",
+        "chunk": "tango2000-p116",
+        "forms": [
+          "his"
+        ]
+      },
+      {
+        "sentenceOf": "p119-11",
+        "chunk": "tango2000-p119",
+        "forms": [
+          "his"
+        ]
+      },
+      {
+        "sentenceOf": "p120-19",
+        "chunk": "tango2000-p120",
+        "forms": [
+          "his"
+        ]
+      },
+      {
+        "sentenceOf": "p120-28",
+        "chunk": "tango2000-p120",
+        "forms": [
+          "his"
+        ]
+      },
+      {
+        "sentenceOf": "p121-42",
+        "chunk": "tango2000-p121",
+        "forms": [
+          "his"
+        ]
+      },
+      {
+        "sentenceOf": "p121-46",
+        "chunk": "tango2000-p121",
+        "forms": [
+          "his"
+        ]
+      },
+      {
+        "sentenceOf": "p124-10",
+        "chunk": "tango2000-p124",
+        "forms": [
+          "his"
+        ]
+      },
+      {
+        "sentenceOf": "p125-29",
+        "chunk": "tango2000-p125",
+        "forms": [
+          "His",
+          "his"
+        ]
+      },
+      {
+        "sentenceOf": "p126-49",
+        "chunk": "tango2000-p126",
+        "forms": [
+          "His"
+        ]
+      },
+      {
+        "sentenceOf": "p126-51",
+        "chunk": "tango2000-p126",
+        "forms": [
+          "his"
+        ]
+      }
+    ],
+    "p100-02": [
+      {
+        "sentenceOf": "p91-02",
+        "chunk": "tango2000-p91",
+        "forms": [
+          "age"
+        ]
+      },
+      {
+        "sentenceOf": "p120-28",
+        "chunk": "tango2000-p120",
+        "forms": [
+          "age"
+        ]
+      }
+    ],
+    "p100-03": [
+      {
+        "sentenceOf": "p23-22",
+        "chunk": "tango2000-p23",
+        "forms": [
+          "Americans"
+        ]
+      },
+      {
+        "sentenceOf": "p51-37",
+        "chunk": "tango2000-p51",
+        "forms": [
+          "American"
+        ]
+      }
+    ],
+    "p100-04": [
+      {
+        "sentenceOf": "p41-26",
+        "chunk": "tango2000-p41",
+        "forms": [
+          "band"
+        ]
+      }
+    ],
+    "p100-06": [
+      {
+        "sentenceOf": "p23-25",
+        "chunk": "tango2000-p23",
+        "forms": [
+          "birthday"
+        ]
+      },
+      {
+        "sentenceOf": "p65-13",
+        "chunk": "tango2000-p65",
+        "forms": [
+          "birthday"
+        ]
+      },
+      {
+        "sentenceOf": "p91-06",
+        "chunk": "tango2000-p91",
+        "forms": [
+          "birthday"
+        ]
+      },
+      {
+        "sentenceOf": "p101-35",
+        "chunk": "tango2000-p101",
+        "forms": [
+          "birthday"
+        ]
+      },
+      {
+        "sentenceOf": "p120-19",
+        "chunk": "tango2000-p120",
+        "forms": [
+          "birthday"
+        ]
+      }
+    ],
+    "p100-08": [
+      {
+        "sentenceOf": "p46-25",
+        "chunk": "tango2000-p46",
+        "forms": [
+          "bottom"
+        ]
+      }
+    ],
+    "p100-09": [
+      {
+        "sentenceOf": "p11-10",
+        "chunk": "tango2000-p11",
+        "forms": [
+          "box"
+        ]
+      },
+      {
+        "sentenceOf": "p28-01",
+        "chunk": "tango2000-p28",
+        "forms": [
+          "box"
+        ]
+      },
+      {
+        "sentenceOf": "p87-04",
+        "chunk": "tango2000-p87",
+        "forms": [
+          "box"
+        ]
+      },
+      {
+        "sentenceOf": "p95-20",
+        "chunk": "tango2000-p95",
+        "forms": [
+          "box"
+        ]
+      },
+      {
+        "sentenceOf": "p111-03",
+        "chunk": "tango2000-p111",
+        "forms": [
+          "box"
+        ]
+      }
+    ],
+    "p100-10": [
+      {
+        "sentenceOf": "p6-01",
+        "chunk": "tango2000-p6",
+        "forms": [
+          "can"
+        ]
+      },
+      {
+        "sentenceOf": "p6-02",
+        "chunk": "tango2000-p6",
+        "forms": [
+          "can"
+        ]
+      },
+      {
+        "sentenceOf": "p7-20",
+        "chunk": "tango2000-p7",
+        "forms": [
+          "Can"
+        ]
+      },
+      {
+        "sentenceOf": "p8-47",
+        "chunk": "tango2000-p8",
+        "forms": [
+          "can"
+        ]
+      },
+      {
+        "sentenceOf": "p11-11",
+        "chunk": "tango2000-p11",
+        "forms": [
+          "can"
+        ]
+      },
+      {
+        "sentenceOf": "p11-19",
+        "chunk": "tango2000-p11",
+        "forms": [
+          "can"
+        ]
+      },
+      {
+        "sentenceOf": "p16-10",
+        "chunk": "tango2000-p16",
+        "forms": [
+          "can"
+        ]
+      },
+      {
+        "sentenceOf": "p16-14",
+        "chunk": "tango2000-p16",
+        "forms": [
+          "can"
+        ]
+      },
+      {
+        "sentenceOf": "p18-12",
+        "chunk": "tango2000-p18",
+        "forms": [
+          "Can"
+        ]
+      },
+      {
+        "sentenceOf": "p20-47",
+        "chunk": "tango2000-p20",
+        "forms": [
+          "can"
+        ]
+      },
+      {
+        "sentenceOf": "p22-15",
+        "chunk": "tango2000-p22",
+        "forms": [
+          "Can"
+        ]
+      },
+      {
+        "sentenceOf": "p23-30",
+        "chunk": "tango2000-p23",
+        "forms": [
+          "can"
+        ]
+      },
+      {
+        "sentenceOf": "p23-35",
+        "chunk": "tango2000-p23",
+        "forms": [
+          "Can"
+        ]
+      },
+      {
+        "sentenceOf": "p23-37",
+        "chunk": "tango2000-p23",
+        "forms": [
+          "can"
+        ]
+      },
+      {
+        "sentenceOf": "p24-51",
+        "chunk": "tango2000-p24",
+        "forms": [
+          "Can"
+        ]
+      },
+      {
+        "sentenceOf": "p24-59",
+        "chunk": "tango2000-p24",
+        "forms": [
+          "Can"
+        ]
+      },
+      {
+        "sentenceOf": "p28-04",
+        "chunk": "tango2000-p28",
+        "forms": [
+          "can"
+        ]
+      },
+      {
+        "sentenceOf": "p28-06",
+        "chunk": "tango2000-p28",
+        "forms": [
+          "Can"
+        ]
+      },
+      {
+        "sentenceOf": "p28-10",
+        "chunk": "tango2000-p28",
+        "forms": [
+          "can"
+        ]
+      },
+      {
+        "sentenceOf": "p29-12",
+        "chunk": "tango2000-p29",
+        "forms": [
+          "can"
+        ]
+      },
+      {
+        "sentenceOf": "p30-27",
+        "chunk": "tango2000-p30",
+        "forms": [
+          "Can"
+        ]
+      },
+      {
+        "sentenceOf": "p31-41",
+        "chunk": "tango2000-p31",
+        "forms": [
+          "can"
+        ]
+      },
+      {
+        "sentenceOf": "p31-42",
+        "chunk": "tango2000-p31",
+        "forms": [
+          "can"
+        ]
+      },
+      {
+        "sentenceOf": "p31-45",
+        "chunk": "tango2000-p31",
+        "forms": [
+          "Can"
+        ]
+      },
+      {
+        "sentenceOf": "p31-48",
+        "chunk": "tango2000-p31",
+        "forms": [
+          "can"
+        ]
+      },
+      {
+        "sentenceOf": "p32-62",
+        "chunk": "tango2000-p32",
+        "forms": [
+          "can"
+        ]
+      },
+      {
+        "sentenceOf": "p32-63",
+        "chunk": "tango2000-p32",
+        "forms": [
+          "can"
+        ]
+      },
+      {
+        "sentenceOf": "p32-74",
+        "chunk": "tango2000-p32",
+        "forms": [
+          "Can"
+        ]
+      },
+      {
+        "sentenceOf": "p35-11-05",
+        "chunk": "tango2000-p35-u11",
+        "forms": [
+          "can"
+        ]
+      },
+      {
+        "sentenceOf": "p35-11-06",
+        "chunk": "tango2000-p35-u11",
+        "forms": [
+          "can"
+        ]
+      },
+      {
+        "sentenceOf": "p35-11-09",
+        "chunk": "tango2000-p35-u11",
+        "forms": [
+          "Can"
+        ]
+      },
+      {
+        "sentenceOf": "p37-12-27",
+        "chunk": "tango2000-p37-u12",
+        "forms": [
+          "can"
+        ]
+      },
+      {
+        "sentenceOf": "p40-09",
+        "chunk": "tango2000-p40",
+        "forms": [
+          "Can"
+        ]
+      },
+      {
+        "sentenceOf": "p40-12",
+        "chunk": "tango2000-p40",
+        "forms": [
+          "can"
+        ]
+      },
+      {
+        "sentenceOf": "p41-30",
+        "chunk": "tango2000-p41",
+        "forms": [
+          "Can"
+        ]
+      },
+      {
+        "sentenceOf": "p42-41",
+        "chunk": "tango2000-p42",
+        "forms": [
+          "can"
+        ]
+      },
+      {
+        "sentenceOf": "p46-17",
+        "chunk": "tango2000-p46",
+        "forms": [
+          "can"
+        ]
+      },
+      {
+        "sentenceOf": "p46-28",
+        "chunk": "tango2000-p46",
+        "forms": [
+          "can"
+        ]
+      },
+      {
+        "sentenceOf": "p47-38",
+        "chunk": "tango2000-p47",
+        "forms": [
+          "Can"
+        ]
+      },
+      {
+        "sentenceOf": "p47-41",
+        "chunk": "tango2000-p47",
+        "forms": [
+          "Can"
+        ]
+      },
+      {
+        "sentenceOf": "p50-11",
+        "chunk": "tango2000-p50",
+        "forms": [
+          "can"
+        ]
+      },
+      {
+        "sentenceOf": "p50-17",
+        "chunk": "tango2000-p50",
+        "forms": [
+          "can"
+        ]
+      },
+      {
+        "sentenceOf": "p52-58",
+        "chunk": "tango2000-p52",
+        "forms": [
+          "Can"
+        ]
+      },
+      {
+        "sentenceOf": "p53-69",
+        "chunk": "tango2000-p53",
+        "forms": [
+          "can"
+        ]
+      },
+      {
+        "sentenceOf": "p58-18",
+        "chunk": "tango2000-p58",
+        "forms": [
+          "can"
+        ]
+      },
+      {
+        "sentenceOf": "p63-23",
+        "chunk": "tango2000-p63",
+        "forms": [
+          "Can"
+        ]
+      },
+      {
+        "sentenceOf": "p69-21-02",
+        "chunk": "tango2000-p69-u21",
+        "forms": [
+          "Can"
+        ]
+      },
+      {
+        "sentenceOf": "p76-02",
+        "chunk": "tango2000-p76",
+        "forms": [
+          "Can"
+        ]
+      },
+      {
+        "sentenceOf": "p77-27",
+        "chunk": "tango2000-p77",
+        "forms": [
+          "Can"
+        ]
+      },
+      {
+        "sentenceOf": "p77-29",
+        "chunk": "tango2000-p77",
+        "forms": [
+          "Can"
+        ]
+      },
+      {
+        "sentenceOf": "p80-03",
+        "chunk": "tango2000-p80",
+        "forms": [
+          "can"
+        ]
+      },
+      {
+        "sentenceOf": "p82-08",
+        "chunk": "tango2000-p82",
+        "forms": [
+          "can"
+        ]
+      },
+      {
+        "sentenceOf": "p87-13",
+        "chunk": "tango2000-p87",
+        "forms": [
+          "can"
+        ]
+      },
+      {
+        "sentenceOf": "p92-15",
+        "chunk": "tango2000-p92",
+        "forms": [
+          "Can"
+        ]
+      },
+      {
+        "sentenceOf": "p96-38",
+        "chunk": "tango2000-p96",
+        "forms": [
+          "can"
+        ]
+      },
+      {
+        "sentenceOf": "p98-32-06",
+        "chunk": "tango2000-p98-u32",
+        "forms": [
+          "can"
+        ]
+      },
+      {
+        "sentenceOf": "p98-32-11",
+        "chunk": "tango2000-p98-u32",
+        "forms": [
+          "can"
+        ]
+      },
+      {
+        "sentenceOf": "p100-21",
+        "chunk": "tango2000-p100",
+        "forms": [
+          "Can"
+        ]
+      },
+      {
+        "sentenceOf": "p101-26",
+        "chunk": "tango2000-p101",
+        "forms": [
+          "can"
+        ]
+      },
+      {
+        "sentenceOf": "p101-28",
+        "chunk": "tango2000-p101",
+        "forms": [
+          "Can"
+        ]
+      },
+      {
+        "sentenceOf": "p102-50",
+        "chunk": "tango2000-p102",
+        "forms": [
+          "can"
+        ]
+      },
+      {
+        "sentenceOf": "p102-57",
+        "chunk": "tango2000-p102",
+        "forms": [
+          "can"
+        ]
+      },
+      {
+        "sentenceOf": "p103-88",
+        "chunk": "tango2000-p103",
+        "forms": [
+          "can"
+        ]
+      },
+      {
+        "sentenceOf": "p104-99",
+        "chunk": "tango2000-p104",
+        "forms": [
+          "can"
+        ]
+      },
+      {
+        "sentenceOf": "p104-100",
+        "chunk": "tango2000-p104",
+        "forms": [
+          "can"
+        ]
+      },
+      {
+        "sentenceOf": "p107-13",
+        "chunk": "tango2000-p107",
+        "forms": [
+          "can"
+        ]
+      },
+      {
+        "sentenceOf": "p107-15",
+        "chunk": "tango2000-p107",
+        "forms": [
+          "Can"
+        ]
+      },
+      {
+        "sentenceOf": "p111-03",
+        "chunk": "tango2000-p111",
+        "forms": [
+          "Can"
+        ]
+      },
+      {
+        "sentenceOf": "p111-04",
+        "chunk": "tango2000-p111",
+        "forms": [
+          "can"
+        ]
+      },
+      {
+        "sentenceOf": "p111-13",
+        "chunk": "tango2000-p111",
+        "forms": [
+          "can"
+        ]
+      },
+      {
+        "sentenceOf": "p112-34",
+        "chunk": "tango2000-p112",
+        "forms": [
+          "can"
+        ]
+      },
+      {
+        "sentenceOf": "p116-22",
+        "chunk": "tango2000-p116",
+        "forms": [
+          "can"
+        ]
+      },
+      {
+        "sentenceOf": "p119-18",
+        "chunk": "tango2000-p119",
+        "forms": [
+          "can"
+        ]
+      },
+      {
+        "sentenceOf": "p121-50",
+        "chunk": "tango2000-p121",
+        "forms": [
+          "can"
+        ]
+      },
+      {
+        "sentenceOf": "p121-52",
+        "chunk": "tango2000-p121",
+        "forms": [
+          "can"
+        ]
+      },
+      {
+        "sentenceOf": "p124-06",
+        "chunk": "tango2000-p124",
+        "forms": [
+          "can"
+        ]
+      },
+      {
+        "sentenceOf": "p125-33",
+        "chunk": "tango2000-p125",
+        "forms": [
+          "can"
+        ]
+      },
+      {
+        "sentenceOf": "p125-38",
+        "chunk": "tango2000-p125",
+        "forms": [
+          "Can"
+        ]
+      }
+    ],
+    "p100-13": [
+      {
+        "sentenceOf": "p19-30",
+        "chunk": "tango2000-p19",
+        "forms": [
+          "cellphone"
+        ]
+      },
+      {
+        "sentenceOf": "p25-62",
+        "chunk": "tango2000-p25",
+        "forms": [
+          "cellphone"
+        ]
+      },
+      {
+        "sentenceOf": "p126-64",
+        "chunk": "tango2000-p126",
+        "forms": [
+          "Cellphones"
+        ]
+      }
+    ],
+    "p100-15": [
+      {
+        "sentenceOf": "p19-35",
+        "chunk": "tango2000-p19",
+        "forms": [
+          "chance"
+        ]
+      },
+      {
+        "sentenceOf": "p108-30",
+        "chunk": "tango2000-p108",
+        "forms": [
+          "chance"
+        ]
+      }
+    ],
+    "p100-19": [
+      {
+        "sentenceOf": "p58-05",
+        "chunk": "tango2000-p58",
+        "forms": [
+          "corner"
+        ]
+      },
+      {
+        "sentenceOf": "p100-10",
+        "chunk": "tango2000-p100",
+        "forms": [
+          "corner"
+        ]
+      }
+    ],
+    "p100-23": [
+      {
+        "sentenceOf": "p14-05",
+        "chunk": "tango2000-p14",
+        "forms": [
+          "ever"
+        ]
+      },
+      {
+        "sentenceOf": "p29-06",
+        "chunk": "tango2000-p29",
+        "forms": [
+          "ever"
+        ]
+      },
+      {
+        "sentenceOf": "p30-21",
+        "chunk": "tango2000-p30",
+        "forms": [
+          "Eve"
+        ]
+      },
+      {
+        "sentenceOf": "p31-54",
+        "chunk": "tango2000-p31",
+        "forms": [
+          "ever"
+        ]
+      },
+      {
+        "sentenceOf": "p69-20-03",
+        "chunk": "tango2000-p69-u20",
+        "forms": [
+          "ever"
+        ]
+      },
+      {
+        "sentenceOf": "p82-05",
+        "chunk": "tango2000-p82",
+        "forms": [
+          "ever"
+        ]
+      },
+      {
+        "sentenceOf": "p83-34",
+        "chunk": "tango2000-p83",
+        "forms": [
+          "ever"
+        ]
+      },
+      {
+        "sentenceOf": "p92-12",
+        "chunk": "tango2000-p92",
+        "forms": [
+          "ever"
+        ]
+      }
+    ],
+    "p101-24": [
+      {
+        "sentenceOf": "p45-04",
+        "chunk": "tango2000-p45",
+        "forms": [
+          "Excuse"
+        ]
+      },
+      {
+        "sentenceOf": "p119-18",
+        "chunk": "tango2000-p119",
+        "forms": [
+          "Excuse"
+        ]
+      }
+    ],
+    "p101-27": [
+      {
+        "sentenceOf": "p119-12",
+        "chunk": "tango2000-p119",
+        "forms": [
+          "file"
+        ]
+      }
+    ],
+    "p101-28": [
+      {
+        "sentenceOf": "p7-19",
+        "chunk": "tango2000-p7",
+        "forms": [
+          "fire"
+        ]
+      },
+      {
+        "sentenceOf": "p46-22",
+        "chunk": "tango2000-p46",
+        "forms": [
+          "fire"
+        ]
+      }
+    ],
+    "p101-29": [
+      {
+        "sentenceOf": "p29-18",
+        "chunk": "tango2000-p29",
+        "forms": [
+          "foreigners"
+        ]
+      },
+      {
+        "sentenceOf": "p35-11-02",
+        "chunk": "tango2000-p35-u11",
+        "forms": [
+          "foreigners"
+        ]
+      },
+      {
+        "sentenceOf": "p51-35",
+        "chunk": "tango2000-p51",
+        "forms": [
+          "foreigners"
+        ]
+      }
+    ],
+    "p101-30": [
+      {
+        "sentenceOf": "p23-19",
+        "chunk": "tango2000-p23",
+        "forms": [
+          "flowers"
+        ]
+      },
+      {
+        "sentenceOf": "p80-02",
+        "chunk": "tango2000-p80",
+        "forms": [
+          "flowers"
+        ]
+      },
+      {
+        "sentenceOf": "p83-29",
+        "chunk": "tango2000-p83",
+        "forms": [
+          "flowers"
+        ]
+      },
+      {
+        "sentenceOf": "p107-04",
+        "chunk": "tango2000-p107",
+        "forms": [
+          "flowers"
+        ]
+      },
+      {
+        "sentenceOf": "p115-14",
+        "chunk": "tango2000-p115",
+        "forms": [
+          "flowers"
+        ]
+      },
+      {
+        "sentenceOf": "p120-19",
+        "chunk": "tango2000-p120",
+        "forms": [
+          "flowers"
+        ]
+      }
+    ],
+    "p101-31": [
+      {
+        "sentenceOf": "p98-32-05",
+        "chunk": "tango2000-p98-u32",
+        "forms": [
+          "fun"
+        ]
+      }
+    ],
+    "p101-32": [
+      {
+        "sentenceOf": "p116-29",
+        "chunk": "tango2000-p116",
+        "forms": [
+          "garbage"
+        ]
+      }
+    ],
+    "p101-33": [
+      {
+        "sentenceOf": "p108-24",
+        "chunk": "tango2000-p108",
+        "forms": [
+          "gas"
+        ]
+      }
+    ],
+    "p101-35": [
+      {
+        "sentenceOf": "p19-29",
+        "chunk": "tango2000-p19",
+        "forms": [
+          "gift"
+        ]
+      },
+      {
+        "sentenceOf": "p23-34",
+        "chunk": "tango2000-p23",
+        "forms": [
+          "gift"
+        ]
+      },
+      {
+        "sentenceOf": "p31-52",
+        "chunk": "tango2000-p31",
+        "forms": [
+          "gift"
+        ]
+      },
+      {
+        "sentenceOf": "p100-09",
+        "chunk": "tango2000-p100",
+        "forms": [
+          "gift"
+        ]
+      },
+      {
+        "sentenceOf": "p100-12",
+        "chunk": "tango2000-p100",
+        "forms": [
+          "gift"
+        ]
+      }
+    ],
+    "p101-36": [
+      {
+        "sentenceOf": "p16-10",
+        "chunk": "tango2000-p16",
+        "forms": [
+          "God"
+        ]
+      }
+    ],
+    "p101-38": [
+      {
+        "sentenceOf": "p83-27",
+        "chunk": "tango2000-p83",
+        "forms": [
+          "ground"
+        ]
+      },
+      {
+        "sentenceOf": "p116-29",
+        "chunk": "tango2000-p116",
+        "forms": [
+          "ground"
+        ]
+      }
+    ],
+    "p101-39": [
+      {
+        "sentenceOf": "p18-04",
+        "chunk": "tango2000-p18",
+        "forms": [
+          "group"
+        ]
+      },
+      {
+        "sentenceOf": "p41-26",
+        "chunk": "tango2000-p41",
+        "forms": [
+          "group"
+        ]
+      },
+      {
+        "sentenceOf": "p83-27",
+        "chunk": "tango2000-p83",
+        "forms": [
+          "groups"
+        ]
+      }
+    ],
+    "p101-40": [
+      {
+        "sentenceOf": "p11-08",
+        "chunk": "tango2000-p11",
+        "forms": [
+          "habit"
+        ]
+      }
+    ],
+    "p101-43": [
+      {
+        "sentenceOf": "p8-38",
+        "chunk": "tango2000-p8",
+        "forms": [
+          "idea"
+        ]
+      },
+      {
+        "sentenceOf": "p40-08",
+        "chunk": "tango2000-p40",
+        "forms": [
+          "idea"
+        ]
+      },
+      {
+        "sentenceOf": "p111-18",
+        "chunk": "tango2000-p111",
+        "forms": [
+          "idea"
+        ]
+      },
+      {
+        "sentenceOf": "p112-24",
+        "chunk": "tango2000-p112",
+        "forms": [
+          "idea"
+        ]
+      }
+    ],
+    "p101-44": [
+      {
+        "sentenceOf": "p7-33",
+        "chunk": "tango2000-p7",
+        "forms": [
+          "interested"
+        ]
+      },
+      {
+        "sentenceOf": "p125-28",
+        "chunk": "tango2000-p125",
+        "forms": [
+          "interesting"
+        ]
+      }
+    ],
+    "p101-45": [
+      {
+        "sentenceOf": "p41-22",
+        "chunk": "tango2000-p41",
+        "forms": [
+          "Internet"
+        ]
+      },
+      {
+        "sentenceOf": "p121-49",
+        "chunk": "tango2000-p121",
+        "forms": [
+          "Internet"
+        ]
+      },
+      {
+        "sentenceOf": "p124-05",
+        "chunk": "tango2000-p124",
+        "forms": [
+          "Internet"
+        ]
+      }
+    ],
+    "p102-50": [
+      {
+        "sentenceOf": "p8-34",
+        "chunk": "tango2000-p8",
+        "forms": [
+          "kind"
+        ]
+      },
+      {
+        "sentenceOf": "p13-09",
+        "chunk": "tango2000-p13",
+        "forms": [
+          "kind"
+        ]
+      },
+      {
+        "sentenceOf": "p23-23",
+        "chunk": "tango2000-p23",
+        "forms": [
+          "kinds"
+        ]
+      },
+      {
+        "sentenceOf": "p30-32",
+        "chunk": "tango2000-p30",
+        "forms": [
+          "kind"
+        ]
+      },
+      {
+        "sentenceOf": "p40-06",
+        "chunk": "tango2000-p40",
+        "forms": [
+          "kind"
+        ]
+      },
+      {
+        "sentenceOf": "p52-52",
+        "chunk": "tango2000-p52",
+        "forms": [
+          "kind"
+        ]
+      },
+      {
+        "sentenceOf": "p83-26",
+        "chunk": "tango2000-p83",
+        "forms": [
+          "kind"
+        ]
+      },
+      {
+        "sentenceOf": "p84-35",
+        "chunk": "tango2000-p84",
+        "forms": [
+          "kinds"
+        ]
+      },
+      {
+        "sentenceOf": "p101-30",
+        "chunk": "tango2000-p101",
+        "forms": [
+          "kinds"
+        ]
+      }
+    ],
+    "p102-53": [
+      {
+        "sentenceOf": "p50-16",
+        "chunk": "tango2000-p50",
+        "forms": [
+          "mail"
+        ]
+      },
+      {
+        "sentenceOf": "p72-15",
+        "chunk": "tango2000-p72",
+        "forms": [
+          "mail"
+        ]
+      },
+      {
+        "sentenceOf": "p100-21",
+        "chunk": "tango2000-p100",
+        "forms": [
+          "mail"
+        ]
+      }
+    ],
+    "p102-55": [
+      {
+        "sentenceOf": "p18-12",
+        "chunk": "tango2000-p18",
+        "forms": [
+          "meeting"
+        ]
+      },
+      {
+        "sentenceOf": "p124-07",
+        "chunk": "tango2000-p124",
+        "forms": [
+          "Meeting"
+        ]
+      }
+    ],
+    "p102-56": [
+      {
+        "sentenceOf": "p18-04",
+        "chunk": "tango2000-p18",
+        "forms": [
+          "members"
+        ]
+      }
+    ],
+    "p102-58": [
+      {
+        "sentenceOf": "p87-10",
+        "chunk": "tango2000-p87",
+        "forms": [
+          "Mind"
+        ]
+      },
+      {
+        "sentenceOf": "p108-21",
+        "chunk": "tango2000-p108",
+        "forms": [
+          "mind"
+        ]
+      }
+    ],
+    "p102-59": [
+      {
+        "sentenceOf": "p50-17",
+        "chunk": "tango2000-p50",
+        "forms": [
+          "mistakes"
+        ]
+      },
+      {
+        "sentenceOf": "p51-26",
+        "chunk": "tango2000-p51",
+        "forms": [
+          "mistakes"
+        ]
+      },
+      {
+        "sentenceOf": "p124-02",
+        "chunk": "tango2000-p124",
+        "forms": [
+          "mistakes"
+        ]
+      }
+    ],
+    "p102-61": [
+      {
+        "sentenceOf": "p73-18",
+        "chunk": "tango2000-p73",
+        "forms": [
+          "News"
+        ]
+      },
+      {
+        "sentenceOf": "p126-59",
+        "chunk": "tango2000-p126",
+        "forms": [
+          "news"
+        ]
+      }
+    ],
+    "p102-62": [
+      {
+        "sentenceOf": "p46-22",
+        "chunk": "tango2000-p46",
+        "forms": [
+          "newspaper"
+        ]
+      }
+    ],
+    "p102-63": [
+      {
+        "sentenceOf": "p82-10",
+        "chunk": "tango2000-p82",
+        "forms": [
+          "noise"
+        ]
+      }
+    ],
+    "p102-64": [
+      {
+        "sentenceOf": "p125-32",
+        "chunk": "tango2000-p125",
+        "forms": [
+          "noted"
+        ]
+      }
+    ],
+    "p102-65": [
+      {
+        "sentenceOf": "p18-18",
+        "chunk": "tango2000-p18",
+        "forms": [
+          "order"
+        ]
+      },
+      {
+        "sentenceOf": "p32-74",
+        "chunk": "tango2000-p32",
+        "forms": [
+          "order"
+        ]
+      }
+    ],
+    "p102-66": [
+      {
+        "sentenceOf": "p18-18",
+        "chunk": "tango2000-p18",
+        "forms": [
+          "party"
+        ]
+      },
+      {
+        "sentenceOf": "p37-12-28",
+        "chunk": "tango2000-p37-u12",
+        "forms": [
+          "party"
+        ]
+      },
+      {
+        "sentenceOf": "p76-10",
+        "chunk": "tango2000-p76",
+        "forms": [
+          "party"
+        ]
+      },
+      {
+        "sentenceOf": "p94-07",
+        "chunk": "tango2000-p94",
+        "forms": [
+          "party"
+        ]
+      },
+      {
+        "sentenceOf": "p107-11",
+        "chunk": "tango2000-p107",
+        "forms": [
+          "party"
+        ]
+      }
+    ],
+    "p102-67": [
+      {
+        "sentenceOf": "p46-32",
+        "chunk": "tango2000-p46",
+        "forms": [
+          "photos"
+        ]
+      }
+    ],
+    "p102-71": [
+      {
+        "sentenceOf": "p7-22",
+        "chunk": "tango2000-p7",
+        "forms": [
+          "player"
+        ]
+      },
+      {
+        "sentenceOf": "p28-05",
+        "chunk": "tango2000-p28",
+        "forms": [
+          "player"
+        ]
+      },
+      {
+        "sentenceOf": "p36-15",
+        "chunk": "tango2000-p36",
+        "forms": [
+          "player"
+        ]
+      },
+      {
+        "sentenceOf": "p41-32",
+        "chunk": "tango2000-p41",
+        "forms": [
+          "player"
+        ]
+      },
+      {
+        "sentenceOf": "p42-41",
+        "chunk": "tango2000-p42",
+        "forms": [
+          "player"
+        ]
+      },
+      {
+        "sentenceOf": "p69-20-02",
+        "chunk": "tango2000-p69-u20",
+        "forms": [
+          "players"
+        ]
+      },
+      {
+        "sentenceOf": "p87-01",
+        "chunk": "tango2000-p87",
+        "forms": [
+          "player"
+        ]
+      },
+      {
+        "sentenceOf": "p94-01",
+        "chunk": "tango2000-p94",
+        "forms": [
+          "player"
+        ]
+      },
+      {
+        "sentenceOf": "p98-32-08",
+        "chunk": "tango2000-p98-u32",
+        "forms": [
+          "player"
+        ]
+      }
+    ],
+    "p103-73": [
+      {
+        "sentenceOf": "p125-31",
+        "chunk": "tango2000-p125",
+        "forms": [
+          "power"
+        ]
+      }
+    ],
+    "p103-77": [
+      {
+        "sentenceOf": "p8-38",
+        "chunk": "tango2000-p8",
+        "forms": [
+          "report"
+        ]
+      },
+      {
+        "sentenceOf": "p22-15",
+        "chunk": "tango2000-p22",
+        "forms": [
+          "report"
+        ]
+      },
+      {
+        "sentenceOf": "p73-18",
+        "chunk": "tango2000-p73",
+        "forms": [
+          "reporter"
+        ]
+      }
+    ],
+    "p103-81": [
+      {
+        "sentenceOf": "p112-34",
+        "chunk": "tango2000-p112",
+        "forms": [
+          "rope"
+        ]
+      }
+    ],
+    "p103-82": [
+      {
+        "sentenceOf": "p18-20",
+        "chunk": "tango2000-p18",
+        "forms": [
+          "roses"
+        ]
+      }
+    ],
+    "p103-83": [
+      {
+        "sentenceOf": "p51-31",
+        "chunk": "tango2000-p51",
+        "forms": [
+          "ruler"
+        ]
+      },
+      {
+        "sentenceOf": "p92-22",
+        "chunk": "tango2000-p92",
+        "forms": [
+          "rules"
+        ]
+      }
+    ],
+    "p103-84": [
+      {
+        "sentenceOf": "p19-28",
+        "chunk": "tango2000-p19",
+        "forms": [
+          "sale"
+        ]
+      },
+      {
+        "sentenceOf": "p23-27",
+        "chunk": "tango2000-p23",
+        "forms": [
+          "sales"
+        ]
+      },
+      {
+        "sentenceOf": "p29-09",
+        "chunk": "tango2000-p29",
+        "forms": [
+          "sale"
+        ]
+      }
+    ],
+    "p103-86": [
+      {
+        "sentenceOf": "p46-28",
+        "chunk": "tango2000-p46",
+        "forms": [
+          "seat"
+        ]
+      },
+      {
+        "sentenceOf": "p65-12",
+        "chunk": "tango2000-p65",
+        "forms": [
+          "seats"
+        ]
+      }
+    ],
+    "p103-90": [
+      {
+        "sentenceOf": "p35-11-08",
+        "chunk": "tango2000-p35-u11",
+        "forms": [
+          "set"
+        ]
+      },
+      {
+        "sentenceOf": "p58-09",
+        "chunk": "tango2000-p58",
+        "forms": [
+          "sets"
+        ]
+      },
+      {
+        "sentenceOf": "p73-20",
+        "chunk": "tango2000-p73",
+        "forms": [
+          "set"
+        ]
+      }
+    ],
+    "p103-91": [
+      {
+        "sentenceOf": "p47-50",
+        "chunk": "tango2000-p47",
+        "forms": [
+          "side"
+        ]
+      }
+    ],
+    "p103-92": [
+      {
+        "sentenceOf": "p51-18",
+        "chunk": "tango2000-p51",
+        "forms": [
+          "sighted"
+        ]
+      },
+      {
+        "sentenceOf": "p62-04",
+        "chunk": "tango2000-p62",
+        "forms": [
+          "sights"
+        ]
+      }
+    ],
+    "p103-95": [
+      {
+        "sentenceOf": "p4-05",
+        "chunk": "tango2000-p4",
+        "forms": [
+          "stories"
+        ]
+      },
+      {
+        "sentenceOf": "p24-46",
+        "chunk": "tango2000-p24",
+        "forms": [
+          "story"
+        ]
+      },
+      {
+        "sentenceOf": "p53-75",
+        "chunk": "tango2000-p53",
+        "forms": [
+          "story"
+        ]
+      },
+      {
+        "sentenceOf": "p82-15",
+        "chunk": "tango2000-p82",
+        "forms": [
+          "story"
+        ]
+      },
+      {
+        "sentenceOf": "p126-48",
+        "chunk": "tango2000-p126",
+        "forms": [
+          "story"
+        ]
+      }
+    ],
+    "p104-97": [
+      {
+        "sentenceOf": "p52-39",
+        "chunk": "tango2000-p52",
+        "forms": [
+          "subject"
+        ]
+      },
+      {
+        "sentenceOf": "p124-12",
+        "chunk": "tango2000-p124",
+        "forms": [
+          "subject"
+        ]
+      }
+    ],
+    "p104-99": [
+      {
+        "sentenceOf": "p8-48",
+        "chunk": "tango2000-p8",
+        "forms": [
+          "thing"
+        ]
+      },
+      {
+        "sentenceOf": "p13-05",
+        "chunk": "tango2000-p13",
+        "forms": [
+          "thing"
+        ]
+      },
+      {
+        "sentenceOf": "p19-33",
+        "chunk": "tango2000-p19",
+        "forms": [
+          "Things"
+        ]
+      },
+      {
+        "sentenceOf": "p19-39",
+        "chunk": "tango2000-p19",
+        "forms": [
+          "things"
+        ]
+      },
+      {
+        "sentenceOf": "p51-23",
+        "chunk": "tango2000-p51",
+        "forms": [
+          "things"
+        ]
+      },
+      {
+        "sentenceOf": "p58-18",
+        "chunk": "tango2000-p58",
+        "forms": [
+          "things"
+        ]
+      },
+      {
+        "sentenceOf": "p102-50",
+        "chunk": "tango2000-p102",
+        "forms": [
+          "things"
+        ]
+      },
+      {
+        "sentenceOf": "p115-04",
+        "chunk": "tango2000-p115",
+        "forms": [
+          "things"
+        ]
+      }
+    ],
+    "p104-100": [
+      {
+        "sentenceOf": "p23-28",
+        "chunk": "tango2000-p23",
+        "forms": [
+          "ticket"
+        ]
+      },
+      {
+        "sentenceOf": "p28-07",
+        "chunk": "tango2000-p28",
+        "forms": [
+          "tickets"
+        ]
+      },
+      {
+        "sentenceOf": "p51-30",
+        "chunk": "tango2000-p51",
+        "forms": [
+          "ticket"
+        ]
+      }
+    ],
+    "p104-104": [
+      {
+        "sentenceOf": "p100-10",
+        "chunk": "tango2000-p100",
+        "forms": [
+          "trash"
+        ]
+      }
+    ],
+    "p104-105": [
+      {
+        "sentenceOf": "p104-107",
+        "chunk": "tango2000-p104",
+        "forms": [
+          "Treat"
+        ]
+      },
+      {
+        "sentenceOf": "p121-48",
+        "chunk": "tango2000-p121",
+        "forms": [
+          "treated",
+          "treat"
+        ]
+      }
+    ],
+    "p104-106": [
+      {
+        "sentenceOf": "p11-19",
+        "chunk": "tango2000-p11",
+        "forms": [
+          "trees"
+        ]
+      },
+      {
+        "sentenceOf": "p29-06",
+        "chunk": "tango2000-p29",
+        "forms": [
+          "Tree"
+        ]
+      },
+      {
+        "sentenceOf": "p40-09",
+        "chunk": "tango2000-p40",
+        "forms": [
+          "tree"
+        ]
+      },
+      {
+        "sentenceOf": "p111-19",
+        "chunk": "tango2000-p111",
+        "forms": [
+          "tree"
+        ]
+      },
+      {
+        "sentenceOf": "p112-30",
+        "chunk": "tango2000-p112",
+        "forms": [
+          "tree"
+        ]
+      },
+      {
+        "sentenceOf": "p119-15",
+        "chunk": "tango2000-p119",
+        "forms": [
+          "tree"
+        ]
+      }
+    ],
+    "p104-109": [
+      {
+        "sentenceOf": "p125-29",
+        "chunk": "tango2000-p125",
+        "forms": [
+          "voice"
+        ]
+      }
+    ],
+    "p104-110": [
+      {
+        "sentenceOf": "p47-51",
+        "chunk": "tango2000-p47",
+        "forms": [
+          "ways"
+        ]
+      },
+      {
+        "sentenceOf": "p58-08",
+        "chunk": "tango2000-p58",
+        "forms": [
+          "way"
+        ]
+      },
+      {
+        "sentenceOf": "p116-24",
+        "chunk": "tango2000-p116",
+        "forms": [
+          "way"
+        ]
+      }
+    ],
+    "p104-111": [
+      {
+        "sentenceOf": "p46-17",
+        "chunk": "tango2000-p46",
+        "forms": [
+          "word"
+        ]
+      },
+      {
+        "sentenceOf": "p50-15",
+        "chunk": "tango2000-p50",
+        "forms": [
+          "word"
+        ]
+      },
+      {
+        "sentenceOf": "p100-01",
+        "chunk": "tango2000-p100",
+        "forms": [
+          "words"
+        ]
+      },
+      {
+        "sentenceOf": "p111-18",
+        "chunk": "tango2000-p111",
+        "forms": [
+          "word"
+        ]
+      },
+      {
+        "sentenceOf": "p116-36",
+        "chunk": "tango2000-p116",
+        "forms": [
+          "words"
+        ]
+      }
+    ],
+    "p107-01": [
+      {
+        "sentenceOf": "p8-36",
+        "chunk": "tango2000-p8",
+        "forms": [
+          "feel"
+        ]
+      },
+      {
+        "sentenceOf": "p31-41",
+        "chunk": "tango2000-p31",
+        "forms": [
+          "feel"
+        ]
+      },
+      {
+        "sentenceOf": "p76-04",
+        "chunk": "tango2000-p76",
+        "forms": [
+          "feel"
+        ]
+      }
+    ],
+    "p107-02": [
+      {
+        "sentenceOf": "p41-30",
+        "chunk": "tango2000-p41",
+        "forms": [
+          "hear"
+        ]
+      },
+      {
+        "sentenceOf": "p46-17",
+        "chunk": "tango2000-p46",
+        "forms": [
+          "hear"
+        ]
+      }
+    ],
+    "p107-03": [
+      {
+        "sentenceOf": "p41-20",
+        "chunk": "tango2000-p41",
+        "forms": [
+          "Listen"
+        ]
+      },
+      {
+        "sentenceOf": "p47-35",
+        "chunk": "tango2000-p47",
+        "forms": [
+          "listen"
+        ]
+      },
+      {
+        "sentenceOf": "p52-52",
+        "chunk": "tango2000-p52",
+        "forms": [
+          "listen"
+        ]
+      },
+      {
+        "sentenceOf": "p88-17",
+        "chunk": "tango2000-p88",
+        "forms": [
+          "listen"
+        ]
+      },
+      {
+        "sentenceOf": "p104-110",
+        "chunk": "tango2000-p104",
+        "forms": [
+          "Listening"
+        ]
+      },
+      {
+        "sentenceOf": "p121-52",
+        "chunk": "tango2000-p121",
+        "forms": [
+          "listen"
+        ]
+      }
+    ],
+    "p107-04": [
+      {
+        "sentenceOf": "p4-13",
+        "chunk": "tango2000-p4",
+        "forms": [
+          "looking"
+        ]
+      },
+      {
+        "sentenceOf": "p6-01",
+        "chunk": "tango2000-p6",
+        "forms": [
+          "looking"
+        ]
+      },
+      {
+        "sentenceOf": "p6-04",
+        "chunk": "tango2000-p6",
+        "forms": [
+          "looks"
+        ]
+      },
+      {
+        "sentenceOf": "p6-05",
+        "chunk": "tango2000-p6",
+        "forms": [
+          "look"
+        ]
+      },
+      {
+        "sentenceOf": "p6-08",
+        "chunk": "tango2000-p6",
+        "forms": [
+          "looks"
+        ]
+      },
+      {
+        "sentenceOf": "p6-12",
+        "chunk": "tango2000-p6",
+        "forms": [
+          "looks"
+        ]
+      },
+      {
+        "sentenceOf": "p11-05",
+        "chunk": "tango2000-p11",
+        "forms": [
+          "look"
+        ]
+      },
+      {
+        "sentenceOf": "p13-01",
+        "chunk": "tango2000-p13",
+        "forms": [
+          "looks"
+        ]
+      },
+      {
+        "sentenceOf": "p23-34",
+        "chunk": "tango2000-p23",
+        "forms": [
+          "Look"
+        ]
+      },
+      {
+        "sentenceOf": "p31-49",
+        "chunk": "tango2000-p31",
+        "forms": [
+          "looks"
+        ]
+      },
+      {
+        "sentenceOf": "p32-65",
+        "chunk": "tango2000-p32",
+        "forms": [
+          "looks"
+        ]
+      },
+      {
+        "sentenceOf": "p35-12-02",
+        "chunk": "tango2000-p35-u12",
+        "forms": [
+          "looks"
+        ]
+      },
+      {
+        "sentenceOf": "p36-06",
+        "chunk": "tango2000-p36",
+        "forms": [
+          "look"
+        ]
+      },
+      {
+        "sentenceOf": "p37-13-01",
+        "chunk": "tango2000-p37-u13",
+        "forms": [
+          "looks"
+        ]
+      },
+      {
+        "sentenceOf": "p37-13-07",
+        "chunk": "tango2000-p37-u13",
+        "forms": [
+          "look"
+        ]
+      },
+      {
+        "sentenceOf": "p46-26",
+        "chunk": "tango2000-p46",
+        "forms": [
+          "Look"
+        ]
+      },
+      {
+        "sentenceOf": "p47-51",
+        "chunk": "tango2000-p47",
+        "forms": [
+          "look"
+        ]
+      },
+      {
+        "sentenceOf": "p50-15",
+        "chunk": "tango2000-p50",
+        "forms": [
+          "look"
+        ]
+      },
+      {
+        "sentenceOf": "p65-15",
+        "chunk": "tango2000-p65",
+        "forms": [
+          "look"
+        ]
+      },
+      {
+        "sentenceOf": "p100-08",
+        "chunk": "tango2000-p100",
+        "forms": [
+          "look"
+        ]
+      },
+      {
+        "sentenceOf": "p101-37",
+        "chunk": "tango2000-p101",
+        "forms": [
+          "look"
+        ]
+      },
+      {
+        "sentenceOf": "p101-47",
+        "chunk": "tango2000-p101",
+        "forms": [
+          "look"
+        ]
+      },
+      {
+        "sentenceOf": "p126-57",
+        "chunk": "tango2000-p126",
+        "forms": [
+          "looks"
+        ]
+      }
+    ],
+    "p107-05": [
+      {
+        "sentenceOf": "p18-19",
+        "chunk": "tango2000-p18",
+        "forms": [
+          "see"
+        ]
+      },
+      {
+        "sentenceOf": "p32-56",
+        "chunk": "tango2000-p32",
+        "forms": [
+          "see"
+        ]
+      },
+      {
+        "sentenceOf": "p51-24",
+        "chunk": "tango2000-p51",
+        "forms": [
+          "see"
+        ]
+      },
+      {
+        "sentenceOf": "p62-04",
+        "chunk": "tango2000-p62",
+        "forms": [
+          "see"
+        ]
+      },
+      {
+        "sentenceOf": "p62-14",
+        "chunk": "tango2000-p62",
+        "forms": [
+          "see"
+        ]
+      },
+      {
+        "sentenceOf": "p72-08",
+        "chunk": "tango2000-p72",
+        "forms": [
+          "see"
+        ]
+      },
+      {
+        "sentenceOf": "p72-14",
+        "chunk": "tango2000-p72",
+        "forms": [
+          "see"
+        ]
+      },
+      {
+        "sentenceOf": "p77-23",
+        "chunk": "tango2000-p77",
+        "forms": [
+          "see"
+        ]
+      },
+      {
+        "sentenceOf": "p77-27",
+        "chunk": "tango2000-p77",
+        "forms": [
+          "see"
+        ]
+      },
+      {
+        "sentenceOf": "p77-29",
+        "chunk": "tango2000-p77",
+        "forms": [
+          "see"
+        ]
+      },
+      {
+        "sentenceOf": "p82-02",
+        "chunk": "tango2000-p82",
+        "forms": [
+          "see"
+        ]
+      },
+      {
+        "sentenceOf": "p88-04",
+        "chunk": "tango2000-p88",
+        "forms": [
+          "see"
+        ]
+      },
+      {
+        "sentenceOf": "p98-33-03",
+        "chunk": "tango2000-p98-u33",
+        "forms": [
+          "see"
+        ]
+      },
+      {
+        "sentenceOf": "p98-33-04",
+        "chunk": "tango2000-p98-u33",
+        "forms": [
+          "see"
+        ]
+      },
+      {
+        "sentenceOf": "p125-23",
+        "chunk": "tango2000-p125",
+        "forms": [
+          "see"
+        ]
+      }
+    ],
+    "p107-06": [
+      {
+        "sentenceOf": "p32-72",
+        "chunk": "tango2000-p32",
+        "forms": [
+          "smells"
+        ]
+      },
+      {
+        "sentenceOf": "p89-21",
+        "chunk": "tango2000-p89",
+        "forms": [
+          "smells"
+        ]
+      }
+    ],
+    "p107-08": [
+      {
+        "sentenceOf": "p32-61",
+        "chunk": "tango2000-p32",
+        "forms": [
+          "taste"
+        ]
+      },
+      {
+        "sentenceOf": "p32-67",
+        "chunk": "tango2000-p32",
+        "forms": [
+          "taste"
+        ]
+      }
+    ],
+    "p107-09": [
+      {
+        "sentenceOf": "p23-34",
+        "chunk": "tango2000-p23",
+        "forms": [
+          "watch"
+        ]
+      },
+      {
+        "sentenceOf": "p28-11",
+        "chunk": "tango2000-p28",
+        "forms": [
+          "watching"
+        ]
+      },
+      {
+        "sentenceOf": "p47-37",
+        "chunk": "tango2000-p47",
+        "forms": [
+          "watched"
+        ]
+      },
+      {
+        "sentenceOf": "p47-39",
+        "chunk": "tango2000-p47",
+        "forms": [
+          "watching"
+        ]
+      },
+      {
+        "sentenceOf": "p47-40",
+        "chunk": "tango2000-p47",
+        "forms": [
+          "watched"
+        ]
+      },
+      {
+        "sentenceOf": "p53-69",
+        "chunk": "tango2000-p53",
+        "forms": [
+          "watch"
+        ]
+      },
+      {
+        "sentenceOf": "p59-35",
+        "chunk": "tango2000-p59",
+        "forms": [
+          "watch"
+        ]
+      },
+      {
+        "sentenceOf": "p102-68",
+        "chunk": "tango2000-p102",
+        "forms": [
+          "Watch"
+        ]
+      },
+      {
+        "sentenceOf": "p120-27",
+        "chunk": "tango2000-p120",
+        "forms": [
+          "watch"
+        ]
+      },
+      {
+        "sentenceOf": "p126-51",
+        "chunk": "tango2000-p126",
+        "forms": [
+          "watch"
+        ]
+      }
+    ],
+    "p107-10": [
+      {
+        "sentenceOf": "p72-07",
+        "chunk": "tango2000-p72",
+        "forms": [
+          "checked"
+        ]
+      },
+      {
+        "sentenceOf": "p119-07",
+        "chunk": "tango2000-p119",
+        "forms": [
+          "Check"
+        ]
+      }
+    ],
+    "p107-12": [
+      {
+        "sentenceOf": "p22-15",
+        "chunk": "tango2000-p22",
+        "forms": [
+          "finish"
+        ]
+      },
+      {
+        "sentenceOf": "p24-47",
+        "chunk": "tango2000-p24",
+        "forms": [
+          "finished"
+        ]
+      }
+    ],
+    "p107-13": [
+      {
+        "sentenceOf": "p16-14",
+        "chunk": "tango2000-p16",
+        "forms": [
+          "believe"
+        ]
+      },
+      {
+        "sentenceOf": "p29-01",
+        "chunk": "tango2000-p29",
+        "forms": [
+          "believe"
+        ]
+      },
+      {
+        "sentenceOf": "p101-34",
+        "chunk": "tango2000-p101",
+        "forms": [
+          "believe"
+        ]
+      },
+      {
+        "sentenceOf": "p101-36",
+        "chunk": "tango2000-p101",
+        "forms": [
+          "believe"
+        ]
+      }
+    ],
+    "p107-14": [
+      {
+        "sentenceOf": "p47-36",
+        "chunk": "tango2000-p47",
+        "forms": [
+          "forget"
+        ]
+      },
+      {
+        "sentenceOf": "p50-16",
+        "chunk": "tango2000-p50",
+        "forms": [
+          "forget"
+        ]
+      },
+      {
+        "sentenceOf": "p53-59",
+        "chunk": "tango2000-p53",
+        "forms": [
+          "forgets"
+        ]
+      },
+      {
+        "sentenceOf": "p107-10",
+        "chunk": "tango2000-p107",
+        "forms": [
+          "forget"
+        ]
+      }
+    ],
+    "p107-15": [
+      {
+        "sentenceOf": "p11-07",
+        "chunk": "tango2000-p11",
+        "forms": [
+          "guess"
+        ]
+      }
+    ],
+    "p107-17": [
+      {
+        "sentenceOf": "p13-07",
+        "chunk": "tango2000-p13",
+        "forms": [
+          "Hope"
+        ]
+      },
+      {
+        "sentenceOf": "p98-32-10",
+        "chunk": "tango2000-p98-u32",
+        "forms": [
+          "hope"
+        ]
+      },
+      {
+        "sentenceOf": "p98-33-04",
+        "chunk": "tango2000-p98-u33",
+        "forms": [
+          "Hope"
+        ]
+      }
+    ],
+    "p107-18": [
+      {
+        "sentenceOf": "p37-12-28",
+        "chunk": "tango2000-p37-u12",
+        "forms": [
+          "know"
+        ]
+      },
+      {
+        "sentenceOf": "p50-15",
+        "chunk": "tango2000-p50",
+        "forms": [
+          "know"
+        ]
+      },
+      {
+        "sentenceOf": "p51-24",
+        "chunk": "tango2000-p51",
+        "forms": [
+          "know"
+        ]
+      },
+      {
+        "sentenceOf": "p82-14",
+        "chunk": "tango2000-p82",
+        "forms": [
+          "know"
+        ]
+      }
+    ],
+    "p107-19": [
+      {
+        "sentenceOf": "p4-02",
+        "chunk": "tango2000-p4",
+        "forms": [
+          "like"
+        ]
+      },
+      {
+        "sentenceOf": "p4-16",
+        "chunk": "tango2000-p4",
+        "forms": [
+          "like"
+        ]
+      },
+      {
+        "sentenceOf": "p16-06",
+        "chunk": "tango2000-p16",
+        "forms": [
+          "like"
+        ]
+      },
+      {
+        "sentenceOf": "p16-13",
+        "chunk": "tango2000-p16",
+        "forms": [
+          "like"
+        ]
+      },
+      {
+        "sentenceOf": "p29-18",
+        "chunk": "tango2000-p29",
+        "forms": [
+          "like"
+        ]
+      },
+      {
+        "sentenceOf": "p30-28",
+        "chunk": "tango2000-p30",
+        "forms": [
+          "like"
+        ]
+      },
+      {
+        "sentenceOf": "p31-36",
+        "chunk": "tango2000-p31",
+        "forms": [
+          "like"
+        ]
+      },
+      {
+        "sentenceOf": "p32-56",
+        "chunk": "tango2000-p32",
+        "forms": [
+          "like"
+        ]
+      },
+      {
+        "sentenceOf": "p32-66",
+        "chunk": "tango2000-p32",
+        "forms": [
+          "like"
+        ]
+      },
+      {
+        "sentenceOf": "p35-11-03",
+        "chunk": "tango2000-p35-u11",
+        "forms": [
+          "like"
+        ]
+      },
+      {
+        "sentenceOf": "p37-13-12",
+        "chunk": "tango2000-p37-u13",
+        "forms": [
+          "likes"
+        ]
+      },
+      {
+        "sentenceOf": "p40-11",
+        "chunk": "tango2000-p40",
+        "forms": [
+          "like"
+        ]
+      },
+      {
+        "sentenceOf": "p40-14",
+        "chunk": "tango2000-p40",
+        "forms": [
+          "likes"
+        ]
+      },
+      {
+        "sentenceOf": "p40-16",
+        "chunk": "tango2000-p40",
+        "forms": [
+          "likes"
+        ]
+      },
+      {
+        "sentenceOf": "p41-22",
+        "chunk": "tango2000-p41",
+        "forms": [
+          "like"
+        ]
+      },
+      {
+        "sentenceOf": "p51-33",
+        "chunk": "tango2000-p51",
+        "forms": [
+          "like"
+        ]
+      },
+      {
+        "sentenceOf": "p58-04",
+        "chunk": "tango2000-p58",
+        "forms": [
+          "like"
+        ]
+      },
+      {
+        "sentenceOf": "p58-13",
+        "chunk": "tango2000-p58",
+        "forms": [
+          "like"
+        ]
+      },
+      {
+        "sentenceOf": "p58-19",
+        "chunk": "tango2000-p58",
+        "forms": [
+          "like"
+        ]
+      },
+      {
+        "sentenceOf": "p59-22",
+        "chunk": "tango2000-p59",
+        "forms": [
+          "like"
+        ]
+      },
+      {
+        "sentenceOf": "p59-35",
+        "chunk": "tango2000-p59",
+        "forms": [
+          "like"
+        ]
+      },
+      {
+        "sentenceOf": "p66-25",
+        "chunk": "tango2000-p66",
+        "forms": [
+          "like"
+        ]
+      },
+      {
+        "sentenceOf": "p66-32",
+        "chunk": "tango2000-p66",
+        "forms": [
+          "like"
+        ]
+      },
+      {
+        "sentenceOf": "p82-04",
+        "chunk": "tango2000-p82",
+        "forms": [
+          "like"
+        ]
+      },
+      {
+        "sentenceOf": "p82-07",
+        "chunk": "tango2000-p82",
+        "forms": [
+          "like"
+        ]
+      },
+      {
+        "sentenceOf": "p82-15",
+        "chunk": "tango2000-p82",
+        "forms": [
+          "like"
+        ]
+      },
+      {
+        "sentenceOf": "p88-02",
+        "chunk": "tango2000-p88",
+        "forms": [
+          "like"
+        ]
+      },
+      {
+        "sentenceOf": "p88-03",
+        "chunk": "tango2000-p88",
+        "forms": [
+          "like"
+        ]
+      },
+      {
+        "sentenceOf": "p88-06",
+        "chunk": "tango2000-p88",
+        "forms": [
+          "like"
+        ]
+      },
+      {
+        "sentenceOf": "p91-08",
+        "chunk": "tango2000-p91",
+        "forms": [
+          "like"
+        ]
+      },
+      {
+        "sentenceOf": "p92-08",
+        "chunk": "tango2000-p92",
+        "forms": [
+          "like"
+        ]
+      },
+      {
+        "sentenceOf": "p94-04",
+        "chunk": "tango2000-p94",
+        "forms": [
+          "likes"
+        ]
+      },
+      {
+        "sentenceOf": "p95-22",
+        "chunk": "tango2000-p95",
+        "forms": [
+          "like"
+        ]
+      },
+      {
+        "sentenceOf": "p101-42",
+        "chunk": "tango2000-p101",
+        "forms": [
+          "like"
+        ]
+      },
+      {
+        "sentenceOf": "p102-52",
+        "chunk": "tango2000-p102",
+        "forms": [
+          "like"
+        ]
+      },
+      {
+        "sentenceOf": "p103-95",
+        "chunk": "tango2000-p103",
+        "forms": [
+          "like"
+        ]
+      },
+      {
+        "sentenceOf": "p107-03",
+        "chunk": "tango2000-p107",
+        "forms": [
+          "like"
+        ]
+      },
+      {
+        "sentenceOf": "p107-04",
+        "chunk": "tango2000-p107",
+        "forms": [
+          "like"
+        ]
+      },
+      {
+        "sentenceOf": "p125-41",
+        "chunk": "tango2000-p125",
+        "forms": [
+          "like"
+        ]
+      },
+      {
+        "sentenceOf": "p126-61",
+        "chunk": "tango2000-p126",
+        "forms": [
+          "like"
+        ]
+      }
+    ],
+    "p108-20": [
+      {
+        "sentenceOf": "p8-37",
+        "chunk": "tango2000-p8",
+        "forms": [
+          "lovely"
+        ]
+      },
+      {
+        "sentenceOf": "p11-17",
+        "chunk": "tango2000-p11",
+        "forms": [
+          "love"
+        ]
+      },
+      {
+        "sentenceOf": "p11-20",
+        "chunk": "tango2000-p11",
+        "forms": [
+          "loved"
+        ]
+      },
+      {
+        "sentenceOf": "p23-21",
+        "chunk": "tango2000-p23",
+        "forms": [
+          "love"
+        ]
+      },
+      {
+        "sentenceOf": "p29-03",
+        "chunk": "tango2000-p29",
+        "forms": [
+          "love"
+        ]
+      },
+      {
+        "sentenceOf": "p31-46",
+        "chunk": "tango2000-p31",
+        "forms": [
+          "love"
+        ]
+      },
+      {
+        "sentenceOf": "p35-12-01",
+        "chunk": "tango2000-p35-u12",
+        "forms": [
+          "love"
+        ]
+      },
+      {
+        "sentenceOf": "p41-19",
+        "chunk": "tango2000-p41",
+        "forms": [
+          "love"
+        ]
+      },
+      {
+        "sentenceOf": "p41-28",
+        "chunk": "tango2000-p41",
+        "forms": [
+          "loves"
+        ]
+      },
+      {
+        "sentenceOf": "p47-39",
+        "chunk": "tango2000-p47",
+        "forms": [
+          "love"
+        ]
+      },
+      {
+        "sentenceOf": "p77-22",
+        "chunk": "tango2000-p77",
+        "forms": [
+          "love"
+        ]
+      },
+      {
+        "sentenceOf": "p80-06",
+        "chunk": "tango2000-p80",
+        "forms": [
+          "love"
+        ]
+      },
+      {
+        "sentenceOf": "p87-11",
+        "chunk": "tango2000-p87",
+        "forms": [
+          "loves"
+        ]
+      },
+      {
+        "sentenceOf": "p102-62",
+        "chunk": "tango2000-p102",
+        "forms": [
+          "loves"
+        ]
+      },
+      {
+        "sentenceOf": "p103-82",
+        "chunk": "tango2000-p103",
+        "forms": [
+          "love"
+        ]
+      },
+      {
+        "sentenceOf": "p108-23",
+        "chunk": "tango2000-p108",
+        "forms": [
+          "love"
+        ]
+      }
+    ],
+    "p108-21": [
+      {
+        "sentenceOf": "p87-10",
+        "chunk": "tango2000-p87",
+        "forms": [
+          "Mind"
+        ]
+      },
+      {
+        "sentenceOf": "p102-58",
+        "chunk": "tango2000-p102",
+        "forms": [
+          "mind"
+        ]
+      }
+    ],
+    "p108-22": [
+      {
+        "sentenceOf": "p6-10",
+        "chunk": "tango2000-p6",
+        "forms": [
+          "need"
+        ]
+      },
+      {
+        "sentenceOf": "p11-02",
+        "chunk": "tango2000-p11",
+        "forms": [
+          "needs"
+        ]
+      },
+      {
+        "sentenceOf": "p13-04",
+        "chunk": "tango2000-p13",
+        "forms": [
+          "need"
+        ]
+      },
+      {
+        "sentenceOf": "p18-16",
+        "chunk": "tango2000-p18",
+        "forms": [
+          "need"
+        ]
+      },
+      {
+        "sentenceOf": "p24-58",
+        "chunk": "tango2000-p24",
+        "forms": [
+          "needs"
+        ]
+      },
+      {
+        "sentenceOf": "p35-11-05",
+        "chunk": "tango2000-p35-u11",
+        "forms": [
+          "needs"
+        ]
+      },
+      {
+        "sentenceOf": "p36-11",
+        "chunk": "tango2000-p36",
+        "forms": [
+          "need"
+        ]
+      },
+      {
+        "sentenceOf": "p36-22",
+        "chunk": "tango2000-p36",
+        "forms": [
+          "needs"
+        ]
+      },
+      {
+        "sentenceOf": "p41-31",
+        "chunk": "tango2000-p41",
+        "forms": [
+          "need"
+        ]
+      },
+      {
+        "sentenceOf": "p51-19",
+        "chunk": "tango2000-p51",
+        "forms": [
+          "need"
+        ]
+      },
+      {
+        "sentenceOf": "p51-27",
+        "chunk": "tango2000-p51",
+        "forms": [
+          "need"
+        ]
+      },
+      {
+        "sentenceOf": "p58-14",
+        "chunk": "tango2000-p58",
+        "forms": [
+          "need"
+        ]
+      },
+      {
+        "sentenceOf": "p59-31",
+        "chunk": "tango2000-p59",
+        "forms": [
+          "need"
+        ]
+      },
+      {
+        "sentenceOf": "p124-15",
+        "chunk": "tango2000-p124",
+        "forms": [
+          "need"
+        ]
+      }
+    ],
+    "p108-23": [
+      {
+        "sentenceOf": "p115-12",
+        "chunk": "tango2000-p115",
+        "forms": [
+          "notice"
+        ]
+      }
+    ],
+    "p108-24": [
+      {
+        "sentenceOf": "p13-13",
+        "chunk": "tango2000-p13",
+        "forms": [
+          "Remember"
+        ]
+      },
+      {
+        "sentenceOf": "p46-24",
+        "chunk": "tango2000-p46",
+        "forms": [
+          "Remember"
+        ]
+      },
+      {
+        "sentenceOf": "p58-03",
+        "chunk": "tango2000-p58",
+        "forms": [
+          "Remember"
+        ]
+      },
+      {
+        "sentenceOf": "p76-08",
+        "chunk": "tango2000-p76",
+        "forms": [
+          "remember"
+        ]
+      },
+      {
+        "sentenceOf": "p103-88",
+        "chunk": "tango2000-p103",
+        "forms": [
+          "remember"
+        ]
+      }
+    ],
+    "p108-25": [
+      {
+        "sentenceOf": "p66-29",
+        "chunk": "tango2000-p66",
+        "forms": [
+          "surprises"
+        ]
+      },
+      {
+        "sentenceOf": "p126-59",
+        "chunk": "tango2000-p126",
+        "forms": [
+          "surprised"
+        ]
+      }
+    ],
+    "p108-26": [
+      {
+        "sentenceOf": "p25-61",
+        "chunk": "tango2000-p25",
+        "forms": [
+          "think"
+        ]
+      },
+      {
+        "sentenceOf": "p41-33",
+        "chunk": "tango2000-p41",
+        "forms": [
+          "think"
+        ]
+      },
+      {
+        "sentenceOf": "p72-01",
+        "chunk": "tango2000-p72",
+        "forms": [
+          "think"
+        ]
+      },
+      {
+        "sentenceOf": "p77-20",
+        "chunk": "tango2000-p77",
+        "forms": [
+          "think"
+        ]
+      }
+    ],
+    "p108-27": [
+      {
+        "sentenceOf": "p7-18",
+        "chunk": "tango2000-p7",
+        "forms": [
+          "wants"
+        ]
+      },
+      {
+        "sentenceOf": "p16-11",
+        "chunk": "tango2000-p16",
+        "forms": [
+          "wants"
+        ]
+      },
+      {
+        "sentenceOf": "p16-18",
+        "chunk": "tango2000-p16",
+        "forms": [
+          "wants"
+        ]
+      },
+      {
+        "sentenceOf": "p20-50",
+        "chunk": "tango2000-p20",
+        "forms": [
+          "want"
+        ]
+      },
+      {
+        "sentenceOf": "p22-11",
+        "chunk": "tango2000-p22",
+        "forms": [
+          "want"
+        ]
+      },
+      {
+        "sentenceOf": "p24-55",
+        "chunk": "tango2000-p24",
+        "forms": [
+          "want"
+        ]
+      },
+      {
+        "sentenceOf": "p35-11-04",
+        "chunk": "tango2000-p35-u11",
+        "forms": [
+          "wants"
+        ]
+      },
+      {
+        "sentenceOf": "p42-43",
+        "chunk": "tango2000-p42",
+        "forms": [
+          "want"
+        ]
+      },
+      {
+        "sentenceOf": "p50-04",
+        "chunk": "tango2000-p50",
+        "forms": [
+          "want"
+        ]
+      },
+      {
+        "sentenceOf": "p50-15",
+        "chunk": "tango2000-p50",
+        "forms": [
+          "want"
+        ]
+      },
+      {
+        "sentenceOf": "p51-24",
+        "chunk": "tango2000-p51",
+        "forms": [
+          "want"
+        ]
+      },
+      {
+        "sentenceOf": "p52-42",
+        "chunk": "tango2000-p52",
+        "forms": [
+          "wants"
+        ]
+      },
+      {
+        "sentenceOf": "p62-04",
+        "chunk": "tango2000-p62",
+        "forms": [
+          "want"
+        ]
+      },
+      {
+        "sentenceOf": "p72-14",
+        "chunk": "tango2000-p72",
+        "forms": [
+          "want"
+        ]
+      },
+      {
+        "sentenceOf": "p73-17",
+        "chunk": "tango2000-p73",
+        "forms": [
+          "want"
+        ]
+      },
+      {
+        "sentenceOf": "p77-28",
+        "chunk": "tango2000-p77",
+        "forms": [
+          "want"
+        ]
+      },
+      {
+        "sentenceOf": "p87-08",
+        "chunk": "tango2000-p87",
+        "forms": [
+          "want"
+        ]
+      },
+      {
+        "sentenceOf": "p88-15",
+        "chunk": "tango2000-p88",
+        "forms": [
+          "want"
+        ]
+      },
+      {
+        "sentenceOf": "p94-06",
+        "chunk": "tango2000-p94",
+        "forms": [
+          "want"
+        ]
+      },
+      {
+        "sentenceOf": "p98-32-08",
+        "chunk": "tango2000-p98-u32",
+        "forms": [
+          "wanted"
+        ]
+      },
+      {
+        "sentenceOf": "p108-26",
+        "chunk": "tango2000-p108",
+        "forms": [
+          "want"
+        ]
+      },
+      {
+        "sentenceOf": "p111-06",
+        "chunk": "tango2000-p111",
+        "forms": [
+          "want"
+        ]
+      },
+      {
+        "sentenceOf": "p115-04",
+        "chunk": "tango2000-p115",
+        "forms": [
+          "wanted"
+        ]
+      }
+    ],
+    "p108-29": [
+      {
+        "sentenceOf": "p7-30",
+        "chunk": "tango2000-p7",
+        "forms": [
+          "worry"
+        ]
+      },
+      {
+        "sentenceOf": "p11-10",
+        "chunk": "tango2000-p11",
+        "forms": [
+          "worry"
+        ]
+      },
+      {
+        "sentenceOf": "p37-13-05",
+        "chunk": "tango2000-p37-u13",
+        "forms": [
+          "worried"
+        ]
+      }
+    ],
+    "p108-31": [
+      {
+        "sentenceOf": "p76-19",
+        "chunk": "tango2000-p76",
+        "forms": [
+          "blowing"
+        ]
+      }
+    ],
+    "p108-33": [
+      {
+        "sentenceOf": "p31-39",
+        "chunk": "tango2000-p31",
+        "forms": [
+          "break"
+        ]
+      },
+      {
+        "sentenceOf": "p125-36",
+        "chunk": "tango2000-p125",
+        "forms": [
+          "break"
+        ]
+      }
+    ],
+    "p111-01": [
+      {
+        "sentenceOf": "p13-13",
+        "chunk": "tango2000-p13",
+        "forms": [
+          "bring"
+        ]
+      },
+      {
+        "sentenceOf": "p23-19",
+        "chunk": "tango2000-p23",
+        "forms": [
+          "bring"
+        ]
+      },
+      {
+        "sentenceOf": "p28-06",
+        "chunk": "tango2000-p28",
+        "forms": [
+          "bring"
+        ]
+      },
+      {
+        "sentenceOf": "p30-29",
+        "chunk": "tango2000-p30",
+        "forms": [
+          "brings"
+        ]
+      },
+      {
+        "sentenceOf": "p36-03",
+        "chunk": "tango2000-p36",
+        "forms": [
+          "Bring"
+        ]
+      },
+      {
+        "sentenceOf": "p73-25",
+        "chunk": "tango2000-p73",
+        "forms": [
+          "bring"
+        ]
+      },
+      {
+        "sentenceOf": "p76-08",
+        "chunk": "tango2000-p76",
+        "forms": [
+          "bring"
+        ]
+      },
+      {
+        "sentenceOf": "p80-03",
+        "chunk": "tango2000-p80",
+        "forms": [
+          "bring"
+        ]
+      },
+      {
+        "sentenceOf": "p101-31",
+        "chunk": "tango2000-p101",
+        "forms": [
+          "bring"
+        ]
+      },
+      {
+        "sentenceOf": "p102-53",
+        "chunk": "tango2000-p102",
+        "forms": [
+          "bring"
+        ]
+      },
+      {
+        "sentenceOf": "p107-14",
+        "chunk": "tango2000-p107",
+        "forms": [
+          "bring"
+        ]
+      }
+    ],
+    "p111-02": [
+      {
+        "sentenceOf": "p11-08",
+        "chunk": "tango2000-p11",
+        "forms": [
+          "brush"
+        ]
+      }
+    ],
+    "p111-03": [
+      {
+        "sentenceOf": "p6-06",
+        "chunk": "tango2000-p6",
+        "forms": [
+          "carry"
+        ]
+      },
+      {
+        "sentenceOf": "p11-09",
+        "chunk": "tango2000-p11",
+        "forms": [
+          "carry"
+        ]
+      },
+      {
+        "sentenceOf": "p11-10",
+        "chunk": "tango2000-p11",
+        "forms": [
+          "carried"
+        ]
+      },
+      {
+        "sentenceOf": "p83-22",
+        "chunk": "tango2000-p83",
+        "forms": [
+          "carry"
+        ]
+      },
+      {
+        "sentenceOf": "p87-04",
+        "chunk": "tango2000-p87",
+        "forms": [
+          "carry"
+        ]
+      }
+    ],
+    "p111-04": [
+      {
+        "sentenceOf": "p24-48",
+        "chunk": "tango2000-p24",
+        "forms": [
+          "catches"
+        ]
+      },
+      {
+        "sentenceOf": "p36-14",
+        "chunk": "tango2000-p36",
+        "forms": [
+          "catch"
+        ]
+      }
+    ],
+    "p111-05": [
+      {
+        "sentenceOf": "p104-108",
+        "chunk": "tango2000-p104",
+        "forms": [
+          "Cheating"
+        ]
+      }
+    ],
+    "p111-08": [
+      {
+        "sentenceOf": "p8-45",
+        "chunk": "tango2000-p8",
+        "forms": [
+          "closed"
+        ]
+      },
+      {
+        "sentenceOf": "p23-36",
+        "chunk": "tango2000-p23",
+        "forms": [
+          "close"
+        ]
+      },
+      {
+        "sentenceOf": "p42-42",
+        "chunk": "tango2000-p42",
+        "forms": [
+          "closes"
+        ]
+      },
+      {
+        "sentenceOf": "p108-21",
+        "chunk": "tango2000-p108",
+        "forms": [
+          "closing"
+        ]
+      },
+      {
+        "sentenceOf": "p121-43",
+        "chunk": "tango2000-p121",
+        "forms": [
+          "closed"
+        ]
+      }
+    ],
+    "p111-09": [
+      {
+        "sentenceOf": "p4-15",
+        "chunk": "tango2000-p4",
+        "forms": [
+          "Come"
+        ]
+      },
+      {
+        "sentenceOf": "p16-08",
+        "chunk": "tango2000-p16",
+        "forms": [
+          "come"
+        ]
+      },
+      {
+        "sentenceOf": "p16-12",
+        "chunk": "tango2000-p16",
+        "forms": [
+          "come"
+        ]
+      },
+      {
+        "sentenceOf": "p18-11",
+        "chunk": "tango2000-p18",
+        "forms": [
+          "come"
+        ]
+      },
+      {
+        "sentenceOf": "p18-12",
+        "chunk": "tango2000-p18",
+        "forms": [
+          "come"
+        ]
+      },
+      {
+        "sentenceOf": "p29-14",
+        "chunk": "tango2000-p29",
+        "forms": [
+          "comes"
+        ]
+      },
+      {
+        "sentenceOf": "p58-01",
+        "chunk": "tango2000-p58",
+        "forms": [
+          "Come"
+        ]
+      },
+      {
+        "sentenceOf": "p62-10",
+        "chunk": "tango2000-p62",
+        "forms": [
+          "come"
+        ]
+      },
+      {
+        "sentenceOf": "p69-20-05",
+        "chunk": "tango2000-p69-u20",
+        "forms": [
+          "come"
+        ]
+      },
+      {
+        "sentenceOf": "p72-10",
+        "chunk": "tango2000-p72",
+        "forms": [
+          "coming"
+        ]
+      },
+      {
+        "sentenceOf": "p80-12",
+        "chunk": "tango2000-p80",
+        "forms": [
+          "come"
+        ]
+      },
+      {
+        "sentenceOf": "p94-08",
+        "chunk": "tango2000-p94",
+        "forms": [
+          "comes"
+        ]
+      },
+      {
+        "sentenceOf": "p95-18",
+        "chunk": "tango2000-p95",
+        "forms": [
+          "comes"
+        ]
+      },
+      {
+        "sentenceOf": "p95-35",
+        "chunk": "tango2000-p95",
+        "forms": [
+          "come"
+        ]
+      },
+      {
+        "sentenceOf": "p101-29",
+        "chunk": "tango2000-p101",
+        "forms": [
+          "come"
+        ]
+      },
+      {
+        "sentenceOf": "p108-29",
+        "chunk": "tango2000-p108",
+        "forms": [
+          "come"
+        ]
+      },
+      {
+        "sentenceOf": "p111-07",
+        "chunk": "tango2000-p111",
+        "forms": [
+          "comer"
+        ]
+      },
+      {
+        "sentenceOf": "p120-34",
+        "chunk": "tango2000-p120",
+        "forms": [
+          "coming"
+        ]
+      },
+      {
+        "sentenceOf": "p121-47",
+        "chunk": "tango2000-p121",
+        "forms": [
+          "coming"
+        ]
+      },
+      {
+        "sentenceOf": "p124-20",
+        "chunk": "tango2000-p124",
+        "forms": [
+          "come"
+        ]
+      },
+      {
+        "sentenceOf": "p125-35",
+        "chunk": "tango2000-p125",
+        "forms": [
+          "comes"
+        ]
+      }
+    ],
+    "p111-10": [
+      {
+        "sentenceOf": "p41-27",
+        "chunk": "tango2000-p41",
+        "forms": [
+          "collected"
+        ]
+      },
+      {
+        "sentenceOf": "p83-29",
+        "chunk": "tango2000-p83",
+        "forms": [
+          "collect"
+        ]
+      }
+    ],
+    "p111-11": [
+      {
+        "sentenceOf": "p119-07",
+        "chunk": "tango2000-p119",
+        "forms": [
+          "correct"
+        ]
+      },
+      {
+        "sentenceOf": "p124-06",
+        "chunk": "tango2000-p124",
+        "forms": [
+          "correct"
+        ]
+      }
+    ],
+    "p111-12": [
+      {
+        "sentenceOf": "p6-16",
+        "chunk": "tango2000-p6",
+        "forms": [
+          "copy"
+        ]
+      }
+    ],
+    "p111-14": [
+      {
+        "sentenceOf": "p84-36",
+        "chunk": "tango2000-p84",
+        "forms": [
+          "covering"
+        ]
+      },
+      {
+        "sentenceOf": "p87-13",
+        "chunk": "tango2000-p87",
+        "forms": [
+          "cover"
+        ]
+      },
+      {
+        "sentenceOf": "p95-24",
+        "chunk": "tango2000-p95",
+        "forms": [
+          "cover"
+        ]
+      },
+      {
+        "sentenceOf": "p102-60",
+        "chunk": "tango2000-p102",
+        "forms": [
+          "covered"
+        ]
+      }
+    ],
+    "p111-15": [
+      {
+        "sentenceOf": "p8-44",
+        "chunk": "tango2000-p8",
+        "forms": [
+          "cry"
+        ]
+      },
+      {
+        "sentenceOf": "p112-35",
+        "chunk": "tango2000-p112",
+        "forms": [
+          "crying"
+        ]
+      }
+    ],
+    "p111-16": [
+      {
+        "sentenceOf": "p11-04",
+        "chunk": "tango2000-p11",
+        "forms": [
+          "cut"
+        ]
+      },
+      {
+        "sentenceOf": "p11-12",
+        "chunk": "tango2000-p11",
+        "forms": [
+          "cut"
+        ]
+      },
+      {
+        "sentenceOf": "p24-43",
+        "chunk": "tango2000-p24",
+        "forms": [
+          "cut"
+        ]
+      }
+    ],
+    "p111-19": [
+      {
+        "sentenceOf": "p30-35",
+        "chunk": "tango2000-p30",
+        "forms": [
+          "drop"
+        ]
+      }
+    ],
+    "p112-20": [
+      {
+        "sentenceOf": "p50-04",
+        "chunk": "tango2000-p50",
+        "forms": [
+          "enter"
+        ]
+      },
+      {
+        "sentenceOf": "p104-100",
+        "chunk": "tango2000-p104",
+        "forms": [
+          "enter"
+        ]
+      },
+      {
+        "sentenceOf": "p115-15",
+        "chunk": "tango2000-p115",
+        "forms": [
+          "entered"
+        ]
+      }
+    ],
+    "p112-21": [
+      {
+        "sentenceOf": "p13-06",
+        "chunk": "tango2000-p13",
+        "forms": [
+          "feed"
+        ]
+      }
+    ],
+    "p112-22": [
+      {
+        "sentenceOf": "p120-26",
+        "chunk": "tango2000-p120",
+        "forms": [
+          "fight"
+        ]
+      }
+    ],
+    "p112-23": [
+      {
+        "sentenceOf": "p20-44",
+        "chunk": "tango2000-p20",
+        "forms": [
+          "followed"
+        ]
+      },
+      {
+        "sentenceOf": "p92-22",
+        "chunk": "tango2000-p92",
+        "forms": [
+          "follow"
+        ]
+      },
+      {
+        "sentenceOf": "p103-83",
+        "chunk": "tango2000-p103",
+        "forms": [
+          "Following"
+        ]
+      }
+    ],
+    "p112-24": [
+      {
+        "sentenceOf": "p19-38",
+        "chunk": "tango2000-p19",
+        "forms": [
+          "fried"
+        ]
+      },
+      {
+        "sentenceOf": "p30-25",
+        "chunk": "tango2000-p30",
+        "forms": [
+          "fries"
+        ]
+      }
+    ],
+    "p112-25": [
+      {
+        "sentenceOf": "p7-24",
+        "chunk": "tango2000-p7",
+        "forms": [
+          "going"
+        ]
+      },
+      {
+        "sentenceOf": "p8-38",
+        "chunk": "tango2000-p8",
+        "forms": [
+          "go"
+        ]
+      },
+      {
+        "sentenceOf": "p8-39",
+        "chunk": "tango2000-p8",
+        "forms": [
+          "go"
+        ]
+      },
+      {
+        "sentenceOf": "p11-08",
+        "chunk": "tango2000-p11",
+        "forms": [
+          "going"
+        ]
+      },
+      {
+        "sentenceOf": "p11-13",
+        "chunk": "tango2000-p11",
+        "forms": [
+          "go"
+        ]
+      },
+      {
+        "sentenceOf": "p13-03",
+        "chunk": "tango2000-p13",
+        "forms": [
+          "go"
+        ]
+      },
+      {
+        "sentenceOf": "p20-41",
+        "chunk": "tango2000-p20",
+        "forms": [
+          "going"
+        ]
+      },
+      {
+        "sentenceOf": "p22-11",
+        "chunk": "tango2000-p22",
+        "forms": [
+          "go"
+        ]
+      },
+      {
+        "sentenceOf": "p22-12",
+        "chunk": "tango2000-p22",
+        "forms": [
+          "go"
+        ]
+      },
+      {
+        "sentenceOf": "p22-14",
+        "chunk": "tango2000-p22",
+        "forms": [
+          "going"
+        ]
+      },
+      {
+        "sentenceOf": "p24-59",
+        "chunk": "tango2000-p24",
+        "forms": [
+          "go"
+        ]
+      },
+      {
+        "sentenceOf": "p31-37",
+        "chunk": "tango2000-p31",
+        "forms": [
+          "go"
+        ]
+      },
+      {
+        "sentenceOf": "p35-11-06",
+        "chunk": "tango2000-p35-u11",
+        "forms": [
+          "going"
+        ]
+      },
+      {
+        "sentenceOf": "p40-08",
+        "chunk": "tango2000-p40",
+        "forms": [
+          "go"
+        ]
+      },
+      {
+        "sentenceOf": "p40-09",
+        "chunk": "tango2000-p40",
+        "forms": [
+          "going"
+        ]
+      },
+      {
+        "sentenceOf": "p40-14",
+        "chunk": "tango2000-p40",
+        "forms": [
+          "go"
+        ]
+      },
+      {
+        "sentenceOf": "p40-15",
+        "chunk": "tango2000-p40",
+        "forms": [
+          "Going"
+        ]
+      },
+      {
+        "sentenceOf": "p45-04",
+        "chunk": "tango2000-p45",
+        "forms": [
+          "go"
+        ]
+      },
+      {
+        "sentenceOf": "p45-16",
+        "chunk": "tango2000-p45",
+        "forms": [
+          "Go"
+        ]
+      },
+      {
+        "sentenceOf": "p50-01",
+        "chunk": "tango2000-p50",
+        "forms": [
+          "go"
+        ]
+      },
+      {
+        "sentenceOf": "p50-03",
+        "chunk": "tango2000-p50",
+        "forms": [
+          "go"
+        ]
+      },
+      {
+        "sentenceOf": "p50-06",
+        "chunk": "tango2000-p50",
+        "forms": [
+          "go"
+        ]
+      },
+      {
+        "sentenceOf": "p58-02",
+        "chunk": "tango2000-p58",
+        "forms": [
+          "go"
+        ]
+      },
+      {
+        "sentenceOf": "p58-14",
+        "chunk": "tango2000-p58",
+        "forms": [
+          "go"
+        ]
+      },
+      {
+        "sentenceOf": "p59-31",
+        "chunk": "tango2000-p59",
+        "forms": [
+          "go"
+        ]
+      },
+      {
+        "sentenceOf": "p62-05",
+        "chunk": "tango2000-p62",
+        "forms": [
+          "go"
+        ]
+      },
+      {
+        "sentenceOf": "p66-33",
+        "chunk": "tango2000-p66",
+        "forms": [
+          "go"
+        ]
+      },
+      {
+        "sentenceOf": "p70-01",
+        "chunk": "tango2000-p70",
+        "forms": [
+          "going"
+        ]
+      },
+      {
+        "sentenceOf": "p70-07",
+        "chunk": "tango2000-p70",
+        "forms": [
+          "going"
+        ]
+      },
+      {
+        "sentenceOf": "p72-05",
+        "chunk": "tango2000-p72",
+        "forms": [
+          "Go"
+        ]
+      },
+      {
+        "sentenceOf": "p76-01",
+        "chunk": "tango2000-p76",
+        "forms": [
+          "going"
+        ]
+      },
+      {
+        "sentenceOf": "p76-16",
+        "chunk": "tango2000-p76",
+        "forms": [
+          "go"
+        ]
+      },
+      {
+        "sentenceOf": "p77-24",
+        "chunk": "tango2000-p77",
+        "forms": [
+          "go"
+        ]
+      },
+      {
+        "sentenceOf": "p77-28",
+        "chunk": "tango2000-p77",
+        "forms": [
+          "go"
+        ]
+      },
+      {
+        "sentenceOf": "p80-06",
+        "chunk": "tango2000-p80",
+        "forms": [
+          "going"
+        ]
+      },
+      {
+        "sentenceOf": "p80-07",
+        "chunk": "tango2000-p80",
+        "forms": [
+          "going"
+        ]
+      },
+      {
+        "sentenceOf": "p80-12",
+        "chunk": "tango2000-p80",
+        "forms": [
+          "going"
+        ]
+      },
+      {
+        "sentenceOf": "p91-01",
+        "chunk": "tango2000-p91",
+        "forms": [
+          "going"
+        ]
+      },
+      {
+        "sentenceOf": "p91-09",
+        "chunk": "tango2000-p91",
+        "forms": [
+          "go"
+        ]
+      },
+      {
+        "sentenceOf": "p92-10",
+        "chunk": "tango2000-p92",
+        "forms": [
+          "go"
+        ]
+      },
+      {
+        "sentenceOf": "p92-18",
+        "chunk": "tango2000-p92",
+        "forms": [
+          "go"
+        ]
+      },
+      {
+        "sentenceOf": "p92-19",
+        "chunk": "tango2000-p92",
+        "forms": [
+          "go"
+        ]
+      },
+      {
+        "sentenceOf": "p94-04",
+        "chunk": "tango2000-p94",
+        "forms": [
+          "go"
+        ]
+      },
+      {
+        "sentenceOf": "p94-05",
+        "chunk": "tango2000-p94",
+        "forms": [
+          "Go"
+        ]
+      },
+      {
+        "sentenceOf": "p98-32-01",
+        "chunk": "tango2000-p98-u32",
+        "forms": [
+          "go"
+        ]
+      },
+      {
+        "sentenceOf": "p98-32-06",
+        "chunk": "tango2000-p98-u32",
+        "forms": [
+          "go"
+        ]
+      },
+      {
+        "sentenceOf": "p98-32-07",
+        "chunk": "tango2000-p98-u32",
+        "forms": [
+          "go"
+        ]
+      },
+      {
+        "sentenceOf": "p100-15",
+        "chunk": "tango2000-p100",
+        "forms": [
+          "go"
+        ]
+      },
+      {
+        "sentenceOf": "p102-66",
+        "chunk": "tango2000-p102",
+        "forms": [
+          "going"
+        ]
+      },
+      {
+        "sentenceOf": "p115-10",
+        "chunk": "tango2000-p115",
+        "forms": [
+          "go"
+        ]
+      },
+      {
+        "sentenceOf": "p115-13",
+        "chunk": "tango2000-p115",
+        "forms": [
+          "go"
+        ]
+      },
+      {
+        "sentenceOf": "p120-31",
+        "chunk": "tango2000-p120",
+        "forms": [
+          "go"
+        ]
+      }
+    ],
+    "p112-26": [
+      {
+        "sentenceOf": "p16-18",
+        "chunk": "tango2000-p16",
+        "forms": [
+          "grows"
+        ]
+      },
+      {
+        "sentenceOf": "p73-17",
+        "chunk": "tango2000-p73",
+        "forms": [
+          "grow"
+        ]
+      }
+    ],
+    "p112-27": [
+      {
+        "sentenceOf": "p4-08",
+        "chunk": "tango2000-p4",
+        "forms": [
+          "hands"
+        ]
+      },
+      {
+        "sentenceOf": "p11-14",
+        "chunk": "tango2000-p11",
+        "forms": [
+          "hand"
+        ]
+      },
+      {
+        "sentenceOf": "p19-33",
+        "chunk": "tango2000-p19",
+        "forms": [
+          "hand"
+        ]
+      },
+      {
+        "sentenceOf": "p47-47",
+        "chunk": "tango2000-p47",
+        "forms": [
+          "hands"
+        ]
+      },
+      {
+        "sentenceOf": "p76-11",
+        "chunk": "tango2000-p76",
+        "forms": [
+          "hands"
+        ]
+      },
+      {
+        "sentenceOf": "p88-16",
+        "chunk": "tango2000-p88",
+        "forms": [
+          "hand"
+        ]
+      },
+      {
+        "sentenceOf": "p92-21",
+        "chunk": "tango2000-p92",
+        "forms": [
+          "hands"
+        ]
+      },
+      {
+        "sentenceOf": "p112-31",
+        "chunk": "tango2000-p112",
+        "forms": [
+          "hand"
+        ]
+      },
+      {
+        "sentenceOf": "p116-34",
+        "chunk": "tango2000-p116",
+        "forms": [
+          "hand"
+        ]
+      },
+      {
+        "sentenceOf": "p120-35",
+        "chunk": "tango2000-p120",
+        "forms": [
+          "hand"
+        ]
+      }
+    ],
+    "p112-28": [
+      {
+        "sentenceOf": "p103-96",
+        "chunk": "tango2000-p103",
+        "forms": [
+          "hanging"
+        ]
+      }
+    ],
+    "p112-29": [
+      {
+        "sentenceOf": "p6-01",
+        "chunk": "tango2000-p6",
+        "forms": [
+          "help"
+        ]
+      },
+      {
+        "sentenceOf": "p6-02",
+        "chunk": "tango2000-p6",
+        "forms": [
+          "help"
+        ]
+      },
+      {
+        "sentenceOf": "p8-43",
+        "chunk": "tango2000-p8",
+        "forms": [
+          "helps"
+        ]
+      },
+      {
+        "sentenceOf": "p11-11",
+        "chunk": "tango2000-p11",
+        "forms": [
+          "help"
+        ]
+      },
+      {
+        "sentenceOf": "p35-11-06",
+        "chunk": "tango2000-p35-u11",
+        "forms": [
+          "help"
+        ]
+      },
+      {
+        "sentenceOf": "p72-05",
+        "chunk": "tango2000-p72",
+        "forms": [
+          "help"
+        ]
+      },
+      {
+        "sentenceOf": "p98-32-04",
+        "chunk": "tango2000-p98-u32",
+        "forms": [
+          "helps"
+        ]
+      },
+      {
+        "sentenceOf": "p98-32-10",
+        "chunk": "tango2000-p98-u32",
+        "forms": [
+          "help"
+        ]
+      },
+      {
+        "sentenceOf": "p111-03",
+        "chunk": "tango2000-p111",
+        "forms": [
+          "help"
+        ]
+      },
+      {
+        "sentenceOf": "p116-23",
+        "chunk": "tango2000-p116",
+        "forms": [
+          "Help"
+        ]
+      },
+      {
+        "sentenceOf": "p126-63",
+        "chunk": "tango2000-p126",
+        "forms": [
+          "help"
+        ]
+      }
+    ],
+    "p112-30": [
+      {
+        "sentenceOf": "p11-15",
+        "chunk": "tango2000-p11",
+        "forms": [
+          "hit"
+        ]
+      },
+      {
+        "sentenceOf": "p83-28",
+        "chunk": "tango2000-p83",
+        "forms": [
+          "Hit"
+        ]
+      },
+      {
+        "sentenceOf": "p119-15",
+        "chunk": "tango2000-p119",
+        "forms": [
+          "hit"
+        ]
+      }
+    ],
+    "p112-31": [
+      {
+        "sentenceOf": "p103-81",
+        "chunk": "tango2000-p103",
+        "forms": [
+          "Hold"
+        ]
+      }
+    ],
+    "p112-33": [
+      {
+        "sentenceOf": "p111-04",
+        "chunk": "tango2000-p111",
+        "forms": [
+          "Hurry"
+        ]
+      }
+    ],
+    "p112-34": [
+      {
+        "sentenceOf": "p95-27",
+        "chunk": "tango2000-p95",
+        "forms": [
+          "jumped"
+        ]
+      }
+    ],
+    "p112-36": [
+      {
+        "sentenceOf": "p104-107",
+        "chunk": "tango2000-p104",
+        "forms": [
+          "knock"
+        ]
+      }
+    ],
+    "p112-37": [
+      {
+        "sentenceOf": "p18-02",
+        "chunk": "tango2000-p18",
+        "forms": [
+          "Kill"
+        ]
+      }
+    ],
+    "p115-02": [
+      {
+        "sentenceOf": "p7-28",
+        "chunk": "tango2000-p7",
+        "forms": [
+          "laugh"
+        ]
+      }
+    ],
+    "p115-03": [
+      {
+        "sentenceOf": "p9-51",
+        "chunk": "tango2000-p9",
+        "forms": [
+          "leave"
+        ]
+      },
+      {
+        "sentenceOf": "p11-19",
+        "chunk": "tango2000-p11",
+        "forms": [
+          "leaves"
+        ]
+      },
+      {
+        "sentenceOf": "p22-04",
+        "chunk": "tango2000-p22",
+        "forms": [
+          "leave"
+        ]
+      },
+      {
+        "sentenceOf": "p23-31",
+        "chunk": "tango2000-p23",
+        "forms": [
+          "Leaves"
+        ]
+      },
+      {
+        "sentenceOf": "p59-24",
+        "chunk": "tango2000-p59",
+        "forms": [
+          "leave"
+        ]
+      },
+      {
+        "sentenceOf": "p66-35",
+        "chunk": "tango2000-p66",
+        "forms": [
+          "leaving"
+        ]
+      },
+      {
+        "sentenceOf": "p108-24",
+        "chunk": "tango2000-p108",
+        "forms": [
+          "leave"
+        ]
+      },
+      {
+        "sentenceOf": "p111-19",
+        "chunk": "tango2000-p111",
+        "forms": [
+          "Leaves"
+        ]
+      },
+      {
+        "sentenceOf": "p112-33",
+        "chunk": "tango2000-p112",
+        "forms": [
+          "leave"
+        ]
+      },
+      {
+        "sentenceOf": "p126-47",
+        "chunk": "tango2000-p126",
+        "forms": [
+          "leave"
+        ]
+      }
+    ],
+    "p115-04": [
+      {
+        "sentenceOf": "p101-43",
+        "chunk": "tango2000-p101",
+        "forms": [
+          "list"
+        ]
+      },
+      {
+        "sentenceOf": "p101-47",
+        "chunk": "tango2000-p101",
+        "forms": [
+          "list"
+        ]
+      }
+    ],
+    "p115-05": [
+      {
+        "sentenceOf": "p6-13",
+        "chunk": "tango2000-p6",
+        "forms": [
+          "make"
+        ]
+      },
+      {
+        "sentenceOf": "p7-28",
+        "chunk": "tango2000-p7",
+        "forms": [
+          "makes"
+        ]
+      },
+      {
+        "sentenceOf": "p8-44",
+        "chunk": "tango2000-p8",
+        "forms": [
+          "make"
+        ]
+      },
+      {
+        "sentenceOf": "p14-03",
+        "chunk": "tango2000-p14",
+        "forms": [
+          "making"
+        ]
+      },
+      {
+        "sentenceOf": "p18-03",
+        "chunk": "tango2000-p18",
+        "forms": [
+          "make"
+        ]
+      },
+      {
+        "sentenceOf": "p18-15",
+        "chunk": "tango2000-p18",
+        "forms": [
+          "makes"
+        ]
+      },
+      {
+        "sentenceOf": "p30-34",
+        "chunk": "tango2000-p30",
+        "forms": [
+          "make"
+        ]
+      },
+      {
+        "sentenceOf": "p30-35",
+        "chunk": "tango2000-p30",
+        "forms": [
+          "make"
+        ]
+      },
+      {
+        "sentenceOf": "p31-38",
+        "chunk": "tango2000-p31",
+        "forms": [
+          "making"
+        ]
+      },
+      {
+        "sentenceOf": "p32-58",
+        "chunk": "tango2000-p32",
+        "forms": [
+          "make"
+        ]
+      },
+      {
+        "sentenceOf": "p37-13-07",
+        "chunk": "tango2000-p37-u13",
+        "forms": [
+          "makes"
+        ]
+      },
+      {
+        "sentenceOf": "p47-47",
+        "chunk": "tango2000-p47",
+        "forms": [
+          "Make"
+        ]
+      },
+      {
+        "sentenceOf": "p51-26",
+        "chunk": "tango2000-p51",
+        "forms": [
+          "make"
+        ]
+      },
+      {
+        "sentenceOf": "p58-07",
+        "chunk": "tango2000-p58",
+        "forms": [
+          "Make"
+        ]
+      },
+      {
+        "sentenceOf": "p76-02",
+        "chunk": "tango2000-p76",
+        "forms": [
+          "make"
+        ]
+      },
+      {
+        "sentenceOf": "p82-10",
+        "chunk": "tango2000-p82",
+        "forms": [
+          "make"
+        ]
+      },
+      {
+        "sentenceOf": "p101-28",
+        "chunk": "tango2000-p101",
+        "forms": [
+          "make"
+        ]
+      },
+      {
+        "sentenceOf": "p101-43",
+        "chunk": "tango2000-p101",
+        "forms": [
+          "Making"
+        ]
+      },
+      {
+        "sentenceOf": "p101-45",
+        "chunk": "tango2000-p101",
+        "forms": [
+          "make"
+        ]
+      },
+      {
+        "sentenceOf": "p102-63",
+        "chunk": "tango2000-p102",
+        "forms": [
+          "make"
+        ]
+      },
+      {
+        "sentenceOf": "p103-95",
+        "chunk": "tango2000-p103",
+        "forms": [
+          "make"
+        ]
+      },
+      {
+        "sentenceOf": "p104-108",
+        "chunk": "tango2000-p104",
+        "forms": [
+          "make"
+        ]
+      },
+      {
+        "sentenceOf": "p124-02",
+        "chunk": "tango2000-p124",
+        "forms": [
+          "making"
+        ]
+      },
+      {
+        "sentenceOf": "p124-14",
+        "chunk": "tango2000-p124",
+        "forms": [
+          "make"
+        ]
+      }
+    ],
+    "p115-06": [
+      {
+        "sentenceOf": "p16-16",
+        "chunk": "tango2000-p16",
+        "forms": [
+          "Meet"
+        ]
+      },
+      {
+        "sentenceOf": "p18-12",
+        "chunk": "tango2000-p18",
+        "forms": [
+          "meeting"
+        ]
+      },
+      {
+        "sentenceOf": "p23-35",
+        "chunk": "tango2000-p23",
+        "forms": [
+          "meet"
+        ]
+      },
+      {
+        "sentenceOf": "p52-46",
+        "chunk": "tango2000-p52",
+        "forms": [
+          "meet"
+        ]
+      },
+      {
+        "sentenceOf": "p102-55",
+        "chunk": "tango2000-p102",
+        "forms": [
+          "meeting"
+        ]
+      },
+      {
+        "sentenceOf": "p124-07",
+        "chunk": "tango2000-p124",
+        "forms": [
+          "Meeting"
+        ]
+      }
+    ],
+    "p115-07": [
+      {
+        "sentenceOf": "p14-04",
+        "chunk": "tango2000-p14",
+        "forms": [
+          "Miss"
+        ]
+      },
+      {
+        "sentenceOf": "p103-85",
+        "chunk": "tango2000-p103",
+        "forms": [
+          "Miss"
+        ]
+      },
+      {
+        "sentenceOf": "p121-41",
+        "chunk": "tango2000-p121",
+        "forms": [
+          "Miss"
+        ]
+      }
+    ],
+    "p115-08": [
+      {
+        "sentenceOf": "p45-15",
+        "chunk": "tango2000-p45",
+        "forms": [
+          "move"
+        ]
+      }
+    ],
+    "p115-09": [
+      {
+        "sentenceOf": "p22-18",
+        "chunk": "tango2000-p22",
+        "forms": [
+          "opened"
+        ]
+      },
+      {
+        "sentenceOf": "p41-19",
+        "chunk": "tango2000-p41",
+        "forms": [
+          "open"
+        ]
+      },
+      {
+        "sentenceOf": "p46-18",
+        "chunk": "tango2000-p46",
+        "forms": [
+          "open"
+        ]
+      },
+      {
+        "sentenceOf": "p47-39",
+        "chunk": "tango2000-p47",
+        "forms": [
+          "Open"
+        ]
+      },
+      {
+        "sentenceOf": "p87-02",
+        "chunk": "tango2000-p87",
+        "forms": [
+          "open"
+        ]
+      },
+      {
+        "sentenceOf": "p92-16",
+        "chunk": "tango2000-p92",
+        "forms": [
+          "open"
+        ]
+      },
+      {
+        "sentenceOf": "p124-06",
+        "chunk": "tango2000-p124",
+        "forms": [
+          "open"
+        ]
+      }
+    ],
+    "p115-10": [
+      {
+        "sentenceOf": "p66-35",
+        "chunk": "tango2000-p66",
+        "forms": [
+          "pack"
+        ]
+      }
+    ],
+    "p115-11": [
+      {
+        "sentenceOf": "p23-29",
+        "chunk": "tango2000-p23",
+        "forms": [
+          "park"
+        ]
+      },
+      {
+        "sentenceOf": "p46-21",
+        "chunk": "tango2000-p46",
+        "forms": [
+          "park"
+        ]
+      },
+      {
+        "sentenceOf": "p50-07",
+        "chunk": "tango2000-p50",
+        "forms": [
+          "park"
+        ]
+      },
+      {
+        "sentenceOf": "p50-11",
+        "chunk": "tango2000-p50",
+        "forms": [
+          "parks"
+        ]
+      },
+      {
+        "sentenceOf": "p59-25",
+        "chunk": "tango2000-p59",
+        "forms": [
+          "park"
+        ]
+      },
+      {
+        "sentenceOf": "p94-05",
+        "chunk": "tango2000-p94",
+        "forms": [
+          "park"
+        ]
+      },
+      {
+        "sentenceOf": "p95-32",
+        "chunk": "tango2000-p95",
+        "forms": [
+          "park"
+        ]
+      },
+      {
+        "sentenceOf": "p100-16",
+        "chunk": "tango2000-p100",
+        "forms": [
+          "park"
+        ]
+      },
+      {
+        "sentenceOf": "p103-94",
+        "chunk": "tango2000-p103",
+        "forms": [
+          "parking"
+        ]
+      },
+      {
+        "sentenceOf": "p116-29",
+        "chunk": "tango2000-p116",
+        "forms": [
+          "park"
+        ]
+      },
+      {
+        "sentenceOf": "p125-34",
+        "chunk": "tango2000-p125",
+        "forms": [
+          "parks"
+        ]
+      },
+      {
+        "sentenceOf": "p126-52",
+        "chunk": "tango2000-p126",
+        "forms": [
+          "Parking"
+        ]
+      }
+    ],
+    "p115-13": [
+      {
+        "sentenceOf": "p101-38",
+        "chunk": "tango2000-p101",
+        "forms": [
+          "picked"
+        ]
+      },
+      {
+        "sentenceOf": "p104-101",
+        "chunk": "tango2000-p104",
+        "forms": [
+          "picking"
+        ]
+      }
+    ],
+    "p115-14": [
+      {
+        "sentenceOf": "p103-80",
+        "chunk": "tango2000-p103",
+        "forms": [
+          "planted"
+        ]
+      }
+    ],
+    "p115-17": [
+      {
+        "sentenceOf": "p30-22",
+        "chunk": "tango2000-p30",
+        "forms": [
+          "put"
+        ]
+      },
+      {
+        "sentenceOf": "p41-21",
+        "chunk": "tango2000-p41",
+        "forms": [
+          "put"
+        ]
+      },
+      {
+        "sentenceOf": "p47-36",
+        "chunk": "tango2000-p47",
+        "forms": [
+          "put"
+        ]
+      },
+      {
+        "sentenceOf": "p47-41",
+        "chunk": "tango2000-p47",
+        "forms": [
+          "put"
+        ]
+      },
+      {
+        "sentenceOf": "p47-45",
+        "chunk": "tango2000-p47",
+        "forms": [
+          "Put"
+        ]
+      },
+      {
+        "sentenceOf": "p50-16",
+        "chunk": "tango2000-p50",
+        "forms": [
+          "put"
+        ]
+      },
+      {
+        "sentenceOf": "p51-19",
+        "chunk": "tango2000-p51",
+        "forms": [
+          "put"
+        ]
+      },
+      {
+        "sentenceOf": "p58-03",
+        "chunk": "tango2000-p58",
+        "forms": [
+          "put"
+        ]
+      },
+      {
+        "sentenceOf": "p76-06",
+        "chunk": "tango2000-p76",
+        "forms": [
+          "put"
+        ]
+      },
+      {
+        "sentenceOf": "p76-11",
+        "chunk": "tango2000-p76",
+        "forms": [
+          "put"
+        ]
+      },
+      {
+        "sentenceOf": "p88-16",
+        "chunk": "tango2000-p88",
+        "forms": [
+          "Put"
+        ]
+      },
+      {
+        "sentenceOf": "p100-09",
+        "chunk": "tango2000-p100",
+        "forms": [
+          "put"
+        ]
+      }
+    ],
+    "p115-18": [
+      {
+        "sentenceOf": "p58-09",
+        "chunk": "tango2000-p58",
+        "forms": [
+          "rises"
+        ]
+      }
+    ],
+    "p116-20": [
+      {
+        "sentenceOf": "p11-07",
+        "chunk": "tango2000-p11",
+        "forms": [
+          "running"
+        ]
+      },
+      {
+        "sentenceOf": "p36-22",
+        "chunk": "tango2000-p36",
+        "forms": [
+          "running"
+        ]
+      },
+      {
+        "sentenceOf": "p40-04",
+        "chunk": "tango2000-p40",
+        "forms": [
+          "running"
+        ]
+      },
+      {
+        "sentenceOf": "p41-18",
+        "chunk": "tango2000-p41",
+        "forms": [
+          "running"
+        ]
+      },
+      {
+        "sentenceOf": "p63-25",
+        "chunk": "tango2000-p63",
+        "forms": [
+          "runner"
+        ]
+      }
+    ],
+    "p116-21": [
+      {
+        "sentenceOf": "p13-08",
+        "chunk": "tango2000-p13",
+        "forms": [
+          "rest"
+        ]
+      },
+      {
+        "sentenceOf": "p107-01",
+        "chunk": "tango2000-p107",
+        "forms": [
+          "rest"
+        ]
+      }
+    ],
+    "p116-24": [
+      {
+        "sentenceOf": "p102-58",
+        "chunk": "tango2000-p102",
+        "forms": [
+          "smoking"
+        ]
+      },
+      {
+        "sentenceOf": "p116-37",
+        "chunk": "tango2000-p116",
+        "forms": [
+          "Smoking"
+        ]
+      },
+      {
+        "sentenceOf": "p126-45",
+        "chunk": "tango2000-p126",
+        "forms": [
+          "smoking"
+        ]
+      }
+    ],
+    "p116-25": [
+      {
+        "sentenceOf": "p100-07",
+        "chunk": "tango2000-p100",
+        "forms": [
+          "Sign"
+        ]
+      },
+      {
+        "sentenceOf": "p102-67",
+        "chunk": "tango2000-p102",
+        "forms": [
+          "sign"
+        ]
+      }
+    ],
+    "p116-27": [
+      {
+        "sentenceOf": "p13-08",
+        "chunk": "tango2000-p13",
+        "forms": [
+          "take"
+        ]
+      },
+      {
+        "sentenceOf": "p13-13",
+        "chunk": "tango2000-p13",
+        "forms": [
+          "take"
+        ]
+      },
+      {
+        "sentenceOf": "p14-02",
+        "chunk": "tango2000-p14",
+        "forms": [
+          "takes"
+        ]
+      },
+      {
+        "sentenceOf": "p16-10",
+        "chunk": "tango2000-p16",
+        "forms": [
+          "take"
+        ]
+      },
+      {
+        "sentenceOf": "p23-29",
+        "chunk": "tango2000-p23",
+        "forms": [
+          "take"
+        ]
+      },
+      {
+        "sentenceOf": "p24-58",
+        "chunk": "tango2000-p24",
+        "forms": [
+          "take"
+        ]
+      },
+      {
+        "sentenceOf": "p30-29",
+        "chunk": "tango2000-p30",
+        "forms": [
+          "takes"
+        ]
+      },
+      {
+        "sentenceOf": "p32-74",
+        "chunk": "tango2000-p32",
+        "forms": [
+          "take"
+        ]
+      },
+      {
+        "sentenceOf": "p46-32",
+        "chunk": "tango2000-p46",
+        "forms": [
+          "take"
+        ]
+      },
+      {
+        "sentenceOf": "p51-33",
+        "chunk": "tango2000-p51",
+        "forms": [
+          "take"
+        ]
+      },
+      {
+        "sentenceOf": "p62-04",
+        "chunk": "tango2000-p62",
+        "forms": [
+          "take"
+        ]
+      },
+      {
+        "sentenceOf": "p66-22",
+        "chunk": "tango2000-p66",
+        "forms": [
+          "take"
+        ]
+      },
+      {
+        "sentenceOf": "p66-39",
+        "chunk": "tango2000-p66",
+        "forms": [
+          "take"
+        ]
+      },
+      {
+        "sentenceOf": "p70-06",
+        "chunk": "tango2000-p70",
+        "forms": [
+          "taking"
+        ]
+      },
+      {
+        "sentenceOf": "p77-24",
+        "chunk": "tango2000-p77",
+        "forms": [
+          "takes"
+        ]
+      },
+      {
+        "sentenceOf": "p80-12",
+        "chunk": "tango2000-p80",
+        "forms": [
+          "take"
+        ]
+      },
+      {
+        "sentenceOf": "p84-37",
+        "chunk": "tango2000-p84",
+        "forms": [
+          "Take"
+        ]
+      },
+      {
+        "sentenceOf": "p101-32",
+        "chunk": "tango2000-p101",
+        "forms": [
+          "take"
+        ]
+      },
+      {
+        "sentenceOf": "p102-64",
+        "chunk": "tango2000-p102",
+        "forms": [
+          "takes"
+        ]
+      },
+      {
+        "sentenceOf": "p107-01",
+        "chunk": "tango2000-p107",
+        "forms": [
+          "taking"
+        ]
+      },
+      {
+        "sentenceOf": "p111-08",
+        "chunk": "tango2000-p111",
+        "forms": [
+          "take"
+        ]
+      },
+      {
+        "sentenceOf": "p112-20",
+        "chunk": "tango2000-p112",
+        "forms": [
+          "take"
+        ]
+      },
+      {
+        "sentenceOf": "p112-23",
+        "chunk": "tango2000-p112",
+        "forms": [
+          "take"
+        ]
+      },
+      {
+        "sentenceOf": "p120-25",
+        "chunk": "tango2000-p120",
+        "forms": [
+          "taking"
+        ]
+      },
+      {
+        "sentenceOf": "p120-28",
+        "chunk": "tango2000-p120",
+        "forms": [
+          "taking"
+        ]
+      },
+      {
+        "sentenceOf": "p120-37",
+        "chunk": "tango2000-p120",
+        "forms": [
+          "Taking"
+        ]
+      }
+    ],
+    "p116-28": [
+      {
+        "sentenceOf": "p7-32",
+        "chunk": "tango2000-p7",
+        "forms": [
+          "tell"
+        ]
+      },
+      {
+        "sentenceOf": "p37-13-11",
+        "chunk": "tango2000-p37-u13",
+        "forms": [
+          "tell"
+        ]
+      }
+    ],
+    "p116-30": [
+      {
+        "sentenceOf": "p32-59",
+        "chunk": "tango2000-p32",
+        "forms": [
+          "touch"
+        ]
+      },
+      {
+        "sentenceOf": "p77-22",
+        "chunk": "tango2000-p77",
+        "forms": [
+          "touched"
+        ]
+      }
+    ],
+    "p116-31": [
+      {
+        "sentenceOf": "p100-22",
+        "chunk": "tango2000-p100",
+        "forms": [
+          "typing"
+        ]
+      }
+    ],
+    "p116-32": [
+      {
+        "sentenceOf": "p14-02",
+        "chunk": "tango2000-p14",
+        "forms": [
+          "used"
+        ]
+      },
+      {
+        "sentenceOf": "p32-58",
+        "chunk": "tango2000-p32",
+        "forms": [
+          "use"
+        ]
+      },
+      {
+        "sentenceOf": "p32-60",
+        "chunk": "tango2000-p32",
+        "forms": [
+          "use"
+        ]
+      },
+      {
+        "sentenceOf": "p35-11-02",
+        "chunk": "tango2000-p35-u11",
+        "forms": [
+          "using"
+        ]
+      },
+      {
+        "sentenceOf": "p35-11-05",
+        "chunk": "tango2000-p35-u11",
+        "forms": [
+          "use"
+        ]
+      },
+      {
+        "sentenceOf": "p35-11-07",
+        "chunk": "tango2000-p35-u11",
+        "forms": [
+          "use"
+        ]
+      },
+      {
+        "sentenceOf": "p45-09",
+        "chunk": "tango2000-p45",
+        "forms": [
+          "used"
+        ]
+      },
+      {
+        "sentenceOf": "p51-26",
+        "chunk": "tango2000-p51",
+        "forms": [
+          "use"
+        ]
+      },
+      {
+        "sentenceOf": "p52-41",
+        "chunk": "tango2000-p52",
+        "forms": [
+          "used"
+        ]
+      },
+      {
+        "sentenceOf": "p66-26",
+        "chunk": "tango2000-p66",
+        "forms": [
+          "used"
+        ]
+      },
+      {
+        "sentenceOf": "p72-12",
+        "chunk": "tango2000-p72",
+        "forms": [
+          "used"
+        ]
+      },
+      {
+        "sentenceOf": "p103-78",
+        "chunk": "tango2000-p103",
+        "forms": [
+          "use"
+        ]
+      }
+    ],
+    "p116-33": [
+      {
+        "sentenceOf": "p6-02",
+        "chunk": "tango2000-p6",
+        "forms": [
+          "walk"
+        ]
+      },
+      {
+        "sentenceOf": "p22-05",
+        "chunk": "tango2000-p22",
+        "forms": [
+          "walk"
+        ]
+      },
+      {
+        "sentenceOf": "p23-29",
+        "chunk": "tango2000-p23",
+        "forms": [
+          "walk"
+        ]
+      },
+      {
+        "sentenceOf": "p53-72",
+        "chunk": "tango2000-p53",
+        "forms": [
+          "walking"
+        ]
+      },
+      {
+        "sentenceOf": "p62-14",
+        "chunk": "tango2000-p62",
+        "forms": [
+          "Walk"
+        ]
+      },
+      {
+        "sentenceOf": "p62-15",
+        "chunk": "tango2000-p62",
+        "forms": [
+          "walk"
+        ]
+      },
+      {
+        "sentenceOf": "p65-10",
+        "chunk": "tango2000-p65",
+        "forms": [
+          "walk"
+        ]
+      },
+      {
+        "sentenceOf": "p92-09",
+        "chunk": "tango2000-p92",
+        "forms": [
+          "walk"
+        ]
+      },
+      {
+        "sentenceOf": "p94-14",
+        "chunk": "tango2000-p94",
+        "forms": [
+          "walk"
+        ]
+      },
+      {
+        "sentenceOf": "p95-21",
+        "chunk": "tango2000-p95",
+        "forms": [
+          "walked"
+        ]
+      },
+      {
+        "sentenceOf": "p95-32",
+        "chunk": "tango2000-p95",
+        "forms": [
+          "walk"
+        ]
+      }
+    ],
+    "p116-35": [
+      {
+        "sentenceOf": "p112-29",
+        "chunk": "tango2000-p112",
+        "forms": [
+          "mop"
+        ]
+      }
+    ],
+    "p116-37": [
+      {
+        "sentenceOf": "p18-19",
+        "chunk": "tango2000-p18",
+        "forms": [
+          "allowed"
+        ]
+      }
+    ],
+    "p119-02": [
+      {
+        "sentenceOf": "p6-10",
+        "chunk": "tango2000-p6",
+        "forms": [
+          "become"
+        ]
+      },
+      {
+        "sentenceOf": "p51-36",
+        "chunk": "tango2000-p51",
+        "forms": [
+          "become"
+        ]
+      },
+      {
+        "sentenceOf": "p72-04",
+        "chunk": "tango2000-p72",
+        "forms": [
+          "becoming"
+        ]
+      },
+      {
+        "sentenceOf": "p125-36",
+        "chunk": "tango2000-p125",
+        "forms": [
+          "becomes"
+        ]
+      }
+    ],
+    "p119-03": [
+      {
+        "sentenceOf": "p23-24",
+        "chunk": "tango2000-p23",
+        "forms": [
+          "begins"
+        ]
+      },
+      {
+        "sentenceOf": "p102-52",
+        "chunk": "tango2000-p102",
+        "forms": [
+          "beginning"
+        ]
+      }
+    ],
+    "p119-05": [
+      {
+        "sentenceOf": "p7-20",
+        "chunk": "tango2000-p7",
+        "forms": [
+          "call"
+        ]
+      },
+      {
+        "sentenceOf": "p8-40",
+        "chunk": "tango2000-p8",
+        "forms": [
+          "call"
+        ]
+      },
+      {
+        "sentenceOf": "p11-03",
+        "chunk": "tango2000-p11",
+        "forms": [
+          "Call"
+        ]
+      },
+      {
+        "sentenceOf": "p45-09",
+        "chunk": "tango2000-p45",
+        "forms": [
+          "called"
+        ]
+      },
+      {
+        "sentenceOf": "p46-23",
+        "chunk": "tango2000-p46",
+        "forms": [
+          "called"
+        ]
+      },
+      {
+        "sentenceOf": "p50-14",
+        "chunk": "tango2000-p50",
+        "forms": [
+          "called"
+        ]
+      },
+      {
+        "sentenceOf": "p59-34",
+        "chunk": "tango2000-p59",
+        "forms": [
+          "called"
+        ]
+      },
+      {
+        "sentenceOf": "p62-12",
+        "chunk": "tango2000-p62",
+        "forms": [
+          "call"
+        ]
+      },
+      {
+        "sentenceOf": "p62-16",
+        "chunk": "tango2000-p62",
+        "forms": [
+          "called"
+        ]
+      },
+      {
+        "sentenceOf": "p72-15",
+        "chunk": "tango2000-p72",
+        "forms": [
+          "called"
+        ]
+      },
+      {
+        "sentenceOf": "p82-04",
+        "chunk": "tango2000-p82",
+        "forms": [
+          "called"
+        ]
+      },
+      {
+        "sentenceOf": "p82-10",
+        "chunk": "tango2000-p82",
+        "forms": [
+          "called"
+        ]
+      }
+    ],
+    "p119-06": [
+      {
+        "sentenceOf": "p16-10",
+        "chunk": "tango2000-p16",
+        "forms": [
+          "care"
+        ]
+      },
+      {
+        "sentenceOf": "p24-58",
+        "chunk": "tango2000-p24",
+        "forms": [
+          "care"
+        ]
+      }
+    ],
+    "p119-07": [
+      {
+        "sentenceOf": "p72-07",
+        "chunk": "tango2000-p72",
+        "forms": [
+          "checked"
+        ]
+      },
+      {
+        "sentenceOf": "p107-10",
+        "chunk": "tango2000-p107",
+        "forms": [
+          "check"
+        ]
+      }
+    ],
+    "p119-11": [
+      {
+        "sentenceOf": "p19-36",
+        "chunk": "tango2000-p19",
+        "forms": [
+          "died"
+        ]
+      }
+    ],
+    "p119-13": [
+      {
+        "sentenceOf": "p20-41",
+        "chunk": "tango2000-p20",
+        "forms": [
+          "enjoy"
+        ]
+      },
+      {
+        "sentenceOf": "p40-09",
+        "chunk": "tango2000-p40",
+        "forms": [
+          "enjoy"
+        ]
+      },
+      {
+        "sentenceOf": "p59-38",
+        "chunk": "tango2000-p59",
+        "forms": [
+          "enjoy"
+        ]
+      }
+    ],
+    "p119-15": [
+      {
+        "sentenceOf": "p7-22",
+        "chunk": "tango2000-p7",
+        "forms": [
+          "Fall"
+        ]
+      },
+      {
+        "sentenceOf": "p23-31",
+        "chunk": "tango2000-p23",
+        "forms": [
+          "fall"
+        ]
+      },
+      {
+        "sentenceOf": "p94-08",
+        "chunk": "tango2000-p94",
+        "forms": [
+          "Fall"
+        ]
+      },
+      {
+        "sentenceOf": "p108-23",
+        "chunk": "tango2000-p108",
+        "forms": [
+          "falling"
+        ]
+      },
+      {
+        "sentenceOf": "p111-19",
+        "chunk": "tango2000-p111",
+        "forms": [
+          "fall"
+        ]
+      },
+      {
+        "sentenceOf": "p115-16",
+        "chunk": "tango2000-p115",
+        "forms": [
+          "fall"
+        ]
+      }
+    ],
+    "p119-16": [
+      {
+        "sentenceOf": "p100-16",
+        "chunk": "tango2000-p100",
+        "forms": [
+          "filled"
+        ]
+      }
+    ],
+    "p119-17": [
+      {
+        "sentenceOf": "p58-18",
+        "chunk": "tango2000-p58",
+        "forms": [
+          "find"
+        ]
+      },
+      {
+        "sentenceOf": "p94-05",
+        "chunk": "tango2000-p94",
+        "forms": [
+          "find"
+        ]
+      },
+      {
+        "sentenceOf": "p103-94",
+        "chunk": "tango2000-p103",
+        "forms": [
+          "find"
+        ]
+      }
+    ],
+    "p119-18": [
+      {
+        "sentenceOf": "p13-07",
+        "chunk": "tango2000-p13",
+        "forms": [
+          "get"
+        ]
+      },
+      {
+        "sentenceOf": "p19-29",
+        "chunk": "tango2000-p19",
+        "forms": [
+          "get"
+        ]
+      },
+      {
+        "sentenceOf": "p23-26",
+        "chunk": "tango2000-p23",
+        "forms": [
+          "gets"
+        ]
+      },
+      {
+        "sentenceOf": "p28-07",
+        "chunk": "tango2000-p28",
+        "forms": [
+          "getting"
+        ]
+      },
+      {
+        "sentenceOf": "p37-13-11",
+        "chunk": "tango2000-p37-u13",
+        "forms": [
+          "get"
+        ]
+      },
+      {
+        "sentenceOf": "p46-30",
+        "chunk": "tango2000-p46",
+        "forms": [
+          "getting"
+        ]
+      },
+      {
+        "sentenceOf": "p52-53",
+        "chunk": "tango2000-p52",
+        "forms": [
+          "get"
+        ]
+      },
+      {
+        "sentenceOf": "p66-33",
+        "chunk": "tango2000-p66",
+        "forms": [
+          "get"
+        ]
+      },
+      {
+        "sentenceOf": "p70-02",
+        "chunk": "tango2000-p70",
+        "forms": [
+          "get"
+        ]
+      },
+      {
+        "sentenceOf": "p76-15",
+        "chunk": "tango2000-p76",
+        "forms": [
+          "get"
+        ]
+      },
+      {
+        "sentenceOf": "p83-33",
+        "chunk": "tango2000-p83",
+        "forms": [
+          "get"
+        ]
+      },
+      {
+        "sentenceOf": "p95-25",
+        "chunk": "tango2000-p95",
+        "forms": [
+          "get"
+        ]
+      },
+      {
+        "sentenceOf": "p101-33",
+        "chunk": "tango2000-p101",
+        "forms": [
+          "getting"
+        ]
+      },
+      {
+        "sentenceOf": "p101-40",
+        "chunk": "tango2000-p101",
+        "forms": [
+          "Getting"
+        ]
+      },
+      {
+        "sentenceOf": "p102-57",
+        "chunk": "tango2000-p102",
+        "forms": [
+          "get"
+        ]
+      },
+      {
+        "sentenceOf": "p104-108",
+        "chunk": "tango2000-p104",
+        "forms": [
+          "get"
+        ]
+      },
+      {
+        "sentenceOf": "p107-16",
+        "chunk": "tango2000-p107",
+        "forms": [
+          "get"
+        ]
+      },
+      {
+        "sentenceOf": "p115-10",
+        "chunk": "tango2000-p115",
+        "forms": [
+          "get"
+        ]
+      },
+      {
+        "sentenceOf": "p116-19",
+        "chunk": "tango2000-p116",
+        "forms": [
+          "get"
+        ]
+      },
+      {
+        "sentenceOf": "p121-49",
+        "chunk": "tango2000-p121",
+        "forms": [
+          "get"
+        ]
+      },
+      {
+        "sentenceOf": "p124-08",
+        "chunk": "tango2000-p124",
+        "forms": [
+          "getting"
+        ]
+      }
+    ],
+    "p120-19": [
+      {
+        "sentenceOf": "p11-14",
+        "chunk": "tango2000-p11",
+        "forms": [
+          "give"
+        ]
+      },
+      {
+        "sentenceOf": "p18-06",
+        "chunk": "tango2000-p18",
+        "forms": [
+          "Give"
+        ]
+      },
+      {
+        "sentenceOf": "p35-11-01",
+        "chunk": "tango2000-p35-u11",
+        "forms": [
+          "give"
+        ]
+      },
+      {
+        "sentenceOf": "p45-01",
+        "chunk": "tango2000-p45",
+        "forms": [
+          "give"
+        ]
+      },
+      {
+        "sentenceOf": "p62-12",
+        "chunk": "tango2000-p62",
+        "forms": [
+          "give"
+        ]
+      },
+      {
+        "sentenceOf": "p66-38",
+        "chunk": "tango2000-p66",
+        "forms": [
+          "give"
+        ]
+      },
+      {
+        "sentenceOf": "p88-11",
+        "chunk": "tango2000-p88",
+        "forms": [
+          "give"
+        ]
+      },
+      {
+        "sentenceOf": "p101-41",
+        "chunk": "tango2000-p101",
+        "forms": [
+          "gives"
+        ]
+      },
+      {
+        "sentenceOf": "p124-06",
+        "chunk": "tango2000-p124",
+        "forms": [
+          "give"
+        ]
+      }
+    ],
+    "p120-21": [
+      {
+        "sentenceOf": "p95-34",
+        "chunk": "tango2000-p95",
+        "forms": [
+          "hiding"
+        ]
+      }
+    ],
+    "p120-22": [
+      {
+        "sentenceOf": "p11-10",
+        "chunk": "tango2000-p11",
+        "forms": [
+          "hurt"
+        ]
+      },
+      {
+        "sentenceOf": "p11-12",
+        "chunk": "tango2000-p11",
+        "forms": [
+          "hurt"
+        ]
+      },
+      {
+        "sentenceOf": "p98-32-05",
+        "chunk": "tango2000-p98-u32",
+        "forms": [
+          "hurt"
+        ]
+      }
+    ],
+    "p120-24": [
+      {
+        "sentenceOf": "p51-24",
+        "chunk": "tango2000-p51",
+        "forms": [
+          "join"
+        ]
+      }
+    ],
+    "p120-25": [
+      {
+        "sentenceOf": "p28-02",
+        "chunk": "tango2000-p28",
+        "forms": [
+          "Keep"
+        ]
+      },
+      {
+        "sentenceOf": "p31-42",
+        "chunk": "tango2000-p31",
+        "forms": [
+          "keep"
+        ]
+      },
+      {
+        "sentenceOf": "p46-25",
+        "chunk": "tango2000-p46",
+        "forms": [
+          "keep"
+        ]
+      },
+      {
+        "sentenceOf": "p76-11",
+        "chunk": "tango2000-p76",
+        "forms": [
+          "keep"
+        ]
+      },
+      {
+        "sentenceOf": "p124-02",
+        "chunk": "tango2000-p124",
+        "forms": [
+          "keep"
+        ]
+      },
+      {
+        "sentenceOf": "p126-62",
+        "chunk": "tango2000-p126",
+        "forms": [
+          "keep"
+        ]
+      }
+    ],
+    "p120-26": [
+      {
+        "sentenceOf": "p95-33",
+        "chunk": "tango2000-p95",
+        "forms": [
+          "lead"
+        ]
+      },
+      {
+        "sentenceOf": "p102-51",
+        "chunk": "tango2000-p102",
+        "forms": [
+          "leader"
+        ]
+      }
+    ],
+    "p120-27": [
+      {
+        "sentenceOf": "p8-39",
+        "chunk": "tango2000-p8",
+        "forms": [
+          "Let"
+        ]
+      },
+      {
+        "sentenceOf": "p30-34",
+        "chunk": "tango2000-p30",
+        "forms": [
+          "Let"
+        ]
+      },
+      {
+        "sentenceOf": "p36-12",
+        "chunk": "tango2000-p36",
+        "forms": [
+          "let"
+        ]
+      },
+      {
+        "sentenceOf": "p42-35",
+        "chunk": "tango2000-p42",
+        "forms": [
+          "Let"
+        ]
+      },
+      {
+        "sentenceOf": "p50-16",
+        "chunk": "tango2000-p50",
+        "forms": [
+          "letter"
+        ]
+      },
+      {
+        "sentenceOf": "p51-20",
+        "chunk": "tango2000-p51",
+        "forms": [
+          "letter"
+        ]
+      },
+      {
+        "sentenceOf": "p59-30",
+        "chunk": "tango2000-p59",
+        "forms": [
+          "Let"
+        ]
+      },
+      {
+        "sentenceOf": "p65-08",
+        "chunk": "tango2000-p65",
+        "forms": [
+          "Let"
+        ]
+      },
+      {
+        "sentenceOf": "p76-16",
+        "chunk": "tango2000-p76",
+        "forms": [
+          "Let"
+        ]
+      },
+      {
+        "sentenceOf": "p94-14",
+        "chunk": "tango2000-p94",
+        "forms": [
+          "Let"
+        ]
+      },
+      {
+        "sentenceOf": "p95-32",
+        "chunk": "tango2000-p95",
+        "forms": [
+          "Let"
+        ]
+      },
+      {
+        "sentenceOf": "p100-22",
+        "chunk": "tango2000-p100",
+        "forms": [
+          "letter"
+        ]
+      },
+      {
+        "sentenceOf": "p101-47",
+        "chunk": "tango2000-p101",
+        "forms": [
+          "Let"
+        ]
+      },
+      {
+        "sentenceOf": "p116-21",
+        "chunk": "tango2000-p116",
+        "forms": [
+          "Let"
+        ]
+      },
+      {
+        "sentenceOf": "p121-42",
+        "chunk": "tango2000-p121",
+        "forms": [
+          "letter"
+        ]
+      },
+      {
+        "sentenceOf": "p121-54",
+        "chunk": "tango2000-p121",
+        "forms": [
+          "let"
+        ]
+      },
+      {
+        "sentenceOf": "p124-10",
+        "chunk": "tango2000-p124",
+        "forms": [
+          "letter"
+        ]
+      }
+    ],
+    "p120-28": [
+      {
+        "sentenceOf": "p7-32",
+        "chunk": "tango2000-p7",
+        "forms": [
+          "lie"
+        ]
+      },
+      {
+        "sentenceOf": "p37-13-11",
+        "chunk": "tango2000-p37-u13",
+        "forms": [
+          "lie"
+        ]
+      },
+      {
+        "sentenceOf": "p58-10",
+        "chunk": "tango2000-p58",
+        "forms": [
+          "lies"
+        ]
+      },
+      {
+        "sentenceOf": "p101-37",
+        "chunk": "tango2000-p101",
+        "forms": [
+          "lie"
+        ]
+      }
+    ],
+    "p120-29": [
+      {
+        "sentenceOf": "p50-15",
+        "chunk": "tango2000-p50",
+        "forms": [
+          "meaning"
+        ]
+      },
+      {
+        "sentenceOf": "p103-82",
+        "chunk": "tango2000-p103",
+        "forms": [
+          "mean"
+        ]
+      }
+    ],
+    "p120-30": [
+      {
+        "sentenceOf": "p8-35",
+        "chunk": "tango2000-p8",
+        "forms": [
+          "own"
+        ]
+      },
+      {
+        "sentenceOf": "p19-22",
+        "chunk": "tango2000-p19",
+        "forms": [
+          "own"
+        ]
+      },
+      {
+        "sentenceOf": "p62-01",
+        "chunk": "tango2000-p62",
+        "forms": [
+          "own"
+        ]
+      },
+      {
+        "sentenceOf": "p73-21",
+        "chunk": "tango2000-p73",
+        "forms": [
+          "owns"
+        ]
+      },
+      {
+        "sentenceOf": "p87-08",
+        "chunk": "tango2000-p87",
+        "forms": [
+          "own"
+        ]
+      },
+      {
+        "sentenceOf": "p87-10",
+        "chunk": "tango2000-p87",
+        "forms": [
+          "own"
+        ]
+      },
+      {
+        "sentenceOf": "p125-39",
+        "chunk": "tango2000-p125",
+        "forms": [
+          "own"
+        ]
+      }
+    ],
+    "p120-31": [
+      {
+        "sentenceOf": "p52-50",
+        "chunk": "tango2000-p52",
+        "forms": [
+          "plan"
+        ]
+      }
+    ],
+    "p120-32": [
+      {
+        "sentenceOf": "p11-14",
+        "chunk": "tango2000-p11",
+        "forms": [
+          "please"
+        ]
+      },
+      {
+        "sentenceOf": "p14-07",
+        "chunk": "tango2000-p14",
+        "forms": [
+          "Please"
+        ]
+      },
+      {
+        "sentenceOf": "p18-07",
+        "chunk": "tango2000-p18",
+        "forms": [
+          "Please"
+        ]
+      },
+      {
+        "sentenceOf": "p18-18",
+        "chunk": "tango2000-p18",
+        "forms": [
+          "Please"
+        ]
+      },
+      {
+        "sentenceOf": "p24-40",
+        "chunk": "tango2000-p24",
+        "forms": [
+          "please"
+        ]
+      },
+      {
+        "sentenceOf": "p24-43",
+        "chunk": "tango2000-p24",
+        "forms": [
+          "Please"
+        ]
+      },
+      {
+        "sentenceOf": "p28-09",
+        "chunk": "tango2000-p28",
+        "forms": [
+          "please"
+        ]
+      },
+      {
+        "sentenceOf": "p31-44",
+        "chunk": "tango2000-p31",
+        "forms": [
+          "Please"
+        ]
+      },
+      {
+        "sentenceOf": "p35-11-01",
+        "chunk": "tango2000-p35-u11",
+        "forms": [
+          "Please"
+        ]
+      },
+      {
+        "sentenceOf": "p36-20",
+        "chunk": "tango2000-p36",
+        "forms": [
+          "Please"
+        ]
+      },
+      {
+        "sentenceOf": "p42-45",
+        "chunk": "tango2000-p42",
+        "forms": [
+          "please"
+        ]
+      },
+      {
+        "sentenceOf": "p46-29",
+        "chunk": "tango2000-p46",
+        "forms": [
+          "Please"
+        ]
+      },
+      {
+        "sentenceOf": "p47-49",
+        "chunk": "tango2000-p47",
+        "forms": [
+          "Please"
+        ]
+      },
+      {
+        "sentenceOf": "p50-04",
+        "chunk": "tango2000-p50",
+        "forms": [
+          "please"
+        ]
+      },
+      {
+        "sentenceOf": "p53-59",
+        "chunk": "tango2000-p53",
+        "forms": [
+          "Please"
+        ]
+      },
+      {
+        "sentenceOf": "p53-60",
+        "chunk": "tango2000-p53",
+        "forms": [
+          "please"
+        ]
+      },
+      {
+        "sentenceOf": "p53-66",
+        "chunk": "tango2000-p53",
+        "forms": [
+          "Please"
+        ]
+      },
+      {
+        "sentenceOf": "p62-12",
+        "chunk": "tango2000-p62",
+        "forms": [
+          "please"
+        ]
+      },
+      {
+        "sentenceOf": "p63-24",
+        "chunk": "tango2000-p63",
+        "forms": [
+          "please"
+        ]
+      },
+      {
+        "sentenceOf": "p66-38",
+        "chunk": "tango2000-p66",
+        "forms": [
+          "Please"
+        ]
+      },
+      {
+        "sentenceOf": "p82-06",
+        "chunk": "tango2000-p82",
+        "forms": [
+          "Please"
+        ]
+      },
+      {
+        "sentenceOf": "p89-20",
+        "chunk": "tango2000-p89",
+        "forms": [
+          "Please"
+        ]
+      },
+      {
+        "sentenceOf": "p92-16",
+        "chunk": "tango2000-p92",
+        "forms": [
+          "please"
+        ]
+      },
+      {
+        "sentenceOf": "p98-33-01",
+        "chunk": "tango2000-p98-u33",
+        "forms": [
+          "please"
+        ]
+      },
+      {
+        "sentenceOf": "p100-08",
+        "chunk": "tango2000-p100",
+        "forms": [
+          "Please"
+        ]
+      },
+      {
+        "sentenceOf": "p101-27",
+        "chunk": "tango2000-p101",
+        "forms": [
+          "Please"
+        ]
+      },
+      {
+        "sentenceOf": "p116-25",
+        "chunk": "tango2000-p116",
+        "forms": [
+          "Please"
+        ]
+      },
+      {
+        "sentenceOf": "p120-35",
+        "chunk": "tango2000-p120",
+        "forms": [
+          "please"
+        ]
+      }
+    ],
+    "p120-33": [
+      {
+        "sentenceOf": "p76-10",
+        "chunk": "tango2000-p76",
+        "forms": [
+          "praying"
+        ]
+      }
+    ],
+    "p120-34": [
+      {
+        "sentenceOf": "p52-56",
+        "chunk": "tango2000-p52",
+        "forms": [
+          "prepare"
+        ]
+      }
+    ],
+    "p120-36": [
+      {
+        "sentenceOf": "p62-12",
+        "chunk": "tango2000-p62",
+        "forms": [
+          "reach"
+        ]
+      }
+    ],
+    "p120-37": [
+      {
+        "sentenceOf": "p7-19",
+        "chunk": "tango2000-p7",
+        "forms": [
+          "saved"
+        ]
+      },
+      {
+        "sentenceOf": "p18-10",
+        "chunk": "tango2000-p18",
+        "forms": [
+          "saves"
+        ]
+      },
+      {
+        "sentenceOf": "p101-27",
+        "chunk": "tango2000-p101",
+        "forms": [
+          "save"
+        ]
+      }
+    ],
+    "p121-38": [
+      {
+        "sentenceOf": "p13-02",
+        "chunk": "tango2000-p13",
+        "forms": [
+          "sells"
+        ]
+      },
+      {
+        "sentenceOf": "p98-32-04",
+        "chunk": "tango2000-p98-u32",
+        "forms": [
+          "sell"
+        ]
+      }
+    ],
+    "p121-40": [
+      {
+        "sentenceOf": "p16-09",
+        "chunk": "tango2000-p16",
+        "forms": [
+          "share"
+        ]
+      },
+      {
+        "sentenceOf": "p16-13",
+        "chunk": "tango2000-p16",
+        "forms": [
+          "share"
+        ]
+      }
+    ],
+    "p121-41": [
+      {
+        "sentenceOf": "p7-28",
+        "chunk": "tango2000-p7",
+        "forms": [
+          "show"
+        ]
+      },
+      {
+        "sentenceOf": "p30-35",
+        "chunk": "tango2000-p30",
+        "forms": [
+          "shows"
+        ]
+      },
+      {
+        "sentenceOf": "p73-28",
+        "chunk": "tango2000-p73",
+        "forms": [
+          "show"
+        ]
+      },
+      {
+        "sentenceOf": "p76-15",
+        "chunk": "tango2000-p76",
+        "forms": [
+          "shower"
+        ]
+      },
+      {
+        "sentenceOf": "p121-44",
+        "chunk": "tango2000-p121",
+        "forms": [
+          "show"
+        ]
+      }
+    ],
+    "p121-42": [
+      {
+        "sentenceOf": "p11-20",
+        "chunk": "tango2000-p11",
+        "forms": [
+          "sit"
+        ]
+      },
+      {
+        "sentenceOf": "p45-09",
+        "chunk": "tango2000-p45",
+        "forms": [
+          "sitting"
+        ]
+      },
+      {
+        "sentenceOf": "p46-21",
+        "chunk": "tango2000-p46",
+        "forms": [
+          "sitting"
+        ]
+      },
+      {
+        "sentenceOf": "p46-28",
+        "chunk": "tango2000-p46",
+        "forms": [
+          "sit"
+        ]
+      },
+      {
+        "sentenceOf": "p58-04",
+        "chunk": "tango2000-p58",
+        "forms": [
+          "sit"
+        ]
+      },
+      {
+        "sentenceOf": "p65-08",
+        "chunk": "tango2000-p65",
+        "forms": [
+          "sit"
+        ]
+      },
+      {
+        "sentenceOf": "p77-28",
+        "chunk": "tango2000-p77",
+        "forms": [
+          "sit"
+        ]
+      },
+      {
+        "sentenceOf": "p94-12",
+        "chunk": "tango2000-p94",
+        "forms": [
+          "sits"
+        ]
+      }
+    ],
+    "p121-43": [
+      {
+        "sentenceOf": "p4-01",
+        "chunk": "tango2000-p4",
+        "forms": [
+          "sleeping"
+        ]
+      },
+      {
+        "sentenceOf": "p35-11-06",
+        "chunk": "tango2000-p35-u11",
+        "forms": [
+          "sleep"
+        ]
+      },
+      {
+        "sentenceOf": "p102-63",
+        "chunk": "tango2000-p102",
+        "forms": [
+          "sleeping"
+        ]
+      },
+      {
+        "sentenceOf": "p107-10",
+        "chunk": "tango2000-p107",
+        "forms": [
+          "sleeping"
+        ]
+      }
+    ],
+    "p121-44": [
+      {
+        "sentenceOf": "p51-37",
+        "chunk": "tango2000-p51",
+        "forms": [
+          "started"
+        ]
+      },
+      {
+        "sentenceOf": "p53-63",
+        "chunk": "tango2000-p53",
+        "forms": [
+          "started"
+        ]
+      },
+      {
+        "sentenceOf": "p77-20",
+        "chunk": "tango2000-p77",
+        "forms": [
+          "starting"
+        ]
+      },
+      {
+        "sentenceOf": "p94-07",
+        "chunk": "tango2000-p94",
+        "forms": [
+          "start"
+        ]
+      },
+      {
+        "sentenceOf": "p103-75",
+        "chunk": "tango2000-p103",
+        "forms": [
+          "start"
+        ]
+      }
+    ],
+    "p121-45": [
+      {
+        "sentenceOf": "p6-14",
+        "chunk": "tango2000-p6",
+        "forms": [
+          "stay"
+        ]
+      },
+      {
+        "sentenceOf": "p22-01",
+        "chunk": "tango2000-p22",
+        "forms": [
+          "stay"
+        ]
+      },
+      {
+        "sentenceOf": "p28-13",
+        "chunk": "tango2000-p28",
+        "forms": [
+          "stay"
+        ]
+      },
+      {
+        "sentenceOf": "p59-21",
+        "chunk": "tango2000-p59",
+        "forms": [
+          "stayed"
+        ]
+      },
+      {
+        "sentenceOf": "p59-41",
+        "chunk": "tango2000-p59",
+        "forms": [
+          "stayed"
+        ]
+      }
+    ],
+    "p121-46": [
+      {
+        "sentenceOf": "p19-31",
+        "chunk": "tango2000-p19",
+        "forms": [
+          "Stop"
+        ]
+      },
+      {
+        "sentenceOf": "p95-25",
+        "chunk": "tango2000-p95",
+        "forms": [
+          "stop"
+        ]
+      },
+      {
+        "sentenceOf": "p120-29",
+        "chunk": "tango2000-p120",
+        "forms": [
+          "stop"
+        ]
+      }
+    ],
+    "p121-47": [
+      {
+        "sentenceOf": "p19-39",
+        "chunk": "tango2000-p19",
+        "forms": [
+          "thank"
+        ]
+      },
+      {
+        "sentenceOf": "p31-40",
+        "chunk": "tango2000-p31",
+        "forms": [
+          "Thank"
+        ]
+      },
+      {
+        "sentenceOf": "p53-59",
+        "chunk": "tango2000-p53",
+        "forms": [
+          "Thank"
+        ]
+      },
+      {
+        "sentenceOf": "p88-15",
+        "chunk": "tango2000-p88",
+        "forms": [
+          "Thank"
+        ]
+      }
+    ],
+    "p121-48": [
+      {
+        "sentenceOf": "p104-105",
+        "chunk": "tango2000-p104",
+        "forms": [
+          "treat"
+        ]
+      },
+      {
+        "sentenceOf": "p104-107",
+        "chunk": "tango2000-p104",
+        "forms": [
+          "Treat"
+        ]
+      }
+    ],
+    "p121-49": [
+      {
+        "sentenceOf": "p29-08",
+        "chunk": "tango2000-p29",
+        "forms": [
+          "Try"
+        ]
+      },
+      {
+        "sentenceOf": "p31-54",
+        "chunk": "tango2000-p31",
+        "forms": [
+          "tried"
+        ]
+      },
+      {
+        "sentenceOf": "p125-38",
+        "chunk": "tango2000-p125",
+        "forms": [
+          "try"
+        ]
+      }
+    ],
+    "p121-51": [
+      {
+        "sentenceOf": "p4-15",
+        "chunk": "tango2000-p4",
+        "forms": [
+          "visit"
+        ]
+      },
+      {
+        "sentenceOf": "p8-40",
+        "chunk": "tango2000-p8",
+        "forms": [
+          "visit"
+        ]
+      },
+      {
+        "sentenceOf": "p16-08",
+        "chunk": "tango2000-p16",
+        "forms": [
+          "visit"
+        ]
+      },
+      {
+        "sentenceOf": "p22-07",
+        "chunk": "tango2000-p22",
+        "forms": [
+          "visited"
+        ]
+      },
+      {
+        "sentenceOf": "p124-01",
+        "chunk": "tango2000-p124",
+        "forms": [
+          "visit"
+        ]
+      }
+    ],
+    "p121-52": [
+      {
+        "sentenceOf": "p19-33",
+        "chunk": "tango2000-p19",
+        "forms": [
+          "Wait"
+        ]
+      },
+      {
+        "sentenceOf": "p24-40",
+        "chunk": "tango2000-p24",
+        "forms": [
+          "Wait"
+        ]
+      },
+      {
+        "sentenceOf": "p45-10",
+        "chunk": "tango2000-p45",
+        "forms": [
+          "waiting"
+        ]
+      },
+      {
+        "sentenceOf": "p66-23",
+        "chunk": "tango2000-p66",
+        "forms": [
+          "waiting"
+        ]
+      },
+      {
+        "sentenceOf": "p73-24",
+        "chunk": "tango2000-p73",
+        "forms": [
+          "waiter"
+        ]
+      },
+      {
+        "sentenceOf": "p104-99",
+        "chunk": "tango2000-p104",
+        "forms": [
+          "wait"
+        ]
+      }
+    ],
+    "p121-54": [
+      {
+        "sentenceOf": "p111-07",
+        "chunk": "tango2000-p111",
+        "forms": [
+          "welcome"
+        ]
+      }
+    ],
+    "p124-01": [
+      {
+        "sentenceOf": "p51-26",
+        "chunk": "tango2000-p51",
+        "forms": [
+          "able"
+        ]
+      }
+    ],
+    "p124-02": [
+      {
+        "sentenceOf": "p83-24",
+        "chunk": "tango2000-p83",
+        "forms": [
+          "afraid"
+        ]
+      }
+    ],
+    "p124-06": [
+      {
+        "sentenceOf": "p111-11",
+        "chunk": "tango2000-p111",
+        "forms": [
+          "correct"
+        ]
+      },
+      {
+        "sentenceOf": "p119-07",
+        "chunk": "tango2000-p119",
+        "forms": [
+          "correct"
+        ]
+      }
+    ],
+    "p124-07": [
+      {
+        "sentenceOf": "p22-05",
+        "chunk": "tango2000-p22",
+        "forms": [
+          "dangerous"
+        ]
+      },
+      {
+        "sentenceOf": "p50-11",
+        "chunk": "tango2000-p50",
+        "forms": [
+          "dangerous"
+        ]
+      }
+    ],
+    "p124-08": [
+      {
+        "sentenceOf": "p22-05",
+        "chunk": "tango2000-p22",
+        "forms": [
+          "dark"
+        ]
+      },
+      {
+        "sentenceOf": "p37-13-07",
+        "chunk": "tango2000-p37-u13",
+        "forms": [
+          "dark"
+        ]
+      },
+      {
+        "sentenceOf": "p119-02",
+        "chunk": "tango2000-p119",
+        "forms": [
+          "darker"
+        ]
+      }
+    ],
+    "p124-11": [
+      {
+        "sentenceOf": "p58-18",
+        "chunk": "tango2000-p58",
+        "forms": [
+          "different"
+        ]
+      },
+      {
+        "sentenceOf": "p59-36",
+        "chunk": "tango2000-p59",
+        "forms": [
+          "different"
+        ]
+      },
+      {
+        "sentenceOf": "p82-11",
+        "chunk": "tango2000-p82",
+        "forms": [
+          "different"
+        ]
+      },
+      {
+        "sentenceOf": "p83-32",
+        "chunk": "tango2000-p83",
+        "forms": [
+          "different"
+        ]
+      }
+    ],
+    "p124-12": [
+      {
+        "sentenceOf": "p52-39",
+        "chunk": "tango2000-p52",
+        "forms": [
+          "difficult"
+        ]
+      },
+      {
+        "sentenceOf": "p103-94",
+        "chunk": "tango2000-p103",
+        "forms": [
+          "difficult"
+        ]
+      }
+    ],
+    "p124-13": [
+      {
+        "sentenceOf": "p35-11-09",
+        "chunk": "tango2000-p35-u11",
+        "forms": [
+          "dirty"
+        ]
+      },
+      {
+        "sentenceOf": "p37-13-11",
+        "chunk": "tango2000-p37-u13",
+        "forms": [
+          "dirty"
+        ]
+      },
+      {
+        "sentenceOf": "p116-29",
+        "chunk": "tango2000-p116",
+        "forms": [
+          "dirty"
+        ]
+      }
+    ],
+    "p124-14": [
+      {
+        "sentenceOf": "p37-13-11",
+        "chunk": "tango2000-p37-u13",
+        "forms": [
+          "easily"
+        ]
+      },
+      {
+        "sentenceOf": "p41-33",
+        "chunk": "tango2000-p41",
+        "forms": [
+          "easy"
+        ]
+      },
+      {
+        "sentenceOf": "p52-47",
+        "chunk": "tango2000-p52",
+        "forms": [
+          "easy"
+        ]
+      },
+      {
+        "sentenceOf": "p77-25",
+        "chunk": "tango2000-p77",
+        "forms": [
+          "easy"
+        ]
+      }
+    ],
+    "p124-15": [
+      {
+        "sentenceOf": "p88-06",
+        "chunk": "tango2000-p88",
+        "forms": [
+          "else"
+        ]
+      },
+      {
+        "sentenceOf": "p89-20",
+        "chunk": "tango2000-p89",
+        "forms": [
+          "else"
+        ]
+      }
+    ],
+    "p124-16": [
+      {
+        "sentenceOf": "p4-18",
+        "chunk": "tango2000-p4",
+        "forms": [
+          "enough"
+        ]
+      },
+      {
+        "sentenceOf": "p50-01",
+        "chunk": "tango2000-p50",
+        "forms": [
+          "enough"
+        ]
+      },
+      {
+        "sentenceOf": "p76-18",
+        "chunk": "tango2000-p76",
+        "forms": [
+          "enough"
+        ]
+      }
+    ],
+    "p124-18": [
+      {
+        "sentenceOf": "p16-01",
+        "chunk": "tango2000-p16",
+        "forms": [
+          "favorite"
+        ]
+      },
+      {
+        "sentenceOf": "p29-05",
+        "chunk": "tango2000-p29",
+        "forms": [
+          "favorite"
+        ]
+      },
+      {
+        "sentenceOf": "p37-13-04",
+        "chunk": "tango2000-p37-u13",
+        "forms": [
+          "favorite"
+        ]
+      },
+      {
+        "sentenceOf": "p41-34",
+        "chunk": "tango2000-p41",
+        "forms": [
+          "favorite"
+        ]
+      },
+      {
+        "sentenceOf": "p103-87",
+        "chunk": "tango2000-p103",
+        "forms": [
+          "favorite"
+        ]
+      },
+      {
+        "sentenceOf": "p104-97",
+        "chunk": "tango2000-p104",
+        "forms": [
+          "favorite"
+        ]
+      }
+    ],
+    "p124-19": [
+      {
+        "sentenceOf": "p76-01",
+        "chunk": "tango2000-p76",
+        "forms": [
+          "fine"
+        ]
+      }
+    ],
+    "p124-20": [
+      {
+        "sentenceOf": "p52-38",
+        "chunk": "tango2000-p52",
+        "forms": [
+          "foreign"
+        ]
+      }
+    ],
+    "p125-21": [
+      {
+        "sentenceOf": "p40-16",
+        "chunk": "tango2000-p40",
+        "forms": [
+          "free"
+        ]
+      },
+      {
+        "sentenceOf": "p51-33",
+        "chunk": "tango2000-p51",
+        "forms": [
+          "free"
+        ]
+      },
+      {
+        "sentenceOf": "p107-09",
+        "chunk": "tango2000-p107",
+        "forms": [
+          "free"
+        ]
+      }
+    ],
+    "p125-24": [
+      {
+        "sentenceOf": "p42-45",
+        "chunk": "tango2000-p42",
+        "forms": [
+          "great"
+        ]
+      },
+      {
+        "sentenceOf": "p53-71",
+        "chunk": "tango2000-p53",
+        "forms": [
+          "great"
+        ]
+      },
+      {
+        "sentenceOf": "p59-37",
+        "chunk": "tango2000-p59",
+        "forms": [
+          "great"
+        ]
+      },
+      {
+        "sentenceOf": "p72-01",
+        "chunk": "tango2000-p72",
+        "forms": [
+          "greatest"
+        ]
+      },
+      {
+        "sentenceOf": "p77-24",
+        "chunk": "tango2000-p77",
+        "forms": [
+          "greatest"
+        ]
+      }
+    ],
+    "p125-25": [
+      {
+        "sentenceOf": "p7-31",
+        "chunk": "tango2000-p7",
+        "forms": [
+          "hard"
+        ]
+      },
+      {
+        "sentenceOf": "p50-04",
+        "chunk": "tango2000-p50",
+        "forms": [
+          "harder"
+        ]
+      },
+      {
+        "sentenceOf": "p52-54",
+        "chunk": "tango2000-p52",
+        "forms": [
+          "hard"
+        ]
+      },
+      {
+        "sentenceOf": "p76-19",
+        "chunk": "tango2000-p76",
+        "forms": [
+          "harder"
+        ]
+      },
+      {
+        "sentenceOf": "p108-31",
+        "chunk": "tango2000-p108",
+        "forms": [
+          "hard"
+        ]
+      },
+      {
+        "sentenceOf": "p115-05",
+        "chunk": "tango2000-p115",
+        "forms": [
+          "hard"
+        ]
+      },
+      {
+        "sentenceOf": "p119-09",
+        "chunk": "tango2000-p119",
+        "forms": [
+          "hardly"
+        ]
+      },
+      {
+        "sentenceOf": "p119-10",
+        "chunk": "tango2000-p119",
+        "forms": [
+          "hard"
+        ]
+      },
+      {
+        "sentenceOf": "p120-32",
+        "chunk": "tango2000-p120",
+        "forms": [
+          "hard"
+        ]
+      }
+    ],
+    "p125-27": [
+      {
+        "sentenceOf": "p4-11",
+        "chunk": "tango2000-p4",
+        "forms": [
+          "important"
+        ]
+      },
+      {
+        "sentenceOf": "p23-22",
+        "chunk": "tango2000-p23",
+        "forms": [
+          "important"
+        ]
+      },
+      {
+        "sentenceOf": "p30-32",
+        "chunk": "tango2000-p30",
+        "forms": [
+          "important"
+        ]
+      },
+      {
+        "sentenceOf": "p103-83",
+        "chunk": "tango2000-p103",
+        "forms": [
+          "important"
+        ]
+      },
+      {
+        "sentenceOf": "p104-106",
+        "chunk": "tango2000-p104",
+        "forms": [
+          "important"
+        ]
+      }
+    ],
+    "p125-29": [
+      {
+        "sentenceOf": "p7-28",
+        "chunk": "tango2000-p7",
+        "forms": [
+          "loudly"
+        ]
+      },
+      {
+        "sentenceOf": "p50-08",
+        "chunk": "tango2000-p50",
+        "forms": [
+          "loud"
+        ]
+      },
+      {
+        "sentenceOf": "p100-01",
+        "chunk": "tango2000-p100",
+        "forms": [
+          "louder"
+        ]
+      },
+      {
+        "sentenceOf": "p100-13",
+        "chunk": "tango2000-p100",
+        "forms": [
+          "loudly"
+        ]
+      },
+      {
+        "sentenceOf": "p115-02",
+        "chunk": "tango2000-p115",
+        "forms": [
+          "loudly"
+        ]
+      }
+    ],
+    "p125-30": [
+      {
+        "sentenceOf": "p20-48",
+        "chunk": "tango2000-p20",
+        "forms": [
+          "lucky"
+        ]
+      },
+      {
+        "sentenceOf": "p37-13-09",
+        "chunk": "tango2000-p37-u13",
+        "forms": [
+          "lucky"
+        ]
+      }
+    ],
+    "p125-32": [
+      {
+        "sentenceOf": "p30-24",
+        "chunk": "tango2000-p30",
+        "forms": [
+          "main"
+        ]
+      }
+    ],
+    "p125-34": [
+      {
+        "sentenceOf": "p22-07",
+        "chunk": "tango2000-p22",
+        "forms": [
+          "National"
+        ]
+      },
+      {
+        "sentenceOf": "p59-23",
+        "chunk": "tango2000-p59",
+        "forms": [
+          "National"
+        ]
+      },
+      {
+        "sentenceOf": "p82-08",
+        "chunk": "tango2000-p82",
+        "forms": [
+          "National"
+        ]
+      }
+    ],
+    "p125-35": [
+      {
+        "sentenceOf": "p7-22",
+        "chunk": "tango2000-p7",
+        "forms": [
+          "new"
+        ]
+      },
+      {
+        "sentenceOf": "p7-27",
+        "chunk": "tango2000-p7",
+        "forms": [
+          "new"
+        ]
+      },
+      {
+        "sentenceOf": "p7-33",
+        "chunk": "tango2000-p7",
+        "forms": [
+          "new"
+        ]
+      },
+      {
+        "sentenceOf": "p13-01",
+        "chunk": "tango2000-p13",
+        "forms": [
+          "new"
+        ]
+      },
+      {
+        "sentenceOf": "p23-34",
+        "chunk": "tango2000-p23",
+        "forms": [
+          "new"
+        ]
+      },
+      {
+        "sentenceOf": "p28-08",
+        "chunk": "tango2000-p28",
+        "forms": [
+          "new"
+        ]
+      },
+      {
+        "sentenceOf": "p30-21",
+        "chunk": "tango2000-p30",
+        "forms": [
+          "New"
+        ]
+      },
+      {
+        "sentenceOf": "p45-14",
+        "chunk": "tango2000-p45",
+        "forms": [
+          "New"
+        ]
+      },
+      {
+        "sentenceOf": "p47-46",
+        "chunk": "tango2000-p47",
+        "forms": [
+          "new"
+        ]
+      },
+      {
+        "sentenceOf": "p51-28",
+        "chunk": "tango2000-p51",
+        "forms": [
+          "new"
+        ]
+      },
+      {
+        "sentenceOf": "p58-18",
+        "chunk": "tango2000-p58",
+        "forms": [
+          "new"
+        ]
+      },
+      {
+        "sentenceOf": "p59-21",
+        "chunk": "tango2000-p59",
+        "forms": [
+          "New"
+        ]
+      },
+      {
+        "sentenceOf": "p59-30",
+        "chunk": "tango2000-p59",
+        "forms": [
+          "new"
+        ]
+      },
+      {
+        "sentenceOf": "p73-18",
+        "chunk": "tango2000-p73",
+        "forms": [
+          "News"
+        ]
+      },
+      {
+        "sentenceOf": "p76-02",
+        "chunk": "tango2000-p76",
+        "forms": [
+          "new"
+        ]
+      },
+      {
+        "sentenceOf": "p87-03",
+        "chunk": "tango2000-p87",
+        "forms": [
+          "new"
+        ]
+      },
+      {
+        "sentenceOf": "p94-15",
+        "chunk": "tango2000-p94",
+        "forms": [
+          "New"
+        ]
+      },
+      {
+        "sentenceOf": "p101-35",
+        "chunk": "tango2000-p101",
+        "forms": [
+          "new"
+        ]
+      },
+      {
+        "sentenceOf": "p102-61",
+        "chunk": "tango2000-p102",
+        "forms": [
+          "news"
+        ]
+      },
+      {
+        "sentenceOf": "p111-07",
+        "chunk": "tango2000-p111",
+        "forms": [
+          "new"
+        ]
+      },
+      {
+        "sentenceOf": "p111-18",
+        "chunk": "tango2000-p111",
+        "forms": [
+          "new"
+        ]
+      },
+      {
+        "sentenceOf": "p121-50",
+        "chunk": "tango2000-p121",
+        "forms": [
+          "new"
+        ]
+      },
+      {
+        "sentenceOf": "p126-59",
+        "chunk": "tango2000-p126",
+        "forms": [
+          "news"
+        ]
+      }
+    ],
+    "p125-37": [
+      {
+        "sentenceOf": "p4-03",
+        "chunk": "tango2000-p4",
+        "forms": [
+          "only"
+        ]
+      },
+      {
+        "sentenceOf": "p4-06",
+        "chunk": "tango2000-p4",
+        "forms": [
+          "only"
+        ]
+      },
+      {
+        "sentenceOf": "p19-28",
+        "chunk": "tango2000-p19",
+        "forms": [
+          "only"
+        ]
+      },
+      {
+        "sentenceOf": "p23-37",
+        "chunk": "tango2000-p23",
+        "forms": [
+          "only"
+        ]
+      },
+      {
+        "sentenceOf": "p46-20",
+        "chunk": "tango2000-p46",
+        "forms": [
+          "only"
+        ]
+      },
+      {
+        "sentenceOf": "p52-54",
+        "chunk": "tango2000-p52",
+        "forms": [
+          "only"
+        ]
+      },
+      {
+        "sentenceOf": "p66-22",
+        "chunk": "tango2000-p66",
+        "forms": [
+          "only"
+        ]
+      },
+      {
+        "sentenceOf": "p83-24",
+        "chunk": "tango2000-p83",
+        "forms": [
+          "only"
+        ]
+      },
+      {
+        "sentenceOf": "p104-99",
+        "chunk": "tango2000-p104",
+        "forms": [
+          "only"
+        ]
+      },
+      {
+        "sentenceOf": "p126-49",
+        "chunk": "tango2000-p126",
+        "forms": [
+          "Only"
+        ]
+      }
+    ],
+    "p125-38": [
+      {
+        "sentenceOf": "p6-16",
+        "chunk": "tango2000-p6",
+        "forms": [
+          "others"
+        ]
+      },
+      {
+        "sentenceOf": "p41-27",
+        "chunk": "tango2000-p41",
+        "forms": [
+          "other"
+        ]
+      },
+      {
+        "sentenceOf": "p47-50",
+        "chunk": "tango2000-p47",
+        "forms": [
+          "other"
+        ]
+      },
+      {
+        "sentenceOf": "p88-16",
+        "chunk": "tango2000-p88",
+        "forms": [
+          "other"
+        ]
+      },
+      {
+        "sentenceOf": "p100-17",
+        "chunk": "tango2000-p100",
+        "forms": [
+          "other"
+        ]
+      },
+      {
+        "sentenceOf": "p111-12",
+        "chunk": "tango2000-p111",
+        "forms": [
+          "others"
+        ]
+      },
+      {
+        "sentenceOf": "p116-28",
+        "chunk": "tango2000-p116",
+        "forms": [
+          "others"
+        ]
+      },
+      {
+        "sentenceOf": "p126-63",
+        "chunk": "tango2000-p126",
+        "forms": [
+          "other"
+        ]
+      }
+    ],
+    "p125-39": [
+      {
+        "sentenceOf": "p8-35",
+        "chunk": "tango2000-p8",
+        "forms": [
+          "own"
+        ]
+      },
+      {
+        "sentenceOf": "p19-22",
+        "chunk": "tango2000-p19",
+        "forms": [
+          "own"
+        ]
+      },
+      {
+        "sentenceOf": "p62-01",
+        "chunk": "tango2000-p62",
+        "forms": [
+          "own"
+        ]
+      },
+      {
+        "sentenceOf": "p73-21",
+        "chunk": "tango2000-p73",
+        "forms": [
+          "owns"
+        ]
+      },
+      {
+        "sentenceOf": "p87-08",
+        "chunk": "tango2000-p87",
+        "forms": [
+          "own"
+        ]
+      },
+      {
+        "sentenceOf": "p87-10",
+        "chunk": "tango2000-p87",
+        "forms": [
+          "own"
+        ]
+      },
+      {
+        "sentenceOf": "p120-30",
+        "chunk": "tango2000-p120",
+        "forms": [
+          "owns"
+        ]
+      }
+    ],
+    "p125-41": [
+      {
+        "sentenceOf": "p51-34",
+        "chunk": "tango2000-p51",
+        "forms": [
+          "pop"
+        ]
+      },
+      {
+        "sentenceOf": "p53-74",
+        "chunk": "tango2000-p53",
+        "forms": [
+          "pop"
+        ]
+      }
+    ],
+    "p125-42": [
+      {
+        "sentenceOf": "p11-18",
+        "chunk": "tango2000-p11",
+        "forms": [
+          "popular"
+        ]
+      },
+      {
+        "sentenceOf": "p31-47",
+        "chunk": "tango2000-p31",
+        "forms": [
+          "popular"
+        ]
+      },
+      {
+        "sentenceOf": "p31-52",
+        "chunk": "tango2000-p31",
+        "forms": [
+          "most popular"
+        ]
+      },
+      {
+        "sentenceOf": "p36-09",
+        "chunk": "tango2000-p36",
+        "forms": [
+          "popular"
+        ]
+      },
+      {
+        "sentenceOf": "p40-02",
+        "chunk": "tango2000-p40",
+        "forms": [
+          "popular"
+        ]
+      },
+      {
+        "sentenceOf": "p41-26",
+        "chunk": "tango2000-p41",
+        "forms": [
+          "popular"
+        ]
+      },
+      {
+        "sentenceOf": "p41-29",
+        "chunk": "tango2000-p41",
+        "forms": [
+          "popular"
+        ]
+      },
+      {
+        "sentenceOf": "p69-20-02",
+        "chunk": "tango2000-p69-u20",
+        "forms": [
+          "popular"
+        ]
+      },
+      {
+        "sentenceOf": "p100-04",
+        "chunk": "tango2000-p100",
+        "forms": [
+          "popular"
+        ]
+      },
+      {
+        "sentenceOf": "p101-39",
+        "chunk": "tango2000-p101",
+        "forms": [
+          "popular"
+        ]
+      }
+    ],
+    "p126-44": [
+      {
+        "sentenceOf": "p51-30",
+        "chunk": "tango2000-p51",
+        "forms": [
+          "present"
+        ]
+      },
+      {
+        "sentenceOf": "p95-17",
+        "chunk": "tango2000-p95",
+        "forms": [
+          "present"
+        ]
+      }
+    ],
+    "p126-46": [
+      {
+        "sentenceOf": "p4-01",
+        "chunk": "tango2000-p4",
+        "forms": [
+          "quiet"
+        ]
+      },
+      {
+        "sentenceOf": "p95-21",
+        "chunk": "tango2000-p95",
+        "forms": [
+          "quietly"
+        ]
+      }
+    ],
+    "p126-47": [
+      {
+        "sentenceOf": "p23-39",
+        "chunk": "tango2000-p23",
+        "forms": [
+          "ready"
+        ]
+      },
+      {
+        "sentenceOf": "p31-53",
+        "chunk": "tango2000-p31",
+        "forms": [
+          "ready"
+        ]
+      },
+      {
+        "sentenceOf": "p115-10",
+        "chunk": "tango2000-p115",
+        "forms": [
+          "ready"
+        ]
+      }
+    ],
+    "p126-48": [
+      {
+        "sentenceOf": "p7-22",
+        "chunk": "tango2000-p7",
+        "forms": [
+          "really"
+        ]
+      },
+      {
+        "sentenceOf": "p7-25",
+        "chunk": "tango2000-p7",
+        "forms": [
+          "really"
+        ]
+      }
+    ],
+    "p126-49": [
+      {
+        "sentenceOf": "p18-03",
+        "chunk": "tango2000-p18",
+        "forms": [
+          "right"
+        ]
+      },
+      {
+        "sentenceOf": "p45-16",
+        "chunk": "tango2000-p45",
+        "forms": [
+          "right"
+        ]
+      },
+      {
+        "sentenceOf": "p46-18",
+        "chunk": "tango2000-p46",
+        "forms": [
+          "right"
+        ]
+      },
+      {
+        "sentenceOf": "p58-07",
+        "chunk": "tango2000-p58",
+        "forms": [
+          "right"
+        ]
+      },
+      {
+        "sentenceOf": "p63-24",
+        "chunk": "tango2000-p63",
+        "forms": [
+          "right"
+        ]
+      },
+      {
+        "sentenceOf": "p108-30",
+        "chunk": "tango2000-p108",
+        "forms": [
+          "right"
+        ]
+      },
+      {
+        "sentenceOf": "p121-50",
+        "chunk": "tango2000-p121",
+        "forms": [
+          "right"
+        ]
+      }
+    ],
+    "p126-51": [
+      {
+        "sentenceOf": "p13-05",
+        "chunk": "tango2000-p13",
+        "forms": [
+          "same"
+        ]
+      },
+      {
+        "sentenceOf": "p46-28",
+        "chunk": "tango2000-p46",
+        "forms": [
+          "same"
+        ]
+      }
+    ],
+    "p126-52": [
+      {
+        "sentenceOf": "p119-09",
+        "chunk": "tango2000-p119",
+        "forms": [
+          "serious"
+        ]
+      }
+    ],
+    "p126-55": [
+      {
+        "sentenceOf": "p126-66",
+        "chunk": "tango2000-p126",
+        "forms": [
+          "Sorry"
+        ]
+      }
+    ],
+    "p126-56": [
+      {
+        "sentenceOf": "p36-23",
+        "chunk": "tango2000-p36",
+        "forms": [
+          "special"
+        ]
+      }
+    ],
+    "p126-57": [
+      {
+        "sentenceOf": "p4-13",
+        "chunk": "tango2000-p4",
+        "forms": [
+          "strange"
+        ]
+      },
+      {
+        "sentenceOf": "p4-15",
+        "chunk": "tango2000-p4",
+        "forms": [
+          "stranger"
+        ]
+      },
+      {
+        "sentenceOf": "p32-73",
+        "chunk": "tango2000-p32",
+        "forms": [
+          "strange"
+        ]
+      },
+      {
+        "sentenceOf": "p116-38",
+        "chunk": "tango2000-p116",
+        "forms": [
+          "stranger"
+        ]
+      }
+    ],
+    "p126-58": [
+      {
+        "sentenceOf": "p18-11",
+        "chunk": "tango2000-p18",
+        "forms": [
+          "sure"
+        ]
+      },
+      {
+        "sentenceOf": "p47-47",
+        "chunk": "tango2000-p47",
+        "forms": [
+          "sure"
+        ]
+      },
+      {
+        "sentenceOf": "p47-51",
+        "chunk": "tango2000-p47",
+        "forms": [
+          "sure"
+        ]
+      },
+      {
+        "sentenceOf": "p91-08",
+        "chunk": "tango2000-p91",
+        "forms": [
+          "sure"
+        ]
+      },
+      {
+        "sentenceOf": "p116-27",
+        "chunk": "tango2000-p116",
+        "forms": [
+          "sure"
+        ]
+      },
+      {
+        "sentenceOf": "p126-62",
+        "chunk": "tango2000-p126",
+        "forms": [
+          "sure"
+        ]
+      }
+    ],
+    "p126-59": [
+      {
+        "sentenceOf": "p108-25",
+        "chunk": "tango2000-p108",
+        "forms": [
+          "surprised"
+        ]
+      }
+    ],
+    "p126-61": [
+      {
+        "sentenceOf": "p84-36",
+        "chunk": "tango2000-p84",
+        "forms": [
+          "thick"
+        ]
+      }
+    ],
+    "p126-64": [
+      {
+        "sentenceOf": "p119-14",
+        "chunk": "tango2000-p119",
+        "forms": [
+          "useful"
+        ]
+      }
+    ],
+    "p126-65": [
+      {
+        "sentenceOf": "p14-05",
+        "chunk": "tango2000-p14",
+        "forms": [
+          "most wonderful"
+        ]
+      },
+      {
+        "sentenceOf": "p36-21",
+        "chunk": "tango2000-p36",
+        "forms": [
+          "wonderful"
+        ]
+      },
+      {
+        "sentenceOf": "p72-06",
+        "chunk": "tango2000-p72",
+        "forms": [
+          "wonderful"
+        ]
+      }
+    ],
+    "p126-66": [
+      {
+        "sentenceOf": "p18-03",
+        "chunk": "tango2000-p18",
+        "forms": [
+          "wrongs"
         ]
       }
     ]

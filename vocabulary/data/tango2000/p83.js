@@ -1,0 +1,402 @@
+window.VOCAB_CHUNKS = window.VOCAB_CHUNKS || {};
+window.VOCAB_REGISTER = window.VOCAB_REGISTER || function (id, words) {
+  window.VOCAB_CHUNKS[id] = words;
+};
+window.VOCAB_REGISTER("tango2000-p83", [
+  {
+    "num": 17,
+    "word": "mouse",
+    "phonetics": "[maʊs]",
+    "chinese_meaning": "名 老鼠（常指電腦滑鼠）（複 mice）",
+    "comparative": null,
+    "superlative": null,
+    "phrase": "",
+    "example_sentence": "When the cat is away, the mice will play.",
+    "example_translation": "老貓一不在，鼠輩就造反。",
+    "page": 83,
+    "speak_meaning": "老鼠",
+    "speak_sentence": "When the cat is away, the mice will play.",
+    "speak_translation": "老貓一不在，鼠輩就造反。",
+    "id": "p83-17",
+    "tags": [
+      "letter:M",
+      "page:83",
+      "book:單字2000活用練習",
+      "unit:Unit 26 Animals & insects 動物與昆蟲"
+    ]
+  },
+  {
+    "num": 18,
+    "word": "pet",
+    "phonetics": "[pɛt]",
+    "chinese_meaning": "名 寵物",
+    "comparative": null,
+    "superlative": null,
+    "phrase": "",
+    "example_sentence": "They have several pets—a dog, two rabbits and a guinea pig.",
+    "example_translation": "他們有些寵物，一隻狗、兩隻兔子和一隻天竺鼠。",
+    "page": 83,
+    "speak_meaning": "寵物",
+    "speak_sentence": "They have several pets—a dog, two rabbits and a guinea pig.",
+    "speak_translation": "他們有些寵物，一隻狗、兩隻兔子和一隻天竺鼠。",
+    "id": "p83-18",
+    "tags": [
+      "letter:P",
+      "page:83",
+      "book:單字2000活用練習",
+      "unit:Unit 26 Animals & insects 動物與昆蟲"
+    ]
+  },
+  {
+    "num": 19,
+    "word": "pig",
+    "phonetics": "[pɪg]",
+    "chinese_meaning": "名 豬",
+    "comparative": null,
+    "superlative": null,
+    "phrase": "",
+    "example_sentence": "The Wang family has a large pig farm.",
+    "example_translation": "王家有個很大的養豬場。",
+    "page": 83,
+    "speak_meaning": "豬",
+    "speak_sentence": "The Wang family has a large pig farm.",
+    "speak_translation": "王家有個很大的養豬場。",
+    "id": "p83-19",
+    "tags": [
+      "letter:P",
+      "page:83",
+      "book:單字2000活用練習",
+      "unit:Unit 26 Animals & insects 動物與昆蟲"
+    ]
+  },
+  {
+    "num": 20,
+    "word": "puppy",
+    "phonetics": "[ˈpʌpɪ]",
+    "chinese_meaning": "名 ❶小狗 ❷年輕自大 ❸沒教養的人（複 puppies）",
+    "comparative": null,
+    "superlative": null,
+    "phrase": "",
+    "example_sentence": "Our dog has just had four puppies.",
+    "example_translation": "我們的狗剛生了四隻小狗。",
+    "page": 83,
+    "speak_meaning": "小狗  年輕自大  沒教養的人",
+    "speak_sentence": "Our dog has just had four puppies.",
+    "speak_translation": "我們的狗剛生了四隻小狗。",
+    "id": "p83-20",
+    "tags": [
+      "letter:P",
+      "page:83",
+      "book:單字2000活用練習",
+      "unit:Unit 26 Animals & insects 動物與昆蟲"
+    ]
+  },
+  {
+    "num": 21,
+    "word": "rabbit",
+    "phonetics": "[ˈræbɪt]",
+    "chinese_meaning": "名 兔子",
+    "comparative": null,
+    "superlative": null,
+    "phrase": "",
+    "example_sentence": "A bunny is a baby rabbit.",
+    "example_translation": "兔寶寶就是幼兔的意思。",
+    "page": 83,
+    "speak_meaning": "兔子",
+    "speak_sentence": "A bunny is a baby rabbit.",
+    "speak_translation": "兔寶寶就是幼兔的意思。",
+    "id": "p83-21",
+    "tags": [
+      "letter:R",
+      "page:83",
+      "book:單字2000活用練習",
+      "unit:Unit 26 Animals & insects 動物與昆蟲"
+    ]
+  },
+  {
+    "num": 22,
+    "word": "rat",
+    "phonetics": "[ræt]",
+    "chinese_meaning": "❶名 鼠（比 mouse 大）❷嘆 糟糕",
+    "comparative": null,
+    "superlative": null,
+    "phrase": "",
+    "example_sentence": "❶Rats carry disease. ❷Oh, rats!",
+    "example_translation": "❶鼠類會傳遞疾病。 ❷真討厭！",
+    "page": 83,
+    "speak_meaning": "鼠 嘆 糟糕",
+    "speak_sentence": "Rats carry disease. Oh, rats!",
+    "speak_translation": "鼠類會傳遞疾病。 真討厭！",
+    "id": "p83-22",
+    "tags": [
+      "letter:R",
+      "page:83",
+      "book:單字2000活用練習",
+      "unit:Unit 26 Animals & insects 動物與昆蟲"
+    ]
+  },
+  {
+    "num": 23,
+    "word": "sheep",
+    "phonetics": "[ʃip]",
+    "chinese_meaning": "名 綿羊（單複數同形）",
+    "comparative": null,
+    "superlative": null,
+    "phrase": "",
+    "example_sentence": "We heard sheep baaing in the field.",
+    "example_translation": "我們聽到羊群在原野上咩咩叫。",
+    "page": 83,
+    "speak_meaning": "綿羊",
+    "speak_sentence": "We heard sheep baaing in the field.",
+    "speak_translation": "我們聽到羊群在原野上咩咩叫。",
+    "id": "p83-23",
+    "tags": [
+      "letter:S",
+      "page:83",
+      "book:單字2000活用練習",
+      "unit:Unit 26 Animals & insects 動物與昆蟲"
+    ]
+  },
+  {
+    "num": 24,
+    "word": "tiger",
+    "phonetics": "[ˈtaɪgɚ]",
+    "chinese_meaning": "名 虎　tigress 名 母老虎",
+    "comparative": null,
+    "superlative": null,
+    "phrase": "",
+    "example_sentence": "Don't be afraid. He is only a paper tiger.",
+    "example_translation": "別怕。他只是個紙老虎。",
+    "page": 83,
+    "speak_meaning": "虎　tigress 母老虎",
+    "speak_sentence": "Don't be afraid. He is only a paper tiger.",
+    "speak_translation": "別怕。他只是個紙老虎。",
+    "id": "p83-24",
+    "tags": [
+      "letter:T",
+      "page:83",
+      "book:單字2000活用練習",
+      "unit:Unit 26 Animals & insects 動物與昆蟲"
+    ]
+  },
+  {
+    "num": 25,
+    "word": "zebra",
+    "phonetics": "[ˈzibrə]",
+    "chinese_meaning": "名 斑馬",
+    "comparative": null,
+    "superlative": null,
+    "phrase": "",
+    "example_sentence": "Zebras have white lines on their bodies.",
+    "example_translation": "斑馬身上有白條紋。",
+    "page": 83,
+    "speak_meaning": "斑馬",
+    "speak_sentence": "Zebras have white lines on their bodies.",
+    "speak_translation": "斑馬身上有白條紋。",
+    "id": "p83-25",
+    "tags": [
+      "letter:Z",
+      "page:83",
+      "book:單字2000活用練習",
+      "unit:Unit 26 Animals & insects 動物與昆蟲"
+    ]
+  },
+  {
+    "num": 26,
+    "word": "insect",
+    "phonetics": "[ˈɪnsɛkt]",
+    "chinese_meaning": "名 昆蟲",
+    "comparative": null,
+    "superlative": null,
+    "phrase": "",
+    "example_sentence": "I've got some kind of insect bite on my leg.",
+    "example_translation": "我的腿被某種昆蟲咬了。",
+    "page": 83,
+    "speak_meaning": "昆蟲",
+    "speak_sentence": "I've got some kind of insect bite on my leg.",
+    "speak_translation": "我的腿被某種昆蟲咬了。",
+    "id": "p83-26",
+    "tags": [
+      "letter:I",
+      "page:83",
+      "book:單字2000活用練習",
+      "unit:Unit 26 Animals & insects 動物與昆蟲"
+    ]
+  },
+  {
+    "num": 27,
+    "word": "ant",
+    "phonetics": "[ænt]",
+    "chinese_meaning": "名 螞蟻（與 aunt [ænt] 舅媽、阿姨、姑姑同音）",
+    "comparative": null,
+    "superlative": null,
+    "phrase": "",
+    "example_sentence": "Ants live under the ground in large groups.",
+    "example_translation": "螞蟻成群居住在地底下。",
+    "page": 83,
+    "speak_meaning": "螞蟻",
+    "speak_sentence": "Ants live under the ground in large groups.",
+    "speak_translation": "螞蟻成群居住在地底下。",
+    "id": "p83-27",
+    "tags": [
+      "letter:A",
+      "page:83",
+      "book:單字2000活用練習",
+      "unit:Unit 26 Animals & insects 動物與昆蟲"
+    ]
+  },
+  {
+    "num": 28,
+    "word": "bat",
+    "phonetics": "[bæt]",
+    "chinese_meaning": "❶名 蝙蝠 ❷名 球棒 ❸動 打擊",
+    "comparative": null,
+    "superlative": null,
+    "phrase": "",
+    "example_sentence": "❶Bats have wings and fly at night. ❷Hit the ball with the bat. ❸Who's batting?",
+    "example_translation": "❶蝙蝠有翅膀且在夜間飛行。 ❷用球棒擊球。 ❸誰在打擊呢？",
+    "page": 83,
+    "speak_meaning": "蝙蝠  球棒  打擊",
+    "speak_sentence": "Bats have wings and fly at night. Hit the ball with the bat. Who's batting?",
+    "speak_translation": "蝙蝠有翅膀且在夜間飛行。 用球棒擊球。 誰在打擊呢？",
+    "id": "p83-28",
+    "tags": [
+      "letter:B",
+      "page:83",
+      "book:單字2000活用練習",
+      "unit:Unit 26 Animals & insects 動物與昆蟲"
+    ]
+  },
+  {
+    "num": 29,
+    "word": "bee",
+    "phonetics": "[bi]",
+    "chinese_meaning": "名 蜜蜂",
+    "comparative": null,
+    "superlative": null,
+    "phrase": "",
+    "example_sentence": "Bees collect nectar and pollen from flowers.",
+    "example_translation": "蜜蜂自花朵中採集花蜜及花粉。",
+    "page": 83,
+    "speak_meaning": "蜜蜂",
+    "speak_sentence": "Bees collect nectar and pollen from flowers.",
+    "speak_translation": "蜜蜂自花朵中採集花蜜及花粉。",
+    "id": "p83-29",
+    "tags": [
+      "letter:B",
+      "page:83",
+      "book:單字2000活用練習",
+      "unit:Unit 26 Animals & insects 動物與昆蟲"
+    ]
+  },
+  {
+    "num": 30,
+    "word": "bird",
+    "phonetics": "[bɜd]",
+    "chinese_meaning": "名 鳥",
+    "comparative": null,
+    "superlative": null,
+    "phrase": "",
+    "example_sentence": "Penguins and ostriches are flightless birds.",
+    "example_translation": "企鵝和鴕鳥都是無法飛行的鳥類。",
+    "page": 83,
+    "speak_meaning": "鳥",
+    "speak_sentence": "Penguins and ostriches are flightless birds.",
+    "speak_translation": "企鵝和鴕鳥都是無法飛行的鳥類。",
+    "id": "p83-30",
+    "tags": [
+      "letter:B",
+      "page:83",
+      "book:單字2000活用練習",
+      "unit:Unit 26 Animals & insects 動物與昆蟲"
+    ]
+  },
+  {
+    "num": 31,
+    "word": "bug",
+    "phonetics": "[bʌg]",
+    "chinese_meaning": "❶名 小蟲 ❷名 竊聽器 ❸動 打擾 ❹動 被裝竊聽器的",
+    "comparative": null,
+    "superlative": null,
+    "phrase": "",
+    "example_sentence": "❶There are many bugs on the fruit. ❷He's been bugging me all morning. ❸Is the hotel bugged?",
+    "example_translation": "❶水果上有許多小蟲。 ❷整個早上他都一直在煩我。 ❸這飯店有被裝竊聽器嗎？",
+    "page": 83,
+    "speak_meaning": "小蟲  竊聽器  打擾  被裝竊聽器的",
+    "speak_sentence": "There are many bugs on the fruit. He's been bugging me all morning. Is the hotel bugged?",
+    "speak_translation": "水果上有許多小蟲。 整個早上他都一直在煩我。 這飯店有被裝竊聽器嗎？",
+    "id": "p83-31",
+    "tags": [
+      "letter:B",
+      "page:83",
+      "book:單字2000活用練習",
+      "unit:Unit 26 Animals & insects 動物與昆蟲"
+    ]
+  },
+  {
+    "num": 32,
+    "word": "butterfly",
+    "phonetics": "[ˈbʌtɚˌflaɪ]",
+    "chinese_meaning": "名 蝴蝶（複 butterflies）",
+    "comparative": null,
+    "superlative": null,
+    "phrase": "",
+    "example_sentence": "Butterflies and moths are different.",
+    "example_translation": "蝴蝶和蛾是不同的。",
+    "page": 83,
+    "speak_meaning": "蝴蝶",
+    "speak_sentence": "Butterflies and moths are different.",
+    "speak_translation": "蝴蝶和蛾是不同的。",
+    "id": "p83-32",
+    "tags": [
+      "letter:B",
+      "page:83",
+      "book:單字2000活用練習",
+      "unit:Unit 26 Animals & insects 動物與昆蟲"
+    ]
+  },
+  {
+    "num": 33,
+    "word": "snake",
+    "phonetics": "[snek]",
+    "chinese_meaning": "名 蛇",
+    "comparative": null,
+    "superlative": null,
+    "phrase": "",
+    "example_sentence": "Be careful not to get a snake bite in the mountains.",
+    "example_translation": "小心不要在山上被蛇咬。",
+    "page": 83,
+    "speak_meaning": "蛇",
+    "speak_sentence": "Be careful not to get a snake bite in the mountains.",
+    "speak_translation": "小心不要在山上被蛇咬。",
+    "id": "p83-33",
+    "tags": [
+      "letter:S",
+      "page:83",
+      "book:單字2000活用練習",
+      "unit:Unit 26 Animals & insects 動物與昆蟲"
+    ]
+  },
+  {
+    "num": 34,
+    "word": "spider",
+    "phonetics": "[ˈspaɪdɚ]",
+    "chinese_meaning": "名 蜘蛛",
+    "comparative": null,
+    "superlative": null,
+    "phrase": "",
+    "example_sentence": "Have you ever seen a spider's web?",
+    "example_translation": "你看過蜘蛛網嗎？",
+    "page": 83,
+    "speak_meaning": "蜘蛛",
+    "speak_sentence": "Have you ever seen a spider's web?",
+    "speak_translation": "你看過蜘蛛網嗎？",
+    "id": "p83-34",
+    "tags": [
+      "letter:S",
+      "page:83",
+      "book:單字2000活用練習",
+      "unit:Unit 26 Animals & insects 動物與昆蟲"
+    ]
+  }
+]);

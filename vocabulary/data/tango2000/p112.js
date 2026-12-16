@@ -1,0 +1,402 @@
+window.VOCAB_CHUNKS = window.VOCAB_CHUNKS || {};
+window.VOCAB_REGISTER = window.VOCAB_REGISTER || function (id, words) {
+  window.VOCAB_CHUNKS[id] = words;
+};
+window.VOCAB_REGISTER("tango2000-p112", [
+  {
+    "num": 20,
+    "word": "enter",
+    "phonetics": "[ˈɛntɚ]",
+    "chinese_meaning": "動 進入",
+    "comparative": null,
+    "superlative": null,
+    "phrase": "",
+    "example_sentence": "You should take off your shoes before you enter someone's house in Japan.",
+    "example_translation": "在日本，進屋之前應該先脫鞋。",
+    "page": 112,
+    "speak_meaning": "進入",
+    "speak_sentence": "You should take off your shoes before you enter someone's house in Japan.",
+    "speak_translation": "在日本，進屋之前應該先脫鞋。",
+    "id": "p112-20",
+    "tags": [
+      "letter:E",
+      "page:112",
+      "book:單字2000活用練習",
+      "unit:Unit 36 Other verbs (2) 其他動詞 (2)"
+    ]
+  },
+  {
+    "num": 21,
+    "word": "feed",
+    "phonetics": "[fid]",
+    "chinese_meaning": "動 餵食",
+    "comparative": null,
+    "superlative": null,
+    "phrase": "",
+    "example_sentence": "Don't feed animals in the zoo.",
+    "example_translation": "別餵食動物園裡的動物。",
+    "page": 112,
+    "speak_meaning": "餵食",
+    "speak_sentence": "Don't feed animals in the zoo.",
+    "speak_translation": "別餵食動物園裡的動物。",
+    "id": "p112-21",
+    "tags": [
+      "letter:F",
+      "page:112",
+      "book:單字2000活用練習",
+      "unit:Unit 36 Other verbs (2) 其他動詞 (2)"
+    ]
+  },
+  {
+    "num": 22,
+    "word": "fight",
+    "phonetics": "[faɪt]",
+    "chinese_meaning": "動 戰鬥；抗爭",
+    "comparative": null,
+    "superlative": null,
+    "phrase": "",
+    "example_sentence": "Romeo fought for Juliet.",
+    "example_translation": "羅密歐為了茱麗葉而抗爭。",
+    "page": 112,
+    "speak_meaning": "戰鬥 ，抗爭",
+    "speak_sentence": "Romeo fought for Juliet.",
+    "speak_translation": "羅密歐為了茱麗葉而抗爭。",
+    "id": "p112-22",
+    "tags": [
+      "letter:F",
+      "page:112",
+      "book:單字2000活用練習",
+      "unit:Unit 36 Other verbs (2) 其他動詞 (2)"
+    ]
+  },
+  {
+    "num": 23,
+    "word": "follow",
+    "phonetics": "[ˈfɑlo]",
+    "chinese_meaning": "動 ❶跟隨 ❷遵守",
+    "comparative": null,
+    "superlative": null,
+    "phrase": "",
+    "example_sentence": "Follow me, and I'll take you to the train station.",
+    "example_translation": "跟我來，我帶你去火車站。",
+    "page": 112,
+    "speak_meaning": "跟隨  遵守",
+    "speak_sentence": "Follow me, and I'll take you to the train station.",
+    "speak_translation": "跟我來，我帶你去火車站。",
+    "id": "p112-23",
+    "tags": [
+      "letter:F",
+      "page:112",
+      "book:單字2000活用練習",
+      "unit:Unit 36 Other verbs (2) 其他動詞 (2)"
+    ]
+  },
+  {
+    "num": 24,
+    "word": "fry",
+    "phonetics": "[fraɪ]",
+    "chinese_meaning": "動 ❶煎 ❷炸（去 y＋ied 或 ing）",
+    "comparative": null,
+    "superlative": null,
+    "phrase": "",
+    "example_sentence": "I have no idea how to fry a fish.",
+    "example_translation": "我不知道如何煎魚。",
+    "page": 112,
+    "speak_meaning": "煎  炸",
+    "speak_sentence": "I have no idea how to fry a fish.",
+    "speak_translation": "我不知道如何煎魚。",
+    "id": "p112-24",
+    "tags": [
+      "letter:F",
+      "page:112",
+      "book:單字2000活用練習",
+      "unit:Unit 36 Other verbs (2) 其他動詞 (2)"
+    ]
+  },
+  {
+    "num": 25,
+    "word": "go",
+    "phonetics": "[go]",
+    "chinese_meaning": "動 去　動詞三態 go-went-gone",
+    "comparative": null,
+    "superlative": null,
+    "phrase": "",
+    "example_sentence": "Dane goes to school by car.",
+    "example_translation": "Dane 坐汽車上學。",
+    "page": 112,
+    "speak_meaning": "去　詞三態 go-went-gone",
+    "speak_sentence": "Dane goes to school by car.",
+    "speak_translation": "Dane 坐汽車上學。",
+    "id": "p112-25",
+    "tags": [
+      "letter:G",
+      "page:112",
+      "book:單字2000活用練習",
+      "unit:Unit 36 Other verbs (2) 其他動詞 (2)"
+    ]
+  },
+  {
+    "num": 26,
+    "word": "grow",
+    "phonetics": "[gro]",
+    "chinese_meaning": "動 ❶成長 ❷種植 ❸逐漸",
+    "comparative": null,
+    "superlative": null,
+    "phrase": "",
+    "example_sentence": "❷Farmers grow rice on the farm. ❸It's growing hotter and hotter.",
+    "example_translation": "❷農夫在農田上種稻。 ❸天氣逐漸愈來愈熱了。",
+    "page": 112,
+    "speak_meaning": "成長  種植  逐漸",
+    "speak_sentence": "Farmers grow rice on the farm. It's growing hotter and hotter.",
+    "speak_translation": "農夫在農田上種稻。 天氣逐漸愈來愈熱了。",
+    "id": "p112-26",
+    "tags": [
+      "letter:G",
+      "page:112",
+      "book:單字2000活用練習",
+      "unit:Unit 36 Other verbs (2) 其他動詞 (2)"
+    ]
+  },
+  {
+    "num": 27,
+    "word": "hand",
+    "phonetics": "[hænd]",
+    "chinese_meaning": "動 交付　名 手",
+    "comparative": null,
+    "superlative": null,
+    "phrase": "",
+    "example_sentence": "Did you hand in your pictures?",
+    "example_translation": "你交照片了嗎？",
+    "page": 112,
+    "speak_meaning": "交付　手",
+    "speak_sentence": "Did you hand in your pictures?",
+    "speak_translation": "你交照片了嗎？",
+    "id": "p112-27",
+    "tags": [
+      "letter:H",
+      "page:112",
+      "book:單字2000活用練習",
+      "unit:Unit 36 Other verbs (2) 其他動詞 (2)"
+    ]
+  },
+  {
+    "num": 28,
+    "word": "hang",
+    "phonetics": "[hæŋ]",
+    "chinese_meaning": "動 掛；吊",
+    "comparative": null,
+    "superlative": null,
+    "phrase": "",
+    "example_sentence": "We hung many pictures on the wall.",
+    "example_translation": "我們在牆上掛了很多圖畫。",
+    "page": 112,
+    "speak_meaning": "掛 ，吊",
+    "speak_sentence": "We hung many pictures on the wall.",
+    "speak_translation": "我們在牆上掛了很多圖畫。",
+    "id": "p112-28",
+    "tags": [
+      "letter:H",
+      "page:112",
+      "book:單字2000活用練習",
+      "unit:Unit 36 Other verbs (2) 其他動詞 (2)"
+    ]
+  },
+  {
+    "num": 29,
+    "word": "help",
+    "phonetics": "[hɛlp]",
+    "chinese_meaning": "動 幫助",
+    "comparative": null,
+    "superlative": null,
+    "phrase": "",
+    "example_sentence": "May helps Tom mop the floor.",
+    "example_translation": "May 幫忙 Tom 拖地板。",
+    "page": 112,
+    "speak_meaning": "幫",
+    "speak_sentence": "May helps Tom mop the floor.",
+    "speak_translation": "May 幫忙 Tom 拖地板。",
+    "id": "p112-29",
+    "tags": [
+      "letter:H",
+      "page:112",
+      "book:單字2000活用練習",
+      "unit:Unit 36 Other verbs (2) 其他動詞 (2)"
+    ]
+  },
+  {
+    "num": 30,
+    "word": "hit",
+    "phonetics": "[hɪt]",
+    "chinese_meaning": "動 ❶打擊 ❷碰撞",
+    "comparative": null,
+    "superlative": null,
+    "phrase": "",
+    "example_sentence": "A truck hit the tree.",
+    "example_translation": "卡車撞到樹了。",
+    "page": 112,
+    "speak_meaning": "打擊  碰撞",
+    "speak_sentence": "A truck hit the tree.",
+    "speak_translation": "卡車撞到樹了。",
+    "id": "p112-30",
+    "tags": [
+      "letter:H",
+      "page:112",
+      "book:單字2000活用練習",
+      "unit:Unit 36 Other verbs (2) 其他動詞 (2)"
+    ]
+  },
+  {
+    "num": 31,
+    "word": "hold",
+    "phonetics": "[hold]",
+    "chinese_meaning": "動 ❶握住；持有 ❷舉辦",
+    "comparative": null,
+    "superlative": null,
+    "phrase": "",
+    "example_sentence": "He is holding a pen in his hand.",
+    "example_translation": "他手裡正握著一枝筆。",
+    "page": 112,
+    "speak_meaning": "握住 ，持有  舉辦",
+    "speak_sentence": "He is holding a pen in his hand.",
+    "speak_translation": "他手裡正握著一枝筆。",
+    "id": "p112-31",
+    "tags": [
+      "letter:H",
+      "page:112",
+      "book:單字2000活用練習",
+      "unit:Unit 36 Other verbs (2) 其他動詞 (2)"
+    ]
+  },
+  {
+    "num": 32,
+    "word": "hunt",
+    "phonetics": "[hʌnt]",
+    "chinese_meaning": "動 打獵",
+    "comparative": null,
+    "superlative": null,
+    "phrase": "",
+    "example_sentence": "Kevin went hunting last Sunday.",
+    "example_translation": "上星期日 Kevin 去打獵。",
+    "page": 112,
+    "speak_meaning": "打獵",
+    "speak_sentence": "Kevin went hunting last Sunday.",
+    "speak_translation": "上星期日 Kevin 去打獵。",
+    "id": "p112-32",
+    "tags": [
+      "letter:H",
+      "page:112",
+      "book:單字2000活用練習",
+      "unit:Unit 36 Other verbs (2) 其他動詞 (2)"
+    ]
+  },
+  {
+    "num": 33,
+    "word": "hurry",
+    "phonetics": "[ˈhɝɪ]",
+    "chinese_meaning": "動 趕快",
+    "comparative": null,
+    "superlative": null,
+    "phrase": "",
+    "example_sentence": "We must hurry to leave before noon.",
+    "example_translation": "我們必須趕緊在中午前離開。",
+    "page": 112,
+    "speak_meaning": "趕快",
+    "speak_sentence": "We must hurry to leave before noon.",
+    "speak_translation": "我們必須趕緊在中午前離開。",
+    "id": "p112-33",
+    "tags": [
+      "letter:H",
+      "page:112",
+      "book:單字2000活用練習",
+      "unit:Unit 36 Other verbs (2) 其他動詞 (2)"
+    ]
+  },
+  {
+    "num": 34,
+    "word": "jump",
+    "phonetics": "[dʒʌmp]",
+    "chinese_meaning": "動 跳",
+    "comparative": null,
+    "superlative": null,
+    "phrase": "",
+    "example_sentence": "Lisa can't jump rope.",
+    "example_translation": "Lisa 不會跳繩。",
+    "page": 112,
+    "speak_meaning": "跳",
+    "speak_sentence": "Lisa can't jump rope.",
+    "speak_translation": "Lisa 不會跳繩。",
+    "id": "p112-34",
+    "tags": [
+      "letter:J",
+      "page:112",
+      "book:單字2000活用練習",
+      "unit:Unit 36 Other verbs (2) 其他動詞 (2)"
+    ]
+  },
+  {
+    "num": 35,
+    "word": "kick",
+    "phonetics": "[kɪk]",
+    "chinese_meaning": "動 踢",
+    "comparative": null,
+    "superlative": null,
+    "phrase": "",
+    "example_sentence": "The baby is kicking and crying.",
+    "example_translation": "嬰兒正一邊踢一邊哭。",
+    "page": 112,
+    "speak_meaning": "踢",
+    "speak_sentence": "The baby is kicking and crying.",
+    "speak_translation": "嬰兒正一邊踢一邊哭。",
+    "id": "p112-35",
+    "tags": [
+      "letter:K",
+      "page:112",
+      "book:單字2000活用練習",
+      "unit:Unit 36 Other verbs (2) 其他動詞 (2)"
+    ]
+  },
+  {
+    "num": 36,
+    "word": "knock",
+    "phonetics": "[nɑk]",
+    "chinese_meaning": "動 敲擊",
+    "comparative": null,
+    "superlative": null,
+    "phrase": "",
+    "example_sentence": "He knocked on the door, but no one answered it.",
+    "example_translation": "他敲了敲門，但是無人應門。",
+    "page": 112,
+    "speak_meaning": "敲擊",
+    "speak_sentence": "He knocked on the door, but no one answered it.",
+    "speak_translation": "他敲了敲門，但是無人應門。",
+    "id": "p112-36",
+    "tags": [
+      "letter:K",
+      "page:112",
+      "book:單字2000活用練習",
+      "unit:Unit 36 Other verbs (2) 其他動詞 (2)"
+    ]
+  },
+  {
+    "num": 37,
+    "word": "kill",
+    "phonetics": "[kɪl]",
+    "chinese_meaning": "動 殺",
+    "comparative": null,
+    "superlative": null,
+    "phrase": "",
+    "example_sentence": "The hungry lion killed a poor rabbit.",
+    "example_translation": "這隻饑餓的獅子殺死了一隻可憐的兔子。",
+    "page": 112,
+    "speak_meaning": "殺",
+    "speak_sentence": "The hungry lion killed a poor rabbit.",
+    "speak_translation": "這隻饑餓的獅子殺死了一隻可憐的兔子。",
+    "id": "p112-37",
+    "tags": [
+      "letter:K",
+      "page:112",
+      "book:單字2000活用練習",
+      "unit:Unit 36 Other verbs (2) 其他動詞 (2)"
+    ]
+  }
+]);

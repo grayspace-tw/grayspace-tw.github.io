@@ -1,0 +1,402 @@
+window.VOCAB_CHUNKS = window.VOCAB_CHUNKS || {};
+window.VOCAB_REGISTER = window.VOCAB_REGISTER || function (id, words) {
+  window.VOCAB_CHUNKS[id] = words;
+};
+window.VOCAB_REGISTER("tango2000-p119", [
+  {
+    "num": 1,
+    "word": "attack",
+    "phonetics": "[əˈtæk]",
+    "chinese_meaning": "動 攻擊",
+    "comparative": null,
+    "superlative": null,
+    "phrase": "",
+    "example_sentence": "Sharks sometimes attack swimmers in the near sea.",
+    "example_translation": "鯊魚有時在近海攻擊泳客。",
+    "page": 119,
+    "speak_meaning": "攻擊",
+    "speak_sentence": "Sharks sometimes attack swimmers in the near sea.",
+    "speak_translation": "鯊魚有時在近海攻擊泳客。",
+    "id": "p119-01",
+    "tags": [
+      "letter:A",
+      "page:119",
+      "book:單字2000活用練習",
+      "unit:Unit 38 Other verbs (4) 其他動詞 (4)"
+    ]
+  },
+  {
+    "num": 2,
+    "word": "become",
+    "phonetics": "[bɪˈkʌm]",
+    "chinese_meaning": "動 ❶成為 ❷變得…（後接形容詞）",
+    "comparative": null,
+    "superlative": null,
+    "phrase": "",
+    "example_sentence": "The sky became darker and darker.",
+    "example_translation": "天色變得愈來愈暗了。",
+    "page": 119,
+    "speak_meaning": "成為  變得…",
+    "speak_sentence": "The sky became darker and darker.",
+    "speak_translation": "天色變得愈來愈暗了。",
+    "id": "p119-02",
+    "tags": [
+      "letter:B",
+      "page:119",
+      "book:單字2000活用練習",
+      "unit:Unit 38 Other verbs (4) 其他動詞 (4)"
+    ]
+  },
+  {
+    "num": 3,
+    "word": "begin",
+    "phonetics": "[bɪˈgɪn]",
+    "chinese_meaning": "動 開始（後接 V-ing 或 to V，意義相同）",
+    "comparative": null,
+    "superlative": null,
+    "phrase": "",
+    "example_sentence": "Schools in Taiwan usually begin in September.",
+    "example_translation": "臺灣的學校通常九月開學。",
+    "page": 119,
+    "speak_meaning": "開始",
+    "speak_sentence": "Schools in Taiwan usually begin in September.",
+    "speak_translation": "臺灣的學校通常九月開學。",
+    "id": "p119-03",
+    "tags": [
+      "letter:B",
+      "page:119",
+      "book:單字2000活用練習",
+      "unit:Unit 38 Other verbs (4) 其他動詞 (4)"
+    ]
+  },
+  {
+    "num": 4,
+    "word": "belong",
+    "phonetics": "[bəˈlɔŋ]",
+    "chinese_meaning": "動 屬於…（後接 to＋N）",
+    "comparative": null,
+    "superlative": null,
+    "phrase": "",
+    "example_sentence": "The red sports car belongs to Danny.",
+    "example_translation": "這輛紅色跑車是 Danny 的。",
+    "page": 119,
+    "speak_meaning": "屬於…",
+    "speak_sentence": "The red sports car belongs to Danny.",
+    "speak_translation": "這輛紅色跑車是 Danny 的。",
+    "id": "p119-04",
+    "tags": [
+      "letter:B",
+      "page:119",
+      "book:單字2000活用練習",
+      "unit:Unit 38 Other verbs (4) 其他動詞 (4)"
+    ]
+  },
+  {
+    "num": 5,
+    "word": "call",
+    "phonetics": "[kɔl]",
+    "chinese_meaning": "動 ❶打電話 ❷稱作",
+    "comparative": null,
+    "superlative": null,
+    "phrase": "",
+    "example_sentence": "Did you call Nancy yesterday?",
+    "example_translation": "昨天你打電話給 Nancy 了嗎？",
+    "page": 119,
+    "speak_meaning": "打電話  稱作",
+    "speak_sentence": "Did you call Nancy yesterday?",
+    "speak_translation": "昨天你打電話給 Nancy 了嗎？",
+    "id": "p119-05",
+    "tags": [
+      "letter:C",
+      "page:119",
+      "book:單字2000活用練習",
+      "unit:Unit 38 Other verbs (4) 其他動詞 (4)"
+    ]
+  },
+  {
+    "num": 6,
+    "word": "care",
+    "phonetics": "[kɛr]",
+    "chinese_meaning": "動 關心；在乎",
+    "comparative": null,
+    "superlative": null,
+    "phrase": "",
+    "example_sentence": "No one cares about the stray dog.",
+    "example_translation": "沒人關心這隻流浪狗。",
+    "page": 119,
+    "speak_meaning": "關心 ，在乎",
+    "speak_sentence": "No one cares about the stray dog.",
+    "speak_translation": "沒人關心這隻流浪狗。",
+    "id": "p119-06",
+    "tags": [
+      "letter:C",
+      "page:119",
+      "book:單字2000活用練習",
+      "unit:Unit 38 Other verbs (4) 其他動詞 (4)"
+    ]
+  },
+  {
+    "num": 7,
+    "word": "check",
+    "phonetics": "[tʃɛk]",
+    "chinese_meaning": "❶動 檢查；檢驗；核對；在…上打勾 ❷名 檢查；支票",
+    "comparative": null,
+    "superlative": null,
+    "phrase": "",
+    "example_sentence": "Check the answer and correct it.",
+    "example_translation": "檢查答案並訂正。",
+    "page": 119,
+    "speak_meaning": "檢查 ，檢驗 ，核對 ，在…上打勾  檢查 ，支票",
+    "speak_sentence": "Check the answer and correct it.",
+    "speak_translation": "檢查答案並訂正。",
+    "id": "p119-07",
+    "tags": [
+      "letter:C",
+      "page:119",
+      "book:單字2000活用練習",
+      "unit:Unit 38 Other verbs (4) 其他動詞 (4)"
+    ]
+  },
+  {
+    "num": 8,
+    "word": "date",
+    "phonetics": "[det]",
+    "chinese_meaning": "❶動 與人約會；記載日期 ❷名 日期；約會",
+    "comparative": null,
+    "superlative": null,
+    "phrase": "",
+    "example_sentence": "Leo and Mary have been dating for weeks.",
+    "example_translation": "Leo 和 Mary 已經約會幾星期了。",
+    "page": 119,
+    "speak_meaning": "與人約會 ，記載日期  日期 ，約會",
+    "speak_sentence": "Leo and Mary have been dating for weeks.",
+    "speak_translation": "Leo 和 Mary 已經約會幾星期了。",
+    "id": "p119-08",
+    "tags": [
+      "letter:D",
+      "page:119",
+      "book:單字2000活用練習",
+      "unit:Unit 38 Other verbs (4) 其他動詞 (4)"
+    ]
+  },
+  {
+    "num": 9,
+    "word": "deal",
+    "phonetics": "[dil]",
+    "chinese_meaning": "動 ❶應付 ❷買賣",
+    "comparative": null,
+    "superlative": null,
+    "phrase": "",
+    "example_sentence": "The boss could hardly deal with the serious problem.",
+    "example_translation": "老闆幾乎無法應付這個嚴重的問題。",
+    "page": 119,
+    "speak_meaning": "應付  買賣",
+    "speak_sentence": "The boss could hardly deal with the serious problem.",
+    "speak_translation": "老闆幾乎無法應付這個嚴重的問題。",
+    "id": "p119-09",
+    "tags": [
+      "letter:D",
+      "page:119",
+      "book:單字2000活用練習",
+      "unit:Unit 38 Other verbs (4) 其他動詞 (4)"
+    ]
+  },
+  {
+    "num": 10,
+    "word": "decide",
+    "phonetics": "[dɪˈsaɪd]",
+    "chinese_meaning": "動 決定（後接 to V）",
+    "comparative": null,
+    "superlative": null,
+    "phrase": "",
+    "example_sentence": "I've decided to study hard from now on.",
+    "example_translation": "我已決定從現在起要用功讀書。",
+    "page": 119,
+    "speak_meaning": "決定",
+    "speak_sentence": "I've decided to study hard from now on.",
+    "speak_translation": "我已決定從現在起要用功讀書。",
+    "id": "p119-10",
+    "tags": [
+      "letter:D",
+      "page:119",
+      "book:單字2000活用練習",
+      "unit:Unit 38 Other verbs (4) 其他動詞 (4)"
+    ]
+  },
+  {
+    "num": 11,
+    "word": "die",
+    "phonetics": "[daɪ]",
+    "chinese_meaning": "動 死亡　現在分詞 dying",
+    "comparative": null,
+    "superlative": null,
+    "phrase": "",
+    "example_sentence": "He died for his country.",
+    "example_translation": "他為國捐軀。",
+    "page": 119,
+    "speak_meaning": "死亡　現在分詞 dying",
+    "speak_sentence": "He died for his country.",
+    "speak_translation": "他為國捐軀。",
+    "id": "p119-11",
+    "tags": [
+      "letter:D",
+      "page:119",
+      "book:單字2000活用練習",
+      "unit:Unit 38 Other verbs (4) 其他動詞 (4)"
+    ]
+  },
+  {
+    "num": 12,
+    "word": "download",
+    "phonetics": "[ˌdaʊnˈlod]",
+    "chinese_meaning": "動 下載",
+    "comparative": null,
+    "superlative": null,
+    "phrase": "",
+    "example_sentence": "It took him a few minutes to download the file.",
+    "example_translation": "下載那檔案花費他幾分鐘。",
+    "page": 119,
+    "speak_meaning": "下載",
+    "speak_sentence": "It took him a few minutes to download the file.",
+    "speak_translation": "下載那檔案花費他幾分鐘。",
+    "id": "p119-12",
+    "tags": [
+      "letter:D",
+      "page:119",
+      "book:單字2000活用練習",
+      "unit:Unit 38 Other verbs (4) 其他動詞 (4)"
+    ]
+  },
+  {
+    "num": 13,
+    "word": "enjoy",
+    "phonetics": "[ɪnˈdʒɔɪ]",
+    "chinese_meaning": "動 喜愛（後接 V-ing）",
+    "comparative": null,
+    "superlative": null,
+    "phrase": "",
+    "example_sentence": "Girls enjoy talking to friends on the phone.",
+    "example_translation": "女孩們喜歡和朋友講電話。",
+    "page": 119,
+    "speak_meaning": "喜愛",
+    "speak_sentence": "Girls enjoy talking to friends on the phone.",
+    "speak_translation": "女孩們喜歡和朋友講電話。",
+    "id": "p119-13",
+    "tags": [
+      "letter:E",
+      "page:119",
+      "book:單字2000活用練習",
+      "unit:Unit 38 Other verbs (4) 其他動詞 (4)"
+    ]
+  },
+  {
+    "num": 14,
+    "word": "expect",
+    "phonetics": "[ɪkˈspɛkt]",
+    "chinese_meaning": "動 期待；盼望",
+    "comparative": null,
+    "superlative": null,
+    "phrase": "",
+    "example_sentence": "Parents always expect their children to be useful people.",
+    "example_translation": "父母總是希望自己的子女成為有用的人。",
+    "page": 119,
+    "speak_meaning": "期待 ，盼望",
+    "speak_sentence": "Parents always expect their children to be useful people.",
+    "speak_translation": "父母總是希望自己的子女成為有用的人。",
+    "id": "p119-14",
+    "tags": [
+      "letter:E",
+      "page:119",
+      "book:單字2000活用練習",
+      "unit:Unit 38 Other verbs (4) 其他動詞 (4)"
+    ]
+  },
+  {
+    "num": 15,
+    "word": "fall",
+    "phonetics": "[fɔl]",
+    "chinese_meaning": "❶動 掉落 ❷名 秋天，同 autumn（P.23）",
+    "comparative": null,
+    "superlative": null,
+    "phrase": "",
+    "example_sentence": "An apple fell from the tree and hit Newton on the head.",
+    "example_translation": "蘋果從樹上掉下並砸到牛頓的頭。",
+    "page": 119,
+    "speak_meaning": "掉落  秋天，同 autumn",
+    "speak_sentence": "An apple fell from the tree and hit Newton on the head.",
+    "speak_translation": "蘋果從樹上掉下並砸到牛頓的頭。",
+    "id": "p119-15",
+    "tags": [
+      "letter:F",
+      "page:119",
+      "book:單字2000活用練習",
+      "unit:Unit 38 Other verbs (4) 其他動詞 (4)"
+    ]
+  },
+  {
+    "num": 16,
+    "word": "fill",
+    "phonetics": "[fɪl]",
+    "chinese_meaning": "動 填；裝",
+    "comparative": null,
+    "superlative": null,
+    "phrase": "",
+    "example_sentence": "The restaurant soon filled up with customers.",
+    "example_translation": "餐廳很快擠滿了客人。",
+    "page": 119,
+    "speak_meaning": "填 ，裝",
+    "speak_sentence": "The restaurant soon filled up with customers.",
+    "speak_translation": "餐廳很快擠滿了客人。",
+    "id": "p119-16",
+    "tags": [
+      "letter:F",
+      "page:119",
+      "book:單字2000活用練習",
+      "unit:Unit 38 Other verbs (4) 其他動詞 (4)"
+    ]
+  },
+  {
+    "num": 17,
+    "word": "find",
+    "phonetics": "[faɪnd]",
+    "chinese_meaning": "動 發現；找到",
+    "comparative": null,
+    "superlative": null,
+    "phrase": "",
+    "example_sentence": "Did you find your lost dog?",
+    "example_translation": "你找回了走失的狗嗎？",
+    "page": 119,
+    "speak_meaning": "發現 ，找到",
+    "speak_sentence": "Did you find your lost dog?",
+    "speak_translation": "你找回了走失的狗嗎？",
+    "id": "p119-17",
+    "tags": [
+      "letter:F",
+      "page:119",
+      "book:單字2000活用練習",
+      "unit:Unit 38 Other verbs (4) 其他動詞 (4)"
+    ]
+  },
+  {
+    "num": 18,
+    "word": "get",
+    "phonetics": "[gɛt]",
+    "chinese_meaning": "動 ❶到達 ❷變得…",
+    "comparative": null,
+    "superlative": null,
+    "phrase": "",
+    "example_sentence": "Excuse me. How can I get to the MRT station?",
+    "example_translation": "請問，我要如何到捷運站？",
+    "page": 119,
+    "speak_meaning": "到達  變得…",
+    "speak_sentence": "Excuse me. How can I get to the MRT station?",
+    "speak_translation": "請問，我要如何到捷運站？",
+    "id": "p119-18",
+    "tags": [
+      "letter:G",
+      "page:119",
+      "book:單字2000活用練習",
+      "unit:Unit 38 Other verbs (4) 其他動詞 (4)"
+    ]
+  }
+]);

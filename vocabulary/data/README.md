@@ -69,7 +69,7 @@ node tools/build-index.mjs
 
 這會重寫 `data/sentence-index.js`（例句互相出現的索引）和 `data/catalog.js`（每個單字的篩選標籤、介系詞、詞性、挖空旗標，給篩選列和 SRS 排程用），然後用內容雜湊把目錄、兩個索引和每一頁複製成帶雜湊的檔名（例如 `manifest.<hash>.js`、`catalog.<hash>.js`、`tango2000/p6.<hash>.js`），並把 `index.html` 的 `VOCAB_VERSION` 指到這次的雜湊。`index.html` 自己的檔名不變。頁面只載入這些新檔名，所以手機上的舊快取不會再套用。沒改過的頁面雜湊不變，還是可以沿用快取。
 
-你改的是不帶雜湊的原始檔（`manifest.js`、`p6.js` 這種）。帶雜湊的檔是發佈用的，不要手改。`sentence-index.js` 和 `catalog.js` 由上面的指令產生，不要手改。若載入的目錄單元數少於 `VOCAB_EXPECT_UNITS`，頁面會再用一個新的 query 重抓一次目錄。
+你改的是不帶雜湊的原始檔（`manifest.js`、`p6.js` 這種）。帶雜湊的檔是發佈用的，不要手改。`sentence-index.js` 和 `catalog.js` 由上面的指令產生，不要手改。舊的帶雜湊檔名會留在目錄裡，讓還開著上一版頁面的手機能繼續載到當時的檔案。若載入的目錄單元數少於 `VOCAB_EXPECT_UNITS`，頁面會再用一個新的 query 重抓一次目錄。
 
 這樣就好，不用再手改 `index.html` 裡的路徑。
 

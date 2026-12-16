@@ -1,0 +1,402 @@
+window.VOCAB_CHUNKS = window.VOCAB_CHUNKS || {};
+window.VOCAB_REGISTER = window.VOCAB_REGISTER || function (id, words) {
+  window.VOCAB_CHUNKS[id] = words;
+};
+window.VOCAB_REGISTER("tango2000-p115", [
+  {
+    "num": 1,
+    "word": "kiss",
+    "phonetics": "[kɪs]",
+    "chinese_meaning": "動 親吻",
+    "comparative": null,
+    "superlative": null,
+    "phrase": "",
+    "example_sentence": "Suddenly, the little boy kissed the little girl on the cheek.",
+    "example_translation": "突然地，這小男孩親吻了小女孩的臉頰。",
+    "page": 115,
+    "speak_meaning": "親吻",
+    "speak_sentence": "Suddenly, the little boy kissed the little girl on the cheek.",
+    "speak_translation": "突然地，這小男孩親吻了小女孩的臉頰。",
+    "id": "p115-01",
+    "tags": [
+      "letter:K",
+      "page:115",
+      "book:單字2000活用練習",
+      "unit:Unit 37 Other verbs (3) 其他動詞 (3)"
+    ]
+  },
+  {
+    "num": 2,
+    "word": "laugh",
+    "phonetics": "[læf]",
+    "chinese_meaning": "動 笑",
+    "comparative": null,
+    "superlative": null,
+    "phrase": "",
+    "example_sentence": "My younger brother always laughs loudly when reading comic books.",
+    "example_translation": "看漫畫書時，我弟弟總是笑得很大聲。",
+    "page": 115,
+    "speak_meaning": "笑",
+    "speak_sentence": "My younger brother always laughs loudly when reading comic books.",
+    "speak_translation": "看漫畫書時，我弟弟總是笑得很大聲。",
+    "id": "p115-02",
+    "tags": [
+      "letter:L",
+      "page:115",
+      "book:單字2000活用練習",
+      "unit:Unit 37 Other verbs (3) 其他動詞 (3)"
+    ]
+  },
+  {
+    "num": 3,
+    "word": "leave",
+    "phonetics": "[lif]",
+    "chinese_meaning": "動 離開",
+    "comparative": null,
+    "superlative": null,
+    "phrase": "",
+    "example_sentence": "The Lin family left Taiwan for Hong Kong last week.",
+    "example_translation": "上星期 Lin 家離開臺灣前往香港。",
+    "page": 115,
+    "speak_meaning": "離開",
+    "speak_sentence": "The Lin family left Taiwan for Hong Kong last week.",
+    "speak_translation": "上星期 Lin 家離開臺灣前往香港。",
+    "id": "p115-03",
+    "tags": [
+      "letter:L",
+      "page:115",
+      "book:單字2000活用練習",
+      "unit:Unit 37 Other verbs (3) 其他動詞 (3)"
+    ]
+  },
+  {
+    "num": 4,
+    "word": "list",
+    "phonetics": "[lɪst]",
+    "chinese_meaning": "❶動 條列 ❷名 表",
+    "comparative": null,
+    "superlative": null,
+    "phrase": "",
+    "example_sentence": "Mom listed things she wanted to buy.",
+    "example_translation": "媽媽把需要購買的物品條列清單。",
+    "page": 115,
+    "speak_meaning": "條列  表",
+    "speak_sentence": "Mom listed things she wanted to buy.",
+    "speak_translation": "媽媽把需要購買的物品條列清單。",
+    "id": "p115-04",
+    "tags": [
+      "letter:L",
+      "page:115",
+      "book:單字2000活用練習",
+      "unit:Unit 37 Other verbs (3) 其他動詞 (3)"
+    ]
+  },
+  {
+    "num": 5,
+    "word": "make",
+    "phonetics": "[mek]",
+    "chinese_meaning": "動 ❶做 ❷使得",
+    "comparative": null,
+    "superlative": null,
+    "phrase": "",
+    "example_sentence": "Wise people work hard to make their life happier.",
+    "example_translation": "明智者努力工作使得生活更快樂。",
+    "page": 115,
+    "speak_meaning": "做  使得",
+    "speak_sentence": "Wise people work hard to make their life happier.",
+    "speak_translation": "明智者努力工作使得生活更快樂。",
+    "id": "p115-05",
+    "tags": [
+      "letter:M",
+      "page:115",
+      "book:單字2000活用練習",
+      "unit:Unit 37 Other verbs (3) 其他動詞 (3)"
+    ]
+  },
+  {
+    "num": 6,
+    "word": "meet",
+    "phonetics": "[mit]",
+    "chinese_meaning": "動 遇見",
+    "comparative": null,
+    "superlative": null,
+    "phrase": "",
+    "example_sentence": "Nice to meet you.",
+    "example_translation": "很高興認識你。",
+    "page": 115,
+    "speak_meaning": "遇見",
+    "speak_sentence": "Nice to meet you.",
+    "speak_translation": "很高興認識你。",
+    "id": "p115-06",
+    "tags": [
+      "letter:M",
+      "page:115",
+      "book:單字2000活用練習",
+      "unit:Unit 37 Other verbs (3) 其他動詞 (3)"
+    ]
+  },
+  {
+    "num": 7,
+    "word": "miss",
+    "phonetics": "[mɪs]",
+    "chinese_meaning": "動 ❶想念 ❷錯過",
+    "comparative": null,
+    "superlative": null,
+    "phrase": "",
+    "example_sentence": "Many people miss the food in Taiwan after they study abroad.",
+    "example_translation": "許多人出國讀書之後都會想念臺灣的食物。",
+    "page": 115,
+    "speak_meaning": "想念  錯過",
+    "speak_sentence": "Many people miss the food in Taiwan after they study abroad.",
+    "speak_translation": "許多人出國讀書之後都會想念臺灣的食物。",
+    "id": "p115-07",
+    "tags": [
+      "letter:M",
+      "page:115",
+      "book:單字2000活用練習",
+      "unit:Unit 37 Other verbs (3) 其他動詞 (3)"
+    ]
+  },
+  {
+    "num": 8,
+    "word": "move",
+    "phonetics": "[muv]",
+    "chinese_meaning": "動 ❶移動 ❷搬家",
+    "comparative": null,
+    "superlative": null,
+    "phrase": "",
+    "example_sentence": "He moved to Kaohsiung last winter.",
+    "example_translation": "去年冬天他搬到高雄去了。",
+    "page": 115,
+    "speak_meaning": "移搬家",
+    "speak_sentence": "He moved to Kaohsiung last winter.",
+    "speak_translation": "去年冬天他搬到高雄去了。",
+    "id": "p115-08",
+    "tags": [
+      "letter:M",
+      "page:115",
+      "book:單字2000活用練習",
+      "unit:Unit 37 Other verbs (3) 其他動詞 (3)"
+    ]
+  },
+  {
+    "num": 9,
+    "word": "open",
+    "phonetics": "[ˈopən]",
+    "chinese_meaning": "動 打開",
+    "comparative": null,
+    "superlative": null,
+    "phrase": "",
+    "example_sentence": "Open your book and turn to page 15.",
+    "example_translation": "打開書並翻到第 15 頁。",
+    "page": 115,
+    "speak_meaning": "打開",
+    "speak_sentence": "Open your book and turn to page 15.",
+    "speak_translation": "打開書並翻到第 15 頁。",
+    "id": "p115-09",
+    "tags": [
+      "letter:O",
+      "page:115",
+      "book:單字2000活用練習",
+      "unit:Unit 37 Other verbs (3) 其他動詞 (3)"
+    ]
+  },
+  {
+    "num": 10,
+    "word": "pack",
+    "phonetics": "[pæk]",
+    "chinese_meaning": "動 打包",
+    "comparative": null,
+    "superlative": null,
+    "phrase": "",
+    "example_sentence": "Pack your bookbag and get ready to go home.",
+    "example_translation": "把書包打包並準備好要回家。",
+    "page": 115,
+    "speak_meaning": "打包",
+    "speak_sentence": "Pack your bookbag and get ready to go home.",
+    "speak_translation": "把書包打包並準備好要回家。",
+    "id": "p115-10",
+    "tags": [
+      "letter:P",
+      "page:115",
+      "book:單字2000活用練習",
+      "unit:Unit 37 Other verbs (3) 其他動詞 (3)"
+    ]
+  },
+  {
+    "num": 11,
+    "word": "park",
+    "phonetics": "[pɑrk]",
+    "chinese_meaning": "動 停車",
+    "comparative": null,
+    "superlative": null,
+    "phrase": "",
+    "example_sentence": "She parked the car in front of the library.",
+    "example_translation": "她把車停在圖書館前面。",
+    "page": 115,
+    "speak_meaning": "停車",
+    "speak_sentence": "She parked the car in front of the library.",
+    "speak_translation": "她把車停在圖書館前面。",
+    "id": "p115-11",
+    "tags": [
+      "letter:P",
+      "page:115",
+      "book:單字2000活用練習",
+      "unit:Unit 37 Other verbs (3) 其他動詞 (3)"
+    ]
+  },
+  {
+    "num": 12,
+    "word": "paste",
+    "phonetics": "[pest]",
+    "chinese_meaning": "動 黏貼",
+    "comparative": null,
+    "superlative": null,
+    "phrase": "",
+    "example_sentence": "A notice was pasted on the wall.",
+    "example_translation": "一張告示貼在牆上。",
+    "page": 115,
+    "speak_meaning": "黏貼",
+    "speak_sentence": "A notice was pasted on the wall.",
+    "speak_translation": "一張告示貼在牆上。",
+    "id": "p115-12",
+    "tags": [
+      "letter:P",
+      "page:115",
+      "book:單字2000活用練習",
+      "unit:Unit 37 Other verbs (3) 其他動詞 (3)"
+    ]
+  },
+  {
+    "num": 13,
+    "word": "pick",
+    "phonetics": "[pɪk]",
+    "chinese_meaning": "動 ❶挑選 ❷採摘",
+    "comparative": null,
+    "superlative": null,
+    "phrase": "",
+    "example_sentence": "People go to Miaoli to pick strawberries. Mom will pick me up at five.",
+    "example_translation": "人們到苗栗去採草莓。 媽媽 5 點會來接我。",
+    "page": 115,
+    "speak_meaning": "挑選  採摘",
+    "speak_sentence": "People go to Miaoli to pick strawberries. Mom will pick me up at five.",
+    "speak_translation": "人們到苗栗去採草莓。 媽媽 5 點會來接我。",
+    "id": "p115-13",
+    "tags": [
+      "letter:P",
+      "page:115",
+      "book:單字2000活用練習",
+      "unit:Unit 37 Other verbs (3) 其他動詞 (3)"
+    ]
+  },
+  {
+    "num": 14,
+    "word": "plant",
+    "phonetics": "[plænt]",
+    "chinese_meaning": "動 種植",
+    "comparative": null,
+    "superlative": null,
+    "phrase": "",
+    "example_sentence": "People in the small town all plant sun flowers.",
+    "example_translation": "這小鎮的人們全部都種向日葵。",
+    "page": 115,
+    "speak_meaning": "種植",
+    "speak_sentence": "People in the small town all plant sun flowers.",
+    "speak_translation": "這小鎮的人們全部都種向日葵。",
+    "id": "p115-14",
+    "tags": [
+      "letter:P",
+      "page:115",
+      "book:單字2000活用練習",
+      "unit:Unit 37 Other verbs (3) 其他動詞 (3)"
+    ]
+  },
+  {
+    "num": 15,
+    "word": "pull",
+    "phonetics": "[pʊl]",
+    "chinese_meaning": "動 拉",
+    "comparative": null,
+    "superlative": null,
+    "phrase": "",
+    "example_sentence": "He pulled the door and entered this building.",
+    "example_translation": "他拉開門並進入這棟建築物。",
+    "page": 115,
+    "speak_meaning": "拉",
+    "speak_sentence": "He pulled the door and entered this building.",
+    "speak_translation": "他拉開門並進入這棟建築物。",
+    "id": "p115-15",
+    "tags": [
+      "letter:P",
+      "page:115",
+      "book:單字2000活用練習",
+      "unit:Unit 37 Other verbs (3) 其他動詞 (3)"
+    ]
+  },
+  {
+    "num": 16,
+    "word": "push",
+    "phonetics": "[pʊʃ]",
+    "chinese_meaning": "動 推",
+    "comparative": null,
+    "superlative": null,
+    "phrase": "",
+    "example_sentence": "Don't push, or someone may fall into the river.",
+    "example_translation": "別推了，否則有人可能掉進河裡。",
+    "page": 115,
+    "speak_meaning": "推",
+    "speak_sentence": "Don't push, or someone may fall into the river.",
+    "speak_translation": "別推了，否則有人可能掉進河裡。",
+    "id": "p115-16",
+    "tags": [
+      "letter:P",
+      "page:115",
+      "book:單字2000活用練習",
+      "unit:Unit 37 Other verbs (3) 其他動詞 (3)"
+    ]
+  },
+  {
+    "num": 17,
+    "word": "put",
+    "phonetics": "[pʊt]",
+    "chinese_meaning": "動 放",
+    "comparative": null,
+    "superlative": null,
+    "phrase": "",
+    "example_sentence": "Put down your pen.",
+    "example_translation": "把筆放下。",
+    "page": 115,
+    "speak_meaning": "放",
+    "speak_sentence": "Put down your pen.",
+    "speak_translation": "把筆放下。",
+    "id": "p115-17",
+    "tags": [
+      "letter:P",
+      "page:115",
+      "book:單字2000活用練習",
+      "unit:Unit 37 Other verbs (3) 其他動詞 (3)"
+    ]
+  },
+  {
+    "num": 18,
+    "word": "rise",
+    "phonetics": "[raɪz]",
+    "chinese_meaning": "動 升起",
+    "comparative": null,
+    "superlative": null,
+    "phrase": "",
+    "example_sentence": "The sun rises in the east.",
+    "example_translation": "日出東方。",
+    "page": 115,
+    "speak_meaning": "升起",
+    "speak_sentence": "The sun rises in the east.",
+    "speak_translation": "日出東方。",
+    "id": "p115-18",
+    "tags": [
+      "letter:R",
+      "page:115",
+      "book:單字2000活用練習",
+      "unit:Unit 37 Other verbs (3) 其他動詞 (3)"
+    ]
+  }
+]);

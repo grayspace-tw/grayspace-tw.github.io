@@ -1,0 +1,380 @@
+window.VOCAB_CHUNKS = window.VOCAB_CHUNKS || {};
+window.VOCAB_REGISTER = window.VOCAB_REGISTER || function (id, words) {
+  window.VOCAB_CHUNKS[id] = words;
+};
+window.VOCAB_REGISTER("tango2000-p121", [
+  {
+    "num": 38,
+    "word": "sell",
+    "phonetics": "[sɛl]",
+    "chinese_meaning": "動 賣",
+    "comparative": null,
+    "superlative": null,
+    "phrase": "",
+    "example_sentence": "Mr. Bryan sells tea for living.",
+    "example_translation": "Bryan 先生賣茶為生。",
+    "page": 121,
+    "speak_meaning": "賣",
+    "speak_sentence": "Mr. Bryan sells tea for living.",
+    "speak_translation": "Bryan 先生賣茶為生。",
+    "id": "p121-38",
+    "tags": [
+      "letter:S",
+      "page:121",
+      "book:單字2000活用練習",
+      "unit:Unit 38 Other verbs (4) 其他動詞 (4)"
+    ]
+  },
+  {
+    "num": 39,
+    "word": "send",
+    "phonetics": "[sɛnd]",
+    "chinese_meaning": "動 送",
+    "comparative": null,
+    "superlative": null,
+    "phrase": "",
+    "example_sentence": "We sent our homeroom teacher an e-card. ＝ We sent an e-card to our homeroom teacher.",
+    "example_translation": "我們送一張電子賀卡給我們的導師。",
+    "page": 121,
+    "speak_meaning": "送",
+    "speak_sentence": "We sent our homeroom teacher an e-card. ＝ We sent an e-card to our homeroom teacher.",
+    "speak_translation": "我們送一張電子賀卡給我們的導師。",
+    "id": "p121-39",
+    "tags": [
+      "letter:S",
+      "page:121",
+      "book:單字2000活用練習",
+      "unit:Unit 38 Other verbs (4) 其他動詞 (4)"
+    ]
+  },
+  {
+    "num": 40,
+    "word": "share",
+    "phonetics": "[ʃɛr]",
+    "chinese_meaning": "動 分享",
+    "comparative": null,
+    "superlative": null,
+    "phrase": "",
+    "example_sentence": "Good friends share what they have.",
+    "example_translation": "好朋友彼此分享所擁有的東西。",
+    "page": 121,
+    "speak_meaning": "分享",
+    "speak_sentence": "Good friends share what they have.",
+    "speak_translation": "好朋友彼此分享所擁有的東西。",
+    "id": "p121-40",
+    "tags": [
+      "letter:S",
+      "page:121",
+      "book:單字2000活用練習",
+      "unit:Unit 38 Other verbs (4) 其他動詞 (4)"
+    ]
+  },
+  {
+    "num": 41,
+    "word": "show",
+    "phonetics": "[ʃo]",
+    "chinese_meaning": "動 ❶顯示；展現 ❷指出",
+    "comparative": null,
+    "superlative": null,
+    "phrase": "",
+    "example_sentence": "Miss Lin seldom shows her feelings.",
+    "example_translation": "Lin 老師很少顯露自己的感情。",
+    "page": 121,
+    "speak_meaning": "顯示 ，展現  指出",
+    "speak_sentence": "Miss Lin seldom shows her feelings.",
+    "speak_translation": "Lin 老師很少顯露自己的感情。",
+    "id": "p121-41",
+    "tags": [
+      "letter:S",
+      "page:121",
+      "book:單字2000活用練習",
+      "unit:Unit 38 Other verbs (4) 其他動詞 (4)"
+    ]
+  },
+  {
+    "num": 42,
+    "word": "sit",
+    "phonetics": "[sɪt]",
+    "chinese_meaning": "動 坐",
+    "comparative": null,
+    "superlative": null,
+    "phrase": "",
+    "example_sentence": "He sat at his desk and began to write a letter.",
+    "example_translation": "他坐在書桌前開始寫信。",
+    "page": 121,
+    "speak_meaning": "坐",
+    "speak_sentence": "He sat at his desk and began to write a letter.",
+    "speak_translation": "他坐在書桌前開始寫信。",
+    "id": "p121-42",
+    "tags": [
+      "letter:S",
+      "page:121",
+      "book:單字2000活用練習",
+      "unit:Unit 38 Other verbs (4) 其他動詞 (4)"
+    ]
+  },
+  {
+    "num": 43,
+    "word": "sleep",
+    "phonetics": "[slip]",
+    "chinese_meaning": "動 睡覺",
+    "comparative": null,
+    "superlative": null,
+    "phrase": "",
+    "example_sentence": "Fish sleep without their eyes closed.",
+    "example_translation": "魚不閉眼睡覺。",
+    "page": 121,
+    "speak_meaning": "睡覺",
+    "speak_sentence": "Fish sleep without their eyes closed.",
+    "speak_translation": "魚不閉眼睡覺。",
+    "id": "p121-43",
+    "tags": [
+      "letter:S",
+      "page:121",
+      "book:單字2000活用練習",
+      "unit:Unit 38 Other verbs (4) 其他動詞 (4)"
+    ]
+  },
+  {
+    "num": 44,
+    "word": "start",
+    "phonetics": "[stɑrt]",
+    "chinese_meaning": "動 開始（後接 V-ing 或 to V，意義相同）",
+    "comparative": null,
+    "superlative": null,
+    "phrase": "",
+    "example_sentence": "When does the show start?",
+    "example_translation": "這場表演何時開始？",
+    "page": 121,
+    "speak_meaning": "開始",
+    "speak_sentence": "When does the show start?",
+    "speak_translation": "這場表演何時開始？",
+    "id": "p121-44",
+    "tags": [
+      "letter:S",
+      "page:121",
+      "book:單字2000活用練習",
+      "unit:Unit 38 Other verbs (4) 其他動詞 (4)"
+    ]
+  },
+  {
+    "num": 45,
+    "word": "stay",
+    "phonetics": "[ste]",
+    "chinese_meaning": "動 停留",
+    "comparative": null,
+    "superlative": null,
+    "phrase": "",
+    "example_sentence": "We stayed at a five-star hotel during the trip to Hawaii.",
+    "example_translation": "在夏威夷旅行期間，我們住在一間五星級飯店。",
+    "page": 121,
+    "speak_meaning": "停留",
+    "speak_sentence": "We stayed at a five-star hotel during the trip to Hawaii.",
+    "speak_translation": "在夏威夷旅行期間，我們住在一間五星級飯店。",
+    "id": "p121-45",
+    "tags": [
+      "letter:S",
+      "page:121",
+      "book:單字2000活用練習",
+      "unit:Unit 38 Other verbs (4) 其他動詞 (4)"
+    ]
+  },
+  {
+    "num": 46,
+    "word": "stop",
+    "phonetics": "[stɑp]",
+    "chinese_meaning": "動 停止（重複字尾＋ed 或 ing）",
+    "comparative": null,
+    "superlative": null,
+    "phrase": "",
+    "example_sentence": "He stopped his work to drink some water. He was full, so he stopped eating.",
+    "example_translation": "他停止工作去喝些水。 他飽了，所以他不吃了。",
+    "page": 121,
+    "speak_meaning": "停止",
+    "speak_sentence": "He stopped his work to drink some water. He was full, so he stopped eating.",
+    "speak_translation": "他停止工作去喝些水。 他飽了，所以他不吃了。",
+    "id": "p121-46",
+    "tags": [
+      "letter:S",
+      "page:121",
+      "book:單字2000活用練習",
+      "unit:Unit 38 Other verbs (4) 其他動詞 (4)"
+    ]
+  },
+  {
+    "num": 47,
+    "word": "thank",
+    "phonetics": "[θæŋk]",
+    "chinese_meaning": "動 謝謝",
+    "comparative": null,
+    "superlative": null,
+    "phrase": "",
+    "example_sentence": "Thanks for your coming.",
+    "example_translation": "謝謝你的蒞臨。",
+    "page": 121,
+    "speak_meaning": "謝謝",
+    "speak_sentence": "Thanks for your coming.",
+    "speak_translation": "謝謝你的蒞臨。",
+    "id": "p121-47",
+    "tags": [
+      "letter:T",
+      "page:121",
+      "book:單字2000活用練習",
+      "unit:Unit 38 Other verbs (4) 其他動詞 (4)"
+    ]
+  },
+  {
+    "num": 48,
+    "word": "treat",
+    "phonetics": "[trit]",
+    "chinese_meaning": "❶動 對待；看待；把…看作 ❷名 招待（O）（＋as／like）",
+    "comparative": null,
+    "superlative": null,
+    "phrase": "",
+    "example_sentence": "❶She treated me as the best friend. ❷It's my treat today.",
+    "example_translation": "❶她把我當作最好的朋友。 ❷今天我請客。",
+    "page": 121,
+    "speak_meaning": "對待 ，看待 ，把…看作  招待",
+    "speak_sentence": "She treated me as the best friend. It's my treat today.",
+    "speak_translation": "她把我當作最好的朋友。 今天我請客。",
+    "id": "p121-48",
+    "tags": [
+      "letter:T",
+      "page:121",
+      "book:單字2000活用練習",
+      "unit:Unit 38 Other verbs (4) 其他動詞 (4)"
+    ]
+  },
+  {
+    "num": 49,
+    "word": "try",
+    "phonetics": "[traɪ]",
+    "chinese_meaning": "動 嘗試（後接 to V 表「努力試著」，後接 V-ing 表「嘗試」）",
+    "comparative": null,
+    "superlative": null,
+    "phrase": "",
+    "example_sentence": "Why not try the Internet to get the information?",
+    "example_translation": "何不試試網路去獲取資訊？",
+    "page": 121,
+    "speak_meaning": "嘗試",
+    "speak_sentence": "Why not try the Internet to get the information?",
+    "speak_translation": "何不試試網路去獲取資訊？",
+    "id": "p121-49",
+    "tags": [
+      "letter:T",
+      "page:121",
+      "book:單字2000活用練習",
+      "unit:Unit 38 Other verbs (4) 其他動詞 (4)"
+    ]
+  },
+  {
+    "num": 50,
+    "word": "upload",
+    "phonetics": "[ʌpˈlod]",
+    "chinese_meaning": "動 上傳",
+    "comparative": null,
+    "superlative": null,
+    "phrase": "",
+    "example_sentence": "With the new camera, you can upload pictures to your friends right away.",
+    "example_translation": "有了這臺照相機，你能立刻把照片上傳給你的朋友。",
+    "page": 121,
+    "speak_meaning": "上傳",
+    "speak_sentence": "With the new camera, you can upload pictures to your friends right away.",
+    "speak_translation": "有了這臺照相機，你能立刻把照片上傳給你的朋友。",
+    "id": "p121-50",
+    "tags": [
+      "letter:U",
+      "page:121",
+      "book:單字2000活用練習",
+      "unit:Unit 38 Other verbs (4) 其他動詞 (4)"
+    ]
+  },
+  {
+    "num": 51,
+    "word": "visit",
+    "phonetics": "[ˈvɪzɪt]",
+    "chinese_meaning": "動 ❶參觀 ❷拜訪",
+    "comparative": null,
+    "superlative": null,
+    "phrase": "",
+    "example_sentence": "❶We visited the History Museum in July. ❷I'll visit Jack in the hospital tomorrow.",
+    "example_translation": "❶我們在七月參觀了歷史博物館。 ❷明天我將在醫院探視 Jack。",
+    "page": 121,
+    "speak_meaning": "參觀  拜訪",
+    "speak_sentence": "We visited the History Museum in July. I'll visit Jack in the hospital tomorrow.",
+    "speak_translation": "我們在七月參觀了歷史博物館。 明天我將在醫院探視 Jack。",
+    "id": "p121-51",
+    "tags": [
+      "letter:V",
+      "page:121",
+      "book:單字2000活用練習",
+      "unit:Unit 38 Other verbs (4) 其他動詞 (4)"
+    ]
+  },
+  {
+    "num": 52,
+    "word": "wait",
+    "phonetics": "[wet]",
+    "chinese_meaning": "動 等待",
+    "comparative": null,
+    "superlative": null,
+    "phrase": "",
+    "example_sentence": "I can't wait to listen to Yanzi's latest song.",
+    "example_translation": "我等不及要聽孫燕姿的新歌。",
+    "page": 121,
+    "speak_meaning": "等待",
+    "speak_sentence": "I can't wait to listen to Yanzi's latest song.",
+    "speak_translation": "我等不及要聽孫燕姿的新歌。",
+    "id": "p121-52",
+    "tags": [
+      "letter:W",
+      "page:121",
+      "book:單字2000活用練習",
+      "unit:Unit 38 Other verbs (4) 其他動詞 (4)"
+    ]
+  },
+  {
+    "num": 53,
+    "word": "wake",
+    "phonetics": "[wek]",
+    "chinese_meaning": "動 喚醒",
+    "comparative": null,
+    "superlative": null,
+    "phrase": "",
+    "example_sentence": "Mom wakes me up every morning.",
+    "example_translation": "每天早上媽媽叫醒我。",
+    "page": 121,
+    "speak_meaning": "喚醒",
+    "speak_sentence": "Mom wakes me up every morning.",
+    "speak_translation": "每天早上媽媽叫醒我。",
+    "id": "p121-53",
+    "tags": [
+      "letter:W",
+      "page:121",
+      "book:單字2000活用練習",
+      "unit:Unit 38 Other verbs (4) 其他動詞 (4)"
+    ]
+  },
+  {
+    "num": 54,
+    "word": "welcome",
+    "phonetics": "[ˈwɛlkəm]",
+    "chinese_meaning": "動 歡迎",
+    "comparative": null,
+    "superlative": null,
+    "phrase": "",
+    "example_sentence": "Ladies and gentlemen, let's welcome the director, Ang Lee.",
+    "example_translation": "各位先生和女士，讓我們歡迎李安導演。",
+    "page": 121,
+    "speak_meaning": "歡迎",
+    "speak_sentence": "Ladies and gentlemen, let's welcome the director, Ang Lee.",
+    "speak_translation": "各位先生和女士，讓我們歡迎李安導演。",
+    "id": "p121-54",
+    "tags": [
+      "letter:W",
+      "page:121",
+      "book:單字2000活用練習",
+      "unit:Unit 38 Other verbs (4) 其他動詞 (4)"
+    ]
+  }
+]);

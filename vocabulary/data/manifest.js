@@ -197,6 +197,127 @@ window.VOCAB_MANIFEST = {
             { id: 'tango2000-p76', label: '第76頁', file: 'data/tango2000/p76.js', count: 19 },
             { id: 'tango2000-p77', label: '第77頁', file: 'data/tango2000/p77.js', count: 10 }
           ]
+        },
+        {
+          id: 'u25',
+          title: "Unit 25 Geographical terms 地理名詞",
+          chunks: [
+            { id: 'tango2000-p80', label: '第80頁', file: 'data/tango2000/p80.js', count: 12 }
+          ]
+        },
+        {
+          id: 'u26',
+          title: "Unit 26 Animals & insects 動物與昆蟲",
+          chunks: [
+            { id: 'tango2000-p82', label: '第82頁', file: 'data/tango2000/p82.js', count: 16 },
+            { id: 'tango2000-p83', label: '第83頁', file: 'data/tango2000/p83.js', count: 18 },
+            { id: 'tango2000-p84', label: '第84頁', file: 'data/tango2000/p84.js', count: 4 }
+          ]
+        },
+        {
+          id: 'u27',
+          title: "Unit 27 Articles & determiners 冠詞與限定詞",
+          chunks: [
+            { id: 'tango2000-p87', label: '第87頁', file: 'data/tango2000/p87.js', count: 14 }
+          ]
+        },
+        {
+          id: 'u28',
+          title: "Unit 28 Pronouns & reflexives 代名詞與反身代名詞",
+          chunks: [
+            { id: 'tango2000-p88', label: '第88頁', file: 'data/tango2000/p88.js', count: 19 },
+            { id: 'tango2000-p89', label: '第89頁', file: 'data/tango2000/p89.js', count: 2 }
+          ]
+        },
+        {
+          id: 'u29',
+          title: "Unit 29 Wh-words 疑問詞",
+          chunks: [
+            { id: 'tango2000-p91', label: '第91頁', file: 'data/tango2000/p91.js', count: 9 }
+          ]
+        },
+        {
+          id: 'u30',
+          title: "Unit 30 Be & auxiliaries be 動詞與助動詞",
+          chunks: [
+            { id: 'tango2000-p92', label: '第92頁', file: 'data/tango2000/p92.js', count: 22 }
+          ]
+        },
+        {
+          id: 'u31',
+          title: "Unit 31 Prepositions 介系詞",
+          chunks: [
+            { id: 'tango2000-p94', label: '第94頁', file: 'data/tango2000/p94.js', count: 15 },
+            { id: 'tango2000-p95', label: '第95頁', file: 'data/tango2000/p95.js', count: 21 },
+            { id: 'tango2000-p96', label: '第96頁', file: 'data/tango2000/p96.js', count: 2 }
+          ]
+        },
+        {
+          id: 'u32',
+          title: "Unit 32 Conjunctions 連接詞",
+          chunks: [
+            { id: 'tango2000-p98-u32', label: '第98頁', file: 'data/tango2000/p98.js', count: 12 }
+          ]
+        },
+        {
+          id: 'u33',
+          title: "Unit 33 Interjections 感嘆詞",
+          chunks: [
+            { id: 'tango2000-p98-u33', label: '第98頁', file: 'data/tango2000/p98.js', count: 4 }
+          ]
+        },
+        {
+          id: 'u34',
+          title: "Unit 34 Other nouns 其他名詞",
+          chunks: [
+            { id: 'tango2000-p100', label: '第100頁', file: 'data/tango2000/p100.js', count: 23 },
+            { id: 'tango2000-p101', label: '第101頁', file: 'data/tango2000/p101.js', count: 25 },
+            { id: 'tango2000-p102', label: '第102頁', file: 'data/tango2000/p102.js', count: 23 },
+            { id: 'tango2000-p103', label: '第103頁', file: 'data/tango2000/p103.js', count: 25 },
+            { id: 'tango2000-p104', label: '第104頁', file: 'data/tango2000/p104.js', count: 15 }
+          ]
+        },
+        {
+          id: 'u35',
+          title: "Unit 35 Other verbs (1) 其他動詞 (1)",
+          chunks: [
+            { id: 'tango2000-p107', label: '第107頁', file: 'data/tango2000/p107.js', count: 19 },
+            { id: 'tango2000-p108', label: '第108頁', file: 'data/tango2000/p108.js', count: 14 }
+          ]
+        },
+        {
+          id: 'u36',
+          title: "Unit 36 Other verbs (2) 其他動詞 (2)",
+          chunks: [
+            { id: 'tango2000-p111', label: '第111頁', file: 'data/tango2000/p111.js', count: 19 },
+            { id: 'tango2000-p112', label: '第112頁', file: 'data/tango2000/p112.js', count: 18 }
+          ]
+        },
+        {
+          id: 'u37',
+          title: "Unit 37 Other verbs (3) 其他動詞 (3)",
+          chunks: [
+            { id: 'tango2000-p115', label: '第115頁', file: 'data/tango2000/p115.js', count: 18 },
+            { id: 'tango2000-p116', label: '第116頁', file: 'data/tango2000/p116.js', count: 20 }
+          ]
+        },
+        {
+          id: 'u38',
+          title: "Unit 38 Other verbs (4) 其他動詞 (4)",
+          chunks: [
+            { id: 'tango2000-p119', label: '第119頁', file: 'data/tango2000/p119.js', count: 18 },
+            { id: 'tango2000-p120', label: '第120頁', file: 'data/tango2000/p120.js', count: 19 },
+            { id: 'tango2000-p121', label: '第121頁', file: 'data/tango2000/p121.js', count: 17 }
+          ]
+        },
+        {
+          id: 'u39',
+          title: "Unit 39 Other adjectives 其他形容詞",
+          chunks: [
+            { id: 'tango2000-p124', label: '第124頁', file: 'data/tango2000/p124.js', count: 20 },
+            { id: 'tango2000-p125', label: '第125頁', file: 'data/tango2000/p125.js', count: 23 },
+            { id: 'tango2000-p126', label: '第126頁', file: 'data/tango2000/p126.js', count: 23 }
+          ]
         }
       ]
     }

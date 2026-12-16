@@ -1,0 +1,430 @@
+window.VOCAB_CHUNKS = window.VOCAB_CHUNKS || {};
+window.VOCAB_REGISTER = window.VOCAB_REGISTER || function (id, words) {
+  window.VOCAB_CHUNKS[id] = words;
+};
+window.VOCAB_REGISTER("tango2000-p88", [
+  {
+    "num": 1,
+    "word": "all",
+    "phonetics": "[ɔl]",
+    "chinese_meaning": "❶形 全部的 ❷代 全部",
+    "comparative": null,
+    "superlative": null,
+    "phrase": "",
+    "example_sentence": "Did you drink all the milk?",
+    "example_translation": "你把全部的牛奶喝完嗎？",
+    "page": 88,
+    "speak_meaning": "全部的  全部",
+    "speak_sentence": "Did you drink all the milk?",
+    "speak_translation": "你把全部的牛奶喝完嗎？",
+    "id": "p88-01",
+    "tags": [
+      "letter:A",
+      "page:88",
+      "book:單字2000活用練習",
+      "unit:Unit 28 Pronouns & reflexives 代名詞與反身代名詞"
+    ]
+  },
+  {
+    "num": 2,
+    "word": "another",
+    "syllables": [
+      "an",
+      "oth",
+      "er"
+    ],
+    "stress": 1,
+    "phonetics": "[əˈnʌðɚ]",
+    "chinese_meaning": "❶形 另外的 ❷代 另一個",
+    "comparative": null,
+    "superlative": null,
+    "phrase": "",
+    "example_sentence": "Would you like another apple?",
+    "example_translation": "你想要再一顆蘋果嗎？",
+    "page": 88,
+    "speak_meaning": "另外的  另一個",
+    "speak_sentence": "Would you like another apple?",
+    "speak_translation": "你想要再一顆蘋果嗎？",
+    "id": "p88-02",
+    "tags": [
+      "letter:A",
+      "page:88",
+      "book:單字2000活用練習",
+      "unit:Unit 28 Pronouns & reflexives 代名詞與反身代名詞"
+    ]
+  },
+  {
+    "num": 3,
+    "word": "any",
+    "phonetics": "[ˈɛnɪ]",
+    "chinese_meaning": "❶形 任何的 ❷代 任何；任一",
+    "comparative": null,
+    "superlative": null,
+    "phrase": "",
+    "example_sentence": "Do you like any skirt here?",
+    "example_translation": "你有看上這裡的任何一條裙子嗎？",
+    "page": 88,
+    "speak_meaning": "任何的  任何 ，任一",
+    "speak_sentence": "Do you like any skirt here?",
+    "speak_translation": "你有看上這裡的任何一條裙子嗎？",
+    "id": "p88-03",
+    "tags": [
+      "letter:A",
+      "page:88",
+      "book:單字2000活用練習",
+      "unit:Unit 28 Pronouns & reflexives 代名詞與反身代名詞"
+    ]
+  },
+  {
+    "num": 4,
+    "word": "anyone",
+    "phonetics": "[ˈɛnɪˌwʌn]",
+    "chinese_meaning": "代 任何一（個）人（用法同 anybody）",
+    "comparative": null,
+    "superlative": null,
+    "phrase": "",
+    "example_sentence": "Did you see anyone yet?",
+    "example_translation": "你看到任何人了嗎？",
+    "page": 88,
+    "speak_meaning": "任何一人",
+    "speak_sentence": "Did you see anyone yet?",
+    "speak_translation": "你看到任何人了嗎？",
+    "id": "p88-04",
+    "tags": [
+      "letter:A",
+      "page:88",
+      "book:單字2000活用練習",
+      "unit:Unit 28 Pronouns & reflexives 代名詞與反身代名詞"
+    ]
+  },
+  {
+    "num": 5,
+    "word": "anybody",
+    "phonetics": "[ˈɛnɪˌbɑdɪ]",
+    "chinese_meaning": "代 任何人（用法同 anyone）",
+    "comparative": null,
+    "superlative": null,
+    "phrase": "",
+    "example_sentence": "Anybody home?",
+    "example_translation": "有人在家嗎？",
+    "page": 88,
+    "speak_meaning": "任何人",
+    "speak_sentence": "Anybody home?",
+    "speak_translation": "有人在家嗎？",
+    "id": "p88-05",
+    "tags": [
+      "letter:A",
+      "page:88",
+      "book:單字2000活用練習",
+      "unit:Unit 28 Pronouns & reflexives 代名詞與反身代名詞"
+    ]
+  },
+  {
+    "num": 6,
+    "word": "anything",
+    "phonetics": "[ˈɛnɪˌθɪŋ]",
+    "chinese_meaning": "代 任何東西；事情",
+    "comparative": null,
+    "superlative": null,
+    "phrase": "",
+    "example_sentence": "Would you like anything else?",
+    "example_translation": "你還要些什麼嗎？",
+    "page": 88,
+    "speak_meaning": "任何東西 ，事情",
+    "speak_sentence": "Would you like anything else?",
+    "speak_translation": "你還要些什麼嗎？",
+    "id": "p88-06",
+    "tags": [
+      "letter:A",
+      "page:88",
+      "book:單字2000活用練習",
+      "unit:Unit 28 Pronouns & reflexives 代名詞與反身代名詞"
+    ]
+  },
+  {
+    "num": 7,
+    "word": "both",
+    "phonetics": "[boθ]",
+    "chinese_meaning": "❶形 ❷代 兩者都",
+    "comparative": null,
+    "superlative": null,
+    "phrase": "",
+    "example_sentence": "Both Alice and Bunny are my students.",
+    "example_translation": "Alice 及 Bunny 兩位都是我的學生。",
+    "page": 88,
+    "speak_meaning": "兩者都",
+    "speak_sentence": "Both Alice and Bunny are my students.",
+    "speak_translation": "Alice 及 Bunny 兩位都是我的學生。",
+    "id": "p88-07",
+    "tags": [
+      "letter:B",
+      "page:88",
+      "book:單字2000活用練習",
+      "unit:Unit 28 Pronouns & reflexives 代名詞與反身代名詞"
+    ]
+  },
+  {
+    "num": 8,
+    "word": "each",
+    "phonetics": "[itʃ]",
+    "chinese_meaning": "❶形 ❷代 每個（兩者之一）",
+    "comparative": null,
+    "superlative": null,
+    "phrase": "",
+    "example_sentence": "Each of the students was early this morning.",
+    "example_translation": "今天早上學生中每個都來得很早。",
+    "page": 88,
+    "speak_meaning": "每個",
+    "speak_sentence": "Each of the students was early this morning.",
+    "speak_translation": "今天早上學生中每個都來得很早。",
+    "id": "p88-08",
+    "tags": [
+      "letter:E",
+      "page:88",
+      "book:單字2000活用練習",
+      "unit:Unit 28 Pronouns & reflexives 代名詞與反身代名詞"
+    ]
+  },
+  {
+    "num": 9,
+    "word": "everyone",
+    "phonetics": "[ˈɛvrɪˌwʌn]",
+    "chinese_meaning": "代 每個人（同 everybody）",
+    "comparative": null,
+    "superlative": null,
+    "phrase": "",
+    "example_sentence": "Does everyone have his book already?",
+    "example_translation": "每個人都有書了嗎？",
+    "page": 88,
+    "speak_meaning": "每個人",
+    "speak_sentence": "Does everyone have his book already?",
+    "speak_translation": "每個人都有書了嗎？",
+    "id": "p88-09",
+    "tags": [
+      "letter:E",
+      "page:88",
+      "book:單字2000活用練習",
+      "unit:Unit 28 Pronouns & reflexives 代名詞與反身代名詞"
+    ]
+  },
+  {
+    "num": 10,
+    "word": "everybody",
+    "phonetics": "[ˈɛvrɪˌbɑdɪ]",
+    "chinese_meaning": "代 每個人",
+    "comparative": null,
+    "superlative": null,
+    "phrase": "",
+    "example_sentence": "Goodbye, everybody!",
+    "example_translation": "大家，再見了！",
+    "page": 88,
+    "speak_meaning": "每個人",
+    "speak_sentence": "Goodbye, everybody!",
+    "speak_translation": "大家，再見了！",
+    "id": "p88-10",
+    "tags": [
+      "letter:E",
+      "page:88",
+      "book:單字2000活用練習",
+      "unit:Unit 28 Pronouns & reflexives 代名詞與反身代名詞"
+    ]
+  },
+  {
+    "num": 11,
+    "word": "everything",
+    "phonetics": "[ˈɛvrɪˌθɪŋ]",
+    "chinese_meaning": "代 每件事",
+    "comparative": null,
+    "superlative": null,
+    "phrase": "",
+    "example_sentence": "I will drink everything you give me.",
+    "example_translation": "你給我什麼，我就喝什麼。",
+    "page": 88,
+    "speak_meaning": "每件事",
+    "speak_sentence": "I will drink everything you give me.",
+    "speak_translation": "你給我什麼，我就喝什麼。",
+    "id": "p88-11",
+    "tags": [
+      "letter:E",
+      "page:88",
+      "book:單字2000活用練習",
+      "unit:Unit 28 Pronouns & reflexives 代名詞與反身代名詞"
+    ]
+  },
+  {
+    "num": 12,
+    "word": "many",
+    "phonetics": "[ˈmɛnɪ]",
+    "chinese_meaning": "❶形 ❷代 很多",
+    "comparative": null,
+    "superlative": null,
+    "phrase": "",
+    "example_sentence": "There are many books on the desk.",
+    "example_translation": "書桌上有很多書。",
+    "page": 88,
+    "speak_meaning": "很多",
+    "speak_sentence": "There are many books on the desk.",
+    "speak_translation": "書桌上有很多書。",
+    "id": "p88-12",
+    "tags": [
+      "letter:M",
+      "page:88",
+      "book:單字2000活用練習",
+      "unit:Unit 28 Pronouns & reflexives 代名詞與反身代名詞"
+    ]
+  },
+  {
+    "num": 13,
+    "word": "most",
+    "phonetics": "[most]",
+    "chinese_meaning": "❶形 ❷代 最多；大部分",
+    "comparative": null,
+    "superlative": null,
+    "phrase": "",
+    "example_sentence": "In this school, most of the children are Chinese.",
+    "example_translation": "在這個學校，孩子大部分都是中國人。",
+    "page": 88,
+    "speak_meaning": "最多 ，大部分",
+    "speak_sentence": "In this school, most of the children are Chinese.",
+    "speak_translation": "在這個學校，孩子大部分都是中國人。",
+    "id": "p88-13",
+    "tags": [
+      "letter:M",
+      "page:88",
+      "book:單字2000活用練習",
+      "unit:Unit 28 Pronouns & reflexives 代名詞與反身代名詞"
+    ]
+  },
+  {
+    "num": 14,
+    "word": "nobody",
+    "phonetics": "[ˈnoˌbɑdɪ]",
+    "chinese_meaning": "代 沒有人",
+    "comparative": null,
+    "superlative": null,
+    "phrase": "",
+    "example_sentence": "Nobody is home.",
+    "example_translation": "沒人在家。",
+    "page": 88,
+    "speak_meaning": "沒有人",
+    "speak_sentence": "Nobody is home.",
+    "speak_translation": "沒人在家。",
+    "id": "p88-14",
+    "tags": [
+      "letter:N",
+      "page:88",
+      "book:單字2000活用練習",
+      "unit:Unit 28 Pronouns & reflexives 代名詞與反身代名詞"
+    ]
+  },
+  {
+    "num": 15,
+    "word": "nothing",
+    "phonetics": "[ˈnʌθɪŋ]",
+    "chinese_meaning": "代 沒有事（東西）",
+    "comparative": null,
+    "superlative": null,
+    "phrase": "",
+    "example_sentence": "I want nothing more. Thank you.",
+    "example_translation": "我不再需要任何東西了。謝謝你。",
+    "page": 88,
+    "speak_meaning": "沒有事",
+    "speak_sentence": "I want nothing more. Thank you.",
+    "speak_translation": "我不再需要任何東西了。謝謝你。",
+    "id": "p88-15",
+    "tags": [
+      "letter:N",
+      "page:88",
+      "book:單字2000活用練習",
+      "unit:Unit 28 Pronouns & reflexives 代名詞與反身代名詞"
+    ]
+  },
+  {
+    "num": 16,
+    "word": "other",
+    "phonetics": "[ˈʌðɚ]",
+    "chinese_meaning": "❶形 ❷代 其他",
+    "comparative": null,
+    "superlative": null,
+    "phrase": "",
+    "example_sentence": "Put one hand on the chair and the other on the desk.",
+    "example_translation": "一手放椅子上，另一手放在書桌上。",
+    "page": 88,
+    "speak_meaning": "其他",
+    "speak_sentence": "Put one hand on the chair and the other on the desk.",
+    "speak_translation": "一手放椅子上，另一手放在書桌上。",
+    "id": "p88-16",
+    "tags": [
+      "letter:O",
+      "page:88",
+      "book:單字2000活用練習",
+      "unit:Unit 28 Pronouns & reflexives 代名詞與反身代名詞"
+    ]
+  },
+  {
+    "num": 17,
+    "word": "part",
+    "phonetics": "[pɑrt]",
+    "chinese_meaning": "名 部分（可數）",
+    "comparative": null,
+    "superlative": null,
+    "phrase": "",
+    "example_sentence": "Part of her problem is that she doesn't listen carefully.",
+    "example_translation": "她的問題部分是出於她不認真聆聽。",
+    "page": 88,
+    "speak_meaning": "部分",
+    "speak_sentence": "Part of her problem is that she doesn't listen carefully.",
+    "speak_translation": "她的問題部分是出於她不認真聆聽。",
+    "id": "p88-17",
+    "tags": [
+      "letter:P",
+      "page:88",
+      "book:單字2000活用練習",
+      "unit:Unit 28 Pronouns & reflexives 代名詞與反身代名詞"
+    ]
+  },
+  {
+    "num": 18,
+    "word": "some",
+    "phonetics": "[sʌm]",
+    "chinese_meaning": "❶形 ❷代 一些",
+    "comparative": null,
+    "superlative": null,
+    "phrase": "",
+    "example_sentence": "There's some cake in the kitchen.",
+    "example_translation": "廚房有些蛋糕。",
+    "page": 88,
+    "speak_meaning": "一些",
+    "speak_sentence": "There's some cake in the kitchen.",
+    "speak_translation": "廚房有些蛋糕。",
+    "id": "p88-18",
+    "tags": [
+      "letter:S",
+      "page:88",
+      "book:單字2000活用練習",
+      "unit:Unit 28 Pronouns & reflexives 代名詞與反身代名詞"
+    ]
+  },
+  {
+    "num": 19,
+    "word": "someone",
+    "phonetics": "[ˈsʌmˌwʌn]",
+    "chinese_meaning": "代 某人（同 somebody）",
+    "comparative": null,
+    "superlative": null,
+    "phrase": "",
+    "example_sentence": "Someone has just stolen my car.",
+    "example_translation": "有人剛偷了我的車。",
+    "page": 88,
+    "speak_meaning": "某人",
+    "speak_sentence": "Someone has just stolen my car.",
+    "speak_translation": "有人剛偷了我的車。",
+    "id": "p88-19",
+    "tags": [
+      "letter:S",
+      "page:88",
+      "book:單字2000活用練習",
+      "unit:Unit 28 Pronouns & reflexives 代名詞與反身代名詞"
+    ]
+  }
+]);

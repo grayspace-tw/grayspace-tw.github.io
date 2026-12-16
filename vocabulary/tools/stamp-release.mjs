@@ -85,15 +85,8 @@ export function stampRelease() {
   html = html.replace(/var VOCAB_VERSION = '[^']*';/, "var VOCAB_VERSION = '" + release + "';");
   fs.writeFileSync(indexHtmlPath, html);
 
-  const hashedName = new RegExp('\\.[0-9a-f]{' + HASH_LEN + '}\\.js$');
-  function sweep(dir) {
-    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-      const full = path.join(dir, entry.name);
-      if (entry.isDirectory()) sweep(full);
-      else if (hashedName.test(entry.name) && !keep.has(path.resolve(full))) fs.unlinkSync(full);
-    }
-  }
-  sweep(dataDir);
+  // Older hashed names stay. A phone can still be loading the previous
+  // index.html, and that page requests the filenames from that release.
   console.log('stamped ' + manifestRel + ' and ' + chunkFiles.length + ' chunk files');
   return release;
 }
