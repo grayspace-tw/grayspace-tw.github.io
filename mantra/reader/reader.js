@@ -815,7 +815,7 @@ function loadBookData(b){
   if(isProgBook(b)){
     return getJSON('books/'+b.id+'.full.json').then(function(full){
       if(!full||!full.blocks||!full.blocks.length) throw new Error('empty full');
-      full.chunks=b.chunks; return full;
+      full.chunks=b.chunks; if(b.hasNotes===true) full.hasNotes=true; return full;
     }).catch(function(){ return loadChunks(b); });
   }
   return Promise.resolve(b);

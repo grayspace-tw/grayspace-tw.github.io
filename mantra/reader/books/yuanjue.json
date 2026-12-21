@@ -19,6 +19,7 @@
     "注音依教育部《重編國語辭典修訂本》詞條優先，破音字依語境選讀；「一」「不」一律標本調。本經無問句句尾「不？」、無答語「不也」。圓覺、知覺、正覺、大覺之「覺」讀 ㄐㄩㄝˊ（不作睡覺 ㄐㄧㄠˋ）。觀 ㄍㄨㄢ。奢摩他（śamatha）之奢 ㄕㄜ。優婆塞之「塞」讀 ㄙㄞ。般若 ㄅㄛ ㄖㄜˇ。",
     "本書一卷，依卷切段（books/yuanjue.json 清單＋01.json；完整檔 yuanjue.full.json），閱讀頁一次載入完整檔並只繪附近幾頁。破音字逐處依句意判讀（判讀紀錄 tools/readings/decisions/yuanjue.tsv）。"
   ],
+  "hasNotes": true,
   "progressive": true,
   "chars": 11801,
   "units": 11801,
