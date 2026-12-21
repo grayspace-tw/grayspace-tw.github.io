@@ -865,4 +865,163 @@ getJSON('books/index.json').then(function(idx){
   if(!e){ library(idx); return; }
   return getJSON('books/'+(e.file||(e.id+'.json'))).then(function(b){ return openBook(b, pickStart(b)); });
 }).catch(function(err){ D.body.insertAdjacentHTML('beforeend','<p style="position:fixed;top:40%;width:100%;text-align:center;font:16px system-ui">無法載入經文資料：'+esc(err.message)+'</p>'); });
+/* ---- 註釋（River 2026-12-21）：只有書籍檔標了 "hasNotes": true 的經（目前只有《金剛經》）才載入 books/<id>.notes.json。
+   點詞彈窗：經文中的名相加細點線（背景畫在 .h 上，不改字格大小與注音位置），點一下看詞解；
+   工具列「註」：顯示目前這一頁所在的小段（一問一答）白話大意，並標出傳統三十二分分名。沒有註釋的經完全不載入、不改畫面。 ---- */
+(function(){
+  var N={data:null,bookId:null,on:true,occ:null,byTerm:null,cells:null,sheetSec:0,termReturn:false,lastFocus:null};
+  var MARK_KEY='reader.notes.marks';
+  try{ N.on=localStorage.getItem(MARK_KEY)!=='0'; }catch(e){}
+  var btn=null, pop=null, sheet=null, back=null;
+
+  function unitsOfBook(b){
+    var units=[], idx=0;
+    (b.blocks||[]).forEach(function(bl){
+      if(bl.type==='section'||bl.type==='nav') return;
+      (bl.lines||[]).forEach(function(ln){ toUnits(ln[0],ln[1]).forEach(function(u){ units.push({i:idx++,cs:u.cs}); }); });
+    });
+    return units;
+  }
+  function buildIndex(b){
+    var units=unitsOfBook(b), text='', map=[], cellOf={};
+    units.forEach(function(u){ u.cs.forEach(function(x,k){ text+=x[0]; map.push([u.i,k]); }); cellOf[u.i]=u.cs.map(function(x){return x[0];}); });
+    var terms=(N.data.terms||[]).slice().sort(function(a,b){ return b.term.length-a.term.length; });
+    var taken=new Uint8Array(text.length), occ=[], cells={};
+    terms.forEach(function(t){
+      var w=t.term; if(!w) return; var p=0;
+      while((p=text.indexOf(w,p))>=0){
+        var free=true; for(var k=0;k<w.length;k++) if(taken[p+k]){ free=false; break; }
+        if(free){
+          var id=occ.length; occ.push({term:w,start:p,end:p+w.length});
+          for(var k2=0;k2<w.length;k2++){ taken[p+k2]=1; var m=map[p+k2]; (cells[m[0]]=cells[m[0]]||{})[m[1]]=id; }
+        }
+        p+=1;
+      }
+    });
+    N.occ=occ; N.cells=cells; N.text=text;
+  }
+  function termInfo(w){ var a=N.data.terms||[]; for(var i=0;i<a.length;i++) if(a[i].term===w) return a[i]; return null; }
+
+  function markDOM(){
+    if(!N.data||!st.book||st.book.id!==N.bookId) return;
+    var us=sc.querySelectorAll('.u[data-i]');
+    for(var q=0;q<us.length;q++){
+      var el=us[q], m=N.cells[el.getAttribute('data-i')]; if(!m) continue;
+      var cs=el.children, ci=0;
+      for(var c=0;c<cs.length;c++){
+        if(!cs[c].classList.contains('c')) continue;
+        var id=m[ci]; ci++;
+        if(id!=null && cs[c].getAttribute('data-nt')==null){ cs[c].setAttribute('data-nt',id); cs[c].classList.add('nt'); }
+      }
+    }
+  }
+  function applyMarks(){ R.classList.toggle('notes-marks', !!(N.data&&N.on)); if(N.data&&N.on) markDOM(); }
+
+  function ensureUI(){
+    if(btn) return;
+    btn=D.createElement('button'); btn.type='button'; btn.id='ntbtn'; btn.hidden=true;
+    btn.textContent='註'; btn.title='本頁註釋'; btn.setAttribute('aria-label','本頁註釋'); btn.setAttribute('aria-haspopup','dialog');
+    var g=$('fp')&&$('fp').parentNode; if(g&&g.parentNode===$('bar')) g.parentNode.insertBefore(btn,g.nextSibling); else $('bar').appendChild(btn);
+    btn.onclick=function(e){ e.stopPropagation(); if(sheet&&!sheet.hidden&&sheet.dataset.mode==='sec') closeSheet(); else openSection(); };
+
+    back=D.createElement('div'); back.id='ntback'; back.hidden=true; D.body.appendChild(back);
+    pop=D.createElement('div'); pop.id='ntpop'; pop.hidden=true; pop.setAttribute('role','dialog'); pop.setAttribute('aria-label','詞彙解釋'); D.body.appendChild(pop);
+    sheet=D.createElement('div'); sheet.id='ntsheet'; sheet.hidden=true; sheet.setAttribute('role','dialog'); sheet.setAttribute('aria-modal','true'); sheet.setAttribute('aria-label','本頁註釋'); D.body.appendChild(sheet);
+
+    back.addEventListener('click',function(){ closeAll(); });
+    pop.addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b) return;
+      if(b.classList.contains('nt-x')){ if(N.termReturn){ N.termReturn=false; pop.hidden=true; sheet.hidden=false; } else closeAll(); }
+      else if(b.classList.contains('nt-back')){ N.termReturn=false; pop.hidden=true; sheet.hidden=false; } });
+    sheet.addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b) return;
+      if(b.classList.contains('nt-x')) closeSheet();
+      else if(b.classList.contains('nt-prev')) showSection(N.sheetSec-1);
+      else if(b.classList.contains('nt-next')) showSection(N.sheetSec+1);
+      else if(b.classList.contains('nt-toggle')){ N.on=!N.on; try{ localStorage.setItem(MARK_KEY,N.on?'1':'0'); }catch(x){} applyMarks(); updateToggle(); }
+      else if(b.classList.contains('nt-chip')){ openTermByName(b.getAttribute('data-term'), true); } });
+    D.addEventListener('keydown',function(e){ if((e.key==='Escape'||e.key==='Esc')&&((pop&&!pop.hidden)||(sheet&&!sheet.hidden))) closeAll(); });
+    // 點詞：在捕獲階段攔截，避免觸發 tts.js 的「點字朗讀」
+    sc.addEventListener('click',function(e){
+      if(!N.data||!N.on||st.book&&st.book.id!==N.bookId) return;
+      var c=e.target.closest&&e.target.closest('.c.nt'); if(!c) return;
+      e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
+      var o=N.occ[+c.getAttribute('data-nt')]; if(o) openTermByName(o.term,false);
+    },true);
+  }
+  function closeAll(){ if(pop) pop.hidden=true; if(sheet) sheet.hidden=true; if(back) back.hidden=true; N.termReturn=false; }
+  function closeSheet(){ closeAll(); if(btn) btn.focus({preventScroll:true}); }
+
+  function termHTML(w){
+    var t=termInfo(w)||{term:w,brief:'',context:''};
+    return '<div class="nt-hd">'+(N.termReturn?'<button type="button" class="nt-back" aria-label="回到本頁註釋">‹ 返回</button>':'<span></span>')+'<button type="button" class="nt-x" aria-label="關閉">✕</button></div>'+
+      '<div class="nt-term">'+esc(t.term)+(t.reading?'<span class="nt-rd">'+esc(t.reading)+'</span>':'')+'</div>'+
+      '<p class="nt-brief">'+esc(t.brief)+'</p>'+
+      (t.context?'<p class="nt-ctx"><span>經中脈絡</span>'+esc(t.context)+'</p>':'');
+  }
+  function openTermByName(w,fromSheet){
+    ensureUI();
+    N.termReturn=!!fromSheet;
+    if(fromSheet) sheet.hidden=true; else sheet.hidden=true;
+    pop.innerHTML=termHTML(w); pop.hidden=false; back.hidden=false;
+    pop.scrollTop=0;
+  }
+
+  /* 目前畫面（一張或左右兩頁）上的單位範圍與出現的詞 */
+  function visibleInfo(){
+    var per=(st.layout&&st.layout.per)||1, p0=st.cur*per, units=[], terms=[], seen={};
+    var leaves=[];
+    var sh=st.sheets[st.cur]; if(sh) leaves=[].slice.call(sh.querySelectorAll('.leaf[data-p]'));
+    for(var p=p0;p<p0+per&&st.pages&&p<st.pages.length;p++){
+      var P=st.pages[p];
+      (P.cols||[]).forEach(function(cl){ (cl.ui||[]).forEach(function(u){ if(u!=null&&u!=='') units.push(+u); }); });
+    }
+    leaves.forEach(function(lf){ var cs=lf.querySelectorAll('.c.nt'); for(var i=0;i<cs.length;i++){ var o=N.occ[+cs[i].getAttribute('data-nt')]; if(o&&!seen[o.term]){ seen[o.term]=1; terms.push({term:o.term,pos:o.start}); } } });
+    terms.sort(function(a,b){ return a.pos-b.pos; });
+    units.sort(function(a,b){ return a-b; });
+    return {units:units,terms:terms,p0:p0,per:per};
+  }
+  function sectionOf(u){ var S=N.data.sections||[]; for(var i=0;i<S.length;i++) if(u>=S[i].uStart&&u<=S[i].uEnd) return i; return u<S[0].uStart?0:S.length-1; }
+  function currentSection(){
+    var v=visibleInfo();
+    if(v.units.length) return sectionOf(v.units[0]);   // 畫面（單頁或左右兩頁）最前面一個字所在的小段
+    // 只有經名的頁：往後找第一個有字的頁
+    for(var p=v.p0+v.per;st.pages&&p<st.pages.length;p++){ var P=st.pages[p], f=null; (P.cols||[]).forEach(function(cl){ (cl.ui||[]).forEach(function(u){ if(f==null&&u!=null) f=+u; }); }); if(f!=null) return sectionOf(f); }
+    return (N.data.sections||[]).length-1;
+  }
+  function updateToggle(){ var t=sheet.querySelector('.nt-toggle'); if(!t) return; t.setAttribute('aria-checked',N.on?'true':'false'); t.querySelector('.nt-sw').textContent=N.on?'開':'關'; t.classList.toggle('off',!N.on); }
+  function showSection(i){
+    var S=N.data.sections||[]; i=Math.max(0,Math.min(S.length-1,i)); N.sheetSec=i; var s=S[i];
+    var v=visibleInfo(), here=currentSection();
+    var chips=v.terms.length?v.terms.map(function(t){ return '<button type="button" class="nt-chip" data-term="'+esc(t.term)+'">'+esc(t.term)+'</button>'; }).join(''):'<span class="nt-none">這一頁沒有標示的詞彙</span>';
+    sheet.dataset.mode='sec';
+    sheet.innerHTML='<div class="nt-hd"><div class="nt-nav"><button type="button" class="nt-prev" aria-label="上一段"'+(i<=0?' disabled':'')+'>‹ 上一段</button><button type="button" class="nt-next" aria-label="下一段"'+(i>=S.length-1?' disabled':'')+'>下一段 ›</button></div>'+
+      '<span class="nt-idx">第 '+(i+1)+' ／ '+S.length+' 段</span><button type="button" class="nt-x" aria-label="關閉">✕</button></div>'+
+      '<div class="nt-body"><div class="nt-fen"><span class="nt-badge">'+esc(s.fen)+'</span>'+(i!==here?'<span class="nt-peek">（非本頁段落）</span>':'')+'</div>'+
+      '<h2 class="nt-title">'+esc(s.title)+'</h2>'+
+      '<p class="nt-sum">'+esc(s.summary)+'</p>'+
+      (s.note?'<p class="nt-note"><span>重點</span>'+esc(s.note)+'</p>':'')+
+      '<div class="nt-terms"><div class="nt-lbl">本頁詞彙</div><div class="nt-chips">'+chips+'</div></div></div>'+
+      '<div class="nt-ft"><button type="button" class="nt-toggle" role="switch"><span>經文詞彙標示：</span><span class="nt-sw"></span></button></div>';
+    updateToggle();
+    sheet.querySelector('.nt-body').scrollTop=0;
+  }
+  function openSection(){ if(!N.data) return; ensureUI(); pop.hidden=true; showSection(currentSection()); sheet.hidden=false; back.hidden=false; }
+
+  function reset(){ closeAll(); N.data=null; N.occ=null; N.cells=null; R.classList.remove('notes-marks','notes-book'); if(btn) btn.hidden=true; }
+  function load(b){
+    reset();
+    if(!b||b.hasNotes!==true) return;
+    var bid=b.id;
+    fetch('books/'+bid+'.notes.json',{cache:'no-cache'}).then(function(r){ if(!r.ok) throw new Error('notes '+r.status); return r.json(); }).then(function(d){
+      if(!st.book||st.book.id!==bid) return;
+      N.data=d; N.bookId=bid; buildIndex(st.book); ensureUI(); btn.hidden=false; R.classList.add('notes-book');
+      applyMarks();
+    }).catch(function(e){ console.warn('註釋載入失敗',e&&e.message); });
+  }
+  (window.__readerHooks=window.__readerHooks||[]).push(function(n){
+    if(n==='book'){ load(st.book); return; }
+    if(N.data) applyMarks();
+  });
+  if(window.MutationObserver) new MutationObserver(function(){ if(N.data&&N.on) markDOM(); }).observe(sc,{childList:true,subtree:true});
+  window.__readerNotes=N;
+})();
 })();

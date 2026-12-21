@@ -174,3 +174,44 @@ body{font-family:var(--kai)}
 .side .sidemark:hover,.side .sidemark:focus-visible{color:var(--ui);opacity:1;outline:none}
 @media (max-width:600px){.side .sidemark{font-size:min(calc(var(--s)*.4),11px);letter-spacing:.08em}}
 @media print{.side .sidemark{cursor:default}}
+
+/* 註釋（River 2026-12-21）：只有有註釋的經才會出現。詞彙標示用背景畫細點線在字的左側，不佔空間、不影響字格與注音 */
+#ntbtn[hidden]{display:none}
+html.notes-marks .c.nt{cursor:pointer}
+html.notes-marks .c.nt .h{background-image:radial-gradient(circle,rgba(150,84,32,.8) .75px,transparent 1.05px);background-size:1px 4px;background-repeat:repeat-y;background-position:left center}
+#ntback{position:fixed;inset:0;z-index:30;background:rgba(40,30,16,.28)}
+#ntback[hidden],#ntpop[hidden],#ntsheet[hidden]{display:none}
+#ntpop,#ntsheet{position:fixed;z-index:31;background:var(--paper);color:var(--ink);border:1px solid var(--rule);box-shadow:0 10px 36px rgba(40,30,16,.28);
+  font-family:var(--kai);box-sizing:border-box}
+#ntpop{left:50%;top:50%;transform:translate(-50%,-50%);width:min(92vw,440px);max-height:min(80vh,560px);overflow:auto;border-radius:14px;padding:10px 18px 16px}
+#ntsheet{left:50%;bottom:0;transform:translateX(-50%);width:min(100vw,560px);max-height:min(78vh,640px);display:flex;flex-direction:column;border-radius:16px 16px 0 0;padding:8px 18px max(12px,env(safe-area-inset-bottom))}
+@media (min-width:900px){#ntsheet{top:50%;bottom:auto;transform:translate(-50%,-50%);border-radius:16px;max-height:min(82vh,680px)}}
+.nt-hd{display:flex;align-items:center;gap:8px;flex:none;font:14px/1.2 system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;color:var(--ui);padding:4px 0 6px}
+.nt-hd .nt-nav{display:inline-flex;gap:6px;margin-right:auto}
+.nt-hd .nt-idx{white-space:nowrap}
+#ntpop .nt-hd{justify-content:space-between}
+.nt-hd button,.nt-ft button{font:14px/1.2 system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;color:var(--ui);background:#fffdf8;border:1px solid var(--rule);border-radius:999px;padding:5px 10px;cursor:pointer}
+.nt-hd button:disabled{opacity:.35;cursor:default}
+.nt-hd .nt-x{min-width:32px;padding:5px 8px}
+.nt-body{overflow:auto;flex:1;min-height:0;-webkit-overflow-scrolling:touch}
+.nt-fen{display:flex;align-items:center;gap:8px;margin:4px 0 6px}
+.nt-badge{display:inline-block;font:13px/1.2 system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;color:#fff;background:var(--ui);border-radius:999px;padding:4px 10px;letter-spacing:.05em}
+.nt-peek{font:13px system-ui,sans-serif;color:#9b8a6f}
+.nt-title{font-weight:normal;font-size:22px;letter-spacing:.08em;margin:4px 0 8px}
+.nt-sum{font-size:17px;line-height:1.8;margin:0 0 10px}
+.nt-note{font-size:16px;line-height:1.75;margin:0 0 10px;padding:8px 12px;background:#f6ecd9;border-left:3px solid #c9a46a;border-radius:6px}
+.nt-note span,.nt-ctx span{display:inline-block;font:12px system-ui,sans-serif;color:var(--ui);border:1px solid var(--rule);border-radius:4px;padding:1px 5px;margin-right:6px;vertical-align:1px}
+.nt-terms{border-top:1px dashed var(--rule);padding-top:8px;margin-top:4px}
+.nt-lbl{font:13px system-ui,sans-serif;color:var(--ui);margin-bottom:6px}
+.nt-chips{display:flex;flex-wrap:wrap;gap:6px}
+.nt-chip{font:15px var(--kai);color:var(--ink);background:#fffdf8;border:1px solid var(--rule);border-radius:999px;padding:4px 11px;cursor:pointer}
+.nt-chip:hover,.nt-chip:focus-visible{background:#f3e9da}
+.nt-none{font:14px system-ui,sans-serif;color:#9b8a6f}
+.nt-ft{flex:none;border-top:1px solid var(--rule);padding-top:8px;margin-top:8px;display:flex;justify-content:flex-end}
+.nt-ft .nt-toggle{display:inline-flex;align-items:center;gap:4px}
+.nt-ft .nt-toggle .nt-sw{font-weight:600;color:#fff;background:var(--ui);border-radius:999px;padding:2px 9px}
+.nt-ft .nt-toggle.off .nt-sw{background:#b9ab95}
+.nt-term{font-size:26px;letter-spacing:.1em;margin:2px 0 8px}
+.nt-rd{font:15px system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;color:var(--zy);margin-left:10px;letter-spacing:0}
+.nt-brief{font-size:17px;line-height:1.8;margin:0 0 10px}
+.nt-ctx{font-size:15px;line-height:1.7;margin:0;color:#4a3b2e}
