@@ -1,0 +1,271 @@
+{
+ "id": "chang-ahan",
+ "title": "佛說長阿含經",
+ "title_zy": "ㄈㄛˊ ㄕㄨㄛ ㄔㄤˊ ㄚ ㄏㄢˊ ㄐㄧㄥ",
+ "short": "長阿含經",
+ "translator": "後秦 佛陀耶舍共竺佛念譯",
+ "from": "CBETA 大正藏 T01n0001 長阿含經（22 卷）",
+ "source": {
+  "cite": "CBETA, T01, no. 1, p. 1b11–149c22",
+  "url": "https://cbetaonline.dila.edu.tw/zh/T01n0001_p0001b11",
+  "api": "https://cbdata.dila.edu.tw/stable/juans?edition=CBETA&work=T0001&juan=1",
+  "lines": "T01n0001_p0001b11 – T01n0001_p0149c22（正文；卷題譯者行見各卷卷首及卷末；未收卷首〈長阿含經序〉長安釋僧肇述）",
+  "fetched": "2026-12-21 (Asia/Taipei)"
+ },
+ "notes": [
+  "經文依 CBETA 大正藏 T01n0001《長阿含經》（後秦 佛陀耶舍共竺佛念譯，二十二卷；p. 1b11–149c22，「（一）第一分初大本經第一」至卷二十二末「長阿含具足，歸命一切智……我亦在其例。」）。標點、分段照 CBETA。譯者題署依大正藏「後秦弘始年佛陀耶舍共竺佛念譯」；未收卷首〈長阿含經序〉（長安釋僧肇述），亦未收各卷卷題、譯者行與卷末題（體例同本站既有諸經）。",
+  "全經三十經，分四部分：第一分 大本經第一～闍尼沙經第四（卷一～五）；第二分 小緣經第一～大會經第十五（卷六～十二）；第三分 阿摩晝經第一～露遮經第十（卷十三～十七）；第四分 世記經（卷十八～二十二），世記經下分閻浮提州品第一～世本緣品第十二共十二品。經題、品題依大正藏原文（含「（一）」等序號及「初／中／後」）。",
+  "閱讀頁另加「卷第一」至「卷第二十二」標題；每卷另起一頁（section＋heading）。各經經題（不含「品」字）另以 nav 標記，供卷／經跳轉選單在目前卷下展開；側邊卷品標籤只取卷與品，故卷一～十七側邊只顯示卷次，卷十八～二十二顯示「卷X・…品第Y」。",
+  "偈頌依 CBETA lg-row 逐行；咒語（大會經第十五所載）依原文以全形空白分句，列為偈頌格式。",
+  "注音依教育部《重編國語辭典修訂本》詞條優先，破音字依語境逐處判讀，並參照本站既有諸經相同上下文的判讀；「一」「不」一律標本調，文法上作「否」的「不」標 ㄈㄡˇ。",
+  "罕用字依 CBETA 字形資訊與宋元明本校勘：𤦲 ㄑㄩˊ、𧂐 ㄐㄧ、㝹 ㄋㄡˊ、㮈 ㄋㄞˋ、𩣺 ㄅㄣ、𦟛 ㄩㄥ、𥡳 ㄑㄧˇ、𩞚 ㄐㄧˋ、𣽈 ㄖㄨˊ、䏶 ㄅㄧˋ、𭶑 ㄒㄧㄚˊ、郄（瑕郄＝隙）ㄒㄧˋ 等。佛典讀音：優婆塞 ㄙㄜˋ、剎利 ㄕㄚ、闍 ㄕㄜˊ、供養 ㄍㄨㄥˋ ㄧㄤˋ、南無 ㄋㄚˊ ㄇㄛˊ、阿那含 ㄋㄚˋ。破音字判讀見 tools/readings/decisions/chang-ahan.tsv。",
+  "本書採按卷載入（progressive），只提供分卷檔 chang-ahan/01.json～22.json，不另附 chang-ahan.full.json。"
+ ],
+ "progressive": true,
+ "chars": 197207,
+ "units": 197207,
+ "chunks": [
+  {
+   "id": "j01",
+   "file": "chang-ahan/01.json",
+   "title": "卷第一",
+   "title_zy": "ㄐㄩㄢˇ ㄉㄧˋ ㄧ",
+   "chars": 10452,
+   "blocks": 134,
+   "blockStart": 0,
+   "unitStart": 0,
+   "unitCount": 10452
+  },
+  {
+   "id": "j02",
+   "file": "chang-ahan/02.json",
+   "title": "卷第二",
+   "title_zy": "ㄐㄩㄢˇ ㄉㄧˋ ㄦˋ",
+   "chars": 7114,
+   "blocks": 117,
+   "blockStart": 134,
+   "unitStart": 10452,
+   "unitCount": 7114
+  },
+  {
+   "id": "j03",
+   "file": "chang-ahan/03.json",
+   "title": "卷第三",
+   "title_zy": "ㄐㄩㄢˇ ㄉㄧˋ ㄙㄢ",
+   "chars": 9274,
+   "blocks": 117,
+   "blockStart": 251,
+   "unitStart": 17566,
+   "unitCount": 9274
+  },
+  {
+   "id": "j04",
+   "file": "chang-ahan/04.json",
+   "title": "卷第四",
+   "title_zy": "ㄐㄩㄢˇ ㄉㄧˋ ㄙˋ",
+   "chars": 8581,
+   "blocks": 173,
+   "blockStart": 368,
+   "unitStart": 26840,
+   "unitCount": 8581
+  },
+  {
+   "id": "j05",
+   "file": "chang-ahan/05.json",
+   "title": "卷第五",
+   "title_zy": "ㄐㄩㄢˇ ㄉㄧˋ ㄨˇ",
+   "chars": 7910,
+   "blocks": 101,
+   "blockStart": 541,
+   "unitStart": 35421,
+   "unitCount": 7910
+  },
+  {
+   "id": "j06",
+   "file": "chang-ahan/06.json",
+   "title": "卷第六",
+   "title_zy": "ㄐㄩㄢˇ ㄉㄧˋ ㄌㄧㄡˋ",
+   "chars": 8283,
+   "blocks": 67,
+   "blockStart": 642,
+   "unitStart": 43331,
+   "unitCount": 8283
+  },
+  {
+   "id": "j07",
+   "file": "chang-ahan/07.json",
+   "title": "卷第七",
+   "title_zy": "ㄐㄩㄢˇ ㄉㄧˋ ㄑㄧ",
+   "chars": 6290,
+   "blocks": 110,
+   "blockStart": 709,
+   "unitStart": 51614,
+   "unitCount": 6290
+  },
+  {
+   "id": "j08",
+   "file": "chang-ahan/08.json",
+   "title": "卷第八",
+   "title_zy": "ㄐㄩㄢˇ ㄉㄧˋ ㄅㄚ",
+   "chars": 7846,
+   "blocks": 99,
+   "blockStart": 819,
+   "unitStart": 57904,
+   "unitCount": 7846
+  },
+  {
+   "id": "j09",
+   "file": "chang-ahan/09.json",
+   "title": "卷第九",
+   "title_zy": "ㄐㄩㄢˇ ㄉㄧˋ ㄐㄧㄡˇ",
+   "chars": 9256,
+   "blocks": 63,
+   "blockStart": 918,
+   "unitStart": 65750,
+   "unitCount": 9256
+  },
+  {
+   "id": "j10",
+   "file": "chang-ahan/10.json",
+   "title": "卷第十",
+   "title_zy": "ㄐㄩㄢˇ ㄉㄧˋ ㄕˊ",
+   "chars": 8563,
+   "blocks": 162,
+   "blockStart": 981,
+   "unitStart": 75006,
+   "unitCount": 8563
+  },
+  {
+   "id": "j11",
+   "file": "chang-ahan/11.json",
+   "title": "卷第十一",
+   "title_zy": "ㄐㄩㄢˇ ㄉㄧˋ ㄕˊ ㄧ",
+   "chars": 8767,
+   "blocks": 73,
+   "blockStart": 1143,
+   "unitStart": 83569,
+   "unitCount": 8767
+  },
+  {
+   "id": "j12",
+   "file": "chang-ahan/12.json",
+   "title": "卷第十二",
+   "title_zy": "ㄐㄩㄢˇ ㄉㄧˋ ㄕˊ ㄦˋ",
+   "chars": 11684,
+   "blocks": 107,
+   "blockStart": 1216,
+   "unitStart": 92336,
+   "unitCount": 11684
+  },
+  {
+   "id": "j13",
+   "file": "chang-ahan/13.json",
+   "title": "卷第十三",
+   "title_zy": "ㄐㄩㄢˇ ㄉㄧˋ ㄕˊ ㄙㄢ",
+   "chars": 8800,
+   "blocks": 127,
+   "blockStart": 1323,
+   "unitStart": 104020,
+   "unitCount": 8800
+  },
+  {
+   "id": "j14",
+   "file": "chang-ahan/14.json",
+   "title": "卷第十四",
+   "title_zy": "ㄐㄩㄢˇ ㄉㄧˋ ㄕˊ ㄙˋ",
+   "chars": 7999,
+   "blocks": 47,
+   "blockStart": 1450,
+   "unitStart": 112820,
+   "unitCount": 7999
+  },
+  {
+   "id": "j15",
+   "file": "chang-ahan/15.json",
+   "title": "卷第十五",
+   "title_zy": "ㄐㄩㄢˇ ㄉㄧˋ ㄕˊ ㄨˇ",
+   "chars": 10049,
+   "blocks": 136,
+   "blockStart": 1497,
+   "unitStart": 120819,
+   "unitCount": 10049
+  },
+  {
+   "id": "j16",
+   "file": "chang-ahan/16.json",
+   "title": "卷第十六",
+   "title_zy": "ㄐㄩㄢˇ ㄉㄧˋ ㄕˊ ㄌㄧㄡˋ",
+   "chars": 7900,
+   "blocks": 156,
+   "blockStart": 1633,
+   "unitStart": 130868,
+   "unitCount": 7900
+  },
+  {
+   "id": "j17",
+   "file": "chang-ahan/17.json",
+   "title": "卷第十七",
+   "title_zy": "ㄐㄩㄢˇ ㄉㄧˋ ㄕˊ ㄑㄧ",
+   "chars": 9931,
+   "blocks": 193,
+   "blockStart": 1789,
+   "unitStart": 138768,
+   "unitCount": 9931
+  },
+  {
+   "id": "j18",
+   "file": "chang-ahan/18.json",
+   "title": "卷第十八",
+   "title_zy": "ㄐㄩㄢˇ ㄉㄧˋ ㄕˊ ㄅㄚ",
+   "chars": 10152,
+   "blocks": 63,
+   "blockStart": 1982,
+   "unitStart": 148699,
+   "unitCount": 10152
+  },
+  {
+   "id": "j19",
+   "file": "chang-ahan/19.json",
+   "title": "卷第十九",
+   "title_zy": "ㄐㄩㄢˇ ㄉㄧˋ ㄕˊ ㄐㄧㄡˇ",
+   "chars": 10179,
+   "blocks": 101,
+   "blockStart": 2045,
+   "unitStart": 158851,
+   "unitCount": 10179
+  },
+  {
+   "id": "j20",
+   "file": "chang-ahan/20.json",
+   "title": "卷第二十",
+   "title_zy": "ㄐㄩㄢˇ ㄉㄧˋ ㄦˋ ㄕˊ",
+   "chars": 11107,
+   "blocks": 60,
+   "blockStart": 2146,
+   "unitStart": 169030,
+   "unitCount": 11107
+  },
+  {
+   "id": "j21",
+   "file": "chang-ahan/21.json",
+   "title": "卷第二十一",
+   "title_zy": "ㄐㄩㄢˇ ㄉㄧˋ ㄦˋ ㄕˊ ㄧ",
+   "chars": 9177,
+   "blocks": 79,
+   "blockStart": 2206,
+   "unitStart": 180137,
+   "unitCount": 9177
+  },
+  {
+   "id": "j22",
+   "file": "chang-ahan/22.json",
+   "title": "卷第二十二",
+   "title_zy": "ㄐㄩㄢˇ ㄉㄧˋ ㄦˋ ㄕˊ ㄦˋ",
+   "chars": 7893,
+   "blocks": 55,
+   "blockStart": 2285,
+   "unitStart": 189314,
+   "unitCount": 7893
+  }
+ ]
+}
