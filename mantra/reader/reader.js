@@ -115,7 +115,7 @@ function paginate(anchor){
   function newCol(extra){ if(colArr&&colArr.extra==null) {} colArr={u:[],ui:[],gap:extra||0,uid:[]}; pg.cols.push(colArr); c+=1+(extra||0); n=0; }
   newPage();
   // title page: 經名 + 譯者 columns (only when the first 卷／品 is present)
-  var showTitle=!st.prog||st.prog.loaded[0];
+  var showTitle=(!st.prog||st.prog.loaded[0])&&(!st.chunk||st.chunk.i===0);   // 按卷載入：經名頁只在第一卷
   var titleW=Math.min(cols-1, b.translator?2:1.3);
   if(showTitle){ pg.title=true; c=titleW; colArr=null; }
   function sim(units,forceCol){ // columns this sentence needs from the current state; returns end c
@@ -154,7 +154,7 @@ function paginate(anchor){
     var last=''; st.items.forEach(function(it){ if(it.t==='sent'||it.t==='head') last=it.units.map(function(u){return (u.cs||[]).map(function(x){return x[0];}).join('');}).join(''); });
     return last.replace(/[。．.\s　]/g,'')===title; }
   var endW=Math.min(cols-1, 1.3);
-  if(pages.length && b.title && !lastSentIsTitle() && !(st.prog&&!st.prog.complete)){
+  if(pages.length && b.title && !lastSentIsTitle() && !(st.prog&&!st.prog.complete) && !(st.chunk&&st.chunk.i<st.chunk.n-1)){   // 按卷載入：經末經名只在最後一卷
     if((c+endW>cols) && (pg.cols.length||pg.title)) newPage();
     pages[pages.length-1].endTitle=true;
   }
@@ -183,7 +183,7 @@ function renderScaffold(nS, H, per, known){
 /* 側邊卷品標示 (River 2026-12-15)：每頁外側頁邊（經名與頁碼之間）直排標出目前所在的卷／品／會。
    取該頁最後一個字之前（含）最近的卷、品、會、咒標題；沿用切卷選單的 tocEntries() 分類。沒有卷／品／會／咒標題的經不顯示。 */
 function sideMarksFor(pi){
-  var ents=tocEntries().filter(function(e){ return e.kind!=='nav'; });
+  var ents=(st.chunk&&st.chunk.carry||[]).concat(tocEntries()).filter(function(e){ return e.kind!=='nav'; });
   if(!ents.length) return null;
   function lastUnit(p){ var P=st.pages[p], m=null; if(!P) return null;
     (P.cols||[]).forEach(function(cl){ (cl.uid||[]).concat(cl.ui||[]).forEach(function(u){ if(u!=null&&u!==''&&isFinite(+u)&&+u>=0&&(m==null||+u>m)) m=+u; }); });
@@ -332,12 +332,13 @@ function anchorAt(si){
   return null;
 }
 function anchorNow(){ var a=anchorAt(st.cur); return a?a.u:null; }
-function relayout(){ paginate(anchorNow()); }
+function relayout(){ if(st.chunk&&st.chunk.busy&&st.chunk.pend){ paginate(st.chunk.pend.anchor); return; } paginate(anchorNow()); }
 function later(){ clearTimeout(st.rt); st.rt=setTimeout(relayout,150); }
 /* ---- paging ---- */
 function label(){ var n=st.sheets.length, per=st.spread?2:1, el=$('pn');
-  $('pv').disabled=!n||st.cur<=0; $('nx').disabled=!n||st.cur>=n-1;
-  var home=$('home'); if(home) home.disabled=!n||st.cur<=0;
+  var ck=st.chunk, morePrev=!!(ck&&ck.i>0), moreNext=!!(ck&&ck.i<ck.n-1);
+  $('pv').disabled=!n||(st.cur<=0&&!morePrev); $('nx').disabled=!n||(st.cur>=n-1&&!moreNext);
+  var home=$('home'); if(home) home.disabled=!n||(st.cur<=0&&!morePrev);
   syncJumpMenu();
   if(!n){ el.textContent=''; return; }
   var a=st.cur*per+1, b=Math.min(st.pages.length,st.cur*per+per);
@@ -350,9 +351,41 @@ window.__readerAPI={st:st,go:function(k,smooth){go(k,smooth);},relayout:function
   ensureSheet:function(si){ensureSheet(si);},ensurePhrase:function(ph){ensurePhrase(ph);},sheetOfUnit:sheetOfUnit,
   goHome:function(){goHome();},tocEntries:tocEntries,pageOfUnit:pageOfUnit,
   openJump:function(){openJump(true);},closeJump:function(){closeJump();},
-  rememberUnit:function(u,o){rememberUnit(u,o);},posKey:posKey,readPos:readPos,savePos:savePos};
+  rememberUnit:function(u,o){rememberUnit(u,o);},showChunk:function(i,o){return showChunk(i,o);},posKey:posKey,readPos:readPos,savePos:savePos};
 function go(k,smooth){ var n=st.sheets.length; if(!n) return; k=Math.max(0,Math.min(n-1,k)); st.cur=k; ensureWindow(k); sc.scrollTo({top:st.sheets[k].offsetTop,behavior:smooth?'smooth':'auto'}); label(); laterPos(); }
-function step(d){ go(st.cur+d,true); }
+function atLastSheet(){ return st.sheets.length>0 && st.cur>=st.sheets.length-1; }
+function step(d){
+  var ck=st.chunk;
+  if(ck){
+    if(ck.busy) return;
+    if(d>0 && atLastSheet() && ck.i<ck.n-1){ showChunk(ck.i+1,{where:'start'}); return; }
+    if(d<0 && st.cur<=0 && ck.i>0){ showChunk(ck.i-1,{where:'end'}); return; }
+  }
+  go(st.cur+d,true); }
+/* 按卷載入：在本卷最後一張再往下捲（觸控上滑／滾輪／觸控板）→ 下一卷第一頁；在第一張再往上捲 → 上一卷最後一頁。
+   換卷後有一小段冷卻，避免慣性捲動連續跳卷。 */
+(function(){
+  var ty=null, tLock=false, wAcc=0, wT=0;
+  function cooling(){ var ck=st.chunk; return !ck||ck.busy||(ck.cool&&performance.now()<ck.cool); }
+  function atTop(){ return sc.scrollTop<=2; }
+  function atBottom(){ return sc.scrollTop+sc.clientHeight>=sc.scrollHeight-2; }
+  sc.addEventListener('touchstart',function(e){ ty=(st.chunk&&e.touches.length===1)?e.touches[0].clientY:null; tLock=cooling(); },{passive:true});
+  sc.addEventListener('touchend',function(e){
+    if(ty==null||!st.chunk){ ty=null; return; }
+    var y=e.changedTouches[0].clientY, dy=ty-y; ty=null;          // dy>0：手指往上滑＝往後翻
+    if(tLock||cooling()) return;
+    if(dy>40 && atLastSheet() && atBottom() && st.chunk.i<st.chunk.n-1) step(1);
+    else if(dy<-40 && st.cur<=0 && atTop() && st.chunk.i>0) step(-1);
+  },{passive:true});
+  sc.addEventListener('wheel',function(e){
+    if(!st.chunk||!e.deltaY) return;
+    var now=performance.now(); if(now-wT>250) wAcc=0; wT=now;
+    if(cooling()){ wAcc=0; return; }
+    if(e.deltaY>0 && atLastSheet() && atBottom() && st.chunk.i<st.chunk.n-1){ wAcc=Math.max(0,wAcc)+e.deltaY; if(wAcc>60){ wAcc=0; step(1); } }
+    else if(e.deltaY<0 && st.cur<=0 && atTop() && st.chunk.i>0){ wAcc=Math.min(0,wAcc)+e.deltaY; if(wAcc<-60){ wAcc=0; step(-1); } }
+    else wAcc=0;
+  },{passive:true});
+})();
 sc.addEventListener('scroll',function(){ closeJump(); if(st.sf) return; st.sf=requestAnimationFrame(function(){ st.sf=0; var y=sc.scrollTop+sc.clientHeight*.4,k=0; for(var i=0;i<st.sheets.length;i++){ if(st.sheets[i].offsetTop<=y) k=i; else break; } if(k!==st.cur){ st.cur=k; label(); laterPos(); } ensureWindow(k); }); },{passive:true});
 $('pv').onclick=function(){step(-1);}; $('nx').onclick=function(){step(1);};
 if($('home')) $('home').onclick=function(){ goHome(); };
@@ -437,11 +470,15 @@ function unitKnown(n){
 function savePos(){
   var b=st.book; if(!b||!b.id) return;
   var a=anchorAt(st.cur); if(!a||a.u==null) return;
-  try{ localStorage.setItem(posKey(b.id), JSON.stringify({u:a.u,o:a.o||0,t:Date.now()})); }catch(e){}
+  if(st.chunk&&st.chunk.busy) return;
+  var j={u:a.u,o:a.o||0,t:Date.now()}; if(st.chunk) j.c=st.chunk.i;
+  try{ localStorage.setItem(posKey(b.id), JSON.stringify(j)); }catch(e){}
 }
 function rememberUnit(u,o){
   var b=st.book; if(!b||!b.id||u==null||!isFinite(+u)) return;
-  try{ localStorage.setItem(posKey(b.id), JSON.stringify({u:+u,o:+o||0,t:Date.now()})); }catch(e){}
+  var j={u:+u,o:+o||0,t:Date.now()};
+  if(st.chunk){ var ci=chunkOfUnit(b.chunks,+u); if(ci>=0) j.c=ci; else if(+u===-1) j.c=0; else j.c=st.chunk.i; }
+  try{ localStorage.setItem(posKey(b.id), JSON.stringify(j)); }catch(e){}
 }
 var savePosT=0; function laterPos(){ clearTimeout(savePosT); savePosT=setTimeout(savePos,400); }
 function flushPos(){ clearTimeout(savePosT); savePos(); }
@@ -456,7 +493,7 @@ function showResumeToast(page){
   if(st.toastT) clearTimeout(st.toastT);
   st.toastT=setTimeout(hideResumeToast,7000);
 }
-function goHome(){ closeJump(); hideResumeToast(); go(0,false); }
+function goHome(){ closeJump(); hideResumeToast(); if(st.chunk&&st.chunk.i>0){ showChunk(0,{where:'start'}); return; } go(0,false); }
 
 var JUMP_MARGIN=8;
 function clearJumpPos(){
@@ -491,7 +528,7 @@ function placeJumpMenu(){
 }
 function syncJumpMenu(){
   var box=$('jmenu'), btn=$('jbtn'), wrap=$('jump'); if(!box) return;
-  var entries=tocEntries();
+  var entries=st.chunk?chunkMenuEntries():tocEntries();
   if(wrap) wrap.classList.toggle('has-toc', entries.length>0);
   if(!entries.length){ if(btn) btn.hidden=true; box.hidden=true; box.innerHTML=''; return; }
   if(btn) btn.hidden=false;
@@ -499,7 +536,8 @@ function syncJumpMenu(){
   var h='<button type="button" role="menuitem" class="jm-home" data-go="home">回第1頁<span>第1頁</span></button>';
   entries.forEach(function(e){
     var nest=(e.kind==='hui'||e.kind==='zhou'||e.kind==='nav')?' jm-sub':'';
-    h+='<button type="button" role="menuitem" class="jm-'+e.kind+nest+'" data-u="'+e.u+'">'+esc(e.title)+'<span>'+(e.page!=null?('第'+e.page+'頁'):'')+'</span></button>';
+    var cur=(e.cur?' aria-current="true" style="background:#f3e9da"':'');
+    h+='<button type="button" role="menuitem" class="jm-'+e.kind+nest+'"'+(e.chunk!=null?' data-c="'+e.chunk+'"':'')+' data-u="'+(e.u!=null?e.u:'')+'"'+cur+'>'+esc(e.title)+'<span>'+(e.page!=null?('第'+e.page+'頁'):'')+'</span></button>';
   });
   box.innerHTML=h;
   if(!wasOpen) box.hidden=true;
@@ -515,8 +553,17 @@ function openJump(force){
 function onJumpMenuClick(e){
   var b=e.target.closest('button'); if(!b) return;
   if(b.getAttribute('data-go')==='home'){ goHome(); return; }
-  var u=b.getAttribute('data-u'); if(u==null||u==='') return;
+  var u=b.getAttribute('data-u'), dc=b.getAttribute('data-c');
+  if(st.chunk && dc!=null){
+    closeJump(); hideResumeToast();
+    var ci=+dc;
+    if(ci===st.chunk.i){ var kk=(u!=null&&u!=='')?sheetOfUnit(+u):-1; go(kk>=0?kk:0,false); }
+    else showChunk(ci,(u!=null&&u!=='')?{where:'unit',u:+u}:{where:'start'});
+    return;
+  }
+  if(u==null||u==='') return;
   closeJump(); hideResumeToast();
+  if(st.chunk){ jumpToUnit(+u); return; }
   var k=sheetOfUnit(+u); if(k>=0) go(k,false);
 }
 function findChunk(b,s){
@@ -534,7 +581,10 @@ function pickStart(b){
   if(u!=null&&u!==''){ var n=+u; if(!isNaN(n)){ var r=unitChunk(n); if(r){ r.fromUrl=true; return r; } return {u:n,fromUrl:true}; } }
   if(s){ var i=findChunk(b,s); if(i>=0) return {i:i,s:s,u:ch[i]&&ch[i].unitStart,fromUrl:true}; return {s:s,fromUrl:true}; }
   if(page!=null&&page!==''){ var n=+page; if(!isNaN(n)&&n>=1) return {page:n,fromUrl:true}; }
-  if(pos&&pos.u!=null){ var n=+pos.u; if(!isNaN(n)){ var r=unitChunk(n); if(r){ r.restored=true; r.o=pos.o||0; return r; } return {u:n,o:pos.o||0,restored:true}; } }
+  if(pos&&pos.u!=null){ var n=+pos.u; if(!isNaN(n)){ var r=unitChunk(n);
+    if(!r && (n===-1||n===-2) && pos.c!=null && ch[+pos.c]) r={i:+pos.c,u:n};
+    if(!r && n===-2 && ch.length) r={i:ch.length-1,u:n};
+    if(r){ r.restored=true; r.o=pos.o||0; return r; } return {u:n,o:pos.o||0,restored:true}; } }
   if(pos&&pos.s){ var i=findChunk(b,pos.s); if(i>=0) return {i:i,s:pos.s,u:ch[i]&&ch[i].unitStart,restored:true}; }
   return {i:0};
 }
@@ -551,7 +601,206 @@ function headingAnchor(title){
   }
   return null;
 }
-function gotoSection(s){ var a=headingAnchor(s); if(a!=null){ paginate(a); return Promise.resolve(a); } return Promise.resolve(null); }
+function gotoSection(s){ var a=headingAnchor(s); if(a!=null){ paginate(a); return Promise.resolve(a); }
+  if(st.chunk){ var ck=st.chunk; return findHeadingInChunks(s).then(function(r){ if(!r) return null; if(r.c===ck.i){ var k=sheetOfUnit(r.u); if(k>=0) go(k,false); } else showChunk(r.c,{where:'unit',u:r.u}); return r.u; }); }
+  return Promise.resolve(null); }
+
+/* ---- 按卷載入 (2026-12-20)：分卷的大部經（chunks > 1）一次只抓、只排目前這一卷 ----
+   開書只抓清單 books/<id>.json 與目標卷 books/<id>/NN.json，不抓 <id>.full.json，也不平行抓全部卷。
+   抓過的卷留在記憶體；顯示後在背景預抓下一卷（只抓 JSON，不排版）。
+   本卷最後一頁再往後 → 下一卷第一頁；本卷第一頁再往前 → 上一卷最後一頁。
+   單元編號 u 仍是全書連續編號（= 該卷 unitStart + 卷內序號），所以舊的閱讀位置與 ?u= 都能沿用。 */
+function isChunkedBook(b){ return !!(b&&b.progressive&&b.chunks&&b.chunks.length>1); }
+function chunkOfUnit(ch,n){
+  if(!ch||!ch.length||n==null||!isFinite(n)||n<0) return -1;
+  for(var i=0;i<ch.length;i++){ var c=ch[i]; if(c.unitStart==null) continue; if(n>=c.unitStart&&n<c.unitStart+(c.unitCount||0)) return i; }
+  var last=ch[ch.length-1]; if(last.unitStart!=null && n>=last.unitStart) return ch.length-1;
+  return -1;
+}
+function fetchChunk(i){
+  var ck=st.chunk; if(i<0||i>=ck.n) return Promise.reject(new Error('no chunk '+i));
+  if(ck.cache[i]) return ck.cache[i];
+  var pr=getJSON('books/'+ck.chunks[i].file).catch(function(e){ delete ck.cache[i]; throw e; });
+  ck.cache[i]=pr; return pr;
+}
+function prefetchNext(i){
+  var ck=st.chunk; if(!ck||i+1>=ck.n||ck.cache[i+1]) return;
+  var run=function(){ if(st.chunk===ck) fetchChunk(i+1).catch(function(){}); };
+  if(window.requestIdleCallback) requestIdleCallback(run,{timeout:3000}); else setTimeout(run,800);
+}
+/* headings of earlier volumes (卷／品／會／咒), so a volume that starts mid-品 still gets the right side label */
+/* 本卷開頭、第一個卷／品／會／咒標題之前若沒有內文，側邊標示只看本卷就夠，不必抓前面的卷。 */
+function chunkSelfSufficient(d){
+  var bl=(d&&d.blocks)||[];
+  for(var q=0;q<bl.length;q++){
+    var b=bl[q];
+    if(b.type==='section') continue;
+    if(b.type==='nav') continue;
+    if(b.type==='heading'){ var t=(b.lines&&b.lines[0]&&b.lines[0][0])||''; var k=tocKind(t,'head'); if(k&&k!=='nav') return true; continue; }
+    return false;   // text before any 卷／品／會／咒 heading
+  }
+  return false;
+}
+function carryHeadings(upto, cur){
+  var ck=st.chunk, jobs=[];
+  if(upto<=0 || chunkSelfSufficient(cur)) return Promise.resolve([]);
+  for(var j=0;j<upto;j++) (function(j){ jobs.push(fetchChunk(j).then(function(d){ return {j:j,d:d}; },function(){ return null; })); })(j);
+  return Promise.all(jobs).then(function(rs){
+    var out=[];
+    rs.forEach(function(r){ if(!r) return;
+      var its=buildItems({blocks:r.d.blocks||[]}, ck.chunks[r.j].unitStart||0, r.j===0);
+      its.forEach(function(it){
+        var title, kind, u;
+        if(it.t==='nav'){ title=it.title; kind=tocKind(title,'nav'); u=it.u; }
+        else if(it.t==='head'&&it.units&&it.units.length){ title=headingText(it); kind=tocKind(title,'head'); u=it.units[0].i; }
+        else return;
+        if(!title||!kind||kind==='nav'||u==null) return;
+        out.push({kind:kind,title:title,u:u,page:null});
+      });
+    });
+    return out;
+  });
+}
+function chunkBookObj(i,d){
+  var ck=st.chunk, m=ck.manifest, out={};
+  Object.keys(m).forEach(function(k){ if(k!=='chunks'&&k!=='progressive') out[k]=m[k]; });
+  if(d.title_zy&&!out.title_zy) out.title_zy=d.title_zy;
+  out.blocks=d.blocks||[]; out.chunks=m.chunks; return out;
+}
+/* where: 'start' | 'end' | 'unit' (u) | 'heading' (s) | 'page' (page, 1-based page inside the volume) */
+function showChunk(i,opt){
+  var ck=st.chunk; opt=opt||{};
+  i=Math.max(0,Math.min(ck.n-1,i|0));
+  var tok=++ck.tok; ck.busy=true;
+  var pendAnchor=opt.where==='end'?null:(opt.where==='unit'?opt.u:null);
+  ck.pend={anchor:pendAnchor};
+  var firstShow=!ck.shown;
+  return fetchChunk(i).then(function(d0){ return carryHeadings(i, d0).then(function(c0){ return [d0, c0]; }); }).then(function(res){
+    if(st.chunk!==ck||tok!==ck.tok) return;
+    var d=res[0];
+    ck.carry=res[1]; ck.i=i;
+    var book=chunkBookObj(i,d);
+    st.book=book;
+    D.title=book.title; $('bt').textContent=book.title;
+    if(firstShow){ try{ var v=parseFloat(localStorage.getItem(sizeKey())); if(v>=-30&&v<=30) st.d=v; }catch(x){} }
+    st.items=buildItems(book, ck.chunks[i].unitStart||0, i===0);
+    var anchor=null;
+    if(opt.where==='unit'&&opt.u!=null) anchor=+opt.u;
+    else if(opt.where==='heading'){ var a=headingAnchor(opt.s); anchor=(a!=null)?a:null; }
+    if(opt.where==='end'){
+      // land on the last sheet: anchor on a unit of the last sheet
+      paginate(null); go(st.sheets.length-1,false);
+    } else {
+      paginate(anchor);
+      if(opt.where==='page'&&opt.page!=null&&st.pages&&st.pages.length){
+        var per=(st.layout&&st.layout.per)||1, pi=Math.max(0,Math.min(st.pages.length-1,+opt.page-1));
+        go(Math.floor(pi/per),false);
+      } else if(anchor==null) go(0,false);
+    }
+    ck.busy=false; ck.pend=null; ck.shown=true; ck.cool=performance.now()+700;
+    label();
+    if(opt.restored && anchor!=null && (st.cur>0||i>0)) showResumeToast(pageOfUnit(anchor)||(st.cur*((st.layout&&st.layout.per)||1)+1));
+    else if(!opt.keepToast) hideResumeToast();
+    syncJumpMenu();
+    if(firstShow){ markTiming('first'); markTiming('full'); hook('book'); }
+    else hook('book');
+    hook('layout');
+    laterPos();
+    prefetchNext(i);
+    if(firstShow && D.fonts&&D.fonts.ready) D.fonts.ready.then(function(){
+      if(st.chunk===ck && ck.i===i && !ck.busy){
+        relayout();
+        if(opt.where==='end') go(st.sheets.length-1,false);
+        if(opt.where==='page'&&opt.page!=null&&st.pages&&st.pages.length){ var per=(st.layout&&st.layout.per)||1; go(Math.floor(Math.max(0,Math.min(st.pages.length-1,+opt.page-1))/per),false); }
+        if(opt.restored && anchor!=null && (st.cur>0||i>0)){ var pg=pageOfUnit(anchor); if(pg) showResumeToast(pg); }
+        syncJumpMenu();
+      }
+    });
+  }).catch(function(err){
+    if(st.chunk===ck){ ck.busy=false; ck.pend=null; }
+    throw err;
+  });
+}
+/* heading title -> {c,u}; searches loaded volume first, then the other volumes one by one (only when a ?s=/?pin= needs it) */
+function findHeadingInChunks(s){
+  var ck=st.chunk, k=String(s||'').trim();
+  function scan(i){
+    return fetchChunk(i).then(function(d){
+      var its=buildItems({blocks:d.blocks||[]}, ck.chunks[i].unitStart||0, i===0);
+      for(var q=0;q<its.length;q++){
+        var it=its[q], t='', u=null;
+        if(it.t==='nav'){ t=it.title||''; u=it.u; }
+        else if(it.t==='head'&&it.units&&it.units.length){ t=headingText(it); u=it.units[0].i; }
+        else continue;
+        if(t&&(t===k||t.indexOf(k)>=0||k.indexOf(t)>=0)) return {c:i,u:u};
+      }
+      return null;
+    });
+  }
+  var order=[ck.i]; for(var i=0;i<ck.n;i++) if(i!==ck.i) order.push(i);
+  var p=Promise.resolve(null);
+  order.forEach(function(i){ p=p.then(function(r){ return r||scan(i).catch(function(){ return null; }); }); });
+  return p;
+}
+function jumpToUnit(u){
+  var ck=st.chunk; if(!ck) return;
+  var k=sheetOfUnit(u); if(k>=0){ go(k,false); return; }
+  var ci=chunkOfUnit(ck.chunks,u);
+  if(ci>=0 && ci!==ck.i) showChunk(ci,{where:'unit',u:u});
+}
+function chunkMenuEntries(){
+  var ck=st.chunk, out=[], cur=tocEntries(), ct=String(ck.chunks[ck.i].title||'');
+  var curStart=ck.chunks[ck.i].unitStart;
+  ck.chunks.forEach(function(c,j){
+    var kind=tocKind(c.title,'head')||'juan';
+    var own=null;
+    if(j===ck.i){ for(var q=0;q<cur.length;q++) if(cur[q].title===c.title){ own=cur[q]; break; } }
+    out.push({kind:kind,title:c.title,u:own?own.u:(c.unitStart!=null?c.unitStart:null),page:own?own.page:null,chunk:j,cur:j===ck.i});
+    if(j===ck.i){
+      cur.forEach(function(e){
+        if(e.title===c.title && e===own) return;       // the volume's own heading is the volume row itself
+        var x={}; for(var kk in e) x[kk]=e[kk];
+        if(x.kind==='juan') x.kind='juan';
+        out.push(x);
+      });
+    }
+  });
+  return out;
+}
+function openChunkedBook(b, want){
+  st.prog=null; st.timing={nav:performance.now(), first:null, full:null};
+  window.__reader=st;
+  var ck=st.chunk={manifest:b, chunks:b.chunks, n:b.chunks.length, i:0, cache:{}, carry:[], tok:0, busy:false, shown:false, cool:0, pend:null};
+  want=want||{i:0};
+  var i=(want.i!=null&&b.chunks[want.i])?want.i:0;
+  if(want.u!=null&&!isNaN(+want.u)){ var cu=chunkOfUnit(b.chunks,+want.u); if(cu>=0) i=cu; else if(+want.u===-2) i=ck.n-1; else if(+want.u===-1) i=0; }
+  var opt;
+  if(want.page!=null&&want.fromUrl){
+    // ?page=N：視為該卷（或第一卷）內的第 N 頁；若另有 ?juan= 則以該卷為準
+    opt={where:'page',page:+want.page};
+  } else if(want.u!=null&&!isNaN(+want.u)&&+want.u>=0){
+    opt={where:'unit',u:+want.u,restored:!!want.restored};
+  } else if(want.u===-2 || +want.u===-2){
+    opt={where:'end',restored:!!want.restored};
+  } else if(want.s && want.i==null){
+    opt={where:'heading',s:want.s};
+  } else if(want.s){
+    opt={where:'heading',s:want.s};
+  } else opt={where:'start'};
+  if(want.s && want.fromUrl){
+    // ?juan=/?pin=/?s=：先用清單的卷名比對；比不到（例如法華經的品名）就逐卷找標題
+    var fi=findChunk(b,want.s);
+    if(fi>=0) return showChunk(fi,{where:'start'});
+    return showChunk(0,{where:'start'}).then(function(){
+      return findHeadingInChunks(want.s).then(function(r){
+        if(!r) return;
+        if(r.c===ck.i){ var k=sheetOfUnit(r.u); if(k>=0) go(k,false); }
+        else return showChunk(r.c,{where:'unit',u:r.u});
+      });
+    });
+  }
+  return showChunk(i,opt);
+}
 function isProgBook(b){ return !!(b&&b.progressive&&b.chunks&&b.chunks.length); }
 function loadChunks(b){
   return Promise.all(b.chunks.map(function(c){ return getJSON('books/'+c.file); })).then(function(chs){
@@ -574,6 +823,8 @@ function loadBookData(b){
 function openBook(b, want){
   st.prog=null; st.timing={nav:performance.now(), first:null, full:null};
   window.__reader=st;
+  if(isChunkedBook(b) && !(b.blocks&&b.blocks.length)) return openChunkedBook(b, want);
+  st.chunk=null;
   return loadBookData(b).then(function(book){
     if(b&&b.chunks&&!book.chunks) book.chunks=b.chunks;
     st.book=book;
