@@ -874,16 +874,20 @@ getJSON('books/index.json').then(function(idx){
   try{ N.on=localStorage.getItem(MARK_KEY)!=='0'; }catch(e){}
   var btn=null, pop=null, sheet=null, back=null;
 
-  function unitsOfBook(b){
-    var units=[], idx=0;
+  function curUnitStart(){
+    var ck=st.chunk;
+    return (ck&&ck.chunks&&ck.chunks[ck.i])?(ck.chunks[ck.i].unitStart||0):0;
+  }
+  function unitsOfBook(b, startIdx){
+    var units=[], idx=startIdx||0;
     (b.blocks||[]).forEach(function(bl){
       if(bl.type==='section'||bl.type==='nav') return;
       (bl.lines||[]).forEach(function(ln){ toUnits(ln[0],ln[1]).forEach(function(u){ units.push({i:idx++,cs:u.cs}); }); });
     });
     return units;
   }
-  function buildIndex(b){
-    var units=unitsOfBook(b), text='', map=[], cellOf={};
+  function buildIndex(b, startIdx){
+    var units=unitsOfBook(b, startIdx), text='', map=[], cellOf={};
     units.forEach(function(u){ u.cs.forEach(function(x,k){ text+=x[0]; map.push([u.i,k]); }); cellOf[u.i]=u.cs.map(function(x){return x[0];}); });
     var terms=(N.data.terms||[]).slice().sort(function(a,b){ return b.term.length-a.term.length; });
     var taken=new Uint8Array(text.length), occ=[], cells={};
@@ -1006,14 +1010,20 @@ getJSON('books/index.json').then(function(idx){
   }
   function openSection(){ if(!N.data) return; ensureUI(); pop.hidden=true; showSection(currentSection()); sheet.hidden=false; back.hidden=false; }
 
-  function reset(){ closeAll(); N.data=null; N.occ=null; N.cells=null; R.classList.remove('notes-marks','notes-book'); if(btn) btn.hidden=true; }
+  function reset(){ closeAll(); N.data=null; N.bookId=null; N.occ=null; N.cells=null; R.classList.remove('notes-marks','notes-book'); if(btn) btn.hidden=true; }
   function load(b){
-    reset();
-    if(!b||b.hasNotes!==true) return;
+    if(!b||b.hasNotes!==true){ reset(); return; }
     var bid=b.id;
+    if(N.data&&N.bookId===bid){
+      closeAll();
+      buildIndex(b, curUnitStart());
+      applyMarks();
+      return;
+    }
+    reset();
     fetch('books/'+bid+'.notes.json',{cache:'no-cache'}).then(function(r){ if(!r.ok) throw new Error('notes '+r.status); return r.json(); }).then(function(d){
       if(!st.book||st.book.id!==bid) return;
-      N.data=d; N.bookId=bid; buildIndex(st.book); ensureUI(); btn.hidden=false; R.classList.add('notes-book');
+      N.data=d; N.bookId=bid; buildIndex(st.book, curUnitStart()); ensureUI(); btn.hidden=false; R.classList.add('notes-book');
       applyMarks();
     }).catch(function(e){ console.warn('註釋載入失敗',e&&e.message); });
   }
