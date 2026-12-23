@@ -1,171 +1,172 @@
 {
- "id": "dizang",
- "title": "地藏菩薩本願經",
- "title_zy": "ㄉㄧˋ ㄗㄤˋ ㄆㄨˊ ㄙㄚˋ ㄅㄣˇ ㄩㄢˋ ㄐㄧㄥ",
- "short": "地藏經",
- "translator": "唐 實叉難陀 譯",
- "from": "CBETA 大正藏 T13n0412 地藏菩薩本願經（卷上、卷下）",
- "source": {
-  "cite": "CBETA, T13, no. 412, p. 777c11–789c24",
-  "url": "https://cbetaonline.dila.edu.tw/zh/T13n0412_p0777c11",
-  "api": "https://cbdata.dila.edu.tw/stable/juans?work=T0412&juan=1（juan=2 為卷下）",
-  "lines": "T13n0412_p0777c11 – T13n0412_p0789c24",
-  "fetched": "2026-11-29 (Asia/Taipei)"
- },
- "notes": [
-  "經文依 CBETA 大正藏 T13n0412（p. 777c11–789c29，「忉利天宮神通品第一」至「合掌而退」），標點、分段照 CBETA；十三品標題為大正藏正文所有，各品另起一頁。",
-  "大正藏此經作卷上、卷下兩卷（卷上第一至第六品，卷下第七至第十三品）。流通本常析為三卷，未依流通本改分卷，也未收入開經偈、迴向偈、或流通本增補的段落。譯者行、卷題、尾題不入正文（譯者見書目）。",
-  "CBETA 對校改字從 CBETA 讀（例如「一恒河」作「一」而非大本作「之」）；校勘註記不收入正文。地獄名「純飛𨪏鏫」之「𨪏」（[金*疾]，U+28A8F）依聲旁讀 ㄐㄧˊ，朗讀見 tts.json。",
-  "注音依教育部《重編國語辭典修訂本》詞條優先，破音字依語境選讀；「一」「不」一律標本調。問句句尾的「不」及答語「不也」之「不」作「否」，讀 ㄈㄡˇ，朗讀唸「否」（River 2026-11-20）。",
-  "地藏、虛空藏、寶藏、三藏之「藏」讀 ㄗㄤˋ；忉利 ㄉㄠ ㄌㄧˋ；南無 ㄋㄚˊ ㄇㄛˊ（教育部詞條，不作陰平 ㄋㄚ）；那由他 ㄋㄨㄛˊ ㄧㄡˊ ㄊㄨㄛ；阿僧祇 ㄚ ㄙㄥ ㄑㄧˊ；般若 ㄅㄛ ㄖㄜˇ；婆羅門 ㄆㄛˊ ㄌㄨㄛˊ ㄇㄣˊ。",
-  "破音字逐處依句意判讀（判讀紀錄 tools/readings/decisions/dizang.tsv）。"
- ],
- "progressive": true,
- "chars": 17036,
- "units": 17036,
- "chunks": [
-  {
-   "id": "p01",
-   "file": "dizang/01.json",
-   "title": "忉利天宮神通品第一",
-   "title_zy": "ㄉㄠ ㄌㄧˋ ㄊㄧㄢ ㄍㄨㄥ ㄕㄣˊ ㄊㄨㄥ ㄆㄧㄣˇ ㄉㄧˋ ㄧ",
-   "chars": 2203,
-   "blocks": 18,
-   "blockStart": 0,
-   "unitStart": 0,
-   "unitCount": 2203
+  "id": "dizang",
+  "title": "地藏菩薩本願經",
+  "title_zy": "ㄉㄧˋ ㄗㄤˋ ㄆㄨˊ ㄙㄚˋ ㄅㄣˇ ㄩㄢˋ ㄐㄧㄥ",
+  "short": "地藏經",
+  "translator": "唐 實叉難陀 譯",
+  "from": "CBETA 大正藏 T13n0412 地藏菩薩本願經（卷上、卷下）",
+  "source": {
+    "cite": "CBETA, T13, no. 412, p. 777c11–789c24",
+    "url": "https://cbetaonline.dila.edu.tw/zh/T13n0412_p0777c11",
+    "api": "https://cbdata.dila.edu.tw/stable/juans?work=T0412&juan=1（juan=2 為卷下）",
+    "lines": "T13n0412_p0777c11 – T13n0412_p0789c24",
+    "fetched": "2026-11-29 (Asia/Taipei)"
   },
-  {
-   "id": "p02",
-   "file": "dizang/02.json",
-   "title": "分身集會品第二",
-   "title_zy": "ㄈㄣ ㄕㄣ ㄐㄧˊ ㄏㄨㄟˋ ㄆㄧㄣˇ ㄉㄧˋ ㄦˋ",
-   "chars": 687,
-   "blocks": 6,
-   "blockStart": 18,
-   "unitStart": 2203,
-   "unitCount": 687
-  },
-  {
-   "id": "p03",
-   "file": "dizang/03.json",
-   "title": "觀眾生業緣品第三",
-   "title_zy": "ㄍㄨㄢ ㄓㄨㄥˋ ㄕㄥ ㄧㄝˋ ㄩㄢˊ ㄆㄧㄣˇ ㄉㄧˋ ㄙㄢ",
-   "chars": 963,
-   "blocks": 12,
-   "blockStart": 24,
-   "unitStart": 2890,
-   "unitCount": 963
-  },
-  {
-   "id": "p04",
-   "file": "dizang/04.json",
-   "title": "閻浮眾生業感品第四",
-   "title_zy": "ㄧㄢˊ ㄈㄨˊ ㄓㄨㄥˋ ㄕㄥ ㄧㄝˋ ㄍㄢˇ ㄆㄧㄣˇ ㄉㄧˋ ㄙˋ",
-   "chars": 2042,
-   "blocks": 22,
-   "blockStart": 36,
-   "unitStart": 3853,
-   "unitCount": 2042
-  },
-  {
-   "id": "p05",
-   "file": "dizang/05.json",
-   "title": "地獄名號品第五",
-   "title_zy": "ㄉㄧˋ ㄩˋ ㄇㄧㄥˊ ㄏㄠˋ ㄆㄧㄣˇ ㄉㄧˋ ㄨˇ",
-   "chars": 830,
-   "blocks": 7,
-   "blockStart": 58,
-   "unitStart": 5895,
-   "unitCount": 830
-  },
-  {
-   "id": "p06",
-   "file": "dizang/06.json",
-   "title": "如來讚歎品第六",
-   "title_zy": "ㄖㄨˊ ㄌㄞˊ ㄗㄢˋ ㄊㄢˋ ㄆㄧㄣˇ ㄉㄧˋ ㄌㄧㄡˋ",
-   "chars": 1909,
-   "blocks": 21,
-   "blockStart": 65,
-   "unitStart": 6725,
-   "unitCount": 1909
-  },
-  {
-   "id": "p07",
-   "file": "dizang/07.json",
-   "title": "利益存亡品第七",
-   "title_zy": "ㄌㄧˋ ㄧˋ ㄘㄨㄣˊ ㄨㄤˊ ㄆㄧㄣˇ ㄉㄧˋ ㄑㄧ",
-   "chars": 989,
-   "blocks": 10,
-   "blockStart": 86,
-   "unitStart": 8634,
-   "unitCount": 989
-  },
-  {
-   "id": "p08",
-   "file": "dizang/08.json",
-   "title": "閻羅王眾讚歎品第八",
-   "title_zy": "ㄧㄢˊ ㄌㄨㄛˊ ㄨㄤˊ ㄓㄨㄥˋ ㄗㄢˋ ㄊㄢˋ ㄆㄧㄣˇ ㄉㄧˋ ㄅㄚ",
-   "chars": 1725,
-   "blocks": 18,
-   "blockStart": 96,
-   "unitStart": 9623,
-   "unitCount": 1725
-  },
-  {
-   "id": "p09",
-   "file": "dizang/09.json",
-   "title": "稱佛名號品第九",
-   "title_zy": "ㄔㄥ ㄈㄛˊ ㄇㄧㄥˊ ㄏㄠˋ ㄆㄧㄣˇ ㄉㄧˋ ㄐㄧㄡˇ",
-   "chars": 751,
-   "blocks": 13,
-   "blockStart": 114,
-   "unitStart": 11348,
-   "unitCount": 751
-  },
-  {
-   "id": "p10",
-   "file": "dizang/10.json",
-   "title": "校量布施功德緣品第十",
-   "title_zy": "ㄒㄧㄠˋ ㄌㄧㄤˋ ㄅㄨˋ ㄕ ㄍㄨㄥ ㄉㄜˊ ㄩㄢˊ ㄆㄧㄣˇ ㄉㄧˋ ㄕˊ",
-   "chars": 1013,
-   "blocks": 14,
-   "blockStart": 127,
-   "unitStart": 12099,
-   "unitCount": 1013
-  },
-  {
-   "id": "p11",
-   "file": "dizang/11.json",
-   "title": "地神護法品第十一",
-   "title_zy": "ㄉㄧˋ ㄕㄣˊ ㄏㄨˋ ㄈㄚˇ ㄆㄧㄣˇ ㄉㄧˋ ㄕˊ ㄧ",
-   "chars": 564,
-   "blocks": 7,
-   "blockStart": 141,
-   "unitStart": 13112,
-   "unitCount": 564
-  },
-  {
-   "id": "p12",
-   "file": "dizang/12.json",
-   "title": "見聞利益品第十二",
-   "title_zy": "ㄐㄧㄢˋ ㄨㄣˊ ㄌㄧˋ ㄧˋ ㄆㄧㄣˇ ㄉㄧˋ ㄕˊ ㄦˋ",
-   "chars": 2327,
-   "blocks": 17,
-   "blockStart": 148,
-   "unitStart": 13676,
-   "unitCount": 2327
-  },
-  {
-   "id": "p13",
-   "file": "dizang/13.json",
-   "title": "囑累人天品第十三",
-   "title_zy": "ㄓㄨˇ ㄌㄟˋ ㄖㄣˊ ㄊㄧㄢ ㄆㄧㄣˇ ㄉㄧˋ ㄕˊ ㄙㄢ",
-   "chars": 1033,
-   "blocks": 11,
-   "blockStart": 165,
-   "unitStart": 16003,
-   "unitCount": 1033
-  }
- ]
+  "notes": [
+    "經文依 CBETA 大正藏 T13n0412（p. 777c11–789c29，「忉利天宮神通品第一」至「合掌而退」），標點、分段照 CBETA；十三品標題為大正藏正文所有，各品另起一頁。",
+    "大正藏此經作卷上、卷下兩卷（卷上第一至第六品，卷下第七至第十三品）。流通本常析為三卷，未依流通本改分卷，也未收入開經偈、迴向偈、或流通本增補的段落。譯者行、卷題、尾題不入正文（譯者見書目）。",
+    "CBETA 對校改字從 CBETA 讀（例如「一恒河」作「一」而非大本作「之」）；校勘註記不收入正文。地獄名「純飛𨪏鏫」之「𨪏」（[金*疾]，U+28A8F）依聲旁讀 ㄐㄧˊ，朗讀見 tts.json。",
+    "注音依教育部《重編國語辭典修訂本》詞條優先，破音字依語境選讀；「一」「不」一律標本調。問句句尾的「不」及答語「不也」之「不」作「否」，讀 ㄈㄡˇ，朗讀唸「否」（River 2026-11-20）。",
+    "地藏、虛空藏、寶藏、三藏之「藏」讀 ㄗㄤˋ；忉利 ㄉㄠ ㄌㄧˋ；南無 ㄋㄚˊ ㄇㄛˊ（教育部詞條，不作陰平 ㄋㄚ）；那由他 ㄋㄨㄛˊ ㄧㄡˊ ㄊㄨㄛ；阿僧祇 ㄚ ㄙㄥ ㄑㄧˊ；般若 ㄅㄛ ㄖㄜˇ；婆羅門 ㄆㄛˊ ㄌㄨㄛˊ ㄇㄣˊ。",
+    "破音字逐處依句意判讀（判讀紀錄 tools/readings/decisions/dizang.tsv）。"
+  ],
+  "hasNotes": true,
+  "progressive": true,
+  "chars": 17036,
+  "units": 17036,
+  "chunks": [
+    {
+      "id": "p01",
+      "file": "dizang/01.json",
+      "title": "忉利天宮神通品第一",
+      "title_zy": "ㄉㄠ ㄌㄧˋ ㄊㄧㄢ ㄍㄨㄥ ㄕㄣˊ ㄊㄨㄥ ㄆㄧㄣˇ ㄉㄧˋ ㄧ",
+      "chars": 2203,
+      "blocks": 18,
+      "blockStart": 0,
+      "unitStart": 0,
+      "unitCount": 2203
+    },
+    {
+      "id": "p02",
+      "file": "dizang/02.json",
+      "title": "分身集會品第二",
+      "title_zy": "ㄈㄣ ㄕㄣ ㄐㄧˊ ㄏㄨㄟˋ ㄆㄧㄣˇ ㄉㄧˋ ㄦˋ",
+      "chars": 687,
+      "blocks": 6,
+      "blockStart": 18,
+      "unitStart": 2203,
+      "unitCount": 687
+    },
+    {
+      "id": "p03",
+      "file": "dizang/03.json",
+      "title": "觀眾生業緣品第三",
+      "title_zy": "ㄍㄨㄢ ㄓㄨㄥˋ ㄕㄥ ㄧㄝˋ ㄩㄢˊ ㄆㄧㄣˇ ㄉㄧˋ ㄙㄢ",
+      "chars": 963,
+      "blocks": 12,
+      "blockStart": 24,
+      "unitStart": 2890,
+      "unitCount": 963
+    },
+    {
+      "id": "p04",
+      "file": "dizang/04.json",
+      "title": "閻浮眾生業感品第四",
+      "title_zy": "ㄧㄢˊ ㄈㄨˊ ㄓㄨㄥˋ ㄕㄥ ㄧㄝˋ ㄍㄢˇ ㄆㄧㄣˇ ㄉㄧˋ ㄙˋ",
+      "chars": 2042,
+      "blocks": 22,
+      "blockStart": 36,
+      "unitStart": 3853,
+      "unitCount": 2042
+    },
+    {
+      "id": "p05",
+      "file": "dizang/05.json",
+      "title": "地獄名號品第五",
+      "title_zy": "ㄉㄧˋ ㄩˋ ㄇㄧㄥˊ ㄏㄠˋ ㄆㄧㄣˇ ㄉㄧˋ ㄨˇ",
+      "chars": 830,
+      "blocks": 7,
+      "blockStart": 58,
+      "unitStart": 5895,
+      "unitCount": 830
+    },
+    {
+      "id": "p06",
+      "file": "dizang/06.json",
+      "title": "如來讚歎品第六",
+      "title_zy": "ㄖㄨˊ ㄌㄞˊ ㄗㄢˋ ㄊㄢˋ ㄆㄧㄣˇ ㄉㄧˋ ㄌㄧㄡˋ",
+      "chars": 1909,
+      "blocks": 21,
+      "blockStart": 65,
+      "unitStart": 6725,
+      "unitCount": 1909
+    },
+    {
+      "id": "p07",
+      "file": "dizang/07.json",
+      "title": "利益存亡品第七",
+      "title_zy": "ㄌㄧˋ ㄧˋ ㄘㄨㄣˊ ㄨㄤˊ ㄆㄧㄣˇ ㄉㄧˋ ㄑㄧ",
+      "chars": 989,
+      "blocks": 10,
+      "blockStart": 86,
+      "unitStart": 8634,
+      "unitCount": 989
+    },
+    {
+      "id": "p08",
+      "file": "dizang/08.json",
+      "title": "閻羅王眾讚歎品第八",
+      "title_zy": "ㄧㄢˊ ㄌㄨㄛˊ ㄨㄤˊ ㄓㄨㄥˋ ㄗㄢˋ ㄊㄢˋ ㄆㄧㄣˇ ㄉㄧˋ ㄅㄚ",
+      "chars": 1725,
+      "blocks": 18,
+      "blockStart": 96,
+      "unitStart": 9623,
+      "unitCount": 1725
+    },
+    {
+      "id": "p09",
+      "file": "dizang/09.json",
+      "title": "稱佛名號品第九",
+      "title_zy": "ㄔㄥ ㄈㄛˊ ㄇㄧㄥˊ ㄏㄠˋ ㄆㄧㄣˇ ㄉㄧˋ ㄐㄧㄡˇ",
+      "chars": 751,
+      "blocks": 13,
+      "blockStart": 114,
+      "unitStart": 11348,
+      "unitCount": 751
+    },
+    {
+      "id": "p10",
+      "file": "dizang/10.json",
+      "title": "校量布施功德緣品第十",
+      "title_zy": "ㄒㄧㄠˋ ㄌㄧㄤˋ ㄅㄨˋ ㄕ ㄍㄨㄥ ㄉㄜˊ ㄩㄢˊ ㄆㄧㄣˇ ㄉㄧˋ ㄕˊ",
+      "chars": 1013,
+      "blocks": 14,
+      "blockStart": 127,
+      "unitStart": 12099,
+      "unitCount": 1013
+    },
+    {
+      "id": "p11",
+      "file": "dizang/11.json",
+      "title": "地神護法品第十一",
+      "title_zy": "ㄉㄧˋ ㄕㄣˊ ㄏㄨˋ ㄈㄚˇ ㄆㄧㄣˇ ㄉㄧˋ ㄕˊ ㄧ",
+      "chars": 564,
+      "blocks": 7,
+      "blockStart": 141,
+      "unitStart": 13112,
+      "unitCount": 564
+    },
+    {
+      "id": "p12",
+      "file": "dizang/12.json",
+      "title": "見聞利益品第十二",
+      "title_zy": "ㄐㄧㄢˋ ㄨㄣˊ ㄌㄧˋ ㄧˋ ㄆㄧㄣˇ ㄉㄧˋ ㄕˊ ㄦˋ",
+      "chars": 2327,
+      "blocks": 17,
+      "blockStart": 148,
+      "unitStart": 13676,
+      "unitCount": 2327
+    },
+    {
+      "id": "p13",
+      "file": "dizang/13.json",
+      "title": "囑累人天品第十三",
+      "title_zy": "ㄓㄨˇ ㄌㄟˋ ㄖㄣˊ ㄊㄧㄢ ㄆㄧㄣˇ ㄉㄧˋ ㄕˊ ㄙㄢ",
+      "chars": 1033,
+      "blocks": 11,
+      "blockStart": 165,
+      "unitStart": 16003,
+      "unitCount": 1033
+    }
+  ]
 }
