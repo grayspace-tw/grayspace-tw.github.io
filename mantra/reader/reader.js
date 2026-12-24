@@ -992,6 +992,14 @@ getJSON('books/index.json').then(function(idx){
     return (N.data.sections||[]).length-1;
   }
   function updateToggle(){ var t=sheet.querySelector('.nt-toggle'); if(!t) return; t.setAttribute('aria-checked',N.on?'true':'false'); t.querySelector('.nt-sw').textContent=N.on?'開':'關'; t.classList.toggle('off',!N.on); }
+  /* 詳細解釋（River 2026-12-24）：小段若有 explain（字串或字串陣列，陣列每個元素是一段），顯示在大意與重點之下、本頁詞彙之前。沒有 explain 的經完全不變。 */
+  function explainHTML(s){
+    var ex=s&&s.explain, ps=[];
+    if(typeof ex==='string') ps=[ex]; else if(ex&&typeof ex.length==='number'){ for(var k=0;k<ex.length;k++) if(typeof ex[k]==='string') ps.push(ex[k]); }
+    ps=ps.filter(function(p){ return p.trim()!==''; });
+    if(!ps.length) return '';
+    return '<div class="nt-explain"><div class="nt-lbl">詳細解釋</div>'+ps.map(function(p){ return '<p>'+esc(p)+'</p>'; }).join('')+'</div>';
+  }
   function showSection(i){
     var S=N.data.sections||[]; i=Math.max(0,Math.min(S.length-1,i)); N.sheetSec=i; var s=S[i];
     var v=visibleInfo(), here=currentSection();
@@ -1003,6 +1011,7 @@ getJSON('books/index.json').then(function(idx){
       '<h2 class="nt-title">'+esc(s.title)+'</h2>'+
       '<p class="nt-sum">'+esc(s.summary)+'</p>'+
       (s.note?'<p class="nt-note"><span>重點</span>'+esc(s.note)+'</p>':'')+
+      explainHTML(s)+
       '<div class="nt-terms"><div class="nt-lbl">本頁詞彙</div><div class="nt-chips">'+chips+'</div></div></div>'+
       '<div class="nt-ft"><button type="button" class="nt-toggle" role="switch"><span>經文詞彙標示：</span><span class="nt-sw"></span></button></div>';
     updateToggle();

@@ -215,3 +215,10 @@ html.notes-marks .c.nt .h{background-image:radial-gradient(circle,rgba(150,84,32
 .nt-rd{font:15px system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;color:var(--zy);margin-left:10px;letter-spacing:0}
 .nt-brief{font-size:17px;line-height:1.8;margin:0 0 10px}
 .nt-ctx{font-size:15px;line-height:1.7;margin:0;color:#4a3b2e}
+
+/* 詳細解釋（River 2026-12-24）：只在小段有 explain 時出現，放在大意與重點之下 */
+.nt-explain{border-top:1px dashed var(--rule);margin-top:12px;padding-top:10px}
+.nt-explain .nt-lbl{margin-bottom:6px;letter-spacing:.1em}
+.nt-explain p{font-size:16.5px;line-height:1.9;margin:0 0 12px;text-align:justify}
+.nt-explain p:last-child{margin-bottom:4px}
+@media (min-width:900px){.nt-explain p{font-size:17px;line-height:1.95}}
