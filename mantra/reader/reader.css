@@ -230,3 +230,7 @@ html.notes-marks .c.nt .h{background-image:radial-gradient(circle,rgba(150,84,32
   padding:8px 22px 12px;box-sizing:border-box;position:relative}
 .sheet.nt-insert .nt-body{overscroll-behavior:contain}
 @media (max-width:600px){.sheet.nt-insert .nt-page{padding:6px 14px 10px}}
+
+/* 隱形捲軸（River 2026-12-24）：閱讀頁與註釋的捲軸隱藏，仍可用滑動、滾輪與翻頁 */
+#sc,#libv,#tpvmenu,#jmenu,#ntpop,.nt-body{scrollbar-width:none;-ms-overflow-style:none}
+#sc::-webkit-scrollbar,#libv::-webkit-scrollbar,#tpvmenu::-webkit-scrollbar,#jmenu::-webkit-scrollbar,#ntpop::-webkit-scrollbar,.nt-body::-webkit-scrollbar{width:0;height:0;display:none}
