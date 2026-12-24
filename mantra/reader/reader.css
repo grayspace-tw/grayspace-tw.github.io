@@ -222,3 +222,11 @@ html.notes-marks .c.nt .h{background-image:radial-gradient(circle,rgba(150,84,32
 .nt-explain p{font-size:16.5px;line-height:1.9;margin:0 0 12px;text-align:justify}
 .nt-explain p:last-child{margin-bottom:4px}
 @media (min-width:900px){.nt-explain p{font-size:17px;line-height:1.95}}
+
+/* 預覽（2026-12-24）：註釋插頁——插在目前這一屏與下一屏之間的一屏，沿用紙色、楷體與原註釋樣式 */
+.sheet.nt-insert{flex-direction:row;justify-content:center;align-items:stretch}
+.sheet.nt-insert .nt-page{display:flex;flex-direction:column;width:100%;max-width:1100px;height:100%;min-height:0;
+  background:var(--paper);color:var(--ink);font-family:var(--kai);box-shadow:0 2px 12px rgba(50,35,15,.22);border-radius:2px;
+  padding:8px 22px 12px;box-sizing:border-box;position:relative}
+.sheet.nt-insert .nt-body{overscroll-behavior:contain}
+@media (max-width:600px){.sheet.nt-insert .nt-page{padding:6px 14px 10px}}

@@ -873,6 +873,8 @@ getJSON('books/index.json').then(function(idx){
   var MARK_KEY='reader.notes.marks';
   try{ N.on=localStorage.getItem(MARK_KEY)!=='0'; }catch(e){}
   var btn=null, pop=null, sheet=null, back=null;
+  /* 預覽（2026-12-24）：註釋改成插在目前這一屏與下一屏之間的一屏，不再用 #ntsheet 對話框 */
+  var ins=null, insOpen=false, insAt=-1, insView=false;
 
   function curUnitStart(){
     var ck=st.chunk;
@@ -926,23 +928,24 @@ getJSON('books/index.json').then(function(idx){
     btn=D.createElement('button'); btn.type='button'; btn.id='ntbtn'; btn.hidden=true;
     btn.textContent='註'; btn.title='本頁註釋'; btn.setAttribute('aria-label','本頁註釋'); btn.setAttribute('aria-haspopup','dialog');
     var g=$('fp')&&$('fp').parentNode; if(g&&g.parentNode===$('bar')) g.parentNode.insertBefore(btn,g.nextSibling); else $('bar').appendChild(btn);
-    btn.onclick=function(e){ e.stopPropagation(); if(sheet&&!sheet.hidden&&sheet.dataset.mode==='sec') closeSheet(); else openSection(); };
+    btn.onclick=function(e){ e.stopPropagation(); if(insertOpen()&&onInsertScreen()) closeSheet(); else openSection(); };
+    btn.setAttribute('aria-haspopup','false');
 
     back=D.createElement('div'); back.id='ntback'; back.hidden=true; D.body.appendChild(back);
     pop=D.createElement('div'); pop.id='ntpop'; pop.hidden=true; pop.setAttribute('role','dialog'); pop.setAttribute('aria-label','詞彙解釋'); D.body.appendChild(pop);
     sheet=D.createElement('div'); sheet.id='ntsheet'; sheet.hidden=true; sheet.setAttribute('role','dialog'); sheet.setAttribute('aria-modal','true'); sheet.setAttribute('aria-label','本頁註釋'); D.body.appendChild(sheet);
 
-    back.addEventListener('click',function(){ closeAll(); });
+    back.addEventListener('click',function(){ var keep=insertOpen(); if(pop) pop.hidden=true; back.hidden=true; N.termReturn=false; if(keep&&insView) scrollToInsert(false); });
     pop.addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b) return;
-      if(b.classList.contains('nt-x')){ if(N.termReturn){ N.termReturn=false; pop.hidden=true; sheet.hidden=false; } else closeAll(); }
-      else if(b.classList.contains('nt-back')){ N.termReturn=false; pop.hidden=true; sheet.hidden=false; } });
-    sheet.addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b) return;
+      if(b.classList.contains('nt-x')){ if(N.termReturn){ N.termReturn=false; pop.hidden=true; back.hidden=true; if(insertOpen()&&insView) scrollToInsert(false); } else { var keep=insertOpen(); pop.hidden=true; back.hidden=true; N.termReturn=false; if(keep&&insView) scrollToInsert(false); } }
+      else if(b.classList.contains('nt-back')){ N.termReturn=false; pop.hidden=true; back.hidden=true; if(insertOpen()&&insView) scrollToInsert(false); } });
+    insClick=function(e){ var b=e.target.closest('button'); if(!b) return;
       if(b.classList.contains('nt-x')) closeSheet();
       else if(b.classList.contains('nt-prev')) showSection(N.sheetSec-1);
       else if(b.classList.contains('nt-next')) showSection(N.sheetSec+1);
       else if(b.classList.contains('nt-toggle')){ N.on=!N.on; try{ localStorage.setItem(MARK_KEY,N.on?'1':'0'); }catch(x){} applyMarks(); updateToggle(); }
-      else if(b.classList.contains('nt-chip')){ openTermByName(b.getAttribute('data-term'), true); } });
-    D.addEventListener('keydown',function(e){ if((e.key==='Escape'||e.key==='Esc')&&((pop&&!pop.hidden)||(sheet&&!sheet.hidden))) closeAll(); });
+      else if(b.classList.contains('nt-chip')){ openTermByName(b.getAttribute('data-term'), true); } };
+    D.addEventListener('keydown',function(e){ if((e.key==='Escape'||e.key==='Esc')&&((pop&&!pop.hidden)||insertOpen())) closeSheet(); });
     // 點詞：在捕獲階段攔截，避免觸發 tts.js 的「點字朗讀」
     sc.addEventListener('click',function(e){
       if(!N.data||!N.on||st.book&&st.book.id!==N.bookId) return;
@@ -951,8 +954,36 @@ getJSON('books/index.json').then(function(idx){
       var o=N.occ[+c.getAttribute('data-nt')]; if(o) openTermByName(o.term,false);
     },true);
   }
-  function closeAll(){ if(pop) pop.hidden=true; if(sheet) sheet.hidden=true; if(back) back.hidden=true; N.termReturn=false; }
-  function closeSheet(){ closeAll(); if(btn) btn.focus({preventScroll:true}); }
+  var insClick=null;
+  function insertOpen(){ return !!(insOpen&&ins&&ins.isConnected); }
+  /* 插頁：一個和經文屏一樣高的 .sheet，放在目前這一屏（st.sheets[k]）後面、下一屏前面的分隔線之前 */
+  function makeInsert(){
+    if(ins) return ins;
+    ins=D.createElement('div'); ins.className='sheet nt-insert'; ins.setAttribute('role','region'); ins.setAttribute('aria-label','本屏註釋');
+    ins.innerHTML='<div class="nt-page" id="ntinsert"></div>';
+    ins.addEventListener('click',function(e){ if(insClick) insClick(e); });
+    /* 插頁裡上下捲動時，不要讓閱讀區跟著翻屏 */
+    ins.addEventListener('wheel',function(e){ e.stopPropagation(); },{passive:true});
+    ins.addEventListener('touchstart',function(e){ e.stopPropagation(); },{passive:true});
+    ins.addEventListener('touchend',function(e){ e.stopPropagation(); },{passive:true});
+    return ins;
+  }
+  function placeInsert(k){
+    var base=st.sheets[k]; if(!base) return false;
+    makeInsert();
+    ins.style.height=base.style.height||(st.layout&&st.layout.H?st.layout.H+'px':'');
+    if(base.nextSibling!==ins) base.parentNode.insertBefore(ins, base.nextSibling);
+    insAt=k; return true;
+  }
+  function scrollToInsert(smooth){ if(insertOpen()) sc.scrollTo({top:ins.offsetTop,behavior:smooth?'smooth':'auto'}); }
+  function removeInsert(){ if(ins&&ins.parentNode) ins.parentNode.removeChild(ins); insOpen=false; insView=false; }
+  function closeAll(){ if(pop) pop.hidden=true; if(sheet) sheet.hidden=true; if(back) back.hidden=true; N.termReturn=false; removeInsert(); }
+  function closeSheet(){
+    var was=insertOpen(), k=insAt;
+    closeAll();
+    if(was&&st.sheets[k]){ st.cur=k; ensureWindow(k); sc.scrollTo({top:st.sheets[k].offsetTop,behavior:'smooth'}); label(); laterPos(); }
+    if(btn) btn.focus({preventScroll:true});
+  }
 
   function termHTML(w){
     var t=termInfo(w)||{term:w,brief:'',context:''};
@@ -964,7 +995,7 @@ getJSON('books/index.json').then(function(idx){
   function openTermByName(w,fromSheet){
     ensureUI();
     N.termReturn=!!fromSheet;
-    if(fromSheet) sheet.hidden=true; else sheet.hidden=true;
+    sheet.hidden=true;
     pop.innerHTML=termHTML(w); pop.hidden=false; back.hidden=false;
     pop.scrollTop=0;
   }
@@ -991,7 +1022,7 @@ getJSON('books/index.json').then(function(idx){
     for(var p=v.p0+v.per;st.pages&&p<st.pages.length;p++){ var P=st.pages[p], f=null; (P.cols||[]).forEach(function(cl){ (cl.ui||[]).forEach(function(u){ if(f==null&&u!=null) f=+u; }); }); if(f!=null) return sectionOf(f); }
     return (N.data.sections||[]).length-1;
   }
-  function updateToggle(){ var t=sheet.querySelector('.nt-toggle'); if(!t) return; t.setAttribute('aria-checked',N.on?'true':'false'); t.querySelector('.nt-sw').textContent=N.on?'開':'關'; t.classList.toggle('off',!N.on); }
+  function updateToggle(){ var t=ins&&ins.querySelector('.nt-toggle'); if(!t) return; t.setAttribute('aria-checked',N.on?'true':'false'); t.querySelector('.nt-sw').textContent=N.on?'開':'關'; t.classList.toggle('off',!N.on); }
   /* 詳細解釋（River 2026-12-24）：小段若有 explain（字串或字串陣列，陣列每個元素是一段），顯示在大意與重點之下、本頁詞彙之前。沒有 explain 的經完全不變。 */
   function explainHTML(s){
     var ex=s&&s.explain, ps=[];
@@ -1004,6 +1035,7 @@ getJSON('books/index.json').then(function(idx){
     var S=N.data.sections||[]; i=Math.max(0,Math.min(S.length-1,i)); N.sheetSec=i; var s=S[i];
     var v=visibleInfo(), here=currentSection();
     var chips=v.terms.length?v.terms.map(function(t){ return '<button type="button" class="nt-chip" data-term="'+esc(t.term)+'">'+esc(t.term)+'</button>'; }).join(''):'<span class="nt-none">這一頁沒有標示的詞彙</span>';
+    var sheet=ins.querySelector('.nt-page');
     sheet.dataset.mode='sec';
     sheet.innerHTML='<div class="nt-hd"><div class="nt-nav"><button type="button" class="nt-prev" aria-label="上一段"'+(i<=0?' disabled':'')+'>‹ 上一段</button><button type="button" class="nt-next" aria-label="下一段"'+(i>=S.length-1?' disabled':'')+'>下一段 ›</button></div>'+
       '<span class="nt-idx">第 '+(i+1)+' ／ '+S.length+' 段</span><button type="button" class="nt-x" aria-label="關閉">✕</button></div>'+
@@ -1017,9 +1049,17 @@ getJSON('books/index.json').then(function(idx){
     updateToggle();
     sheet.querySelector('.nt-body').scrollTop=0;
   }
-  function openSection(){ if(!N.data) return; ensureUI(); pop.hidden=true; showSection(currentSection()); sheet.hidden=false; back.hidden=false; }
+  function openSection(){
+    if(!N.data||!st.sheets.length) return; ensureUI(); pop.hidden=true; back.hidden=true; sheet.hidden=true;
+    var k=st.cur;
+    if(insertOpen()&&ins.parentNode) ins.parentNode.removeChild(ins);   /* 插頁開著但人在別屏：把插頁移到目前這一屏後面 */
+    if(!placeInsert(k)) return;
+    insOpen=true; insView=true;
+    showSection(currentSection());
+    scrollToInsert(true);
+  }
 
-  function reset(){ closeAll(); N.data=null; N.bookId=null; N.occ=null; N.cells=null; R.classList.remove('notes-marks','notes-book'); if(btn) btn.hidden=true; }
+  function reset(){ closeAll(); insAt=-1; N.data=null; N.bookId=null; N.occ=null; N.cells=null; R.classList.remove('notes-marks','notes-book'); if(btn) btn.hidden=true; }
   function load(b){
     if(!b||b.hasNotes!==true){ reset(); return; }
     var bid=b.id;
@@ -1038,8 +1078,28 @@ getJSON('books/index.json').then(function(idx){
   }
   (window.__readerHooks=window.__readerHooks||[]).push(function(n){
     if(n==='book'){ load(st.book); return; }
+    if(n==='layout'&&insOpen&&N.data&&st.sheets.length){
+      /* 重新分頁（轉向、改字級）會清空閱讀區，插頁要重新放回目前這一屏後面 */
+      var k=Math.max(0,Math.min(st.sheets.length-1,insAt));
+      insOpen=false;
+      if(placeInsert(k)){ insOpen=true; showSection(N.sheetSec); if(insView) setTimeout(function(){ scrollToInsert(false); },0); }
+    }
     if(N.data) applyMarks();
   });
+  /* 在插頁上按「上一頁」或往前的方向鍵：先回到插頁前面那一屏經文，而不是跳過它回到更前面一屏 */
+  function onInsertScreen(){ return insertOpen() && Math.abs(ins.getBoundingClientRect().top-sc.getBoundingClientRect().top) < sc.clientHeight*0.5; }   /* 注意：offsetTop 不是相對閱讀區，要用畫面座標 */
+  function backToAnchor(e){ if(!onInsertScreen()||!st.sheets[insAt]) return; e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
+    sc.scrollTo({top:st.sheets[insAt].offsetTop,behavior:'smooth'}); }
+  $('pv').addEventListener('click',backToAnchor,true);
+  D.addEventListener('keydown',function(e){ if(e.ctrlKey||e.metaKey||e.altKey) return; var tn=(e.target&&e.target.tagName)||''; if(tn==='INPUT'||tn==='SELECT'||tn==='TEXTAREA') return;
+    var k=e.key; if(k==='ArrowUp'||k==='ArrowRight'||k==='PageUp'||((k===' '||k==='Spacebar')&&e.shiftKey&&tn!=='BUTTON')) backToAnchor(e); },true);
+  /* 記錄使用者目前看的是插頁還是經文屏（只影響關閉詞彙彈窗後回到哪裡） */
+  sc.addEventListener('scroll',function(){
+    if(!insertOpen()) return;
+    var top=sc.scrollTop, h=sc.clientHeight;
+    insView=Math.abs(ins.getBoundingClientRect().top-sc.getBoundingClientRect().top)<h*0.5;
+    if(btn) btn.setAttribute('aria-pressed',insView?'true':'false');
+  },{passive:true});
   if(window.MutationObserver) new MutationObserver(function(){ if(N.data&&N.on) markDOM(); }).observe(sc,{childList:true,subtree:true});
   window.__readerNotes=N;
 })();
