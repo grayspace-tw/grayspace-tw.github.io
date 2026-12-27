@@ -890,7 +890,7 @@ getJSON('books/index.json').then(function(idx){
   }
   function buildIndex(b, startIdx){
     var units=unitsOfBook(b, startIdx), text='', map=[], cellOf={};
-    units.forEach(function(u){ u.cs.forEach(function(x,k){ text+=x[0]; map.push([u.i,k]); }); cellOf[u.i]=u.cs.map(function(x){return x[0];}); });
+    units.forEach(function(u){ u.cs.forEach(function(x,k){ text+=x[0]; for(var z=0;z<x[0].length;z++) map.push([u.i,k]); }); cellOf[u.i]=u.cs.map(function(x){return x[0];}); });
     var terms=(N.data.terms||[]).slice().sort(function(a,b){ return b.term.length-a.term.length; });
     var taken=new Uint8Array(text.length), occ=[], cells={};
     terms.forEach(function(t){
