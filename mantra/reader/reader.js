@@ -944,7 +944,9 @@ getJSON('books/index.json').then(function(idx){
       else if(b.classList.contains('nt-prev')) showSection(N.sheetSec-1);
       else if(b.classList.contains('nt-next')) showSection(N.sheetSec+1);
       else if(b.classList.contains('nt-toggle')){ N.on=!N.on; try{ localStorage.setItem(MARK_KEY,N.on?'1':'0'); }catch(x){} applyMarks(); updateToggle(); }
-      else if(b.classList.contains('nt-chip')){ openTermByName(b.getAttribute('data-term'), true); } };
+      else if(b.classList.contains('nt-chip')){ openTermByName(b.getAttribute('data-term'), true); }
+      else if(b.classList.contains('nt-fig')){ openFig(b.getAttribute('data-fig'), b.getAttribute('data-sec')); }
+      else if(b.classList.contains('nt-figsw')){ e.preventDefault(); e.stopPropagation(); figSwitch(b.getAttribute('data-fig'), +b.getAttribute('data-d')); } };
     D.addEventListener('keydown',function(e){ if((e.key==='Escape'||e.key==='Esc')&&((pop&&!pop.hidden)||insertOpen())) closeSheet(); });
     // 點詞：在捕獲階段攔截，避免觸發 tts.js 的「點字朗讀」
     sc.addEventListener('click',function(e){
@@ -977,7 +979,7 @@ getJSON('books/index.json').then(function(idx){
   }
   function scrollToInsert(smooth){ if(insertOpen()) sc.scrollTo({top:ins.offsetTop,behavior:smooth?'smooth':'auto'}); }
   function removeInsert(){ if(ins&&ins.parentNode) ins.parentNode.removeChild(ins); insOpen=false; insView=false; }
-  function closeAll(){ if(pop) pop.hidden=true; if(sheet) sheet.hidden=true; if(back) back.hidden=true; N.termReturn=false; removeInsert(); }
+  function closeAll(){ closeFig(); if(pop) pop.hidden=true; if(sheet) sheet.hidden=true; if(back) back.hidden=true; N.termReturn=false; removeInsert(); }
   function closeSheet(){
     var was=insertOpen(), k=insAt;
     closeAll();
@@ -1031,6 +1033,95 @@ getJSON('books/index.json').then(function(idx){
     if(!ps.length) return '';
     return '<div class="nt-explain"><div class="nt-lbl">詳細解釋</div>'+ps.map(function(p){ return '<p>'+esc(p)+'</p>'; }).join('')+'</div>';
   }
+
+  /* 註釋插頁中的佛菩薩圖像：每尊最多五張，可切換 */
+  var figBox=null, figIdx={}, figCur=null;
+  function figList(s){
+    var F=(N.data&&N.data.figures)||[];
+    return F.filter(function(f){ return f.sections.indexOf(s.id)>=0; }).sort(function(a,b){ return (a.order[s.id]||0)-(b.order[s.id]||0); });
+  }
+  function figGet(key){ return ((N.data&&N.data.figures)||[]).filter(function(x){ return x.key===key; })[0]; }
+  function figImgs(f){ return (f.images&&f.images.length)?f.images:[f]; }
+  function figAt(f){ var n=figImgs(f).length, i=figIdx[N.bookId+':'+f.key]||0; return i<n?i:0; }
+  function figSrc(im){ return 'images/'+esc(N.bookId)+'/'+esc(im.file); }
+  function figCredit(im){
+    if(im.schematic) return '示意圖：'+esc(im.schematicNote||'依經文描述繪製的示意圖，並非現存的藝術作品。');
+    var lic=im.licenseUrl?'<a href="'+esc(im.licenseUrl)+'" target="_blank" rel="noopener">'+esc(im.license)+'</a>':esc(im.license);
+    return esc(im.title)+'・'+esc(im.by)+'・'+lic+'・<a href="'+esc(im.source)+'" target="_blank" rel="noopener">來源</a>';
+  }
+  function figTag(im){ return '<i class="nt-figtag"'+(im.schematic?'':' hidden')+'>示意</i>'; }
+  function figNav(f,cls){
+    var n=figImgs(f).length; if(n<2) return '';
+    return '<div class="'+cls+'" data-fig="'+esc(f.key)+'"><button type="button" class="nt-figsw" data-fig="'+esc(f.key)+'" data-d="-1" aria-label="上一張圖像">‹</button>'+
+      '<span class="nt-fign" aria-live="polite">'+(figAt(f)+1)+'/'+n+'</span>'+
+      '<button type="button" class="nt-figsw" data-fig="'+esc(f.key)+'" data-d="1" aria-label="下一張圖像">›</button></div>';
+  }
+  function figHTML(s){
+    var L=figList(s); if(!L.length) return '';
+    return '<div class="nt-figs"><div class="nt-lbl">佛菩薩圖像</div><div class="nt-figgrid">'+L.map(function(f){
+      var nm=f.labels[s.id]||f.figure, im=figImgs(f)[figAt(f)];
+      return '<div class="nt-figcell" data-fig="'+esc(f.key)+'"><button type="button" class="nt-fig" data-fig="'+esc(f.key)+'" data-sec="'+s.id+'"><img loading="lazy" decoding="async" src="'+figSrc(im)+'" alt="'+esc(nm)+'">'+figTag(im)+'<span>'+esc(nm)+'</span></button>'+figNav(f,'nt-fignav')+'</div>';
+    }).join('')+'</div><details class="nt-figcred"><summary>圖像來源與授權</summary><ul>'+L.map(function(f){
+      var nm=esc(f.labels[s.id]||f.figure), I=figImgs(f);
+      if(I.length<2) return '<li>'+nm+'：'+figCredit(I[0])+'</li>';
+      return '<li>'+nm+'<ol>'+I.map(function(im){ return '<li>'+figCredit(im)+'</li>'; }).join('')+'</ol></li>';
+    }).join('')+'</ul></details></div>';
+  }
+  function figSwitch(key,d){
+    var f=figGet(key); if(!f) return;
+    var I=figImgs(f), n=I.length; if(n<2) return;
+    var i=(figAt(f)+d+n)%n; figIdx[N.bookId+':'+key]=i;
+    var cells=D.querySelectorAll('.nt-figcell');
+    for(var k=0;k<cells.length;k++){ if(cells[k].getAttribute('data-fig')!==key) continue;
+      cells[k].querySelector('img').src='images/'+N.bookId+'/'+I[i].file;
+      var tg=cells[k].querySelector('.nt-figtag'); if(tg) tg.hidden=!I[i].schematic;
+      var c=cells[k].querySelector('.nt-fign'); if(c) c.textContent=(i+1)+'/'+n; }
+    if(figBox&&!figBox.hidden&&figCur&&figCur.key===key) figFill();
+  }
+  function figFill(){
+    var f=figGet(figCur.key), I=figImgs(f), i=figAt(f), im=I[i], nm=f.labels[figCur.sec]||f.figure;
+    var img=figBox.querySelector('img'); img.src='images/'+N.bookId+'/'+im.file; img.alt=nm;
+    var c=figBox.querySelector('.nt-fign'); if(c) c.textContent=(i+1)+'/'+I.length;
+    figBox.querySelector('.nt-figtag').hidden=!im.schematic;
+    var note=im.note!==undefined?im.note:f.note;
+    figBox.querySelector('figcaption').innerHTML='<b>'+esc(nm)+'</b>'+(note?'<p>'+esc(note)+'</p>':'')+'<small>'+figCredit(im)+'</small>';
+  }
+  function closeFig(){ if(!figBox||figBox.hidden) return; figBox.hidden=true;
+    var cells=D.querySelectorAll('.nt-fig');
+    for(var k=0;k<cells.length;k++) if(figCur&&cells[k].getAttribute('data-fig')===figCur.key){ cells[k].focus({preventScroll:true}); break; } }
+  function openFig(key,sec){
+    var f=figGet(key); if(!f) return;
+    if(!figBox){ figBox=D.createElement('div'); figBox.id='ntfig'; figBox.setAttribute('role','dialog'); figBox.setAttribute('aria-modal','true'); D.body.appendChild(figBox);
+      figBox.addEventListener('click',function(e){ e.stopPropagation();
+        var b=e.target.closest&&e.target.closest('.nt-figsw');
+        if(b){ figSwitch(b.getAttribute('data-fig'),+b.getAttribute('data-d')); return; }
+        if(e.target===figBox||e.target.closest('.ntfig-x')) closeFig(); });
+      ['wheel','touchstart','touchmove','touchend','pointerdown','pointerup'].forEach(function(t){ figBox.addEventListener(t,function(e){ e.stopPropagation(); }); }); }
+    var nm=f.labels[sec]||f.figure;
+    figCur={key:key,sec:sec};
+    figBox.setAttribute('aria-label',nm);
+    figBox.innerHTML='<figure><button type="button" class="ntfig-x" aria-label="關閉">✕</button><div class="ntfig-pic"><img alt="'+esc(nm)+'"><i class="nt-figtag" hidden>示意</i></div>'+figNav(f,'ntfig-nav')+'<figcaption></figcaption></figure>';
+    figFill();
+    figBox.hidden=false; figBox.querySelector('.ntfig-x').focus({preventScroll:true});
+  }
+  /* 切換圖像時不讓閱讀頁翻頁：在 window 捕獲階段先攔下 */
+  window.addEventListener('keydown',function(e){
+    if(e.ctrlKey||e.metaKey||e.altKey) return;
+    var k=e.key, t=e.target;
+    if(figBox&&!figBox.hidden){
+      e.stopPropagation();
+      if(k==='Escape'||k==='Esc'){ e.preventDefault(); closeFig(); }
+      else if(k==='ArrowLeft'||k==='ArrowRight'){ e.preventDefault(); if(figCur) figSwitch(figCur.key,k==='ArrowLeft'?-1:1); }
+      else if(k==='ArrowUp'||k==='ArrowDown'||k==='PageUp'||k==='PageDown'||k==='Home'||k==='End'||((k===' '||k==='Spacebar')&&!(t&&t.tagName==='BUTTON'))) e.preventDefault();
+      return;
+    }
+    var cell=t&&t.closest&&t.closest('.nt-figcell');
+    if(cell&&(k==='ArrowLeft'||k==='ArrowRight')){
+      var f=figGet(cell.getAttribute('data-fig'));
+      if(f&&figImgs(f).length>1){ e.preventDefault(); e.stopPropagation(); figSwitch(f.key,k==='ArrowLeft'?-1:1); }
+    }
+  },true);
+
   function showSection(i){
     var S=N.data.sections||[]; i=Math.max(0,Math.min(S.length-1,i)); N.sheetSec=i; var s=S[i];
     var v=visibleInfo(), here=currentSection();
@@ -1043,6 +1134,7 @@ getJSON('books/index.json').then(function(idx){
       '<h2 class="nt-title">'+esc(s.title)+'</h2>'+
       '<p class="nt-sum">'+esc(s.summary)+'</p>'+
       (s.note?'<p class="nt-note"><span>重點</span>'+esc(s.note)+'</p>':'')+
+      figHTML(s)+
       explainHTML(s)+
       '<div class="nt-terms"><div class="nt-lbl">本頁詞彙</div><div class="nt-chips">'+chips+'</div></div></div>'+
       '<div class="nt-ft"><button type="button" class="nt-toggle" role="switch"><span>經文詞彙標示：</span><span class="nt-sw"></span></button></div>';

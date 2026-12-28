@@ -234,3 +234,39 @@ html.notes-marks .c.nt .h{background-image:radial-gradient(circle,rgba(150,84,32
 /* 隱形捲軸（River 2026-12-24）：閱讀頁與註釋的捲軸隱藏，仍可用滑動、滾輪與翻頁 */
 #sc,#libv,#tpvmenu,#jmenu,#ntpop,.nt-body{scrollbar-width:none;-ms-overflow-style:none}
 #sc::-webkit-scrollbar,#libv::-webkit-scrollbar,#tpvmenu::-webkit-scrollbar,#jmenu::-webkit-scrollbar,#ntpop::-webkit-scrollbar,.nt-body::-webkit-scrollbar{width:0;height:0;display:none}
+
+/* 註釋插頁中的佛菩薩圖像 */
+.nt-figs{border-top:1px dashed var(--rule);margin-top:12px;padding-top:10px}
+.nt-figgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px}
+@media (min-width:900px){.nt-figgrid{grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:14px}}
+.nt-fig{display:flex;flex-direction:column;align-items:center;gap:4px;padding:0;border:0;background:none;cursor:zoom-in;color:var(--ink);font:14px/1.3 var(--kai)}
+.nt-fig img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:center 25%;border-radius:6px;border:1px solid var(--rule);background:#f6ecd9;box-sizing:border-box}
+.nt-fig span{text-align:center}
+.nt-figcred{margin-top:8px;font:12px/1.6 system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;color:#7a6a58}
+.nt-figcred summary{cursor:pointer}
+.nt-figcred ul{margin:4px 0 0;padding-left:18px}
+.nt-figcred a,#ntfig a{color:var(--ui)}
+#ntfig{position:fixed;inset:0;z-index:10000;background:rgba(20,15,10,.82);display:flex;align-items:center;justify-content:center;padding:12px;box-sizing:border-box}
+#ntfig[hidden]{display:none}
+#ntfig figure{position:relative;margin:0;max-width:min(92vw,640px);max-height:94vh;display:flex;flex-direction:column;background:var(--paper);border-radius:8px;overflow:hidden}
+#ntfig img{display:block;min-height:0;max-width:100%;max-height:66vh;object-fit:contain;align-self:center;background:#1c1712}
+#ntfig figcaption{padding:10px 14px 12px;font-family:var(--kai);color:var(--ink)}
+#ntfig figcaption b{font-weight:normal;font-size:20px;letter-spacing:.08em}
+#ntfig figcaption p{margin:4px 0;font-size:15px;line-height:1.6}
+#ntfig figcaption small{display:block;margin-top:4px;font:12px/1.6 system-ui,sans-serif;color:#7a6a58}
+.ntfig-x{position:absolute;top:8px;right:8px;width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,253,248,.92);color:var(--ui);font-size:16px;cursor:pointer}
+.nt-figcell{display:flex;flex-direction:column;align-items:stretch;gap:4px;min-width:0}
+.nt-figcell .nt-fig{width:100%}
+.nt-fignav,.ntfig-nav{display:flex;align-items:center;justify-content:center;gap:6px;font:12px/1 system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;color:#7a6a58;user-select:none;-webkit-user-select:none}
+.nt-figsw{width:28px;height:26px;padding:0;border:1px solid var(--rule);border-radius:6px;background:rgba(255,253,248,.8);color:var(--ui);font:18px/1 system-ui,sans-serif;cursor:pointer;touch-action:manipulation}
+.nt-figsw:hover{background:#fff}
+.nt-fign{min-width:2.4em;text-align:center;font-variant-numeric:tabular-nums}
+.ntfig-nav{padding:8px 12px 0;gap:14px;font-size:14px}
+.ntfig-nav .nt-figsw{width:40px;height:32px;font-size:22px}
+.nt-figcred ol{margin:2px 0 4px;padding-left:20px}
+.nt-fig{position:relative}
+.nt-figtag{position:absolute;top:5px;left:5px;padding:2px 6px;border-radius:4px;background:rgba(60,40,20,.82);color:#fff;font:normal 12px/1.3 system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;pointer-events:none}
+.nt-figtag[hidden]{display:none}
+#ntfig .ntfig-pic{position:relative;display:flex;min-height:0;max-width:100%;align-self:center}
+#ntfig .nt-figtag{top:10px;left:10px;padding:4px 10px;font-size:15px;letter-spacing:.1em}
+#ntfig .ntfig-x{z-index:1}
